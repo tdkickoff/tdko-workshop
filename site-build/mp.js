@@ -45,7 +45,13 @@
     if (!TV) return; const R = document.documentElement, H = () => Math.max(R.scrollHeight, document.body.scrollHeight);
     R.style.setProperty('--z', Math.max(1, Math.min(2.4, innerWidth / 760, innerHeight / 500)).toFixed(2));
     let f = 1; R.style.setProperty('--fit', 1);
+    // in a game: spread the screen out vertically (never past the screen) so it isn't all packed into the top half
+    const ig = $('.tvgame.ingame'); R.style.setProperty('--sp', 1);
+    if (ig) { const want = innerHeight * .84; let lo = 1, hi = 2.6;
+      const B = () => Math.max(ig.getBoundingClientRect().bottom, ...[...ig.querySelectorAll('*')].map(e => e.getBoundingClientRect().bottom));
+      if (B() < want) { for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; R.style.setProperty('--sp', m.toFixed(3)); if (B() <= want) lo = m; else hi = m; } R.style.setProperty('--sp', lo.toFixed(3)); } }
     for (let i = 0; i < 6 && H() > innerHeight + 1; i++) { f = Math.max(.4, f * innerHeight / H() * .99); R.style.setProperty('--fit', f.toFixed(3)); }
+    if (ig) { const B = () => Math.max(...[...ig.querySelectorAll('*')].map(e => e.getBoundingClientRect().bottom)); for (let i = 0; i < 4 && B() > innerHeight * .9; i++) { f = Math.max(.4, f * innerHeight * .89 / B()); R.style.setProperty('--fit', f.toFixed(3)); } }  // a busy screen still keeps some space below
     clearTimeout(fitT); fitT = setTimeout(() => { if (H() > innerHeight + 1) tvFit(); }, 400); // fonts and images can land late
   }
   // phones: the screens between rounds and games shrink to fit, so Ready is always on screen without scrolling
@@ -68,7 +74,7 @@
     if (j.view) { offset = j.view.now - Date.now(); V = j.view; }
     return { ok: r.ok, ...j };
   }
-  function go(c) { code = c; if (!TV) { store.set('tdko-mp-code', c); history.replaceState(null, '', '/multiplayer.html?c=' + c); } poll(); }
+  function go(c) { code = c; lastSig = ''; if (TV && !(history.state && history.state.tv === c)) { history.replaceState(null, '', '/tv.html'); history.pushState({ tv: c }, '', '/tv.html?c=' + c); } if (!TV) { store.set('tdko-mp-code', c); history.replaceState(null, '', '/multiplayer.html?c=' + c); } poll(); }
   async function poll() {
     clearTimeout(timer); if (!code) return;
     try {
@@ -84,7 +90,7 @@
     catch (e) { flash = 'Connection problem. Try again.'; if (answer) pend = null; }
     busy = false; draw();
   }
-  function leave(msg) { clearTimeout(timer); code = null; V = null; if (!TV) { store.del('tdko-mp-code'); history.replaceState(null, '', '/multiplayer.html'); } home(msg); }
+  function leave(msg) { clearTimeout(timer); code = null; V = null; lastSig = ''; if (TV && new URLSearchParams(location.search).get('c')) history.replaceState(null, '', '/tv.html'); if (!TV) { store.del('tdko-mp-code'); history.replaceState(null, '', '/multiplayer.html'); } home(msg); tvHome(); }
 
   // ---------- small parts ----------
   const me = () => V && V.players.find(p => p.pid === pid);
@@ -218,15 +224,15 @@
     return `<form id="af" class="row answer"><input id="ai" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${esc(ph)}" value="${esc(typed)}"><button class="btn">Go</button></form>`;
   }
   function scores(g) {
-    const pts = id => g.score[id] || 0, rows = standings(pts);
-    return `<section class="lbwrap"><span class="eb">Leaderboard</span><ol class="table live">${rows.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}${g.alive && !g.alive.includes(s.id) ? ' out' : ''}"><span class="pos">${i && pts(rows[i - 1].id) === pts(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><b>${fmt(pts(s.id))}</b></li>`).join('')}</ol></section>`;
+    const pts = id => g.score[id] || 0, rows = standings(pts), ask = (g.type === 'fb' || g.type === 'rh') && g.step === 'q' && Array.isArray(g.ansd);
+    return `<section class="lbwrap"><span class="eb">Leaderboard</span><ol class="table live">${rows.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}${g.alive && !g.alive.includes(s.id) ? ' out' : ''}${ask && (!g.alive || g.alive.includes(s.id)) ? (g.ansd.includes(s.id) ? ' in' : ' wait') : ''}"><span class="pos">${i && pts(rows[i - 1].id) === pts(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><b>${fmt(pts(s.id))}</b></li>`).join('')}</ol></section>`;
   }
 
   function fb(g) {
     const mine = g.mine || (pend && pend.k === qkey() ? { o: pend.o } : null), done = mine && 'ok' in mine;
     const opts = g.o.map(o => `<button class="opt ${mine && mine.o === o ? (done ? (mine.ok ? 'right' : 'wrong') : 'picked') : ''}" data-a="fb" data-o="${esc(o)}" ${mine || TV ? 'disabled' : ''}>${esc(o)}</button>`).join('');
     const res = done ? (mine.ok ? `<span class="ok">✓ Right · +${fmt(mine.pts)}</span>` : `<span class="bad">✗ Wrong · 0</span>`) : mine ? 'Locked in' : `${g.answered} of ${V.tb && V.tb.live ? V.players.filter(tbIn).length : V.players.length} answered`;
-    return `<h2 class="q">${esc(g.q)}</h2><div class="opts">${opts}</div><p class="status"><b>${cd(g.until)}s</b> · ${res}</p>${scores(g)}`;
+    return `<h2 class="q">${esc(g.q)}</h2><div class="opts">${opts}</div>${TV ? '' : `<p class="status"><b>${cd(g.until)}s</b> · ${res}</p>`}${scores(g)}`;
   }
   function wtb(g) {
     const rev = g.step === 'reveal', live = g.step === 'clue' || g.step === 'final';
@@ -271,7 +277,6 @@
     if (q && !TV && !V.watching) mid = g.out ? `<p class="status bad">You're out this round. Watch on…</p>`
       : picked ? `<div class="hl"><button class="btn ${picked === 'higher' ? 'picked' : ''}" disabled>▲ Higher</button><button class="btn ${picked === 'lower' ? 'picked' : ''}" disabled>▼ Lower</button></div><p class="status">Locked in. ${g.answered} of ${g.alive.length} called…</p>`
       : `<div class="hl"><button class="btn" data-a="rh" data-c="higher">▲ Higher</button><button class="btn" data-a="rh" data-c="lower">▼ Lower</button></div>`;
-    if (q && TV) mid = `<p class="status">${g.answered} of ${g.alive.length} called</p>`;
     if (res && g.last) mid = `<p class="gotlist">${Object.entries(g.last.res).map(([s, r]) => `<span class="${r.right ? '' : 'outx '}${s === mySide() ? 'me' : ''}${teamCls(s)}"><b>${esc(V.mode === 'teams' ? sideName(s) : r.who || sideName(s))}</b> ${r.right ? '✓ +' + fmt(r.pts) : r.call ? '✗ out' : 'no call · out'}</span>`).join('')}</p>`;
     const outs = !rev && g.start ? `<p class="note">${g.alive.length} of ${g.start.length} still in</p>` : '';
     return `${top}${rev && g.wait ? nextBar('Start the next round') : ''}${card}${mid}${outs}${scores(g)}`;
@@ -391,8 +396,16 @@
 
   // ---------- draw ----------
   let lastSig = '';
+  // TV: a Home button in the top-right corner (lobby and full time) goes back to the code screen
+  function tvHome() {
+    if (!TV) return; let b = $('#tvhome');
+    if (!b) { b = document.createElement('button'); b.id = 'tvhome'; b.type = 'button'; b.setAttribute('aria-label', 'Home: back to the code screen');
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Home</span>';
+      b.onclick = () => { if (history.state && history.state.tv) history.back(); else leave(''); }; document.body.appendChild(b); }
+    b.hidden = !(V && (V.phase === 'lobby' || V.phase === 'final'));
+  }
   function draw(force) {
-    if (!V) return;
+    tvHome(); if (!V) return;
     if (flash !== flashSeen) { flashSeen = flash; flashAt = Date.now(); }
     const sig = JSON.stringify({ ...V, now: 0 }) + flash;
     if (!force && sig === lastSig) return; lastSig = sig;
@@ -460,6 +473,7 @@
   }, 250);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 
+  if (TV) addEventListener('popstate', () => { const c = new URLSearchParams(location.search).get('c'); if (!c && code) leave(''); else if (c && c !== code) go(c.toUpperCase()); });
   // start: a link like /m/KICK or ?c=KICK joins that room; a saved room rejoins after a refresh
   const q = new URLSearchParams(location.search).get('c'), saved = TV ? null : store.get('tdko-mp-code');
   if (!TV && q && /^[A-Z]{4}$/i.test(q)) join(q.toUpperCase());

@@ -246,4 +246,20 @@ body:not([data-mp=tv]) .readybox .btn.big{padding-block:12px}
 .tvgame.ingame .table.live li{display:flex;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;padding:6px 2px 6px 6px}
 .tvgame.ingame .table.live li:last-child{border-bottom:0}
 .tvgame.ingame .table.live .pos{width:16px;font-size:12px}.tvgame.ingame .table.live .nm{font-size:16px;flex:1}.tvgame.ingame .table.live b{font-size:19px}
-</style></head><body data-mp="tv"><div class="wrap"><main id="mp"></main></div><script src="/mp.js?v=1ec87bda"></script></body></html>
+/* TV in-game: breathing room. --sp grows (from 1) until the game fills most of the screen, leaving clear space below */
+/* the leaderboard spans 30 grid rows, so gaps between rows would stack up into dead space: space the game with margins instead */
+.tvgame.ingame{row-gap:0}.tvgame.ingame>*:not(.lbwrap){margin:0 0 calc(14px * var(--sp,1))}
+.tvgame.ingame .opts{gap:calc(10px * var(--sp,1))}.tvgame.ingame .opt{min-height:calc(56px * var(--sp,1));padding:calc(12px * var(--sp,1)) 16px;display:flex;align-items:center}
+.tvgame.ingame .clues{gap:calc(5px * var(--sp,1))}.tvgame.ingame .clues li{padding:calc(9px * var(--sp,1)) 12px;align-items:center}
+.tvgame.ingame .slots{gap:calc(6px * var(--sp,1))}.tvgame.ingame .slots li{min-height:calc(52px * var(--sp,1));padding:calc(8px * var(--sp,1)) 8px;align-content:center}
+.tvgame.ingame .rh{gap:calc(8px * var(--sp,1))}.tvgame.ingame .rcard{padding:calc(14px * var(--sp,1)) 12px}
+.tvgame.ingame .wtbhead,.tvgame.ingame .turn{padding-top:calc(10px * var(--sp,1));padding-bottom:calc(10px * var(--sp,1))}
+.tvgame.ingame>.lbwrap{gap:calc(6px * var(--sp,1));padding-top:calc(10px * var(--sp,1));padding-bottom:calc(10px * var(--sp,1))}
+.tvgame.ingame .table.live li{padding-top:calc(6px * var(--sp,1));padding-bottom:calc(6px * var(--sp,1))}
+/* TV: Home, top-right */
+#tvhome{position:fixed;top:2.2vh;right:2vw;z-index:20;display:flex;align-items:center;gap:8px;font:600 15px var(--f-m);text-transform:uppercase;letter-spacing:.06em;padding:9px 14px;background:color-mix(in oklab,var(--surface) 80%,transparent);color:var(--muted);border:1px solid var(--line);cursor:pointer}
+#tvhome[hidden]{display:none}#tvhome:hover,#tvhome:focus-visible{color:var(--ink);border-color:var(--accent);outline:0}
+/* leaderboard during a question: who's answered is bold, who hasn't yet is dimmed */
+.table.live li.wait .nm,.table.live li.wait b{color:var(--muted);font-weight:500}
+.table.live li.in .nm{font-weight:800;color:var(--ink)}.tvgame.ingame .table.live li.in{border-left-color:var(--accent)}
+</style></head><body data-mp="tv"><div class="wrap"><main id="mp"></main></div><script src="/mp.js?v=d524486a"></script></body></html>
