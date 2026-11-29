@@ -49,6 +49,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 
 .modes{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .tdko-test .modes,.mp-live .modes{display:grid}
+/* opening line: from Multiplayer's launch it mentions both ways to play */
+.lede .mpl{display:none}.tdko-test .lede .mpl,.mp-live .lede .mpl{display:inline}.tdko-test .lede .dpl,.mp-live .lede .dpl{display:none}
 .modes a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
 .modes a b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:clamp(18px,5.2vw,22px);text-transform:uppercase;line-height:1}
 .modes a small{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
@@ -174,7 +176,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
   <section class="hero">
     <span class="crest" aria-hidden="true"><svg viewBox="20 95 472 290" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M28 237H484" stroke-width="6"/><circle cx="256" cy="237" r="115" stroke-width="8"/><path d="M142 117l22 22M164 117l-22 22" stroke-width="8"/><circle cx="366" cy="338" r="12" stroke-width="7"/><path class="pass" d="M284 222L343 170" stroke-width="9" stroke-dasharray="0.1 17"/><path class="pass head" d="M334 142L360 137L355 163Z" stroke-width="9" stroke-linejoin="round"/></g><circle class="ball" cx="256" cy="237" r="26"/></svg></span>
     <h1>The Daily<br><i>Kick Off</i></h1>
-    <p class="lede"><span id="ng">Nine</span> puzzles on today's fixture list. Get them all to full time before the next round drops at midnight.</p>
+    <p class="lede"><span class="dpl"><span id="ng">Nine</span> puzzles on today's fixture list. Get them all to full time before the next round drops at midnight.</span><span class="mpl">Twelve fresh football puzzles every day. Play them solo, or take on your mates live in Multiplayer.</span></p>
   </section>
 
   <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small></a><a class="mpmode" href="multiplayer.html"><b>Multiplayer</b><small>Play with friends · TV ready</small></a></nav>
@@ -326,7 +328,7 @@ function render(){
       <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${g.pauseFrom?'<span class="when">Taking a short break. New grids coming soon.</span>':`<span class="when">Available ${esc(fromLabel(g.from))}</span>`}</div>
       <div class="side"><span class="badge">${g.pauseFrom?'Back soon':'Coming soon'}</span><span class="btn" aria-disabled="true">Kick off</span></div>
     </li>`).join('');
-  const ngEl=document.getElementById('ng'); if(ngEl) ngEl.textContent=NW[0].toUpperCase()+NW.slice(1);
+  const ngEl=document.getElementById('ng'); if(ngEl) ngEl.textContent='Twelve';   // the headline count stays at twelve, even while a game is resting
   allDone(t, st, done);
 }
 
@@ -347,7 +349,7 @@ function allDone(t, st, done){
     let vid=localStorage.getItem('tdko-vid')||''; if(localStorage.getItem('tdko-nocount')!=='1') fetch('/api/play',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid,day:t.key,game:'all',event:'all8'})}).catch(()=>{}); } }catch(e){}
   const dateLabel=t.d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   const line = took!=null ? `All ${NG} puzzles at full time in ${dur(took)}` : `All ${NG} puzzles at full time`;
-  const text = `⚽ The Daily Kick Off · Matchday ${t.no}\n${line}${gave.length?` (${gave.length} gave up)`:''}\n${GAMES.map(g=>st[g.id].gaveUp?'🏳️':'✅').join('')}\n\nCan you complete them all? ${NW[0].toUpperCase()+NW.slice(1)} new football puzzles every day.\nPlay today's: ${SITE}`;
+  const text = `⚽ The Daily Kick Off · Matchday ${t.no}\n${line}${gave.length?` (${gave.length} gave up)`:''}\n${GAMES.map(g=>st[g.id].gaveUp?'🏳️':'✅').join('')}\n\nCan you complete them all? Twelve new football puzzles every day.\nPlay today's: ${SITE}`;
   const noUrl = text.replace(/\nPlay today's: .*$/,"\nPlay today's:");
   box.innerHTML = `<section class="card sharecard"><div class="inner share">
     <h3>All ${NW} at full time</h3>
