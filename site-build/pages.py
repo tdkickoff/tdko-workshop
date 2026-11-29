@@ -93,7 +93,29 @@ privacy = f'''
 open('/home/claude/site-build/contact.html','w').write(page('Contact', 'Contact <i>us</i>', contact_body))
 open('/home/claude/site-build/privacy.html','w').write(page('Privacy', 'Your <i>privacy</i>', privacy))
 open('/home/claude/site-build/training-ground.html','w').write(page('Training Ground', 'Training <i>Ground</i>', open('/home/claude/site-build/training_body.html').read()))
-open('/home/claude/site-build/multiplayer-faq.html','w').write(page('Multiplayer FAQ', 'Multiplayer <i>FAQ</i>', open('/home/claude/site-build/faq_body.html').read()))
+# FAQ: one page, two tabs (Daily Puzzles / Multiplayer); #daily or #multiplayer picks the tab. The old Multiplayer FAQ address forwards here.
+FAQ_TABS = '''<style>
+.faqtabs{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);margin:0 0 14px}
+.faqtabs button{all:unset;box-sizing:border-box;text-align:center;padding:12px 8px;cursor:pointer;font:800 16px/1 var(--f-display);font-stretch:80%;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);background:var(--surface)}
+.faqtabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.faqtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.faqpanel[hidden]{display:none}
+</style>
+<div class="faqtabs" role="tablist" aria-label="FAQ topics"><button role="tab" id="t-daily" aria-controls="p-daily" aria-selected="true">Daily Puzzles</button><button role="tab" id="t-multiplayer" aria-controls="p-multiplayer" aria-selected="false">Multiplayer</button></div>
+<div class="faqpanel" role="tabpanel" id="p-daily" aria-labelledby="t-daily">''' + open('/home/claude/site-build/daily_faq_body.html').read() + '''</div>
+<div class="faqpanel" role="tabpanel" id="p-multiplayer" aria-labelledby="t-multiplayer" hidden>''' + open('/home/claude/site-build/faq_body.html').read() + '''</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.faqtabs [role=tab]'));
+  function show(k,push){ tabs.forEach(function(t){ var on=t.id==='t-'+k; t.setAttribute('aria-selected',on); document.getElementById(t.getAttribute('aria-controls')).hidden=!on; });
+    if(push) history.replaceState(null,'','#'+k); }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ show(t.id.slice(2),true); }); });
+  function fromHash(){ show(location.hash==='#multiplayer'?'multiplayer':'daily',false); }
+  addEventListener('hashchange',fromHash); fromHash();
+})();
+</script>'''
+open('/home/claude/site-build/faq.html','w').write(page('FAQ', 'The <i>FAQ</i>', FAQ_TABS))
+open('/home/claude/site-build/multiplayer-faq.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=faq.html#multiplayer"><link rel="canonical" href="faq.html"><title>FAQ</title><script>location.replace("faq.html#multiplayer")</script></head><body><a href="faq.html#multiplayer">Multiplayer FAQ</a></body></html>')
 open('/home/claude/site-build/how-to-host.html','w').write(page('How to host', 'How to <i>host</i>', open('/home/claude/site-build/host_body.html').read()).replace('<head>','<head><meta name="robots" content="noindex,nofollow">',1))
 open('/home/claude/site-build/tester.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=training-ground.html"><link rel="canonical" href="training-ground.html"><title>Training Ground</title></head><body><a href="training-ground.html">Training Ground</a></body></html>')
 open('/home/claude/site-build/stats-login.html','w').write(page('Stats login', 'Stats <i>login</i>', open('/home/claude/site-build/stats_body.html').read()))

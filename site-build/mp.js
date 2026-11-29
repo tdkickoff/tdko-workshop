@@ -132,7 +132,7 @@
     app.innerHTML = `<section class="hero"><span class="eb">Multiplayer</span><h1>Play <i>together</i></h1><p class="lede">Play with up to five friends, each on your own phone. Host a quiz, share your room code so they can join, then kick off. Got a TV? <b>Make it a watch party:</b> open <b>tdko.app/tv</b> on it and type in your room code.</p></section>
       <section class="card" id="hostcard"><button class="btn big" id="host">Host a quiz</button></section>
       <section class="card" id="joincard"><button class="btn big" id="joinbtn" type="button" aria-expanded="${joinOpen ? 'true' : 'false'}" aria-controls="jf">Join a quiz</button><form id="jf" class="row"${joinOpen ? '' : ' hidden'}><input id="jc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="CODE" aria-label="Room code"><button class="btn">Join</button></form></section>
-      <p class="mplinks"><a href="how-to-host.html">How to host</a><a href="multiplayer-faq.html">FAQ</a></p><p class="err">${esc(msg || '')}</p>`;
+      <p class="mplinks"><a href="how-to-host.html">How to host</a><a href="faq.html#multiplayer">FAQ</a></p><p class="err">${esc(msg || '')}</p>`;
     const askPass = m => {
       $('#hostcard').innerHTML = `<p class="lede">Multiplayer is in the Training Ground for now. Enter your Training Ground code to host. Anyone can join with a room code.</p>
         <form id="pf" class="row"><input id="pc" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="TDKO-XXXXX" aria-label="Training Ground code"><button class="btn">Unlock</button></form><p class="err">${esc(m || '')}</p>`;
@@ -188,7 +188,7 @@
         <button class="btn ghost" id="share">Share invite</button><p class="note">Others join at <b>${esc(link)}</b>. TV: open <b>tdko.app/tv</b>${V.tv ? ' · <span class="ok">TV connected</span>' : ''}</p></section>
       ${host ? `<button class="btn big" data-a="start" ${V.players.length < 2 ? 'disabled' : ''}>${V.players.length < 2 ? 'Waiting for players…' : 'Kick off'}</button>` : ''}
       <section class="card you"><span class="eb">You're playing as</span><button class="namebtn" data-a="rename">${esc((me() || {}).name || '')} <small>Change</small></button></section>
-      ${cfg}<p class="err">${esc(flash)}</p><p class="faql"><a href="multiplayer-faq.html">Multiplayer FAQ and rules</a></p><button class="link" id="leave">Leave room</button>`;
+      ${cfg}<p class="err">${esc(flash)}</p><p class="faql"><a href="faq.html#multiplayer">Multiplayer FAQ and rules</a></p><button class="link" id="leave">Leave room</button>`;
     $('#share').onclick = () => { const url = `https://${link}`, text = `Join my football quiz on The Daily Kick Off. Code ${V.code}`; if (navigator.share) navigator.share({ title: 'The Daily Kick Off', text, url }).catch(() => {}); else { navigator.clipboard && navigator.clipboard.writeText(`${text}: ${url}`); flash = 'Invite copied.'; draw(true); } };
     $('#leave').onclick = () => leave('');
   }
