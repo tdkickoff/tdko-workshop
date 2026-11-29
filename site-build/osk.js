@@ -78,7 +78,17 @@
   var TIMED = {'clean-sweep': 1, 'top-four': 1};
   var CALLS = [["Switch on.","Wake up.","Eyes on the ball.","Come on.","Let's go!"],["Boots laced.","Shin pads in.","Heads up.","First touch counts.","Let's go!"],["Phone down.","Head in the game.","Stay sharp.","Quick feet, quick mind.","Let's go!"],["Tunnel's quiet.","Hear the crowd.","No passengers today.","Win every second ball.","Let's go!"]];
   var screen = '', bypass = false;
+  // long names (Schweinsteiger, Beckenbauer) shrink to fit their box instead of spilling out or breaking mid-word
+  function fitNames(){
+    [].forEach.call(document.querySelectorAll('.pl .nm'), function(e){
+      if (e.dataset.fit === e.textContent) return; e.dataset.fit = e.textContent; e.style.fontSize = '';
+      var f = parseFloat(getComputedStyle(e).fontSize), i = 0;
+      while (e.scrollWidth > e.clientWidth + 1 && f > 9 && i++ < 20) { f -= 0.5; e.style.fontSize = f + 'px'; }
+      e.style.overflowWrap = e.scrollWidth > e.clientWidth + 1 ? 'anywhere' : '';   // last resort on the narrowest phones
+    });
+  }
   function land(){
+    fitNames();
     var app = document.getElementById('app'); if (!app) return;
     var kind = app.querySelector('#go') ? 'intro' : app.querySelector('#scr,.score,.count') ? 'end' : 'game';
     if (app.querySelector('.count')) kind = 'count';

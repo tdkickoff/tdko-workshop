@@ -99,6 +99,7 @@ main{display:flex;flex-direction:column;gap:14px}
 .face img{width:100%;height:100%;object-fit:cover}
 .pl .nm{font-family:var(--f-display);font-weight:800;font-stretch:78%;font-size:clamp(13px,3.7vw,16px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em;
   overflow-wrap:normal;word-break:normal;hyphens:auto;min-height:2.1em;display:flex;align-items:center}
+.pl .nm{min-width:0;max-width:100%;width:100%;overflow-wrap:normal;word-break:keep-all}.pl .nm.mw{font-size:clamp(12px,3.3vw,15px)}.pl .nm.lw{font-size:clamp(10.5px,2.85vw,13px);letter-spacing:0}
 .pl .tag{position:absolute;top:6px;right:6px;font-family:var(--f-mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 5px}
 .pl.onside{cursor:default;opacity:.45}
 .pl.onside .tag{background:var(--soft);color:var(--muted)}
@@ -273,7 +274,7 @@ function game(shakeAt){
     <div class="lineup" role="group" aria-label="Today's line-up">
       ${LINEUP.map((n,i)=>{ const out=S.picks.includes(i);
         return `<button class="pl${out?' onside':''}${shakeAt===i?' shake':''}" data-i="${i}" aria-pressed="${sel===i}" aria-disabled="${out}" aria-label="${esc(n)}${out?', onside':''}">
-          ${out?'<span class="tag">Onside</span>':''}${face(n)}<span class="nm">${esc(n)}</span></button>`; }).join('')}
+          ${out?'<span class="tag">Onside</span>':''}${face(n)}<span class="nm${Math.max(...n.split(/[\s-]+/).map(w=>w.length))>10?' lw':Math.max(...n.split(/[\s-]+/).map(w=>w.length))>8?' mw':''}">${esc(n)}</span></button>`; }).join('')}
     </div>
     <div class="act">
       <button class="btn" id="raise" aria-disabled="${sel<0}">${sel<0?'Pick a player':'Flag '+esc(LINEUP[sel].split(' ').slice(-1)[0])+' offside'}</button>
@@ -327,7 +328,7 @@ function result(){
     <div class="lineup" role="group" aria-label="The line-up revealed">
       ${LINEUP.map((n,i)=>{ const odd=i===ODD, tried=S.picks.includes(i);
         return `<div class="pl ${odd?'offside':tried?'onside':'fits'}" aria-label="${esc(n)}${odd?', offside':''}">
-          ${odd?'<span class="tag">Offside</span>':tried?'<span class="tag">Onside</span>':''}${face(n)}<span class="nm">${esc(n)}</span></div>`; }).join('')}
+          ${odd?'<span class="tag">Offside</span>':tried?'<span class="tag">Onside</span>':''}${face(n)}<span class="nm${Math.max(...n.split(/[\s-]+/).map(w=>w.length))>10?' lw':Math.max(...n.split(/[\s-]+/).map(w=>w.length))>8?' mw':''}">${esc(n)}</span></div>`; }).join('')}
     </div>
     <div class="inner" style="padding-top:4px">
       <div class="reveal">

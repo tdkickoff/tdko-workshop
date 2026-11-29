@@ -170,7 +170,7 @@
   }
 
   function gameHead(g) {
-    const cfg = V.config.games[V.gi], total = g.type === 'fb' ? (g.step === 'q' ? 10000 : 4000) : g.step === 'kick' ? 5000 : g.type === 'rh' ? (g.step === 'q' ? 10000 : g.step === 'res' ? 3500 : 4500) : g.type === 'cs' ? (g.step === 'play' ? g.dur : 4500) : g.type === 'wtb' ? ({ clue: 10000, final: 30000 }[g.step] || 7000) : (g.step === 'ready' ? 5000 : g.step === 'turn' ? 10000 : 4500);
+    const cfg = V.config.games[V.gi], total = g.type === 'fb' ? (g.step === 'q' ? 10000 : 4000) : g.step === 'kick' ? 5000 : g.type === 'rh' ? (g.step === 'q' ? 10000 : g.step === 'res' ? 3500 : 4500) : g.type === 'cs' ? (g.step === 'play' ? g.dur : 10000) : g.type === 'wtb' ? ({ clue: 10000, final: 30000 }[g.step] || 7000) : (g.step === 'ready' ? 5000 : g.step === 'turn' ? 10000 : 4500);
     return `<header class="ghead"><span class="eb">${V.tb && V.tb.live ? 'Tie-breaker · sudden death' : `Game ${V.gi + 1} of ${V.config.games.length}`} · ${esc(GAMES[g.type])}</span><span class="eb">${g.n} / ${g.of}</span></header>${g.paused ? '<p class="paused">Paused by the host</p>' : g.wait ? '' : bar(g.until, total)}`;
     void cfg;
   }
@@ -365,16 +365,18 @@
     const climb = ids.map(id => ({ id, up: firstEnd[id] - fin[id] })).sort((a, b) => b.up - a.up)[0];
     const W = 480, L = 40, R = 118, T = 10, RH = 34, B = 30, H = T + RH * n + B, iw = W - L - R;
     const x = i => L + iw * (i + 0.5) / cps.length, y = r => T + RH * r + RH / 2;
-    let svg = `<defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    let svg = `<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
     const bw = iw / games.length;
     games.forEach((g, gi) => { svg += `<rect x="${L + bw * gi}" y="${T - 4}" width="${bw}" height="${RH * n + 8}" rx="8" class="band${gi % 2 ? ' alt' : ''}"/><text x="${L + bw * (gi + .5)}" y="${H - 10}" class="gn" text-anchor="middle">${({ fb: 'Fast Break', wtb: 'Baller', cs: 'Sweep', rh: 'Ranked' })[g.g]}</text>`; });
     for (let r = 0; r < n; r++) svg += `<text x="${L - 10}" y="${y(r) + 5}" class="rk" text-anchor="end">${r + 1}${['st', 'nd', 'rd'][r] || 'th'}</text>`;
     for (const id of ids.slice().sort((a, b) => fin[b] - fin[a])) {
       const c = lineColour(id); let d = `M${x(0)},${y(ranks[0][id])}`;
       for (let i = 1; i < cps.length; i++) { const x0 = x(i - 1), x1 = x(i), y0 = y(ranks[i - 1][id]), y1 = y(ranks[i][id]), m = (x0 + x1) / 2; d += ` C${m},${y0} ${m},${y1} ${x1},${y1}`; }
-      svg += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${fin[id] === 0 ? 7 : 5}" stroke-linecap="round" filter="url(#glow)" opacity="${fin[id] === 0 ? 1 : .85}"/>`;
+      if (pts(id) > 0) svg += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${fin[id] === 0 ? 7 : 5}" stroke-linecap="round" filter="url(#glow)" opacity="${fin[id] === 0 ? 1 : .85}"/>`;
       cps.forEach((cp, i) => { if (i % 3 === 2) svg += `<circle cx="${x(i)}" cy="${y(ranks[i][id])}" r="${i === cps.length - 1 ? 8 : 5}" fill="${c}" stroke="var(--surface)" stroke-width="2.5"/>`; });
-      svg += `<text x="${W - R + 16}" y="${y(fin[id]) + 5}" class="lb${id === mySide() ? ' me' : ''}" fill="${c}">${['🥇 ', '🥈 ', '🥉 '][place[id]] || ''}${esc(sideName(id))}</text>`;
+      const md = ['#E8B923', '#B8C0CC', '#C8793A'][place[id]], lx = W - R + 16, ly = y(fin[id]);
+      if (md) svg += `<g aria-hidden="true"><path d="M${lx + 3},${ly - 14} L${lx + 6},${ly - 6} M${lx + 13},${ly - 14} L${lx + 10},${ly - 6}" stroke="${['#1D4ED8', '#1D4ED8', '#1D4ED8'][place[id]]}" stroke-width="3"/><circle cx="${lx + 8}" cy="${ly + 1}" r="7" fill="${md}" stroke="rgba(0,0,0,.25)"/><text x="${lx + 8}" y="${ly + 4.5}" class="mdn" text-anchor="middle">${place[id] + 1}</text></g>`;
+      svg += `<text x="${lx + (md ? 20 : 0)}" y="${ly + 5}" class="lb${id === mySide() ? ' me' : ''}" fill="${c}">${esc(sideName(id))}</text>`;
     }
     const chips = [`<span>Lead changes <b>${leads}</b></span>`].concat(climb && climb.up > 0 ? [`<span>Biggest climb <b>${esc(sideName(climb.id))} ↑${climb.up}</b></span>`] : []).join('');
     return `<section class="card graph race"><h3>The race</h3><div class="chips">${chips}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Positions through the quiz">${svg}</svg></section>`;
