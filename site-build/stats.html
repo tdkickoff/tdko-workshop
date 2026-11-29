@@ -144,7 +144,8 @@ function draw(){ const j=S.data; if(!j) return;
   { const m=j.mp||{}, g=(e,k)=>((m[e]||{})[k]||0), pc=(a,b)=>b?Math.round(a/b*100)+'%':'–';
     const row=(lab,p)=>`<tr><td>${lab}</td><td>${fmt(g(p+'_start','t'))}</td><td>${fmt(g(p+'_start','u'))}</td><td>${fmt(g(p+'_finish','t'))}</td><td>${fmt(g(p+'_finish','u'))}</td><td>${fmt(g(p+'_giveup','t'))}</td><td>${fmt(g(p+'_giveup','u'))}</td><td>${pc(g(p+'_finish','t'),g(p+'_start','t'))}</td><td>${pc(g(p+'_finish','u'),g(p+'_start','u'))}</td></tr>`;
     const el=$('mprows'); if(el) el.innerHTML=row('Quizzes','quiz')+row('Players','player');
-    const pk=$('mppeak'); if(pk) pk.innerHTML=`<b>Busiest moment:</b> ${fmt(g('peak_rooms','t'))} rooms live at once (the cap is 30) · <b>Hosts sent to the holding screen:</b> ${fmt(g('busy_wait','t'))}`; }
+    const pk=$('mppeak'); if(pk) pk.innerHTML=`<b>Busiest moment:</b> ${fmt(g('peak_rooms','t'))} rooms live at once (the cap is 30) · <b>Hosts sent to the holding screen:</b> ${fmt(g('busy_wait','t'))}`
+      +(g('perf_n','t')?`<br><b>Room check-ins</b> (a sample): average ${fmt(Math.round(g('perf_ms','t')/g('perf_n','t')))} ms · slowest ${fmt(g('perf_max','t'))} ms · over half a second ${pc(g('perf_slow','t'),g('perf_n','t'))} · errors ${fmt(g('perf_err','t'))}`:''); }
   const by=Object.fromEntries(j.series.map(r=>[r.k,r])), z={vt:null,vu:0,st:0,su:0,ft:0,fu:0,gt:0,gu:0};
   const D=periods().map(k=>({k,...z,...(by[k]||{})}));
   /* chart 1: visits */
