@@ -261,3 +261,28 @@ body:not([data-mp=tv]) .readybox .btn.big{padding-block:12px}
 .table.live li.wait .nm,.table.live li.wait b{color:var(--muted);font-weight:500}
 .table.live li.in .nm{font-weight:800;color:var(--ink)}.tvgame.ingame .table.live li.in{border-left-color:var(--accent)}
 .busy{display:flex;flex-direction:column;gap:8px}.busy h2{margin:0;font:900 26px/1.05 var(--f-d);text-transform:uppercase}.busy p{margin:0;color:var(--muted)}.busy .busyn{font:600 14px var(--f-m);color:var(--ink);text-transform:uppercase;letter-spacing:.04em}.busy .busyn b{font-size:18px}.busy .link{align-self:flex-start;padding-left:0}
+/* quick chat: a round button bottom-right (above our keyboard when it's up), a small pop-out panel, and message bubbles */
+#chatbtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);border:0;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;touch-action:manipulation}
+body.osk #chatbtn{bottom:calc(var(--dockh,220px) + 10px)}
+#chatbtn.on{background:var(--accent);color:var(--accent-ink)}#chatbtn[hidden]{display:none}#chatbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#chatp{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;width:min(300px,calc(100vw - 28px));box-sizing:border-box;padding:8px;background:var(--surface);border:1.5px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px}
+body.osk #chatp{bottom:calc(var(--dockh,220px) + 70px)}
+#chatp[hidden]{display:none}
+#chatp .qc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#chatp .qe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#chatp button{all:unset;box-sizing:border-box;text-align:center;padding:8px 2px;font:700 13px/1.1 var(--f-d);background:var(--bg);border:1px solid var(--line);color:var(--ink);cursor:pointer;touch-action:manipulation}
+#chatp .qe button{font-size:19px;padding:5px 0}
+#chatp button:active,#chatp button.sent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#chatp.wait button:not(.sent){opacity:.55}#chatp button:focus-visible{outline:2px solid var(--accent)}
+#chatfeed{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:59;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;max-width:calc(100vw - 28px)}
+body.osk #chatfeed{bottom:calc(var(--dockh,220px) + 70px)}
+body.chat-open #chatfeed{right:auto;left:14px;align-items:flex-start}
+#chatfeed .bub{display:flex;gap:6px;align-items:baseline;padding:7px 11px;background:var(--ink);color:var(--bg);font:600 14px/1.2 var(--f-body,system-ui,sans-serif);box-shadow:0 4px 14px rgba(0,0,0,.25);animation:bubin .2s ease-out;transition:opacity .4s,transform .4s}
+#chatfeed .bub b{font-weight:800}#chatfeed .bub.emo span{font-size:20px;line-height:1}
+#chatfeed .bub.me{background:var(--accent);color:var(--accent-ink)}#chatfeed .bub.out{opacity:0;transform:translateY(6px)}
+@keyframes bubin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#chatfeed .bub{animation:none;transition:none}}
+/* TV: bigger bubbles, bottom-left */
+body[data-mp="tv"] #chatfeed{right:auto;left:3vw;bottom:4vh;align-items:flex-start}
+body[data-mp="tv"] #chatfeed .bub{font-size:24px;padding:12px 18px}body[data-mp="tv"] #chatfeed .bub.emo span{font-size:34px}
+.chatopt{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);cursor:pointer}
+.chatopt input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}.chatopt span{display:flex;flex-direction:column;gap:2px}.chatopt small{color:var(--muted);font-size:13px}

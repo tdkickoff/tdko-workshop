@@ -93,7 +93,7 @@
     catch (e) { flash = 'Connection problem. Try again.'; if (answer) pend = null; }
     busy = false; draw();
   }
-  function leave(msg) { clearTimeout(timer); code = null; V = null; lastSig = ''; if (TV && new URLSearchParams(location.search).get('c')) history.replaceState(null, '', '/tv.html'); if (!TV) { store.del('tdko-mp-code'); history.replaceState(null, '', '/multiplayer.html'); } home(msg); tvHome(); }
+  function leave(msg) { clearTimeout(timer); code = null; V = null; lastSig = ''; if (TV && new URLSearchParams(location.search).get('c')) history.replaceState(null, '', '/tv.html'); if (!TV) { store.del('tdko-mp-code'); history.replaceState(null, '', '/multiplayer.html'); } home(msg); tvHome(); chatSync(); }
 
   // ---------- small parts ----------
   const me = () => V && V.players.find(p => p.pid === pid);
@@ -180,7 +180,8 @@
       return;
     }
     const cfg = host ? `${sec('players', `Players <small>${V.players.length} of 6</small>`, `<div class="seg wide"><button data-a="mode" data-m="solo" class="${V.mode === 'solo' ? 'on' : ''}">Everyone for themselves</button><button data-a="mode" data-m="teams" data-n="2" class="${V.mode === 'teams' && V.teams.length === 2 ? 'on' : ''}">2 teams</button><button data-a="mode" data-m="teams" data-n="3" class="${V.mode === 'teams' && V.teams.length === 3 ? 'on' : ''}">3 teams</button></div>
-        ${V.mode === 'teams' ? '<button class="mini" data-a="shuffle">Shuffle teams</button>' : ''}${players}`)}
+        ${V.mode === 'teams' ? '<button class="mini" data-a="shuffle">Shuffle teams</button>' : ''}${players}
+        <label class="chatopt"><input type="checkbox" data-a="chat" ${V.chatOn !== false ? 'checked' : ''}> <span><b>Quick chat</b><small>Tap-to-send messages and emoji during the quiz</small></span></label>`)}
       ${sec('quiz', 'The quiz', `${Object.keys(GAMES).map(g => { const x = on(g); return `<div class="game ${x ? 'on' : ''}"><div class="gh"><label><input type="checkbox" data-a="g" data-g="${g}" ${x ? 'checked' : ''}> ${GT(g)}</label>${infoBtn(g)}</div>${infoBox(g)}
         <div class="seg">${['s', 'm', 'l'].map(l => `<button data-a="len" data-g="${g}" data-l="${l}" class="${x && x.len === l ? 'on' : ''}" ${x ? '' : 'disabled'}>${LN[l]}<small>${LENS[g][l]} ${LENS[g][l] === 1 ? LENS[g].u.slice(0, -1) : LENS[g].u}</small><small class="t">about ${MIN(EST(g, l, np))}</small></button>`).join('')}</div></div>`; }).join('')}`, len)}`
       : `${sec('players', `Players <small>${V.players.length} of 6</small>`, players)}${sec('quiz', 'The quiz', `<ol class="plan">${games.map(x => `<li><div class="gh"><span>${GT(x.g)}<small class="pm">${LN[x.len]}, ${LENS[x.g][x.len]} ${LENS[x.g][x.len] === 1 ? LENS[x.g].u.slice(0, -1) : LENS[x.g].u} · about ${MIN(EST(x.g, x.len, np))}</small></span>${infoBtn(x.g)}</div>${infoBox(x.g)}</li>`).join('')}</ol>`, len)}<p class="note wait">Waiting for the host to kick off.</p>`;
@@ -414,6 +415,39 @@
 
   // ---------- draw ----------
   let lastSig = '';
+  // Quick chat: a chat button (phones) opens set phrases and 5 emoji; tap the button again to close it, so the game
+  // stays in view. Everyone's messages pop up briefly on every phone and on the TV.
+  const QUICK = ['Get in!', 'Robbed!', 'Never a pen!', 'Lucky!', 'GG', 'Ready?', 'Hurry up!', 'Too easy', 'Rematch?', 'Back in a sec', 'Nice one!', 'So close!'], EMO = ['😂', '😲', '☺️', '🤫', '😡', '👍', '👎', '👏', '🫶', '👊', '♥️', '⚽', '👀', '🔥', '🐐'];
+  const seenChat = new Set(); let chatPrimed = false, chatWait = 0;
+  function chatSync() {
+    let feed = $('#chatfeed');
+    if (!feed) { feed = document.createElement('div'); feed.id = 'chatfeed'; feed.setAttribute('aria-live', 'polite'); document.body.appendChild(feed); }
+    const msgs = (V && V.chat) || [];
+    if (!chatPrimed && V) { msgs.forEach(m => seenChat.add(m.id)); chatPrimed = true; }   // a refresh doesn't replay old messages
+    for (const m of msgs) {
+      if (seenChat.has(m.id)) continue; seenChat.add(m.id);
+      const el = document.createElement('div'); el.className = 'bub' + (m.me ? ' me' : '') + (EMO.includes(m.k) ? ' emo' : '') + teamCls(m.side);
+      el.innerHTML = `<b>${esc(m.me && !TV ? 'You' : m.who)}</b><span>${esc(m.k)}</span>`;
+      feed.appendChild(el); while (feed.children.length > 3) feed.firstChild.remove();
+      setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 4000);
+    }
+    if (TV) return;
+    let btn = $('#chatbtn'), pan = $('#chatp');
+    if (!btn) {
+      btn = document.createElement('button'); btn.id = 'chatbtn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Quick chat'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'chatp');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+      pan = document.createElement('div'); pan.id = 'chatp'; pan.hidden = true; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', 'Quick chat');
+      pan.innerHTML = `<div class="qc">${QUICK.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div><div class="qe">${EMO.map(q => `<button type="button" data-q="${q}" aria-label="Send ${q}">${q}</button>`).join('')}</div>`;
+      btn.onclick = () => { const open = pan.hidden; pan.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.classList.toggle('on', open); document.body.classList.toggle('chat-open', open); };
+      pan.addEventListener('click', async e => { const b = e.target.closest('[data-q]'); if (!b || Date.now() < chatWait || !code) return;
+        chatWait = Date.now() + 1300; pan.classList.add('wait'); setTimeout(() => pan.classList.remove('wait'), 1300);
+        b.classList.add('sent'); setTimeout(() => b.classList.remove('sent'), 500);
+        try { await call('act', { code, pid, type: 'chat', k: b.dataset.q }); } catch (_) {} draw(); });
+      document.body.appendChild(btn); document.body.appendChild(pan);
+    }
+    const show = !!(V && code && V.chatOn !== false && V.players.some(p => p.pid === pid));
+    btn.hidden = !show; if (!show) { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('on'); document.body.classList.remove('chat-open'); }
+  }
   // TV: a Home button in the top-right corner (lobby and full time) goes back to the code screen
   function tvHome() {
     if (!TV) return; let b = $('#tvhome');
@@ -423,7 +457,7 @@
     b.hidden = !(V && (V.phase === 'lobby' || V.phase === 'final'));
   }
   function draw(force) {
-    tvHome(); if (!V) return;
+    tvHome(); chatSync(); if (!V) return;
     if (flash !== flashSeen) { flashSeen = flash; flashAt = Date.now(); }
     const sig = JSON.stringify({ ...V, now: 0 }) + flash;
     if (!force && sig === lastSig) return; lastSig = sig;
@@ -451,7 +485,7 @@
   function bind() {
     app.querySelectorAll('[data-a]').forEach(el => {
       const a = el.dataset.a;
-      if (el.tagName === 'INPUT') { el.onchange = () => toggleGame(el.dataset.g, el.checked); return; }
+      if (el.tagName === 'INPUT') { el.onchange = () => a === 'chat' ? send({ type: 'chatset', on: el.checked }) : toggleGame(el.dataset.g, el.checked); return; }
       const fire = e => {
         e.preventDefault();
         if (a === 'sec') { const k = el.dataset.s; SHUT.has(k) ? SHUT.delete(k) : SHUT.add(k); lobby(); bind(); const b = app.querySelector(`[data-a="sec"][data-s="${k}"]`); if (b) b.focus(); return; }
