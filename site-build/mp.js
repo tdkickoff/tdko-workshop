@@ -330,11 +330,11 @@
     const last = V.results[V.results.length - 1], next = V.config.games[V.gi + 1];
     const pts = id => last.score[id] || 0, st = last ? standings(pts) : [];
     const rows = st.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}"><span class="pos">${i && pts(st[i - 1].id) === pts(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><b>+${fmt(pts(s.id))}</b></li>`).join('');
-    if (TV) return `<div class="betw"><section class="card"><h3>Full time · ${esc(GAMES[last.g])}</h3><ol class="table">${rows}</ol></section>${table('Quiz table')}</div>${upNext(next)}${nextBar('Start ' + GAMES[next.g])}`;
+    // one table for phones and TV: last round's points beside the running total
     // phones: one table (this game and the quiz total side by side) so the whole screen fits without scrolling
     const tot = id => V.quiz[id] || 0, qt = standings(tot);
     const one = qt.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}"><span class="pos">${i && tot(qt[i - 1].id) === tot(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><small class="gp">+${fmt(pts(s.id))}</small><b>${fmt(tot(s.id))}</b></li>`).join('');
-    return `<section class="card ftc"><h3>Full time · ${esc(GAMES[last.g])}</h3><p class="cols"><span>This game</span><span>Quiz</span></p><ol class="table">${one}</ol></section>${upNext(next)}${nextBar('Start ' + GAMES[next.g])}`;
+    return `<section class="card ftc"><h3>Full time · ${esc(GAMES[last.g])}</h3><p class="cols"><span></span><span></span><span>Last round</span><span>Total</span></p><ol class="table">${one}</ol></section>${upNext(next)}${nextBar('Start ' + GAMES[next.g])}`;
   }
   // what's coming, so everyone can read it before the host starts the countdown
   function upNext(x) {
@@ -410,7 +410,7 @@
     else if (V.phase === 'wheel') html = wheel();
     else if (V.phase === 'final') html = final();
     const focus = document.activeElement && document.activeElement.id === 'ai';
-    app.innerHTML = `<div class="${TV ? 'tvgame' : 'pgame'}">${html}</div><p class="err">${esc(flash)}</p>`;
+    app.innerHTML = `<div class="${TV ? 'tvgame' : 'pgame'}${TV && V.phase === 'game' ? ' ingame' : ''}">${html}</div><p class="err">${esc(flash)}</p>`;
     syncDock();
     if (OSK) {}
     else if (focus && $('#ai')) { const el = $('#ai'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
