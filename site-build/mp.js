@@ -528,7 +528,9 @@
   if (TV) addEventListener('popstate', () => { const c = new URLSearchParams(location.search).get('c'); if (!c && code) leave(''); else if (c && c !== code) go(c.toUpperCase()); });
   // start: a link like /m/KICK or ?c=KICK joins that room; a saved room rejoins after a refresh
   const q = new URLSearchParams(location.search).get('c'), saved = TV ? null : store.get('tdko-mp-code');
-  if (!TV && q && /^[A-Z]{4}$/i.test(q)) join(q.toUpperCase());
+  // join only once the page is actually on screen (pages loaded in the background by link previews never join)
+  const whenSeen = f => { if (document.visibilityState === 'visible') return f(); const h = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', h); f(); } }; document.addEventListener('visibilitychange', h); };
+  if (!TV && q && /^[A-Z]{4}$/i.test(q)) whenSeen(() => join(q.toUpperCase()));
   else if (TV && q && /^[A-Z]{4}$/i.test(q)) go(q.toUpperCase());
   else if (saved) join(saved, true);
   else home('');
