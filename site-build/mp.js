@@ -64,7 +64,7 @@
     const key = V.phase === 'lobby' ? 'lobby' : [V.phase, V.gi, g && g.type, g && g.n, g && g.step].join('|');
     if (key !== landKey) { landKey = key; if (V.phase !== 'lobby') scrollTo(0, Math.max(0, mp.getBoundingClientRect().top + scrollY - 6)); }
   }
-  let landKey = '';
+  let landKey = '', waitT = 0;
   if (!TV) addEventListener('resize', () => phoneFit());
   if (TV) { tvFit(); addEventListener('resize', tvFit); if (document.fonts) document.fonts.ready.then(tvFit); }
   async function call(path, body) {
@@ -82,7 +82,10 @@
       if (r.error && !r.view) { if (r.ok === false && /exist|finished/.test(r.error)) { leave(r.error); return; } flash = r.error; }
       else if (Date.now() - flashAt > 4000) flash = '';   // messages stay up for at least 4 seconds
     } catch (e) { flash = 'Connection lost. Reconnecting…'; }
-    draw(); timer = setTimeout(poll, document.hidden ? 2500 : 900);
+    draw();
+    // in a question, every second counts (900 ms; the TV, which only shows, 1.2 s); the lobby, between rounds and full time can be slower
+    const busy = V && V.phase === 'game' || V && (V.phase === 'countdown' || V.phase === 'wheel');
+    timer = setTimeout(poll, document.hidden ? 2500 : busy ? (TV ? 1200 : 900) : (V && V.phase === 'between' || V && V.phase === 'tiebreak' ? 1300 : 1800));
   }
   async function send(a, answer) {
     if (busy && !answer) return; busy = true;
@@ -137,8 +140,23 @@
         try { const r = await fetch('/api/tester', { headers: { 'x-tdko-tester': $('#pc').value.trim().toUpperCase() } }); const j = await r.json();
           if (!j.pass) return askPass("That code isn't right."); store.set('tdko-mp-pass', j.pass); store.set('tdko-tester', Date.now() >= LAUNCH ? '4' : '3'); home(); } catch (_) { askPass('Could not check the code. Try again.'); } };
     };
-    $('#host').onclick = async () => { const pass = store.get('tdko-mp-pass'); if (!pass && Date.now() < LAUNCH) return askPass();
-      const r = await call('create', { pid, pass }); if (r.code) go(r.code); else if (r.needPass) { store.del('tdko-mp-pass'); askPass(r.error); } else home(r.error); };
+    // all pitches full: a holding screen that tries again every 20 seconds and opens the room as soon as one's free
+    const holding = pass => {
+      clearTimeout(waitT); let n = 20;
+      $('#hostcard').innerHTML = `<div class="busy"><span class="eb">Busy kick-off</span><h2>All our pitches are full</h2><p>Hang tight. We'll start your room as soon as one's free. Keep this page open; there's no need to refresh.</p>
+        <p class="busyn" aria-live="polite">Trying again in <b id="busys">20</b>s</p><button class="link" id="busyx" type="button">Cancel</button><p class="note">Already got a room code from a friend? Joining works as normal.</p></div>`;
+      $('#busyx').onclick = () => { clearTimeout(waitT); home(); };
+      const tick = async () => { const el = $('#busys'); if (!el) return;   // left the screen: stop
+        if (--n > 0) { el.textContent = n; waitT = setTimeout(tick, 1000); return; }
+        el.parentNode.innerHTML = 'Checking for a free pitch…'; await tryHost(pass, true); };
+      waitT = setTimeout(tick, 1000);
+    };
+    const tryHost = async (pass, retry) => {
+      const r = await call('create', { pid, pass });
+      if (r.code) { clearTimeout(waitT); go(r.code); }
+      else if (r.busy) { if (!retry || $('#busys') || $('.busy')) holding(pass); }
+      else if (r.needPass) { store.del('tdko-mp-pass'); askPass(r.error); } else home(r.error); };
+    $('#host').onclick = async () => { const pass = store.get('tdko-mp-pass'); if (!pass && Date.now() < LAUNCH) return askPass(); tryHost(pass); };
     $('#joinbtn').onclick = () => { const f = $('#jf'), open = f.hidden; f.hidden = !open; $('#joinbtn').setAttribute('aria-expanded', String(open)); if (open) $('#jc').focus(); };
     $('#jf').onsubmit = async e => { e.preventDefault(); const c = $('#jc').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)) return home('That code needs 4 letters.', true); join(c); };
   }
