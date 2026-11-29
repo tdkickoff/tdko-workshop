@@ -409,7 +409,7 @@
     const rows = standings(id => V.quiz[id] || 0), w = rows[0];
     const shareText = `⚽ The Daily Kick Off · Multiplayer\n${rows.map((s, i) => `${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${s.name} ${fmt(V.quiz[s.id])}`).join('\n')}\nHost your own: https://tdko.app/multiplayer.html`;
     return `<section class="hero"><span class="eb">Final whistle${V.tb && V.tb.winner ? " · won on the tie-breaker" : ""}</span><h1>${w && w.id === mySide() && !TV ? (V.mode === 'teams' ? esc(w.name) : 'You') : esc(w ? w.name : '')} <i>win${V.mode === 'teams' || (w && w.id === mySide() && !TV) ? '' : 's'}</i></h1></section><div class="finw">${table('Final table')}${graph()}</div>
-      ${TV ? '' : `<button class="btn big" id="sharefin">Share the result</button>${V.isHost ? '<button class="btn ghost" data-a="rematch">Rematch</button>' : '<p class="note">Waiting for the host to start a rematch…</p>'}<button class="link" id="leave">Leave room</button>`}
+      ${TV ? '' : `<button class="btn big" id="sharefin">Share the result</button>${V.isHost ? '<button class="btn ghost" data-a="rematch">Rematch</button>' : '<p class="note">Waiting for the host to start a rematch…</p>'}<button class="btn ghost" id="leave">Leave room</button>`}
       <span hidden id="sharetext">${esc(shareText)}</span>`;
   }
 
