@@ -1,0 +1,183 @@
+Lionel Messi                 n=13 last=2026 mix=True wtb=False ss=True
+Kylian Mbappé                n= 9 last=2026 mix=True wtb=False ss=True
+Harry Kane                   n= 8 last=2026 mix=True wtb=False ss=False
+Erling Haaland               n= 6 last=2026 mix=True wtb=False ss=True
+Sadio Mané                   n= 5 last=2026 mix=False wtb=False ss=False
+Lautaro Martínez             n= 5 last=2026 mix=False wtb=False ss=False
+Vinícius Júnior              n= 5 last=2026 mix=False wtb=False ss=False
+Jude Bellingham              n= 4 last=2026 mix=True wtb=False ss=False
+Rodri                        n= 3 last=2026 mix=False wtb=False ss=True
+Khvicha Kvaratskhelia        n= 3 last=2026 mix=False wtb=False ss=False
+Lamine Yamal                 n= 3 last=2026 mix=False wtb=False ss=True
+Declan Rice                  n= 3 last=2026 mix=False wtb=False ss=False
+Vitinha                      n= 3 last=2026 mix=False wtb=False ss=False
+Marquinhos                   n= 2 last=2026 mix=False wtb=False ss=False
+Bruno Fernandes              n= 2 last=2026 mix=False wtb=False ss=False
+Luis Díaz                    n= 2 last=2026 mix=False wtb=False ss=False
+William Saliba               n= 2 last=2026 mix=False wtb=False ss=True
+Ousmane Dembélé              n= 2 last=2026 mix=False wtb=False ss=True
+Achraf Hakimi                n= 2 last=2026 mix=False wtb=False ss=False
+Nuno Mendes                  n= 2 last=2026 mix=False wtb=False ss=False
+João Neves                   n= 2 last=2026 mix=False wtb=False ss=False
+Fabián Ruiz                  n= 2 last=2026 mix=False wtb=False ss=False
+Michael Olise                n= 2 last=2026 mix=False wtb=False ss=False
+Pau Cubarsí                  n= 1 last=2026 mix=False wtb=False ss=False
+Ferran Torres                n= 1 last=2026 mix=False wtb=False ss=False
+Marc Cucurella               n= 1 last=2026 mix=False wtb=False ss=False
+Willian Pacho                n= 1 last=2026 mix=False wtb=False ss=False
+Gabriel Magalhães            n= 1 last=2026 mix=False wtb=False ss=False
+Dayot Upamecano              n= 1 last=2026 mix=False wtb=False ss=False
+Julián Quiñones              n= 1 last=2026 mix=False wtb=False ss=False
+Robert Lewandowski           n= 9 last=2025 mix=True wtb=False ss=False
+Mohamed Salah                n= 6 last=2025 mix=True wtb=False ss=True
+Virgil van Dijk              n= 3 last=2025 mix=True wtb=False ss=False
+Gianluigi Donnarumma         n= 2 last=2025 mix=False wtb=False ss=False
+Pedri                        n= 2 last=2025 mix=False wtb=False ss=True
+Florian Wirtz                n= 2 last=2025 mix=False wtb=False ss=True
+Cole Palmer                  n= 2 last=2025 mix=False wtb=False ss=True
+Raphinha                     n= 1 last=2025 mix=False wtb=False ss=False
+Désiré Doué                  n= 1 last=2025 mix=False wtb=False ss=False
+Viktor Gyökeres              n= 1 last=2025 mix=False wtb=False ss=False
+Scott McTominay              n= 1 last=2025 mix=False wtb=False ss=False
+Serhou Guirassy              n= 1 last=2025 mix=False wtb=False ss=False
+Alexis Mac Allister          n= 1 last=2025 mix=False wtb=False ss=False
+Denzel Dumfries              n= 1 last=2025 mix=False wtb=False ss=False
+Toni Kroos                   n= 5 last=2024 mix=False wtb=False ss=True
+Phil Foden                   n= 3 last=2024 mix=False wtb=False ss=True
+Rúben Dias                   n= 3 last=2024 mix=False wtb=False ss=False
+Mats Hummels                 n= 2 last=2024 mix=False wtb=False ss=True
+Antonio Rüdiger              n= 2 last=2024 mix=False wtb=False ss=True
+Emiliano Martínez            n= 2 last=2024 mix=False wtb=False ss=False
+Bukayo Saka                  n= 2 last=2024 mix=True wtb=False ss=False
+Martin Ødegaard              n= 2 last=2024 mix=False wtb=False ss=False
+Dani Carvajal                n= 1 last=2024 mix=False wtb=False ss=False
+Dani Olmo                    n= 1 last=2024 mix=False wtb=False ss=False
+Ademola Lookman              n= 1 last=2024 mix=False wtb=False ss=False
+Nico Williams                n= 1 last=2024 mix=False wtb=False ss=False
+Granit Xhaka                 n= 1 last=2024 mix=False wtb=False ss=True
+Federico Valverde            n= 1 last=2024 mix=False wtb=False ss=False
+Hakan Çalhanoğlu             n= 1 last=2024 mix=False wtb=False ss=False
+Álex Grimaldo                n= 1 last=2024 mix=False wtb=False ss=False
+Artem Dovbyk                 n= 1 last=2024 mix=False wtb=False ss=False
+Karim Benzema                n=10 last=2023 mix=True wtb=False ss=True
+Kevin De Bruyne              n= 8 last=2023 mix=True wtb=False ss=False
+Luka Modrić                  n= 6 last=2023 mix=True wtb=False ss=True
+Antoine Griezmann            n= 5 last=2023 mix=False wtb=False ss=False
+Bernardo Silva               n= 3 last=2023 mix=False wtb=False ss=True
+Nicolò Barella               n= 2 last=2023 mix=False wtb=False ss=False
+Julián Álvarez               n= 1 last=2023 mix=False wtb=False ss=False
+Victor Osimhen               n= 1 last=2023 mix=False wtb=False ss=False
+Yassine Bounou               n= 1 last=2023 mix=False wtb=False ss=False
+İlkay Gündoğan               n= 1 last=2023 mix=False wtb=False ss=False
+Kim Min-jae                  n= 1 last=2023 mix=False wtb=False ss=False
+André Onana                  n= 1 last=2023 mix=False wtb=False ss=False
+Joško Gvardiol               n= 1 last=2023 mix=False wtb=False ss=False
+Jamal Musiala                n= 1 last=2023 mix=False wtb=False ss=True
+Randal Kolo Muani            n= 1 last=2023 mix=False wtb=False ss=False
+Cristiano Ronaldo            n=12 last=2022 mix=True wtb=False ss=False
+Riyad Mahrez                 n= 4 last=2022 mix=False wtb=False ss=True
+Thibaut Courtois             n= 3 last=2022 mix=False wtb=False ss=False
+Trent Alexander-Arnold       n= 2 last=2022 mix=False wtb=False ss=False
+Son Heung-min                n= 2 last=2022 mix=True wtb=False ss=False
+Sébastien Haller             n= 1 last=2022 mix=False wtb=False ss=False
+Fabinho                      n= 1 last=2022 mix=False wtb=False ss=False
+Rafael Leão                  n= 1 last=2022 mix=False wtb=False ss=False
+Casemiro                     n= 1 last=2022 mix=False wtb=False ss=False
+Dušan Vlahović               n= 1 last=2022 mix=False wtb=False ss=False
+Joshua Kimmich               n= 1 last=2022 mix=False wtb=False ss=True
+Mike Maignan                 n= 1 last=2022 mix=False wtb=False ss=False
+João Cancelo                 n= 1 last=2022 mix=False wtb=False ss=False
+Christopher Nkunku           n= 1 last=2022 mix=False wtb=False ss=False
+Darwin Núñez                 n= 1 last=2022 mix=False wtb=False ss=False
+Neymar                       n= 9 last=2021 mix=False wtb=False ss=True
+Luis Suárez                  n= 7 last=2021 mix=True wtb=False ss=True
+N'Golo Kanté                 n= 3 last=2021 mix=False wtb=False ss=True
+Leonardo Bonucci             n= 2 last=2021 mix=False wtb=False ss=True
+Raheem Sterling              n= 2 last=2021 mix=False wtb=False ss=False
+Jorginho                     n= 1 last=2021 mix=False wtb=False ss=False
+Romelu Lukaku                n= 1 last=2021 mix=False wtb=False ss=True
+Giorgio Chiellini            n= 1 last=2021 mix=False wtb=False ss=False
+Simon Kjær                   n= 1 last=2021 mix=False wtb=False ss=False
+Mason Mount                  n= 1 last=2021 mix=False wtb=False ss=True
+Gerard Moreno                n= 1 last=2021 mix=False wtb=False ss=False
+César Azpilicueta            n= 1 last=2021 mix=False wtb=False ss=False
+Sergio Agüero                n= 6 last=2019 mix=True wtb=False ss=True
+Eden Hazard                  n= 5 last=2019 mix=True wtb=False ss=True
+Pierre-Emerick Aubameyang    n= 3 last=2019 mix=False wtb=False ss=False
+Hugo Lloris                  n= 3 last=2019 mix=False wtb=False ss=True
+Roberto Firmino              n= 2 last=2019 mix=False wtb=False ss=True
+Alisson                      n= 2 last=2019 mix=False wtb=False ss=True
+Frenkie de Jong              n= 1 last=2019 mix=False wtb=False ss=False
+Matthijs de Ligt             n= 1 last=2019 mix=False wtb=False ss=False
+Dušan Tadić                  n= 1 last=2019 mix=False wtb=False ss=False
+Kalidou Koulibaly            n= 1 last=2019 mix=False wtb=False ss=False
+Marc-André ter Stegen        n= 1 last=2019 mix=False wtb=False ss=False
+Georginio Wijnaldum          n= 1 last=2019 mix=False wtb=False ss=False
+João Félix                   n= 1 last=2019 mix=False wtb=False ss=False
+Donny van de Beek            n= 1 last=2019 mix=False wtb=False ss=False
+Sergio Ramos                 n= 5 last=2018 mix=True wtb=False ss=True
+Gareth Bale                  n= 5 last=2018 mix=True wtb=False ss=False
+Paul Pogba                   n= 4 last=2018 mix=False wtb=False ss=True
+Edinson Cavani               n= 3 last=2018 mix=False wtb=False ss=False
+Ivan Rakitić                 n= 2 last=2018 mix=False wtb=False ss=True
+Diego Godín                  n= 2 last=2018 mix=False wtb=False ss=False
+Isco                         n= 2 last=2018 mix=False wtb=False ss=False
+Marcelo                      n= 2 last=2018 mix=False wtb=False ss=True
+Jan Oblak                    n= 2 last=2018 mix=False wtb=False ss=False
+Raphaël Varane               n= 1 last=2018 mix=False wtb=False ss=True
+Mario Mandžukić              n= 1 last=2018 mix=False wtb=False ss=False
+Radamel Falcao               n= 3 last=2017 mix=False wtb=False ss=False
+Gianluigi Buffon             n= 3 last=2017 mix=True wtb=False ss=True
+Paulo Dybala                 n= 2 last=2017 mix=False wtb=False ss=True
+David de Gea                 n= 1 last=2017 mix=False wtb=False ss=False
+Edin Džeko                   n= 1 last=2017 mix=False wtb=False ss=True
+Philippe Coutinho            n= 1 last=2017 mix=False wtb=False ss=False
+Dries Mertens                n= 1 last=2017 mix=False wtb=False ss=False
+Andrés Iniesta               n= 7 last=2016 mix=True wtb=False ss=True
+Thomas Müller                n= 6 last=2016 mix=True wtb=False ss=True
+Zlatan Ibrahimović           n= 5 last=2016 mix=True wtb=False ss=False
+Manuel Neuer                 n= 5 last=2016 mix=False wtb=False ss=True
+Arturo Vidal                 n= 2 last=2016 mix=False wtb=False ss=False
+Jamie Vardy                  n= 1 last=2016 mix=True wtb=False ss=True
+Pepe                         n= 1 last=2016 mix=False wtb=False ss=False
+Rui Patrício                 n= 1 last=2016 mix=False wtb=False ss=False
+Dimitri Payet                n= 1 last=2016 mix=False wtb=False ss=False
+Gonzalo Higuaín              n= 1 last=2016 mix=False wtb=False ss=True
+Koke                         n= 1 last=2016 mix=False wtb=False ss=False
+Arjen Robben                 n= 4 last=2015 mix=False wtb=False ss=True
+Yaya Touré                   n= 4 last=2015 mix=False wtb=False ss=True
+James Rodríguez              n= 2 last=2015 mix=False wtb=False ss=False
+Javier Mascherano            n= 2 last=2015 mix=False wtb=False ss=False
+Alexis Sánchez               n= 1 last=2015 mix=False wtb=False ss=False
+Bastian Schweinsteiger       n= 4 last=2014 mix=False wtb=False ss=False
+Philipp Lahm                 n= 3 last=2014 mix=False wtb=False ss=False
+Ángel Di María               n= 1 last=2014 mix=False wtb=False ss=False
+Diego Costa                  n= 1 last=2014 mix=False wtb=False ss=False
+Mario Götze                  n= 1 last=2014 mix=False wtb=False ss=False
+David Luiz                   n= 1 last=2014 mix=False wtb=False ss=False
+Xavi                         n= 4 last=2013 mix=False wtb=False ss=False
+Mesut Özil                   n= 4 last=2013 mix=False wtb=True ss=False
+Andrea Pirlo                 n= 2 last=2013 mix=True wtb=False ss=True
+Robin van Persie             n= 2 last=2013 mix=True wtb=False ss=False
+Franck Ribéry                n= 1 last=2013 mix=False wtb=False ss=True
+Thiago Silva                 n= 1 last=2013 mix=False wtb=False ss=False
+Iker Casillas                n= 3 last=2012 mix=False wtb=False ss=False
+Xabi Alonso                  n= 3 last=2012 mix=False wtb=False ss=True
+Didier Drogba                n= 2 last=2012 mix=True wtb=False ss=True
+Wayne Rooney                 n= 2 last=2012 mix=True wtb=False ss=True
+Gerard Piqué                 n= 2 last=2012 mix=False wtb=False ss=True
+Sergio Busquets              n= 1 last=2012 mix=False wtb=False ss=False
+Mario Balotelli              n= 1 last=2012 mix=False wtb=False ss=False
+Wesley Sneijder              n= 2 last=2011 mix=False wtb=False ss=False
+Diego Forlán                 n= 2 last=2011 mix=False wtb=False ss=False
+David Villa                  n= 2 last=2011 mix=False wtb=False ss=True
+Samuel Eto'o                 n= 2 last=2011 mix=False wtb=True ss=False
+Cesc Fàbregas                n= 2 last=2011 mix=False wtb=True ss=False
+Dani Alves                   n= 2 last=2011 mix=False wtb=False ss=True
+Eric Abidal                  n= 1 last=2011 mix=False wtb=False ss=False
+Nani                         n= 1 last=2011 mix=False wtb=False ss=False
+Carles Puyol                 n= 1 last=2010 mix=False wtb=False ss=True
+Maicon                       n= 1 last=2010 mix=False wtb=False ss=False
+Asamoah Gyan                 n= 1 last=2010 mix=False wtb=False ss=False
+Júlio César                  n= 1 last=2010 mix=False wtb=False ss=False
+Miroslav Klose               n= 1 last=2010 mix=False wtb=False ss=True
