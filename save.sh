@@ -2,7 +2,7 @@
 # Copies the working folders into the workshop repo and saves them to GitHub (tdkickoff/tdko-workshop).
 set -e
 W=/home/claude/workshop
-cp -a /home/claude/db/. $W/db/; cp -a /home/claude/bank/. $W/bank/; cp -a /home/claude/site-build/. $W/site-build/; cp /home/claude/*.html $W/game-src/
+cp -a /home/claude/db/. $W/db/; cp -a /home/claude/bank/. $W/bank/; cp -a /home/claude/site-build/. $W/site-build/; cp /home/claude/*.html $W/game-src/; mkdir -p $W/toughie; cp -a /home/claude/social/toughie/engine/. $W/toughie/
 find $W -name __pycache__ -prune -exec rm -rf {} +
 cd $W && git add -A
 git diff --cached --quiet && { echo "nothing new to save"; exit 0; }
