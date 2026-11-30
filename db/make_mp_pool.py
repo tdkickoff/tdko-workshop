@@ -33,7 +33,7 @@ R=[('awards',r"ballon d'or|golden boot|golden ball|pfa |player of the (year|seas
  ('laws',r"\b(card|offside|referee|var|penalty area|free kick|throw-in|corner kick|awarded|laws? of the game|how long|minutes)\b"),
  ('nation',r"\b(which|what) (country|nation|national team)\b|\bnationality\b|\bcountry (did|does|is|was)\b|represent(ed|s)? (at|in) international"),
  ('ground',r"\bstadium\b|\bground\b|\bplay(s|ed)? (their )?home (games|matches)"),
- ('manager',r"\bmanag(er|ed|es)\b|\bcoach(ed)?\b|\bboss\b"),
+ ('manager',r"\bmanag(er|ed|es)\b|\bcoach(ed)?\b|\bboss\b|\bin charge of\b"),
  ('nickname',r"\bnickname|\bknown as\b"),
  ('transfer',r"\btransfer|\bsign(ed|ing)\b|\bfee\b|\bjoin(ed)?\b"),
  ('worldcup',r"world cup|euro(s|pean championship)?\b|copa am|afcon|africa cup|nations league"),

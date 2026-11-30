@@ -1,0 +1,6137 @@
+[
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2000 MLS Cup?",
+  "a": "Kansas City Wizards",
+  "wrong": [
+   "Houston Dynamo",
+   "Inter Miami",
+   "Atlanta United"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Kansas City Wizards win the MLS Cup?",
+  "a": "2000",
+  "wrong": [
+   "2002",
+   "2006",
+   "2004"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2001 MLS Cup?",
+  "a": "San Jose Earthquakes",
+  "wrong": [
+   "New York City FC",
+   "Colorado Rapids",
+   "D.C. United"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2002 MLS Cup?",
+  "a": "LA Galaxy",
+  "wrong": [
+   "Philadelphia Union",
+   "Los Angeles FC",
+   "San Jose Earthquakes"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2003 MLS Cup?",
+  "a": "San Jose Earthquakes",
+  "wrong": [
+   "D.C. United",
+   "Vancouver Whitecaps",
+   "New York City FC"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2004 MLS Cup?",
+  "a": "D.C. United",
+  "wrong": [
+   "FC Dallas",
+   "Seattle Sounders",
+   "Toronto FC"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did D.C. United win the MLS Cup?",
+  "a": "2004",
+  "wrong": [
+   "2001",
+   "2005",
+   "2003"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2005 MLS Cup?",
+  "a": "LA Galaxy",
+  "wrong": [
+   "Inter Miami",
+   "Toronto FC",
+   "D.C. United"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2006 MLS Cup?",
+  "a": "Houston Dynamo",
+  "wrong": [
+   "Philadelphia Union",
+   "Real Salt Lake",
+   "Colorado Rapids"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2007 MLS Cup?",
+  "a": "Houston Dynamo",
+  "wrong": [
+   "FC Dallas",
+   "Sporting Kansas City",
+   "New York City FC"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2008 MLS Cup?",
+  "a": "Columbus Crew",
+  "wrong": [
+   "Seattle Sounders",
+   "D.C. United",
+   "New York Red Bulls"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2009 MLS Cup?",
+  "a": "Real Salt Lake",
+  "wrong": [
+   "Sporting Kansas City",
+   "New York City FC",
+   "New York Red Bulls"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Real Salt Lake win the MLS Cup?",
+  "a": "2009",
+  "wrong": [
+   "2012",
+   "2011",
+   "2010"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2010 MLS Cup?",
+  "a": "Colorado Rapids",
+  "wrong": [
+   "Los Angeles FC",
+   "Columbus Crew",
+   "New York City FC"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Colorado Rapids win the MLS Cup?",
+  "a": "2010",
+  "wrong": [
+   "2008",
+   "2011",
+   "2012"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2011 MLS Cup?",
+  "a": "LA Galaxy",
+  "wrong": [
+   "Inter Miami",
+   "New York City FC",
+   "Los Angeles FC"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2012 MLS Cup?",
+  "a": "LA Galaxy",
+  "wrong": [
+   "Houston Dynamo",
+   "Los Angeles FC",
+   "Portland Timbers"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2013 MLS Cup?",
+  "a": "Sporting Kansas City",
+  "wrong": [
+   "Toronto FC",
+   "Inter Miami",
+   "Portland Timbers"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Sporting Kansas City win the MLS Cup?",
+  "a": "2013",
+  "wrong": [
+   "2014",
+   "2011",
+   "2016"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2014 MLS Cup?",
+  "a": "LA Galaxy",
+  "wrong": [
+   "New England Revolution",
+   "Houston Dynamo",
+   "Los Angeles FC"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2015 MLS Cup?",
+  "a": "Portland Timbers",
+  "wrong": [
+   "Houston Dynamo",
+   "Sporting Kansas City",
+   "Los Angeles FC"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2016 MLS Cup?",
+  "a": "Seattle Sounders",
+  "wrong": [
+   "Philadelphia Union",
+   "Atlanta United",
+   "LA Galaxy"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2017 MLS Cup?",
+  "a": "Toronto FC",
+  "wrong": [
+   "FC Dallas",
+   "New York City FC",
+   "Portland Timbers"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Toronto FC win the MLS Cup?",
+  "a": "2017",
+  "wrong": [
+   "2014",
+   "2019",
+   "2018"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2018 MLS Cup?",
+  "a": "Atlanta United",
+  "wrong": [
+   "New York Red Bulls",
+   "San Jose Earthquakes",
+   "Seattle Sounders"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Atlanta United win the MLS Cup?",
+  "a": "2018",
+  "wrong": [
+   "2015",
+   "2019",
+   "2016"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2019 MLS Cup?",
+  "a": "Seattle Sounders",
+  "wrong": [
+   "Columbus Crew",
+   "FC Dallas",
+   "New York City FC"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2020 MLS Cup?",
+  "a": "Columbus Crew",
+  "wrong": [
+   "San Jose Earthquakes",
+   "D.C. United",
+   "Colorado Rapids"
+  ],
+  "d": "h",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2021 MLS Cup?",
+  "a": "Portland Timbers",
+  "wrong": [
+   "Inter Miami",
+   "D.C. United",
+   "LA Galaxy"
+  ],
+  "d": "m",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2022 MLS Cup?",
+  "a": "Los Angeles FC",
+  "wrong": [
+   "Philadelphia Union",
+   "Atlanta United",
+   "Real Salt Lake"
+  ],
+  "d": "m",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Los Angeles FC win the MLS Cup?",
+  "a": "2022",
+  "wrong": [
+   "2025",
+   "2020",
+   "2019"
+  ],
+  "d": "m",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2023 MLS Cup?",
+  "a": "Columbus Crew",
+  "wrong": [
+   "Houston Dynamo",
+   "Toronto FC",
+   "Inter Miami"
+  ],
+  "d": "m",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2024 MLS Cup?",
+  "a": "LA Galaxy",
+  "wrong": [
+   "Toronto FC",
+   "Colorado Rapids",
+   "San Jose Earthquakes"
+  ],
+  "d": "m",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2025 MLS Cup?",
+  "a": "Inter Miami",
+  "wrong": [
+   "New England Revolution",
+   "Colorado Rapids",
+   "Columbus Crew"
+  ],
+  "d": "m",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "MLS Cup",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Inter Miami win the MLS Cup?",
+  "a": "2025",
+  "wrong": [
+   "2024",
+   "2020",
+   "2023"
+  ],
+  "d": "m",
+  "src": "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year",
+  "note": null
+ },
+ {
+  "comp": "Saudi Pro League",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2021–22 Saudi Pro League?",
+  "a": "Al-Hilal",
+  "wrong": [
+   "Al-Ettifaq",
+   "Al-Nassr",
+   "Al-Shabab"
+  ],
+  "d": "m",
+  "src": "https://rsssf.org/tabless/sauchamp.html",
+  "note": null
+ },
+ {
+  "comp": "Saudi Pro League",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2022–23 Saudi Pro League?",
+  "a": "Al-Ittihad",
+  "wrong": [
+   "Al-Shabab",
+   "Al-Qadsiah",
+   "Al-Nassr"
+  ],
+  "d": "m",
+  "src": "https://rsssf.org/tabless/sauchamp.html",
+  "note": null
+ },
+ {
+  "comp": "Saudi Pro League",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2023–24 Saudi Pro League?",
+  "a": "Al-Hilal",
+  "wrong": [
+   "Al-Qadsiah",
+   "Al-Ettifaq",
+   "Al-Taawoun"
+  ],
+  "d": "m",
+  "src": "https://rsssf.org/tabless/sauchamp.html",
+  "note": null
+ },
+ {
+  "comp": "Saudi Pro League",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2024–25 Saudi Pro League?",
+  "a": "Al-Ittihad",
+  "wrong": [
+   "Al-Ahli",
+   "Al-Ettifaq",
+   "Al-Taawoun"
+  ],
+  "d": "m",
+  "src": "https://rsssf.org/tabless/sauchamp.html",
+  "note": null
+ },
+ {
+  "comp": "Saudi Pro League",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2025–26 Saudi Pro League?",
+  "a": "Al-Nassr",
+  "wrong": [
+   "Al-Ettifaq",
+   "Al-Ahli",
+   "Al-Qadsiah"
+  ],
+  "d": "m",
+  "src": "https://rsssf.org/tabless/sauchamp.html",
+  "note": null
+ },
+ {
+  "comp": "Saudi Pro League",
+  "kind": "other",
+  "year": null,
+  "q": "In which season did Al-Nassr win the Saudi Pro League title, between 2021–22 and 2025–26?",
+  "a": "2025–26",
+  "wrong": [
+   "2022–23",
+   "2024–25",
+   "2021–22"
+  ],
+  "d": "m",
+  "src": "https://rsssf.org/tabless/sauchamp.html",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2000–01?",
+  "a": "Celtic",
+  "wrong": [
+   "Dundee United",
+   "Motherwell",
+   "Aberdeen"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2001–02?",
+  "a": "Celtic",
+  "wrong": [
+   "Motherwell",
+   "Dundee United",
+   "Rangers"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2002–03?",
+  "a": "Rangers",
+  "wrong": [
+   "Hibernian",
+   "Dundee United",
+   "Aberdeen"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2003–04?",
+  "a": "Celtic",
+  "wrong": [
+   "Dundee United",
+   "Heart of Midlothian",
+   "Aberdeen"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2004–05?",
+  "a": "Rangers",
+  "wrong": [
+   "Dundee United",
+   "Motherwell",
+   "Hibernian"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2005–06?",
+  "a": "Celtic",
+  "wrong": [
+   "Motherwell",
+   "Rangers",
+   "Aberdeen"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2006–07?",
+  "a": "Celtic",
+  "wrong": [
+   "Hibernian",
+   "Motherwell",
+   "Dundee United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2007–08?",
+  "a": "Celtic",
+  "wrong": [
+   "Hibernian",
+   "Heart of Midlothian",
+   "Rangers"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2008–09?",
+  "a": "Rangers",
+  "wrong": [
+   "Hibernian",
+   "Celtic",
+   "Aberdeen"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2009–10?",
+  "a": "Rangers",
+  "wrong": [
+   "Kilmarnock",
+   "Celtic",
+   "Dundee United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2010–11?",
+  "a": "Rangers",
+  "wrong": [
+   "Dundee United",
+   "Celtic",
+   "Hibernian"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2011–12?",
+  "a": "Celtic",
+  "wrong": [
+   "Aberdeen",
+   "Hibernian",
+   "Heart of Midlothian"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2012–13?",
+  "a": "Celtic",
+  "wrong": [
+   "Motherwell",
+   "Dundee United",
+   "Kilmarnock"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2013–14?",
+  "a": "Celtic",
+  "wrong": [
+   "Aberdeen",
+   "Heart of Midlothian",
+   "Dundee United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2014–15?",
+  "a": "Celtic",
+  "wrong": [
+   "Hibernian",
+   "Heart of Midlothian",
+   "Aberdeen"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2015–16?",
+  "a": "Celtic",
+  "wrong": [
+   "Motherwell",
+   "Rangers",
+   "Kilmarnock"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2016–17?",
+  "a": "Celtic",
+  "wrong": [
+   "Heart of Midlothian",
+   "Motherwell",
+   "Hibernian"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2017–18?",
+  "a": "Celtic",
+  "wrong": [
+   "Hibernian",
+   "Kilmarnock",
+   "Dundee United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2018–19?",
+  "a": "Celtic",
+  "wrong": [
+   "Motherwell",
+   "Kilmarnock",
+   "Aberdeen"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2019–20?",
+  "a": "Celtic",
+  "wrong": [
+   "Rangers",
+   "Aberdeen",
+   "Dundee United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2021–22?",
+  "a": "Celtic",
+  "wrong": [
+   "Motherwell",
+   "Aberdeen",
+   "Rangers"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2022–23?",
+  "a": "Celtic",
+  "wrong": [
+   "Heart of Midlothian",
+   "Dundee United",
+   "Kilmarnock"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2023–24?",
+  "a": "Celtic",
+  "wrong": [
+   "Rangers",
+   "Heart of Midlothian",
+   "Aberdeen"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2024–25?",
+  "a": "Celtic",
+  "wrong": [
+   "Heart of Midlothian",
+   "Kilmarnock",
+   "Motherwell"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Scottish top flight in 2025–26?",
+  "a": "Celtic",
+  "wrong": [
+   "Heart of Midlothian",
+   "Rangers",
+   "Hibernian"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "How many Scottish league titles in a row did Celtic win from 2011–12 to 2019–20?",
+  "a": "9",
+  "wrong": [
+   "8",
+   "10",
+   "7"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Rangers' 2020–21 Scottish title was their what number?",
+  "a": "55th",
+  "wrong": [
+   "54th",
+   "56th",
+   "50th"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Celtic's 2025–26 Scottish title was their what number?",
+  "a": "56th",
+  "wrong": [
+   "55th",
+   "54th",
+   "50th"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club finished runners-up to Celtic in the 2025–26 Scottish Premiership?",
+  "a": "Heart of Midlothian",
+  "wrong": [
+   "Rangers",
+   "Aberdeen",
+   "Hibernian"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "Which club were runners-up in four Scottish Premiership seasons in a row, from 2014–15 to 2017–18?",
+  "a": "Aberdeen",
+  "wrong": [
+   "Motherwell",
+   "Rangers",
+   "Heart of Midlothian"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Scottish football",
+  "kind": "other",
+  "year": null,
+  "q": "No club outside Celtic and Rangers has won the Scottish title since which season?",
+  "a": "1984–85",
+  "wrong": [
+   "1994–95",
+   "1979–80",
+   "1989–90"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Premier League champions",
+  "kind": "other",
+  "year": null,
+  "q": "In which season did Blackburn Rovers win the Premier League?",
+  "a": "1994–95",
+  "wrong": [
+   "1992–93",
+   "1997–98",
+   "1996–97"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_English_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Premier League champions",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Premier League in 1999–2000?",
+  "a": "Manchester United",
+  "wrong": [
+   "Leicester City",
+   "Newcastle United",
+   "Blackburn Rovers"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_English_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Premier League champions",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Premier League in 2011–12?",
+  "a": "Manchester City",
+  "wrong": [
+   "Arsenal",
+   "Blackburn Rovers",
+   "Newcastle United"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_English_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Premier League champions",
+  "kind": "other",
+  "year": null,
+  "q": "In which season did Leicester City win the Premier League?",
+  "a": "2015–16",
+  "wrong": [
+   "2017–18",
+   "2016–17",
+   "2012–13"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_English_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Premier League champions",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Premier League in 2016–17?",
+  "a": "Chelsea",
+  "wrong": [
+   "Liverpool",
+   "Newcastle United",
+   "Arsenal"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_English_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Premier League champions",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Premier League in 2020–21?",
+  "a": "Manchester City",
+  "wrong": [
+   "Manchester United",
+   "Leicester City",
+   "Tottenham Hotspur"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_English_football_champions",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the First Division (now the Championship) in 2000–01?",
+  "a": "Fulham",
+  "wrong": [
+   "Portsmouth",
+   "Nottingham Forest",
+   "Leicester City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the First Division (now the Championship) in 2001–02?",
+  "a": "Manchester City",
+  "wrong": [
+   "Preston North End",
+   "Sheffield Wednesday",
+   "Ipswich Town"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "In which season since 2000 did Manchester City win the First Division (now the Championship)?",
+  "a": "2001–02",
+  "wrong": [
+   "2002–03",
+   "2003–04",
+   "2000–01"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the First Division (now the Championship) in 2002–03?",
+  "a": "Portsmouth",
+  "wrong": [
+   "Norwich City",
+   "Swansea City",
+   "West Ham United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "In which season since 2000 did Portsmouth win the First Division (now the Championship)?",
+  "a": "2002–03",
+  "wrong": [
+   "2005–06",
+   "2004–05",
+   "2000–01"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the First Division (now the Championship) in 2003–04?",
+  "a": "Norwich City",
+  "wrong": [
+   "Swansea City",
+   "Nottingham Forest",
+   "Derby County"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2004–05?",
+  "a": "Sunderland",
+  "wrong": [
+   "Burnley",
+   "West Ham United",
+   "Stoke City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2005–06?",
+  "a": "Reading",
+  "wrong": [
+   "Middlesbrough",
+   "West Bromwich Albion",
+   "Blackpool"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2006–07?",
+  "a": "Sunderland",
+  "wrong": [
+   "Ipswich Town",
+   "Luton Town",
+   "Leeds United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2007–08?",
+  "a": "West Bromwich Albion",
+  "wrong": [
+   "Leeds United",
+   "Nottingham Forest",
+   "Sheffield Wednesday"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "In which season since 2000 did West Bromwich Albion win the Championship?",
+  "a": "2007–08",
+  "wrong": [
+   "2005–06",
+   "2004–05",
+   "2009–10"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2008–09?",
+  "a": "Wolverhampton Wanderers",
+  "wrong": [
+   "Manchester City",
+   "Bolton Wanderers",
+   "Charlton Athletic"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2009–10?",
+  "a": "Newcastle United",
+  "wrong": [
+   "Queens Park Rangers",
+   "Leicester City",
+   "Brentford"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2010–11?",
+  "a": "Queens Park Rangers",
+  "wrong": [
+   "Derby County",
+   "Bournemouth",
+   "Leeds United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "In which season since 2000 did Queens Park Rangers win the Championship?",
+  "a": "2010–11",
+  "wrong": [
+   "2011–12",
+   "2008–09",
+   "2009–10"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2011–12?",
+  "a": "Reading",
+  "wrong": [
+   "Hull City",
+   "Newcastle United",
+   "Luton Town"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2012–13?",
+  "a": "Cardiff City",
+  "wrong": [
+   "Burnley",
+   "Queens Park Rangers",
+   "Fulham"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "In which season since 2000 did Cardiff City win the Championship?",
+  "a": "2012–13",
+  "wrong": [
+   "2009–10",
+   "2010–11",
+   "2011–12"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2013–14?",
+  "a": "Leicester City",
+  "wrong": [
+   "Burnley",
+   "Middlesbrough",
+   "Preston North End"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2014–15?",
+  "a": "Bournemouth",
+  "wrong": [
+   "Leicester City",
+   "West Bromwich Albion",
+   "Nottingham Forest"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "In which season since 2000 did Bournemouth win the Championship?",
+  "a": "2014–15",
+  "wrong": [
+   "2011–12",
+   "2013–14",
+   "2016–17"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2015–16?",
+  "a": "Burnley",
+  "wrong": [
+   "Huddersfield Town",
+   "Reading",
+   "Birmingham City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2016–17?",
+  "a": "Newcastle United",
+  "wrong": [
+   "Wolverhampton Wanderers",
+   "Derby County",
+   "Portsmouth"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2017–18?",
+  "a": "Wolverhampton Wanderers",
+  "wrong": [
+   "Charlton Athletic",
+   "Coventry City",
+   "Crystal Palace"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2018–19?",
+  "a": "Norwich City",
+  "wrong": [
+   "Blackpool",
+   "Watford",
+   "Bournemouth"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2019–20?",
+  "a": "Leeds United",
+  "wrong": [
+   "Swansea City",
+   "Reading",
+   "Norwich City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2020–21?",
+  "a": "Norwich City",
+  "wrong": [
+   "Coventry City",
+   "Watford",
+   "Sunderland"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2021–22?",
+  "a": "Fulham",
+  "wrong": [
+   "Reading",
+   "Stoke City",
+   "Preston North End"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2022–23?",
+  "a": "Burnley",
+  "wrong": [
+   "Birmingham City",
+   "Norwich City",
+   "Sheffield Wednesday"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2023–24?",
+  "a": "Leicester City",
+  "wrong": [
+   "Huddersfield Town",
+   "Sheffield Wednesday",
+   "Queens Park Rangers"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2024–25?",
+  "a": "Leeds United",
+  "wrong": [
+   "Hull City",
+   "Sunderland",
+   "Queens Park Rangers"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the Championship in 2025–26?",
+  "a": "Coventry City",
+  "wrong": [
+   "Sheffield Wednesday",
+   "Norwich City",
+   "Swansea City"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship",
+  "kind": "other",
+  "year": null,
+  "q": "In which season since 2000 did Coventry City win the Championship?",
+  "a": "2025–26",
+  "wrong": [
+   "2023–24",
+   "2022–23",
+   "2020–21"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2000 First Division play-off final?",
+  "a": "Ipswich Town",
+  "wrong": [
+   "Stoke City",
+   "Reading",
+   "Hull City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Ipswich Town win the second-tier play-off final?",
+  "a": "2000",
+  "wrong": [
+   "2006",
+   "2002",
+   "2005"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2001 First Division play-off final?",
+  "a": "Bolton Wanderers",
+  "wrong": [
+   "Ipswich Town",
+   "Bournemouth",
+   "Sunderland"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Bolton Wanderers win the second-tier play-off final?",
+  "a": "2001",
+  "wrong": [
+   "2004",
+   "2000",
+   "2002"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2002 First Division play-off final?",
+  "a": "Birmingham City",
+  "wrong": [
+   "Blackpool",
+   "Sunderland",
+   "Ipswich Town"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Birmingham City win the second-tier play-off final?",
+  "a": "2002",
+  "wrong": [
+   "2004",
+   "2000",
+   "2003"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2003 First Division play-off final?",
+  "a": "Wolverhampton Wanderers",
+  "wrong": [
+   "Bournemouth",
+   "Sheffield United",
+   "Brentford"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Wolverhampton Wanderers win the second-tier play-off final?",
+  "a": "2003",
+  "wrong": [
+   "2005",
+   "2004",
+   "2002"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2004 First Division play-off final?",
+  "a": "Crystal Palace",
+  "wrong": [
+   "West Ham United",
+   "Bristol City",
+   "Leicester City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2005 Championship play-off final?",
+  "a": "West Ham United",
+  "wrong": [
+   "Fulham",
+   "Brentford",
+   "Crystal Palace"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2006 Championship play-off final?",
+  "a": "Watford",
+  "wrong": [
+   "Sunderland",
+   "Millwall",
+   "Preston North End"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Watford win the second-tier play-off final?",
+  "a": "2006",
+  "wrong": [
+   "2009",
+   "2003",
+   "2004"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2007 Championship play-off final?",
+  "a": "Derby County",
+  "wrong": [
+   "Luton Town",
+   "Millwall",
+   "Hull City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Derby County win the second-tier play-off final?",
+  "a": "2007",
+  "wrong": [
+   "2005",
+   "2010",
+   "2004"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2008 Championship play-off final?",
+  "a": "Hull City",
+  "wrong": [
+   "Nottingham Forest",
+   "Leeds United",
+   "West Bromwich Albion"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2009 Championship play-off final?",
+  "a": "Burnley",
+  "wrong": [
+   "Blackpool",
+   "Birmingham City",
+   "Huddersfield Town"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Burnley win the second-tier play-off final?",
+  "a": "2009",
+  "wrong": [
+   "2012",
+   "2007",
+   "2011"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2010 Championship play-off final?",
+  "a": "Blackpool",
+  "wrong": [
+   "Huddersfield Town",
+   "Preston North End",
+   "West Bromwich Albion"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Blackpool win the second-tier play-off final?",
+  "a": "2010",
+  "wrong": [
+   "2009",
+   "2013",
+   "2007"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2011 Championship play-off final?",
+  "a": "Swansea City",
+  "wrong": [
+   "Portsmouth",
+   "Birmingham City",
+   "Luton Town"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Swansea City win the second-tier play-off final?",
+  "a": "2011",
+  "wrong": [
+   "2010",
+   "2012",
+   "2013"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2012 Championship play-off final?",
+  "a": "West Ham United",
+  "wrong": [
+   "Millwall",
+   "Portsmouth",
+   "Coventry City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2013 Championship play-off final?",
+  "a": "Crystal Palace",
+  "wrong": [
+   "Manchester City",
+   "Charlton Athletic",
+   "Norwich City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2014 Championship play-off final?",
+  "a": "Queens Park Rangers",
+  "wrong": [
+   "Newcastle United",
+   "Coventry City",
+   "Swansea City"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Queens Park Rangers win the second-tier play-off final?",
+  "a": "2014",
+  "wrong": [
+   "2015",
+   "2012",
+   "2013"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2015 Championship play-off final?",
+  "a": "Norwich City",
+  "wrong": [
+   "Middlesbrough",
+   "Swansea City",
+   "Ipswich Town"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Norwich City win the second-tier play-off final?",
+  "a": "2015",
+  "wrong": [
+   "2017",
+   "2018",
+   "2012"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2016 Championship play-off final?",
+  "a": "Hull City",
+  "wrong": [
+   "Cardiff City",
+   "Fulham",
+   "Luton Town"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2017 Championship play-off final?",
+  "a": "Huddersfield Town",
+  "wrong": [
+   "Leeds United",
+   "Cardiff City",
+   "Ipswich Town"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Huddersfield Town win the second-tier play-off final?",
+  "a": "2017",
+  "wrong": [
+   "2014",
+   "2020",
+   "2016"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2018 Championship play-off final?",
+  "a": "Fulham",
+  "wrong": [
+   "Watford",
+   "Preston North End",
+   "Leeds United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2019 Championship play-off final?",
+  "a": "Aston Villa",
+  "wrong": [
+   "Coventry City",
+   "Cardiff City",
+   "Sunderland"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Aston Villa win the second-tier play-off final?",
+  "a": "2019",
+  "wrong": [
+   "2018",
+   "2020",
+   "2022"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2020 Championship play-off final?",
+  "a": "Fulham",
+  "wrong": [
+   "Coventry City",
+   "Stoke City",
+   "Leeds United"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2021 Championship play-off final?",
+  "a": "Brentford",
+  "wrong": [
+   "Luton Town",
+   "Bristol City",
+   "Nottingham Forest"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Brentford win the second-tier play-off final?",
+  "a": "2021",
+  "wrong": [
+   "2018",
+   "2020",
+   "2019"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2022 Championship play-off final?",
+  "a": "Nottingham Forest",
+  "wrong": [
+   "Sheffield United",
+   "Hull City",
+   "Blackpool"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Nottingham Forest win the second-tier play-off final?",
+  "a": "2022",
+  "wrong": [
+   "2021",
+   "2024",
+   "2020"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2023 Championship play-off final?",
+  "a": "Luton Town",
+  "wrong": [
+   "Watford",
+   "Leicester City",
+   "Swansea City"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Luton Town win the second-tier play-off final?",
+  "a": "2023",
+  "wrong": [
+   "2022",
+   "2024",
+   "2020"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2024 Championship play-off final?",
+  "a": "Southampton",
+  "wrong": [
+   "Middlesbrough",
+   "Bolton Wanderers",
+   "Burnley"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Southampton win the second-tier play-off final?",
+  "a": "2024",
+  "wrong": [
+   "2020",
+   "2025",
+   "2023"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2025 Championship play-off final?",
+  "a": "Sunderland",
+  "wrong": [
+   "Ipswich Town",
+   "Queens Park Rangers",
+   "Nottingham Forest"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Sunderland win the second-tier play-off final?",
+  "a": "2025",
+  "wrong": [
+   "2022",
+   "2024",
+   "2020"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "Championship play-offs",
+  "kind": "other",
+  "year": null,
+  "q": "Which club won the 2026 Championship play-off final?",
+  "a": "Hull City",
+  "wrong": [
+   "Middlesbrough",
+   "Sunderland",
+   "Derby County"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/EFL_Championship_play-offs",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2000 Africa Cup of Nations?",
+  "a": "Cameroon",
+  "wrong": [
+   "Senegal",
+   "Algeria",
+   "Mali"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2002 Africa Cup of Nations?",
+  "a": "Cameroon",
+  "wrong": [
+   "Zambia",
+   "Egypt",
+   "South Africa"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2004 Africa Cup of Nations?",
+  "a": "Tunisia",
+  "wrong": [
+   "Algeria",
+   "Ghana",
+   "Egypt"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which Africa Cup of Nations since 2000 did Tunisia win?",
+  "a": "2004",
+  "wrong": [
+   "2012",
+   "2000",
+   "2008"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2006 Africa Cup of Nations?",
+  "a": "Egypt",
+  "wrong": [
+   "Burkina Faso",
+   "Algeria",
+   "Nigeria"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2008 Africa Cup of Nations?",
+  "a": "Egypt",
+  "wrong": [
+   "Ghana",
+   "Burkina Faso",
+   "Tunisia"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2010 Africa Cup of Nations?",
+  "a": "Egypt",
+  "wrong": [
+   "Senegal",
+   "Mali",
+   "DR Congo"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2012 Africa Cup of Nations?",
+  "a": "Zambia",
+  "wrong": [
+   "Ivory Coast",
+   "Senegal",
+   "Morocco"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which Africa Cup of Nations since 2000 did Zambia win?",
+  "a": "2012",
+  "wrong": [
+   "2008",
+   "2010",
+   "2006"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2013 Africa Cup of Nations?",
+  "a": "Nigeria",
+  "wrong": [
+   "Tunisia",
+   "Ivory Coast",
+   "Algeria"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which Africa Cup of Nations since 2000 did Nigeria win?",
+  "a": "2013",
+  "wrong": [
+   "2008",
+   "2017",
+   "2012"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2015 Africa Cup of Nations?",
+  "a": "Ivory Coast",
+  "wrong": [
+   "Morocco",
+   "Senegal",
+   "Nigeria"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2017 Africa Cup of Nations?",
+  "a": "Cameroon",
+  "wrong": [
+   "Egypt",
+   "Ghana",
+   "Zambia"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which Africa Cup of Nations since 2000 did Algeria win?",
+  "a": "2019",
+  "wrong": [
+   "2017",
+   "2025",
+   "2021"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which Africa Cup of Nations since 2000 did Senegal win?",
+  "a": "2021",
+  "wrong": [
+   "2017",
+   "2019",
+   "2013"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "AFCON",
+  "kind": "other",
+  "year": null,
+  "q": "Which country were awarded the 2025 Africa Cup of Nations title after Senegal walked off in the final?",
+  "a": "Morocco",
+  "wrong": [
+   "Nigeria",
+   "Burkina Faso",
+   "Ivory Coast"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals",
+  "note": null
+ },
+ {
+  "comp": "Copa América",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2001 Copa América?",
+  "a": "Colombia",
+  "wrong": [
+   "Ecuador",
+   "Brazil",
+   "Chile"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals",
+  "note": null
+ },
+ {
+  "comp": "Copa América",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Colombia win the Copa América?",
+  "a": "2001",
+  "wrong": [
+   "2004",
+   "2015",
+   "2011"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals",
+  "note": null
+ },
+ {
+  "comp": "Copa América",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2004 Copa América?",
+  "a": "Brazil",
+  "wrong": [
+   "Peru",
+   "Mexico",
+   "Uruguay"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals",
+  "note": null
+ },
+ {
+  "comp": "Copa América",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2007 Copa América?",
+  "a": "Brazil",
+  "wrong": [
+   "Mexico",
+   "Uruguay",
+   "Colombia"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals",
+  "note": null
+ },
+ {
+  "comp": "Copa América",
+  "kind": "other",
+  "year": null,
+  "q": "In which year since 2000 did Uruguay win the Copa América?",
+  "a": "2011",
+  "wrong": [
+   "2007",
+   "2019",
+   "2004"
+  ],
+  "d": "h",
+  "src": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals",
+  "note": null
+ },
+ {
+  "comp": "Copa América",
+  "kind": "other",
+  "year": null,
+  "q": "Which country won the 2021 Copa América?",
+  "a": "Argentina",
+  "wrong": [
+   "Colombia",
+   "Uruguay",
+   "Mexico"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at the bet365 Stadium?",
+  "a": "Stoke City",
+  "wrong": [
+   "Arsenal",
+   "Liverpool",
+   "Barnsley"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at Bloomfield Road?",
+  "a": "Blackpool",
+  "wrong": [
+   "Leeds United",
+   "Bradford City",
+   "Arsenal"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at Boundary Park?",
+  "a": "Oldham Athletic",
+  "wrong": [
+   "Derby County",
+   "Fulham",
+   "Sheffield United"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at the Cardiff City Stadium?",
+  "a": "Cardiff City",
+  "wrong": [
+   "Coventry City",
+   "Luton Town",
+   "Norwich City"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at the County Ground?",
+  "a": "Swindon Town",
+  "wrong": [
+   "Cardiff City",
+   "Chelsea",
+   "West Ham United"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at Oakwell?",
+  "a": "Barnsley",
+  "wrong": [
+   "Wolverhampton Wanderers",
+   "Watford",
+   "Manchester United"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at Old Trafford?",
+  "a": "Manchester United",
+  "wrong": [
+   "Arsenal",
+   "Charlton Athletic",
+   "Hull City"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at the Tottenham Hotspur Stadium?",
+  "a": "Tottenham Hotspur",
+  "wrong": [
+   "Queens Park Rangers",
+   "West Bromwich Albion",
+   "Watford"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at Valley Parade?",
+  "a": "Bradford City",
+  "wrong": [
+   "Middlesbrough",
+   "Tottenham Hotspur",
+   "Ipswich Town"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at the Coventry Building Society Arena?",
+  "a": "Coventry City",
+  "wrong": [
+   "Burnley",
+   "West Ham United",
+   "Sunderland"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club plays its home games at the MKM Stadium?",
+  "a": "Hull City",
+  "wrong": [
+   "Coventry City",
+   "West Bromwich Albion",
+   "Blackburn Rovers"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club used to play at Ayresome Park?",
+  "a": "Middlesbrough",
+  "wrong": [
+   "Manchester City",
+   "Fulham",
+   "Hull City"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club used to play at the Baseball Ground?",
+  "a": "Derby County",
+  "wrong": [
+   "Fulham",
+   "Portsmouth",
+   "West Ham United"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club used to play at Upton Park (the Boleyn Ground)?",
+  "a": "West Ham United",
+  "wrong": [
+   "Leeds United",
+   "Stoke City",
+   "Leicester City"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club used to play at Burnden Park?",
+  "a": "Bolton Wanderers",
+  "wrong": [
+   "Stoke City",
+   "Tottenham Hotspur",
+   "Luton Town"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club used to play at Highfield Road?",
+  "a": "Coventry City",
+  "wrong": [
+   "Cardiff City",
+   "Newcastle United",
+   "Luton Town"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club used to play at Goodison Park?",
+  "a": "Everton",
+  "wrong": [
+   "Cardiff City",
+   "Nottingham Forest",
+   "Southampton"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Grounds",
+  "kind": "other",
+  "year": null,
+  "q": "Which club used to play at White Hart Lane?",
+  "a": "Tottenham Hotspur",
+  "wrong": [
+   "Barnsley",
+   "Queens Park Rangers",
+   "Norwich City"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/List_of_Premier_League_stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Blues'?",
+  "a": "Chelsea",
+  "wrong": [
+   "Sunderland",
+   "Norwich City",
+   "West Ham United"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Cottagers'?",
+  "a": "Fulham",
+  "wrong": [
+   "Leicester City",
+   "Nottingham Forest",
+   "Charlton Athletic"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Whites'?",
+  "a": "Leeds United",
+  "wrong": [
+   "Everton",
+   "Cardiff City",
+   "Liverpool"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Reds'?",
+  "a": "Liverpool",
+  "wrong": [
+   "Manchester City",
+   "Ipswich Town",
+   "Newcastle United"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Lilywhites'?",
+  "a": "Tottenham Hotspur",
+  "wrong": [
+   "Watford",
+   "Portsmouth",
+   "Barnsley"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Hatters'?",
+  "a": "Luton Town",
+  "wrong": [
+   "Southampton",
+   "Swindon Town",
+   "Coventry City"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'Boro'?",
+  "a": "Middlesbrough",
+  "wrong": [
+   "Bolton Wanderers",
+   "Leicester City",
+   "Swansea City"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Tykes'?",
+  "a": "Barnsley",
+  "wrong": [
+   "Portsmouth",
+   "Norwich City",
+   "West Bromwich Albion"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Seasiders'?",
+  "a": "Blackpool",
+  "wrong": [
+   "Nottingham Forest",
+   "Derby County",
+   "Sunderland"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Terriers'?",
+  "a": "Huddersfield Town",
+  "wrong": [
+   "Swansea City",
+   "Blackpool",
+   "Swindon Town"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Bantams'?",
+  "a": "Bradford City",
+  "wrong": [
+   "Swansea City",
+   "Huddersfield Town",
+   "Manchester United"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Nicknames",
+  "kind": "other",
+  "year": null,
+  "q": "Which club is nicknamed 'The Robins'?",
+  "a": "Swindon Town",
+  "wrong": [
+   "Huddersfield Town",
+   "Coventry City",
+   "Portsmouth"
+  ],
+  "d": "m",
+  "src": "https://playerscouture.com/blogs/news/english-football-teams-full-list-of-nicknames-and-stadiums",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features Prince Rupert's Tower?",
+  "a": "Everton",
+  "wrong": [
+   "Wigan Athletic",
+   "Bradford City",
+   "Leicester City"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a tower?",
+  "a": "Blackpool",
+  "wrong": [
+   "Leicester City",
+   "Manchester United",
+   "Watford"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features an elephant?",
+  "a": "Coventry City",
+  "wrong": [
+   "Brighton & Hove Albion",
+   "Leeds United",
+   "Sheffield Wednesday"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features an eagle?",
+  "a": "Crystal Palace",
+  "wrong": [
+   "Nottingham Forest",
+   "Leeds United",
+   "Coventry City"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a player heading a ball?",
+  "a": "Bournemouth",
+  "wrong": [
+   "Brentford",
+   "Blackburn Rovers",
+   "Leeds United"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a Yorkshire terrier?",
+  "a": "Huddersfield Town",
+  "wrong": [
+   "Blackpool",
+   "Bournemouth",
+   "Everton"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features the White Rose of York?",
+  "a": "Leeds United",
+  "wrong": [
+   "Crystal Palace",
+   "Brentford",
+   "Newcastle United"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a swan?",
+  "a": "Swansea City",
+  "wrong": [
+   "Coventry City",
+   "Leeds United",
+   "Bradford City"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features Penshaw Monument?",
+  "a": "Sunderland",
+  "wrong": [
+   "Huddersfield Town",
+   "Sheffield United",
+   "Watford"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a Suffolk Punch horse?",
+  "a": "Ipswich Town",
+  "wrong": [
+   "Sunderland",
+   "Swansea City",
+   "Barnsley"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a ram?",
+  "a": "Derby County",
+  "wrong": [
+   "Tottenham Hotspur",
+   "Leeds United",
+   "Blackpool"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a tiger's head?",
+  "a": "Hull City",
+  "wrong": [
+   "Newcastle United",
+   "Manchester United",
+   "Barnsley"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a bee?",
+  "a": "Brentford",
+  "wrong": [
+   "Sheffield Wednesday",
+   "Leeds United",
+   "Sunderland"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a tree and a crown?",
+  "a": "Wigan Athletic",
+  "wrong": [
+   "Hull City",
+   "Birmingham City",
+   "Derby County"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a fox?",
+  "a": "Leicester City",
+  "wrong": [
+   "West Bromwich Albion",
+   "Derby County",
+   "Huddersfield Town"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a seagull?",
+  "a": "Brighton & Hove Albion",
+  "wrong": [
+   "Sunderland",
+   "Bournemouth",
+   "Sheffield Wednesday"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features two crossed blades?",
+  "a": "Sheffield United",
+  "wrong": [
+   "Tottenham Hotspur",
+   "Huddersfield Town",
+   "Sheffield Wednesday"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features an owl?",
+  "a": "Sheffield Wednesday",
+  "wrong": [
+   "Watford",
+   "Wigan Athletic",
+   "Swindon Town"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a globe?",
+  "a": "Birmingham City",
+  "wrong": [
+   "Brentford",
+   "Bournemouth",
+   "Blackburn Rovers"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a bantam?",
+  "a": "Bradford City",
+  "wrong": [
+   "Derby County",
+   "Wigan Athletic",
+   "Sunderland"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a hart (stag)?",
+  "a": "Watford",
+  "wrong": [
+   "Bradford City",
+   "Blackburn Rovers",
+   "Everton"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a thrush on a hawthorn branch?",
+  "a": "West Bromwich Albion",
+  "wrong": [
+   "Everton",
+   "Leeds United",
+   "Newcastle United"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a steam locomotive?",
+  "a": "Swindon Town",
+  "wrong": [
+   "Sheffield Wednesday",
+   "Manchester United",
+   "Watford"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a cockerel standing on a football?",
+  "a": "Tottenham Hotspur",
+  "wrong": [
+   "West Bromwich Albion",
+   "Wigan Athletic",
+   "Brighton & Hove Albion"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a straw boater hat?",
+  "a": "Luton Town",
+  "wrong": [
+   "Brighton & Hove Albion",
+   "Birmingham City",
+   "Derby County"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features the Red Rose of Lancaster?",
+  "a": "Blackburn Rovers",
+  "wrong": [
+   "Swansea City",
+   "Luton Town",
+   "Manchester United"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a red devil?",
+  "a": "Manchester United",
+  "wrong": [
+   "Brentford",
+   "Barnsley",
+   "Newcastle United"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features two seahorses?",
+  "a": "Newcastle United",
+  "wrong": [
+   "Sheffield Wednesday",
+   "Nottingham Forest",
+   "Barnsley"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a glassblower and a miner?",
+  "a": "Barnsley",
+  "wrong": [
+   "Leicester City",
+   "Birmingham City",
+   "Wigan Athletic"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Badges",
+  "kind": "other",
+  "year": null,
+  "q": "Which club's badge features a stylised tree?",
+  "a": "Nottingham Forest",
+  "wrong": [
+   "Luton Town",
+   "Leicester City",
+   "Huddersfield Town"
+  ],
+  "d": "m",
+  "src": "https://www.fourfourtwo.com/features/ranked-all-92-premier-league-and-football-league-club-badges",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Arsenal in every season from 2010–11 to 2017–18?",
+  "a": "Arsène Wenger",
+  "wrong": [
+   "Chris Hughton",
+   "Kenny Dalglish",
+   "Louis van Gaal"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Arsenal at the end of the 2018–19 Premier League season?",
+  "a": "Unai Emery",
+  "wrong": [
+   "Neil Warnock",
+   "Scott Parker",
+   "Mauricio Pochettino"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Arsenal in every season from 2019–20 to 2025–26?",
+  "a": "Mikel Arteta",
+  "wrong": [
+   "Scott Parker",
+   "Vítor Pereira",
+   "Jürgen Klopp"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Aston Villa at the end of the 2011–12 Premier League season?",
+  "a": "Alex McLeish",
+  "wrong": [
+   "Roy Hodgson",
+   "Mark Hughes",
+   "Brendan Rodgers"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Aston Villa in every season from 2012–13 to 2013–14?",
+  "a": "Paul Lambert",
+  "wrong": [
+   "Mark Hughes",
+   "Chris Hughton",
+   "Tony Pulis"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Aston Villa at the end of the 2014–15 Premier League season?",
+  "a": "Tim Sherwood",
+  "wrong": [
+   "Sean Dyche",
+   "José Mourinho",
+   "Nigel Pearson"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Aston Villa at the end of the 2015–16 Premier League season?",
+  "a": "Eric Black",
+  "wrong": [
+   "Manuel Pellegrini",
+   "Sam Allardyce",
+   "Ronald Koeman"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Aston Villa in every season from 2019–20 to 2020–21?",
+  "a": "Dean Smith",
+  "wrong": [
+   "Ralph Hasenhüttl",
+   "Brendan Rodgers",
+   "Thomas Tuchel"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Aston Villa at the end of the 2021–22 Premier League season?",
+  "a": "Steven Gerrard",
+  "wrong": [
+   "Patrick Vieira",
+   "Ralph Hasenhüttl",
+   "Pep Guardiola"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Aston Villa in every season from 2022–23 to 2024–25?",
+  "a": "Unai Emery",
+  "wrong": [
+   "Sam Allardyce",
+   "Ruben Amorim",
+   "Roy Hodgson"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Birmingham City at the end of the 2010–11 Premier League season?",
+  "a": "Alex McLeish",
+  "wrong": [
+   "Steve Kean",
+   "Kevin Keen",
+   "Sir Alex Ferguson"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Blackburn Rovers in every season from 2010–11 to 2011–12?",
+  "a": "Steve Kean",
+  "wrong": [
+   "David Moyes",
+   "Paul Lambert",
+   "Carlo Ancelotti"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Blackpool at the end of the 2010–11 Premier League season?",
+  "a": "Ian Holloway",
+  "wrong": [
+   "Roberto Mancini",
+   "Roy Hodgson",
+   "Harry Redknapp"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Bolton Wanderers in every season from 2010–11 to 2011–12?",
+  "a": "Owen Coyle",
+  "wrong": [
+   "Sir Alex Ferguson",
+   "Roberto Martínez",
+   "Alex McLeish"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Bournemouth in every season from 2015–16 to 2019–20?",
+  "a": "Eddie Howe",
+  "wrong": [
+   "Mikel Arteta",
+   "Carlo Ancelotti",
+   "Slaven Bilić"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Bournemouth at the end of the 2022–23 Premier League season?",
+  "a": "Gary O'Neil",
+  "wrong": [
+   "Marco Silva",
+   "Steve Cooper",
+   "Ryan Mason"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Bournemouth in every season from 2023–24 to 2025–26?",
+  "a": "Andoni Iraola",
+  "wrong": [
+   "Arne Slot",
+   "Pep Guardiola",
+   "Unai Emery"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Brentford in every season from 2021–22 to 2024–25?",
+  "a": "Thomas Frank",
+  "wrong": [
+   "Frank Lampard",
+   "Pep Guardiola",
+   "Bruno Lage"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Brighton & Hove Albion in every season from 2017–18 to 2018–19?",
+  "a": "Chris Hughton",
+  "wrong": [
+   "Unai Emery",
+   "Sean Dyche",
+   "Jan Siewert"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Brighton & Hove Albion in every season from 2019–20 to 2021–22?",
+  "a": "Graham Potter",
+  "wrong": [
+   "Sam Allardyce",
+   "Chris Wilder",
+   "Roy Hodgson"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Brighton & Hove Albion in every season from 2022–23 to 2023–24?",
+  "a": "Roberto De Zerbi",
+  "wrong": [
+   "Pep Guardiola",
+   "Oliver Glasner",
+   "Chris Wilder"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Brighton & Hove Albion at the end of the 2024–25 Premier League season?",
+  "a": "Fabian Hürzeler",
+  "wrong": [
+   "Enzo Maresca",
+   "Ruben Amorim",
+   "Vítor Pereira"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Burnley in every season from 2014–15 to 2020–21?",
+  "a": "Sean Dyche",
+  "wrong": [
+   "Ronald Koeman",
+   "Steve Bruce",
+   "Claudio Ranieri"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Burnley at the end of the 2023–24 Premier League season?",
+  "a": "Vincent Kompany",
+  "wrong": [
+   "Marco Silva",
+   "Mauricio Pochettino",
+   "Thomas Frank"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Cardiff City at the end of the 2013–14 Premier League season?",
+  "a": "Ole Gunnar Solskjær",
+  "wrong": [
+   "Alan Pardew",
+   "Manuel Pellegrini",
+   "Arsène Wenger"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Cardiff City at the end of the 2018–19 Premier League season?",
+  "a": "Neil Warnock",
+  "wrong": [
+   "Rafael Benítez",
+   "Sean Dyche",
+   "Jan Siewert"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2010–11 Premier League season?",
+  "a": "Carlo Ancelotti",
+  "wrong": [
+   "Kevin Keen",
+   "Mick McCarthy",
+   "David Moyes"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2011–12 Premier League season?",
+  "a": "Roberto Di Matteo",
+  "wrong": [
+   "Arsène Wenger",
+   "Harry Redknapp",
+   "Alan Pardew"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2012–13 Premier League season?",
+  "a": "Rafael Benítez",
+  "wrong": [
+   "Brendan Rodgers",
+   "Harry Redknapp",
+   "Chris Hughton"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Chelsea in every season from 2013–14 to 2014–15?",
+  "a": "José Mourinho",
+  "wrong": [
+   "Ryan Giggs",
+   "Tony Pulis",
+   "Dick Advocaat"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2015–16 Premier League season?",
+  "a": "Guus Hiddink",
+  "wrong": [
+   "Manuel Pellegrini",
+   "Slaven Bilić",
+   "Arsène Wenger"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Chelsea in every season from 2016–17 to 2017–18?",
+  "a": "Antonio Conte",
+  "wrong": [
+   "Roy Hodgson",
+   "Sam Allardyce",
+   "Tony Pulis"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2018–19 Premier League season?",
+  "a": "Maurizio Sarri",
+  "wrong": [
+   "Brendan Rodgers",
+   "Chris Hughton",
+   "Marco Silva"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2019–20 Premier League season?",
+  "a": "Frank Lampard",
+  "wrong": [
+   "Hayden Mullins",
+   "Jürgen Klopp",
+   "Roy Hodgson"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Chelsea in every season from 2020–21 to 2021–22?",
+  "a": "Thomas Tuchel",
+  "wrong": [
+   "Steven Gerrard",
+   "Mikel Arteta",
+   "Sam Allardyce"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2022–23 Premier League season?",
+  "a": "Frank Lampard",
+  "wrong": [
+   "Roy Hodgson",
+   "Sean Dyche",
+   "Julen Lopetegui"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2023–24 Premier League season?",
+  "a": "Mauricio Pochettino",
+  "wrong": [
+   "Sean Dyche",
+   "Erik ten Hag",
+   "Oliver Glasner"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Chelsea at the end of the 2024–25 Premier League season?",
+  "a": "Enzo Maresca",
+  "wrong": [
+   "Ruben Amorim",
+   "Fabian Hürzeler",
+   "David Moyes"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Crystal Palace at the end of the 2013–14 Premier League season?",
+  "a": "Tony Pulis",
+  "wrong": [
+   "Manuel Pellegrini",
+   "Mark Hughes",
+   "José Mourinho"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Crystal Palace in every season from 2014–15 to 2015–16?",
+  "a": "Alan Pardew",
+  "wrong": [
+   "Slaven Bilić",
+   "Brendan Rodgers",
+   "Dick Advocaat"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Crystal Palace at the end of the 2016–17 Premier League season?",
+  "a": "Sam Allardyce",
+  "wrong": [
+   "Mark Hughes",
+   "Slaven Bilić",
+   "Antonio Conte"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Crystal Palace in every season from 2017–18 to 2020–21?",
+  "a": "Roy Hodgson",
+  "wrong": [
+   "Mark Hughes",
+   "Hayden Mullins",
+   "Steve Bruce"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Crystal Palace at the end of the 2021–22 Premier League season?",
+  "a": "Patrick Vieira",
+  "wrong": [
+   "Graham Potter",
+   "Brendan Rodgers",
+   "Ralf Rangnick"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Crystal Palace at the end of the 2022–23 Premier League season?",
+  "a": "Roy Hodgson",
+  "wrong": [
+   "Erik ten Hag",
+   "Eddie Howe",
+   "Mikel Arteta"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Crystal Palace in every season from 2023–24 to 2025–26?",
+  "a": "Oliver Glasner",
+  "wrong": [
+   "Nuno Espírito Santo",
+   "Ange Postecoglou",
+   "Unai Emery"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Everton in every season from 2010–11 to 2012–13?",
+  "a": "David Moyes",
+  "wrong": [
+   "Ian Holloway",
+   "Mick McCarthy",
+   "Owen Coyle"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Everton in every season from 2013–14 to 2014–15?",
+  "a": "Roberto Martínez",
+  "wrong": [
+   "Manuel Pellegrini",
+   "Alan Pardew",
+   "Paul Lambert"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Everton at the end of the 2016–17 Premier League season?",
+  "a": "Ronald Koeman",
+  "wrong": [
+   "Slaven Bilić",
+   "Tony Pulis",
+   "Jürgen Klopp"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Everton at the end of the 2017–18 Premier League season?",
+  "a": "Sam Allardyce",
+  "wrong": [
+   "Mark Hughes",
+   "Chris Hughton",
+   "Mauricio Pochettino"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Everton at the end of the 2018–19 Premier League season?",
+  "a": "Marco Silva",
+  "wrong": [
+   "Maurizio Sarri",
+   "Neil Warnock",
+   "Mauricio Pochettino"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Everton in every season from 2019–20 to 2020–21?",
+  "a": "Carlo Ancelotti",
+  "wrong": [
+   "Dean Smith",
+   "José Mourinho",
+   "Ryan Mason"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Everton at the end of the 2021–22 Premier League season?",
+  "a": "Frank Lampard",
+  "wrong": [
+   "Thomas Tuchel",
+   "Roy Hodgson",
+   "Ralph Hasenhüttl"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Everton in every season from 2022–23 to 2023–24?",
+  "a": "Sean Dyche",
+  "wrong": [
+   "Unai Emery",
+   "Oliver Glasner",
+   "Pep Guardiola"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Everton at the end of the 2024–25 Premier League season?",
+  "a": "David Moyes",
+  "wrong": [
+   "Vítor Pereira",
+   "Mikel Arteta",
+   "Fabian Hürzeler"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Fulham at the end of the 2010–11 Premier League season?",
+  "a": "Mark Hughes",
+  "wrong": [
+   "Sir Alex Ferguson",
+   "Kenny Dalglish",
+   "Alan Pardew"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Fulham in every season from 2011–12 to 2012–13?",
+  "a": "Martin Jol",
+  "wrong": [
+   "Chris Hughton",
+   "Sir Alex Ferguson",
+   "Tony Pulis"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Fulham at the end of the 2013–14 Premier League season?",
+  "a": "Felix Magath",
+  "wrong": [
+   "Paul Lambert",
+   "Tim Sherwood",
+   "Alan Pardew"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Fulham at the end of the 2018–19 Premier League season?",
+  "a": "Scott Parker",
+  "wrong": [
+   "Brendan Rodgers",
+   "Jürgen Klopp",
+   "Jan Siewert"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Fulham at the end of the 2020–21 Premier League season?",
+  "a": "Scott Parker",
+  "wrong": [
+   "Pep Guardiola",
+   "Thomas Tuchel",
+   "Jürgen Klopp"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Fulham in every season from 2022–23 to 2024–25?",
+  "a": "Marco Silva",
+  "wrong": [
+   "Sam Allardyce",
+   "Chris Wilder",
+   "Mikel Arteta"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Huddersfield Town at the end of the 2017–18 Premier League season?",
+  "a": "David Wagner",
+  "wrong": [
+   "Eddie Howe",
+   "Arsène Wenger",
+   "Chris Hughton"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Huddersfield Town at the end of the 2018–19 Premier League season?",
+  "a": "Jan Siewert",
+  "wrong": [
+   "Chris Hughton",
+   "Rafael Benítez",
+   "Scott Parker"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Hull City in every season from 2013–14 to 2014–15?",
+  "a": "Steve Bruce",
+  "wrong": [
+   "Manuel Pellegrini",
+   "Louis van Gaal",
+   "Roberto Martínez"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Hull City at the end of the 2016–17 Premier League season?",
+  "a": "Marco Silva",
+  "wrong": [
+   "Pep Guardiola",
+   "Arsène Wenger",
+   "Slaven Bilić"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Ipswich Town at the end of the 2024–25 Premier League season?",
+  "a": "Kieran McKenna",
+  "wrong": [
+   "Fabian Hürzeler",
+   "Marco Silva",
+   "Oliver Glasner"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leeds United at the end of the 2020–21 Premier League season?",
+  "a": "Marcelo Bielsa",
+  "wrong": [
+   "Sean Dyche",
+   "Roy Hodgson",
+   "Jürgen Klopp"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leeds United at the end of the 2021–22 Premier League season?",
+  "a": "Jesse Marsch",
+  "wrong": [
+   "Ralph Hasenhüttl",
+   "Roy Hodgson",
+   "Steven Gerrard"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leeds United at the end of the 2022–23 Premier League season?",
+  "a": "Sam Allardyce",
+  "wrong": [
+   "Julen Lopetegui",
+   "Erik ten Hag",
+   "Jürgen Klopp"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leicester City at the end of the 2014–15 Premier League season?",
+  "a": "Nigel Pearson",
+  "wrong": [
+   "Sam Allardyce",
+   "Alan Pardew",
+   "Manuel Pellegrini"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leicester City at the end of the 2015–16 Premier League season?",
+  "a": "Claudio Ranieri",
+  "wrong": [
+   "Ronald Koeman",
+   "Manuel Pellegrini",
+   "Rafael Benítez"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leicester City at the end of the 2016–17 Premier League season?",
+  "a": "Craig Shakespeare",
+  "wrong": [
+   "José Mourinho",
+   "Ronald Koeman",
+   "Pep Guardiola"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leicester City at the end of the 2017–18 Premier League season?",
+  "a": "Claude Puel",
+  "wrong": [
+   "Antonio Conte",
+   "David Moyes",
+   "Darren Moore"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Leicester City in every season from 2018–19 to 2021–22?",
+  "a": "Brendan Rodgers",
+  "wrong": [
+   "Scott Parker",
+   "Neil Warnock",
+   "Antonio Conte"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leicester City at the end of the 2022–23 Premier League season?",
+  "a": "Dean Smith",
+  "wrong": [
+   "Thomas Frank",
+   "Rubén Sellés",
+   "Unai Emery"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Leicester City at the end of the 2024–25 Premier League season?",
+  "a": "Ruud van Nistelrooy",
+  "wrong": [
+   "Nuno Espírito Santo",
+   "Marco Silva",
+   "Kieran McKenna"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Liverpool in every season from 2010–11 to 2011–12?",
+  "a": "Kenny Dalglish",
+  "wrong": [
+   "Roberto Di Matteo",
+   "Harry Redknapp",
+   "Martin Jol"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Liverpool in every season from 2012–13 to 2014–15?",
+  "a": "Brendan Rodgers",
+  "wrong": [
+   "Brian Kidd",
+   "Tony Pulis",
+   "Manuel Pellegrini"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Liverpool in every season from 2015–16 to 2023–24?",
+  "a": "Jürgen Klopp",
+  "wrong": [
+   "Ole Gunnar Solskjær",
+   "Slaven Bilić",
+   "Rubén Sellés"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Liverpool in every season from 2024–25 to 2025–26?",
+  "a": "Arne Slot",
+  "wrong": [
+   "Mikel Arteta",
+   "David Moyes",
+   "Eddie Howe"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Luton Town at the end of the 2023–24 Premier League season?",
+  "a": "Rob Edwards",
+  "wrong": [
+   "Andoni Iraola",
+   "Unai Emery",
+   "Ange Postecoglou"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Manchester City in every season from 2010–11 to 2011–12?",
+  "a": "Roberto Mancini",
+  "wrong": [
+   "Steve Bruce",
+   "Carlo Ancelotti",
+   "Steve Kean"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Manchester City at the end of the 2012–13 Premier League season?",
+  "a": "Brian Kidd",
+  "wrong": [
+   "André Villas-Boas",
+   "Martin Jol",
+   "Mauricio Pochettino"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Manchester City in every season from 2013–14 to 2015–16?",
+  "a": "Manuel Pellegrini",
+  "wrong": [
+   "Pepe Mel",
+   "Felix Magath",
+   "Paul Lambert"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Manchester City in every season from 2016–17 to 2025–26?",
+  "a": "Pep Guardiola",
+  "wrong": [
+   "Andoni Iraola",
+   "Enzo Maresca",
+   "Simon Rusk"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Manchester United at the end of the 2013–14 Premier League season?",
+  "a": "Ryan Giggs",
+  "wrong": [
+   "Tim Sherwood",
+   "Gus Poyet",
+   "Neil Adams"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Manchester United in every season from 2014–15 to 2015–16?",
+  "a": "Louis van Gaal",
+  "wrong": [
+   "Nigel Pearson",
+   "Garry Monk",
+   "Dick Advocaat"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Manchester United in every season from 2016–17 to 2017–18?",
+  "a": "José Mourinho",
+  "wrong": [
+   "Paul Clement",
+   "Mark Hughes",
+   "Tony Pulis"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Manchester United in every season from 2018–19 to 2020–21?",
+  "a": "Ole Gunnar Solskjær",
+  "wrong": [
+   "Ralph Hasenhüttl",
+   "Pep Guardiola",
+   "Nuno Espírito Santo"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Manchester United at the end of the 2021–22 Premier League season?",
+  "a": "Ralf Rangnick",
+  "wrong": [
+   "Ralph Hasenhüttl",
+   "Mikel Arteta",
+   "Bruno Lage"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Manchester United in every season from 2022–23 to 2023–24?",
+  "a": "Erik ten Hag",
+  "wrong": [
+   "Steve Cooper",
+   "Unai Emery",
+   "Vincent Kompany"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Manchester United at the end of the 2024–25 Premier League season?",
+  "a": "Ruben Amorim",
+  "wrong": [
+   "Mikel Arteta",
+   "Fabian Hürzeler",
+   "Vítor Pereira"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Middlesbrough at the end of the 2016–17 Premier League season?",
+  "a": "Steve Agnew",
+  "wrong": [
+   "Walter Mazzarri",
+   "Pep Guardiola",
+   "Tony Pulis"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Newcastle United in every season from 2010–11 to 2013–14?",
+  "a": "Alan Pardew",
+  "wrong": [
+   "Harry Redknapp",
+   "Kevin Keen",
+   "Martin Jol"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Newcastle United at the end of the 2014–15 Premier League season?",
+  "a": "John Carver",
+  "wrong": [
+   "Tony Pulis",
+   "Chris Ramsey",
+   "Mark Hughes"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Newcastle United at the end of the 2015–16 Premier League season?",
+  "a": "Rafael Benítez",
+  "wrong": [
+   "Mark Hughes",
+   "Manuel Pellegrini",
+   "Ronald Koeman"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Newcastle United in every season from 2017–18 to 2018–19?",
+  "a": "Rafael Benítez",
+  "wrong": [
+   "Jan Siewert",
+   "Manuel Pellegrini",
+   "Marco Silva"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Newcastle United in every season from 2019–20 to 2020–21?",
+  "a": "Steve Bruce",
+  "wrong": [
+   "Chris Wilder",
+   "Ole Gunnar Solskjær",
+   "Brendan Rodgers"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Newcastle United in every season from 2021–22 to 2025–26?",
+  "a": "Eddie Howe",
+  "wrong": [
+   "Andoni Iraola",
+   "Nuno Espírito Santo",
+   "Ruben Amorim"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Norwich City at the end of the 2011–12 Premier League season?",
+  "a": "Paul Lambert",
+  "wrong": [
+   "Roberto Di Matteo",
+   "Roberto Mancini",
+   "Martin O'Neill"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Norwich City at the end of the 2012–13 Premier League season?",
+  "a": "Chris Hughton",
+  "wrong": [
+   "Harry Redknapp",
+   "Rafael Benítez",
+   "Nigel Adkins"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Norwich City at the end of the 2013–14 Premier League season?",
+  "a": "Neil Adams",
+  "wrong": [
+   "Felix Magath",
+   "Mark Hughes",
+   "Garry Monk"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Norwich City at the end of the 2015–16 Premier League season?",
+  "a": "Alex Neil",
+  "wrong": [
+   "Mauricio Pochettino",
+   "Mark Hughes",
+   "Francesco Guidolin"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Norwich City at the end of the 2019–20 Premier League season?",
+  "a": "Daniel Farke",
+  "wrong": [
+   "Pep Guardiola",
+   "Mikel Arteta",
+   "Roy Hodgson"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Norwich City at the end of the 2021–22 Premier League season?",
+  "a": "Dean Smith",
+  "wrong": [
+   "Eddie Howe",
+   "Antonio Conte",
+   "Jürgen Klopp"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Nottingham Forest at the end of the 2022–23 Premier League season?",
+  "a": "Steve Cooper",
+  "wrong": [
+   "Eddie Howe",
+   "Marco Silva",
+   "Sam Allardyce"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Nottingham Forest in every season from 2023–24 to 2024–25?",
+  "a": "Nuno Espírito Santo",
+  "wrong": [
+   "Simon Rusk",
+   "Enzo Maresca",
+   "Sean Dyche"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Queens Park Rangers at the end of the 2011–12 Premier League season?",
+  "a": "Mark Hughes",
+  "wrong": [
+   "Roy Hodgson",
+   "Kenny Dalglish",
+   "Tony Pulis"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Queens Park Rangers at the end of the 2012–13 Premier League season?",
+  "a": "Harry Redknapp",
+  "wrong": [
+   "André Villas-Boas",
+   "Tony Pulis",
+   "Steve Clarke"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Queens Park Rangers at the end of the 2014–15 Premier League season?",
+  "a": "Chris Ramsey",
+  "wrong": [
+   "John Carver",
+   "Tim Sherwood",
+   "Mauricio Pochettino"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Reading at the end of the 2012–13 Premier League season?",
+  "a": "Nigel Adkins",
+  "wrong": [
+   "Brian Kidd",
+   "Alan Pardew",
+   "Chris Hughton"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sheffield United at the end of the 2019–20 Premier League season?",
+  "a": "Chris Wilder",
+  "wrong": [
+   "Carlo Ancelotti",
+   "Sean Dyche",
+   "Hayden Mullins"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sheffield United at the end of the 2020–21 Premier League season?",
+  "a": "Paul Heckingbottom",
+  "wrong": [
+   "Scott Parker",
+   "Dean Smith",
+   "Steve Bruce"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sheffield United at the end of the 2023–24 Premier League season?",
+  "a": "Chris Wilder",
+  "wrong": [
+   "David Moyes",
+   "Gary O'Neil",
+   "Unai Emery"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Southampton in every season from 2012–13 to 2013–14?",
+  "a": "Mauricio Pochettino",
+  "wrong": [
+   "Roberto Martínez",
+   "Gus Poyet",
+   "Sam Allardyce"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Southampton in every season from 2014–15 to 2015–16?",
+  "a": "Ronald Koeman",
+  "wrong": [
+   "Alan Pardew",
+   "Garry Monk",
+   "Tim Sherwood"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Southampton at the end of the 2016–17 Premier League season?",
+  "a": "Claude Puel",
+  "wrong": [
+   "Sean Dyche",
+   "Arsène Wenger",
+   "Jürgen Klopp"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Southampton at the end of the 2017–18 Premier League season?",
+  "a": "Mark Hughes",
+  "wrong": [
+   "Jürgen Klopp",
+   "Carlos Carvalhal",
+   "Chris Hughton"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Southampton in every season from 2018–19 to 2021–22?",
+  "a": "Ralph Hasenhüttl",
+  "wrong": [
+   "Roy Hodgson",
+   "Ole Gunnar Solskjær",
+   "Paul Heckingbottom"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Southampton at the end of the 2022–23 Premier League season?",
+  "a": "Rubén Sellés",
+  "wrong": [
+   "Julen Lopetegui",
+   "Steve Cooper",
+   "Roy Hodgson"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Southampton at the end of the 2024–25 Premier League season?",
+  "a": "Simon Rusk",
+  "wrong": [
+   "Andoni Iraola",
+   "Nuno Espírito Santo",
+   "Pep Guardiola"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Stoke City in every season from 2010–11 to 2012–13?",
+  "a": "Tony Pulis",
+  "wrong": [
+   "Mick McCarthy",
+   "Roberto Di Matteo",
+   "Brian Kidd"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Stoke City in every season from 2013–14 to 2016–17?",
+  "a": "Mark Hughes",
+  "wrong": [
+   "Dick Advocaat",
+   "Francesco Guidolin",
+   "Felix Magath"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Stoke City at the end of the 2017–18 Premier League season?",
+  "a": "Paul Lambert",
+  "wrong": [
+   "David Wagner",
+   "Pep Guardiola",
+   "Chris Hughton"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sunderland at the end of the 2010–11 Premier League season?",
+  "a": "Steve Bruce",
+  "wrong": [
+   "Harry Redknapp",
+   "Ian Holloway",
+   "Kevin Keen"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sunderland at the end of the 2011–12 Premier League season?",
+  "a": "Martin O'Neill",
+  "wrong": [
+   "Arsène Wenger",
+   "Roberto Mancini",
+   "Roberto Martínez"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sunderland at the end of the 2012–13 Premier League season?",
+  "a": "Paolo Di Canio",
+  "wrong": [
+   "Steve Clarke",
+   "Tony Pulis",
+   "Nigel Adkins"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sunderland at the end of the 2013–14 Premier League season?",
+  "a": "Gus Poyet",
+  "wrong": [
+   "Felix Magath",
+   "José Mourinho",
+   "Pepe Mel"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sunderland at the end of the 2014–15 Premier League season?",
+  "a": "Dick Advocaat",
+  "wrong": [
+   "Garry Monk",
+   "Alan Pardew",
+   "Chris Ramsey"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sunderland at the end of the 2015–16 Premier League season?",
+  "a": "Sam Allardyce",
+  "wrong": [
+   "Tony Pulis",
+   "Claudio Ranieri",
+   "Arsène Wenger"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Sunderland at the end of the 2016–17 Premier League season?",
+  "a": "David Moyes",
+  "wrong": [
+   "Sean Dyche",
+   "Mauricio Pochettino",
+   "Mark Hughes"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Swansea City at the end of the 2011–12 Premier League season?",
+  "a": "Brendan Rodgers",
+  "wrong": [
+   "Martin O'Neill",
+   "Mark Hughes",
+   "David Moyes"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Swansea City at the end of the 2012–13 Premier League season?",
+  "a": "Michael Laudrup",
+  "wrong": [
+   "Sir Alex Ferguson",
+   "David Moyes",
+   "Chris Hughton"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Swansea City in every season from 2013–14 to 2014–15?",
+  "a": "Garry Monk",
+  "wrong": [
+   "Paul Lambert",
+   "Tony Pulis",
+   "Tim Sherwood"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Swansea City at the end of the 2015–16 Premier League season?",
+  "a": "Francesco Guidolin",
+  "wrong": [
+   "Eric Black",
+   "Rafael Benítez",
+   "Sam Allardyce"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Swansea City at the end of the 2016–17 Premier League season?",
+  "a": "Paul Clement",
+  "wrong": [
+   "Antonio Conte",
+   "Mark Hughes",
+   "Craig Shakespeare"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Swansea City at the end of the 2017–18 Premier League season?",
+  "a": "Carlos Carvalhal",
+  "wrong": [
+   "Paul Lambert",
+   "Javi Gracia",
+   "Darren Moore"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Tottenham Hotspur in every season from 2010–11 to 2011–12?",
+  "a": "Harry Redknapp",
+  "wrong": [
+   "Ian Holloway",
+   "Roy Hodgson",
+   "Alex McLeish"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Tottenham Hotspur at the end of the 2012–13 Premier League season?",
+  "a": "André Villas-Boas",
+  "wrong": [
+   "Tony Pulis",
+   "Sam Allardyce",
+   "Martin Jol"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Tottenham Hotspur at the end of the 2013–14 Premier League season?",
+  "a": "Tim Sherwood",
+  "wrong": [
+   "Pepe Mel",
+   "Felix Magath",
+   "Neil Adams"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Tottenham Hotspur in every season from 2014–15 to 2018–19?",
+  "a": "Mauricio Pochettino",
+  "wrong": [
+   "Nigel Pearson",
+   "Paul Clement",
+   "Carlos Carvalhal"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Tottenham Hotspur at the end of the 2019–20 Premier League season?",
+  "a": "José Mourinho",
+  "wrong": [
+   "Roy Hodgson",
+   "Jürgen Klopp",
+   "Sean Dyche"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Tottenham Hotspur at the end of the 2020–21 Premier League season?",
+  "a": "Ryan Mason",
+  "wrong": [
+   "Pep Guardiola",
+   "Roy Hodgson",
+   "Sean Dyche"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Tottenham Hotspur at the end of the 2021–22 Premier League season?",
+  "a": "Antonio Conte",
+  "wrong": [
+   "Thomas Tuchel",
+   "Dean Smith",
+   "Patrick Vieira"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Tottenham Hotspur at the end of the 2022–23 Premier League season?",
+  "a": "Ryan Mason",
+  "wrong": [
+   "Pep Guardiola",
+   "Sean Dyche",
+   "Steve Cooper"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Tottenham Hotspur in every season from 2023–24 to 2024–25?",
+  "a": "Ange Postecoglou",
+  "wrong": [
+   "Mikel Arteta",
+   "Chris Wilder",
+   "David Moyes"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Watford at the end of the 2015–16 Premier League season?",
+  "a": "Quique Sánchez Flores",
+  "wrong": [
+   "Slaven Bilić",
+   "Alex Neil",
+   "Claudio Ranieri"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Watford at the end of the 2016–17 Premier League season?",
+  "a": "Walter Mazzarri",
+  "wrong": [
+   "Mauricio Pochettino",
+   "Arsène Wenger",
+   "Paul Clement"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Watford in every season from 2017–18 to 2018–19?",
+  "a": "Javi Gracia",
+  "wrong": [
+   "Ralph Hasenhüttl",
+   "Claude Puel",
+   "Rafael Benítez"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Watford at the end of the 2019–20 Premier League season?",
+  "a": "Hayden Mullins",
+  "wrong": [
+   "Dean Smith",
+   "David Moyes",
+   "Chris Wilder"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Watford at the end of the 2021–22 Premier League season?",
+  "a": "Roy Hodgson",
+  "wrong": [
+   "Thomas Frank",
+   "Eddie Howe",
+   "Ralph Hasenhüttl"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed West Bromwich Albion in every season from 2010–11 to 2011–12?",
+  "a": "Roy Hodgson",
+  "wrong": [
+   "Carlo Ancelotti",
+   "Mick McCarthy",
+   "Steve Kean"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of West Bromwich Albion at the end of the 2012–13 Premier League season?",
+  "a": "Steve Clarke",
+  "wrong": [
+   "Brian Kidd",
+   "Chris Hughton",
+   "Alan Pardew"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of West Bromwich Albion at the end of the 2013–14 Premier League season?",
+  "a": "Pepe Mel",
+  "wrong": [
+   "Steve Bruce",
+   "Ole Gunnar Solskjær",
+   "Ryan Giggs"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed West Bromwich Albion in every season from 2014–15 to 2016–17?",
+  "a": "Tony Pulis",
+  "wrong": [
+   "Paul Clement",
+   "Nigel Pearson",
+   "Marco Silva"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of West Bromwich Albion at the end of the 2017–18 Premier League season?",
+  "a": "Darren Moore",
+  "wrong": [
+   "Carlos Carvalhal",
+   "Chris Hughton",
+   "Antonio Conte"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of West Bromwich Albion at the end of the 2020–21 Premier League season?",
+  "a": "Sam Allardyce",
+  "wrong": [
+   "Ole Gunnar Solskjær",
+   "Steve Bruce",
+   "Jürgen Klopp"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of West Ham United at the end of the 2010–11 Premier League season?",
+  "a": "Kevin Keen",
+  "wrong": [
+   "Roberto Mancini",
+   "Steve Bruce",
+   "Carlo Ancelotti"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed West Ham United in every season from 2012–13 to 2014–15?",
+  "a": "Sam Allardyce",
+  "wrong": [
+   "Neil Adams",
+   "Roberto Martínez",
+   "Mark Hughes"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed West Ham United in every season from 2015–16 to 2016–17?",
+  "a": "Slaven Bilić",
+  "wrong": [
+   "Guus Hiddink",
+   "Steve Agnew",
+   "Rafael Benítez"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of West Ham United at the end of the 2017–18 Premier League season?",
+  "a": "David Moyes",
+  "wrong": [
+   "Paul Lambert",
+   "Mark Hughes",
+   "Rafael Benítez"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of West Ham United at the end of the 2018–19 Premier League season?",
+  "a": "Manuel Pellegrini",
+  "wrong": [
+   "Sean Dyche",
+   "Neil Warnock",
+   "Ole Gunnar Solskjær"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed West Ham United in every season from 2019–20 to 2023–24?",
+  "a": "David Moyes",
+  "wrong": [
+   "Thomas Frank",
+   "Andoni Iraola",
+   "Marco Silva"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of West Ham United at the end of the 2024–25 Premier League season?",
+  "a": "Graham Potter",
+  "wrong": [
+   "Fabian Hürzeler",
+   "Marco Silva",
+   "Arne Slot"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Wigan Athletic in every season from 2010–11 to 2012–13?",
+  "a": "Roberto Martínez",
+  "wrong": [
+   "Sir Alex Ferguson",
+   "Paul Lambert",
+   "Alex McLeish"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Wolverhampton Wanderers at the end of the 2010–11 Premier League season?",
+  "a": "Mick McCarthy",
+  "wrong": [
+   "Steve Bruce",
+   "Sir Alex Ferguson",
+   "David Moyes"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Wolverhampton Wanderers at the end of the 2011–12 Premier League season?",
+  "a": "Terry Connor",
+  "wrong": [
+   "Sir Alex Ferguson",
+   "Owen Coyle",
+   "Harry Redknapp"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who managed Wolverhampton Wanderers in every season from 2018–19 to 2020–21?",
+  "a": "Nuno Espírito Santo",
+  "wrong": [
+   "Hayden Mullins",
+   "Daniel Farke",
+   "Manuel Pellegrini"
+  ],
+  "d": "m",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Wolverhampton Wanderers at the end of the 2021–22 Premier League season?",
+  "a": "Bruno Lage",
+  "wrong": [
+   "Mikel Arteta",
+   "Frank Lampard",
+   "Pep Guardiola"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Wolverhampton Wanderers at the end of the 2022–23 Premier League season?",
+  "a": "Julen Lopetegui",
+  "wrong": [
+   "Jürgen Klopp",
+   "Marco Silva",
+   "Ryan Mason"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Wolverhampton Wanderers at the end of the 2023–24 Premier League season?",
+  "a": "Gary O'Neil",
+  "wrong": [
+   "Oliver Glasner",
+   "Jürgen Klopp",
+   "Rob Edwards"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ },
+ {
+  "comp": "Managers",
+  "kind": "other",
+  "year": null,
+  "q": "Who was in charge of Wolverhampton Wanderers at the end of the 2024–25 Premier League season?",
+  "a": "Vítor Pereira",
+  "wrong": [
+   "Andoni Iraola",
+   "David Moyes",
+   "Unai Emery"
+  ],
+  "d": "e",
+  "src": "https://en.wikipedia.org/wiki/2010%E2%80%9311_Premier_League",
+  "note": null
+ }
+]
