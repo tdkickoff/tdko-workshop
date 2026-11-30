@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TV · The Daily Kick Off</title><meta name="description" content="Show a Daily Kick Off quiz on the big screen."><meta property="og:title" content="TV · The Daily Kick Off"><meta property="og:description" content="Show a Daily Kick Off quiz on the big screen."><meta property="og:image" content="https://tdko.app/og-image.png">
-<script>try{var t=localStorage.getItem('tdko-theme');document.documentElement.setAttribute('data-tdko',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-tdko','light')}</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600;700&display=swap"><style>:root{--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--bg:#EDF1FA;--surface:#fff;--ink:#0B1638;--muted:#56607A;--line:#D2D9EA;--accent:#1D4ED8;--accent-ink:#fff;--good:#0A8A4A;--hi:#E0A800;--bad:#C93A2B;--warn:#C98A00;--soft:#E2E8F7;--red:#D64545;--blue:#2F6FD1;--yellow:#D6A200;
+<script>try{var t=localStorage.getItem('tdko-theme');document.documentElement.setAttribute('data-tdko',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-tdko','light')}</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600;700&display=swap"><style>:root{--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--bg:#EDF1FA;--surface:#fff;--ink:#0B1638;--muted:#56607A;--line:#D2D9EA;--accent:#1D4ED8;--accent-ink:#fff;--good:#0A8A4A;--hi:#E0A800;--bad:#C93A2B;--warn:#C98A00;--soft:#E2E8F7;--red:#D64545;--blue:#2F6FD1;--yellow:#D6A200;--green:#1E9E5A;--purple:#7B4FD6;--orange:#E2731C;
   --f-d:"Archivo","Arial Narrow",system-ui,sans-serif;--f-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
-:root[data-tdko="dark"],body[data-mp="tv"]{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--bg:#070F2B;--surface:#0E1A45;--ink:#EAF0FF;--muted:#93A0C4;--line:#22306A;--accent:#4D8DFF;--accent-ink:#06102E;--good:#34D27F;--hi:#FFC83D;--bad:#FF6B5A;--warn:#F2B53A;--soft:#16245A;--red:#FF6B6B;--blue:#7FB0FF;--yellow:#F2C94C;color-scheme:dark}
+:root[data-tdko="dark"],body[data-mp="tv"]{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--bg:#070F2B;--surface:#0E1A45;--ink:#EAF0FF;--muted:#93A0C4;--line:#22306A;--accent:#4D8DFF;--accent-ink:#06102E;--good:#34D27F;--hi:#FFC83D;--bad:#FF6B5A;--warn:#F2B53A;--soft:#16245A;--red:#FF6B6B;--blue:#7FB0FF;--yellow:#F2C94C;--green:#4FD08A;--purple:#B293FF;--orange:#FF9A4D;color-scheme:dark}
 /* Multiplayer wears game-show blue so it never looks like the daily puzzles; green stays for right answers. The TV is always the dark studio look. */
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--f-d);padding:0 16px max(24px,env(safe-area-inset-bottom))}
@@ -26,7 +26,7 @@ input{font:600 20px var(--f-m);letter-spacing:.08em;height:48px;padding:0 12px;b
 .people{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .people li{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--line)}.people li.me{border-color:var(--accent)}.people .nm{flex:1;font-weight:700}.people em{font:600 10.5px var(--f-m);text-transform:uppercase;color:var(--muted);font-style:normal}.people .empty{color:var(--muted);font-size:13px}
 .away{font:600 10px var(--f-m);text-transform:uppercase;color:var(--warn)}
-.t-red{border-left-color:var(--red)!important}.t-blue{border-left-color:var(--blue)!important}.t-yellow{border-left-color:var(--yellow)!important}
+.t-red{border-left-color:var(--red)!important}.t-green{border-left-color:var(--green)!important}.t-purple{border-left-color:var(--purple)!important}.t-orange{border-left-color:var(--orange)!important}.t-blue{border-left-color:var(--blue)!important}.t-yellow{border-left-color:var(--yellow)!important}
 .team h4{display:flex;align-items:center}
 .game{border-top:1px solid var(--line);padding:10px 0}.game:first-of-type{border-top:0}.game label{display:flex;gap:8px;align-items:center;font-size:16px}.game input{width:20px;height:20px}
 .game:not(.on) .seg,.game:not(.on) .note{opacity:.45}
@@ -288,4 +288,17 @@ body[data-mp="tv"] #chatfeed{right:auto;left:3vw;bottom:4vh;align-items:flex-sta
 body[data-mp="tv"] #chatfeed .bub{font-size:24px;padding:12px 18px}body[data-mp="tv"] #chatfeed .bub.emo span{font-size:34px}
 .chatopt{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);cursor:pointer}
 .chatopt input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}.chatopt span{display:flex;flex-direction:column;gap:2px}.chatopt small{color:var(--muted);font-size:13px}
-</style></head><body data-mp="tv"><div class="wrap"><main id="mp"></main></div><script src="/mp.js?v=07b1201c"></script></body></html>
+
+/* paid features: shown to everyone, locked (faded with a padlock) for free players; tapping explains and offers TDKO Pro */
+.locked{opacity:.55;cursor:pointer;background:none;border:1px dashed var(--line);color:var(--ink);font:inherit;text-align:left}
+.locked .lk,.upsell .lk{vertical-align:-2px;margin-right:4px}
+button.chatopt.locked{display:flex;gap:10px;align-items:flex-start;width:100%;padding:10px 12px}
+
+.upsell{position:fixed;inset:0;z-index:60;background:rgba(6,12,35,.55);display:grid;place-items:center;padding:16px}
+.upbox{background:var(--surface);color:var(--ink);border:2px solid var(--ink);max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.upbox h2{margin:0;font-size:24px}.upbox p{margin:0}.upprice b{font-size:18px}
+.upl{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5}
+.upbox .note.hi{color:var(--bad);font-weight:600}
+.watching #af,.watching .dock{display:none}
+.table li.more{display:block;text-align:center;color:var(--muted);font-size:.85em;border:0;padding:4px 0}.table li.more .nm{display:inline}
+</style></head><body data-mp="tv"><div class="wrap"><main id="mp"></main></div><script src="/mp.js?v=7927d8ed"></script></body></html>

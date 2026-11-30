@@ -44,7 +44,12 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
   /* the server checks the code (/api/tester); the page never holds it. Same flag as gate.html */
   var FLAG=(Date.now()>=Date.UTC(2026,10,30)?'4':'3'), card=document.getElementById('tcard');
   var on=function(){ try{ return localStorage.getItem('tdko-tester')===FLAG; }catch(e){ return false; } };
-  var showOn=function(){ card.innerHTML='<p class="lede">You\'re in the Training Ground on this device.</p><a class="btn" href="./">Go to the Training Ground</a><a class="btn" href="multiplayer.html" style="margin-top:8px">Multiplayer (test)</a><a class="btn" href="how-to-host.html" style="margin-top:8px">How to host a Multiplayer quiz</a><p class="note">Use "Exit Training Ground" in the top bar to leave.</p>'; };
+  var showOn=function(){ card.innerHTML='<p class="lede">You\'re in the Training Ground on this device.</p><a class="btn" href="./">Go to the Training Ground</a><a class="btn" href="multiplayer.html" style="margin-top:8px">Multiplayer (test)</a><a class="btn" href="how-to-host.html" style="margin-top:8px">How to host a Multiplayer quiz</a><div class="paidt" style="margin-top:14px;padding:12px;border:1px dashed var(--line,#ccc)"><b>Test as</b><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" type="button" data-pt="0">Free player</button><button class="btn" type="button" data-pt="1">TDKO Pro</button></div><p class="note" id="ptnote"></p></div><p class="note">Use "Exit Training Ground" in the top bar to leave.</p>';
+    var paint=function(){ var v='0'; try{ v=localStorage.getItem('tdko-paid-test')==='1'?'1':'0'; }catch(e){}
+      card.querySelectorAll('[data-pt]').forEach(function(b){ var on=b.getAttribute('data-pt')===v; b.className=on?'btn':'btn ghost'; b.setAttribute('aria-pressed',String(on)); });
+      document.getElementById('ptnote').textContent=v==='1'?'Paid features are on for this device, in the Training Ground only. Nothing is charged.':'You see what free players see: paid features are locked.'; };
+    card.querySelectorAll('[data-pt]').forEach(function(b){ b.onclick=function(){ try{ localStorage.setItem('tdko-paid-test',b.getAttribute('data-pt')); }catch(e){} paint(); }; });
+    paint(); };
   if(on()) return showOn();
   document.getElementById('tform').addEventListener('submit',function(e){ e.preventDefault();
     var v=document.getElementById('tcode').value.trim().toUpperCase(), m=document.getElementById('tmsg');

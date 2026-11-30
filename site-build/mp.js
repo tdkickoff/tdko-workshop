@@ -97,12 +97,40 @@
 
   // ---------- small parts ----------
   const me = () => V && V.players.find(p => p.pid === pid);
+  const inPlay = () => V.players.filter(p => !p.w);
+  // Training Ground: "Test as paid" switch (until sign-in and payments exist)
+  // TDKO Pro is Training Ground-only until its go-live date: everyone else sees today's Multiplayer, with no locks
+  const PRO_UI = () => !!store.get('tdko-tester');
+  const PAID = () => store.get('tdko-tester') && store.get('tdko-paid-test') === '1';
+  const LOCK = '<svg class="lk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const PERKS = { host20: ['Host bigger quizzes', 'Run a quiz for up to 20 players, and choose whether you play or just host. Perfect for pub quiz nights.'],
+    teams6: ['More teams', 'Split the room into up to 6 teams.'] };
+  // a paid feature that a free player tries to use: say what it is and how to get it
+  function upsell(k) {
+    const [h, t] = PERKS[k] || ['A TDKO Pro feature', ''];
+    const m = document.createElement('div'); m.className = 'upsell'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="upbox"><span class="eb">${LOCK} TDKO Pro</span><h2>${esc(h)}</h2><p>${esc(t)}</p><p class="upprice"><b>£9.99 a year</b> or £1.49 a month</p>
+      <ul class="upl"><li>Every past puzzle</li><li>Your stats, streaks and leaderboards on every device</li><li>Extra Time to save a streak</li><li>Unlimited Multiplayer, up to 20 players</li></ul>
+      <button class="btn big" id="upgo">Get TDKO Pro</button><button class="btn ghost" id="upx">Not now</button>
+      ${store.get('tdko-tester') ? '<p class="note">Training Ground: payments aren\'t switched on yet. Use "Test as paid" on the Training Ground page to try paid features.</p>' : ''}</div>`;
+    document.body.appendChild(m);
+    const close = () => m.remove(); m.onclick = e => { if (e.target === m) close(); };
+    m.querySelector('#upx').onclick = close; m.querySelector('#upgo').onclick = () => { m.querySelector('.note') ? m.querySelector('.note').classList.add('hi') : close(); };
+    m.querySelector('#upgo').focus();
+  }
   const sideName = id => (V.sides.find(s => s.id === id) || {}).name || (V.players.find(p => p.pid === id) || {}).name || '?';
   const mySide = () => V && (V.mode === 'teams' ? (me() || {}).side : pid);
   const secs = until => Math.max(0, Math.ceil((until - now()) / 1000));
   const bar = (until, total) => `<div class="clock" data-until="${until}" data-total="${total}"><i style="width:${Math.max(0, Math.min(100, (until - now()) / total * 100))}%"></i></div>`;
   const cd = until => `<span class="secs" data-until="${until}">${secs(until)}</span>`;
   const teamCls = id => V.mode === 'teams' ? ' t-' + esc(id) : '';
+  // big rooms: tables during the quiz show the top places (and you, if you're further down) so nothing scrolls
+  const TOPN = () => TV ? 12 : 5;
+  function cut(lis, rows) {
+    if (rows.length <= TOPN() + 1) return lis.join('');
+    const keep = lis.filter((_, i) => i < TOPN() || rows[i].id === mySide()), more = rows.length - keep.length;
+    return keep.join('') + `<li class="more"><span class="nm">+ ${more} more</span></li>`;
+  }
   function standings(pointsOf) {
     const tw = V.tb && V.tb.winner;
     return V.sides.slice().sort((a, b) => (pointsOf(b.id) - pointsOf(a.id)) || ((b.id === tw) - (a.id === tw)) || ((V.correct[b.id] || 0) - (V.correct[a.id] || 0)));
@@ -129,7 +157,7 @@
       $('#tvf').onsubmit = e => { e.preventDefault(); const c = $('#tvc').value.trim().toUpperCase(); if (/^[A-Z]{4}$/.test(c)) go(c); };
       return;
     }
-    app.innerHTML = `<section class="hero"><span class="eb">Multiplayer</span><h1>Play <i>together</i></h1><p class="lede">Play with up to five friends, each on your own phone. Host a quiz, share your room code so they can join, then kick off. Got a TV? <b>Make it a watch party:</b> open <b>tdko.app/tv</b> on it and type in your room code.</p></section>
+    app.innerHTML = `<section class="hero"><span class="eb">Multiplayer</span><h1>Play <i>together</i></h1><p class="lede">${PAID() ? 'Host up to 20 players, each on their own phone.' : 'Play with up to five friends, each on your own phone.'} Host a quiz, share your room code so they can join, then kick off. Got a TV? <b>Make it a watch party:</b> open <b>tdko.app/tv</b> on it and type in your room code.</p></section>
       <section class="card" id="hostcard"><button class="btn big" id="host">Host a quiz</button></section>
       <section class="card" id="joincard"><button class="btn big" id="joinbtn" type="button" aria-expanded="${joinOpen ? 'true' : 'false'}" aria-controls="jf">Join a quiz</button><form id="jf" class="row"${joinOpen ? '' : ' hidden'}><input id="jc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="CODE" aria-label="Room code"><button class="btn">Join</button></form></section>
       <p class="mplinks"><a href="how-to-host.html">How to host</a><a href="faq.html#multiplayer">FAQ</a></p><p class="err">${esc(msg || '')}</p>`;
@@ -152,7 +180,7 @@
       waitT = setTimeout(tick, 1000);
     };
     const tryHost = async (pass, retry) => {
-      const r = await call('create', { pid, pass });
+      const r = await call('create', { pid, pass, paid: PAID() });
       if (r.code) { clearTimeout(waitT); go(r.code); }
       else if (r.busy) { if (!retry || $('#busys') || $('.busy')) holding(pass); }
       else if (r.needPass) { store.del('tdko-mp-pass'); askPass(r.error); } else home(r.error); };
@@ -168,27 +196,31 @@
   function lobby() {
     const host = V.isHost, link = `tdko.app/m/${V.code}`;
     const games = V.config.games, on = g => games.find(x => x.g === g);
-    const np = Math.max(2, V.players.length), len = games.length ? `<p class="qlen">Quiz length: <b>about ${MIN(TOTAL(games, np))}</b></p>` : '';
-    const pl = p => `<li class="${p.pid === pid ? 'me' : ''}${teamCls(p.side)}">${p.here ? '' : '<span class="away">away</span>'}<span class="nm">${esc(p.name)}</span>${p.pid === V.host ? '<em>host</em>' : ''}
+    const np = Math.max(2, inPlay().length), cap = V.cap || 6, len = games.length ? `<p class="qlen">Quiz length: <b>about ${MIN(TOTAL(games, np))}</b></p>` : '';
+    const pl = p => `<li class="${p.pid === pid ? 'me' : ''}${teamCls(p.side)}">${p.here ? '' : '<span class="away">away</span>'}<span class="nm">${esc(p.name)}</span>${p.pid === V.host ? `<em>${p.w ? 'quiz master' : 'host'}</em>` : ''}
         ${host && !TV && V.mode === 'teams' ? `<button class="mini" data-a="team" data-p="${esc(p.pid)}">Move</button>` : ''}${host && !TV && p.pid !== V.host ? `<button class="mini x" data-a="kick" data-p="${esc(p.pid)}" aria-label="Remove ${esc(p.name)}">✕</button>` : ''}</li>`;
     const players = V.mode === 'teams'
-      ? V.teams.map(t => `<div class="team t-${esc(t.id)}"><h4>${esc(t.name)}${host && !TV ? ` <button class="mini" data-a="teamname" data-t="${esc(t.id)}">Rename</button>` : ''}</h4><ul class="people">${V.players.filter(p => p.side === t.id).map(pl).join('') || '<li class="empty">Nobody yet</li>'}</ul></div>`).join('')
+      ? V.teams.map(t => `<div class="team t-${esc(t.id)}"><h4>${esc(t.name)}${host && !TV ? ` <button class="mini" data-a="teamname" data-t="${esc(t.id)}">Rename</button>` : ''}</h4><ul class="people">${V.players.filter(p => p.side === t.id).map(pl).join('') || '<li class="empty">Nobody yet</li>'}</ul></div>`).join('') + (V.players.some(p => p.w) ? `<ul class="people">${V.players.filter(p => p.w).map(pl).join('')}</ul>` : '')
       : `<ul class="people">${V.players.map(pl).join('')}</ul>`;
     if (TV) {
       app.innerHTML = `<section class="tvlobby"><div class="big-code"><span>Join at</span><b>${esc(link)}</b><span>or tdko.app → Multiplayer → code</span><strong>${esc(V.code)}</strong></div>
-        <div class="tvpeople"><h2>${V.players.length} of 6 in</h2>${players}<p class="tvgames">${games.map(x => GT(x.g)).join('')}</p><p class="tvlen">${games.length ? `Quiz length: about ${MIN(TOTAL(games, np))}` : ''}</p></div></section>`;
+        <div class="tvpeople"><h2>${inPlay().length} of ${cap} in</h2>${players}<p class="tvgames">${games.map(x => GT(x.g)).join('')}</p><p class="tvlen">${games.length ? `Quiz length: about ${MIN(TOTAL(games, np))}` : ''}</p></div></section>`;
       return;
     }
-    const cfg = host ? `${sec('players', `Players <small>${V.players.length} of 6</small>`, `<div class="seg wide"><button data-a="mode" data-m="solo" class="${V.mode === 'solo' ? 'on' : ''}">Everyone for themselves</button><button data-a="mode" data-m="teams" data-n="2" class="${V.mode === 'teams' && V.teams.length === 2 ? 'on' : ''}">2 teams</button><button data-a="mode" data-m="teams" data-n="3" class="${V.mode === 'teams' && V.teams.length === 3 ? 'on' : ''}">3 teams</button></div>
+    const tb = n => `<button data-a="mode" data-m="teams" data-n="${n}" class="${V.mode === 'teams' && V.teams.length === n ? 'on' : ''}">${n} teams</button>`;
+    const more = V.pro ? [4, 5, 6].map(tb).join('') : !PRO_UI() ? '' : `<button class="locked" data-a="locked" data-f="teams6">${LOCK} 4–6 teams</button>`;
+    const playOpt = !PRO_UI() && !V.pro ? '' : V.pro ? `<label class="chatopt"><input type="checkbox" data-a="play" ${(me() || {}).w ? '' : 'checked'}> <span><b>I'm playing too</b><small>Untick to run the quiz as quiz master. Up to 20 players can then join.</small></span></label>`
+      : `<button class="chatopt locked" data-a="locked" data-f="host20">${LOCK} <span><b>Host only, up to 20 players</b><small>Run the quiz without playing. TDKO Pro</small></span></button>`;
+    const cfg = host ? `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, `${playOpt}<div class="seg wide"><button data-a="mode" data-m="solo" class="${V.mode === 'solo' ? 'on' : ''}">Everyone for themselves</button>${tb(2)}${tb(3)}${more}</div>
         ${V.mode === 'teams' ? '<button class="mini" data-a="shuffle">Shuffle teams</button>' : ''}${players}
         <label class="chatopt"><input type="checkbox" data-a="chat" ${V.chatOn !== false ? 'checked' : ''}> <span><b>Quick chat</b><small>Tap-to-send messages and emoji during the quiz</small></span></label>`)}
       ${sec('quiz', 'The quiz', `${Object.keys(GAMES).map(g => { const x = on(g); return `<div class="game ${x ? 'on' : ''}"><div class="gh"><label><input type="checkbox" data-a="g" data-g="${g}" ${x ? 'checked' : ''}> ${GT(g)}</label>${infoBtn(g)}</div>${infoBox(g)}
         <div class="seg">${['s', 'm', 'l'].map(l => `<button data-a="len" data-g="${g}" data-l="${l}" class="${x && x.len === l ? 'on' : ''}" ${x ? '' : 'disabled'}>${LN[l]}<small>${LENS[g][l]} ${LENS[g][l] === 1 ? LENS[g].u.slice(0, -1) : LENS[g].u}</small><small class="t">about ${MIN(EST(g, l, np))}</small></button>`).join('')}</div></div>`; }).join('')}`, len)}`
-      : `${sec('players', `Players <small>${V.players.length} of 6</small>`, players)}${sec('quiz', 'The quiz', `<ol class="plan">${games.map(x => `<li><div class="gh"><span>${GT(x.g)}<small class="pm">${LN[x.len]}, ${LENS[x.g][x.len]} ${LENS[x.g][x.len] === 1 ? LENS[x.g].u.slice(0, -1) : LENS[x.g].u} · about ${MIN(EST(x.g, x.len, np))}</small></span>${infoBtn(x.g)}</div>${infoBox(x.g)}</li>`).join('')}</ol>`, len)}<p class="note wait">Waiting for the host to kick off.</p>`;
+      : `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, players)}${sec('quiz', 'The quiz', `<ol class="plan">${games.map(x => `<li><div class="gh"><span>${GT(x.g)}<small class="pm">${LN[x.len]}, ${LENS[x.g][x.len]} ${LENS[x.g][x.len] === 1 ? LENS[x.g].u.slice(0, -1) : LENS[x.g].u} · about ${MIN(EST(x.g, x.len, np))}</small></span>${infoBtn(x.g)}</div>${infoBox(x.g)}</li>`).join('')}</ol>`, len)}<p class="note wait">Waiting for the host to kick off.</p>`;
     app.innerHTML = `<section class="codebox"><span class="eb">Room code</span><strong>${esc(V.code)}</strong>
         <button class="btn ghost" id="share">Share invite</button><p class="note">Others join at <b>${esc(link)}</b>. TV: open <b>tdko.app/tv</b>${V.tv ? ' · <span class="ok">TV connected</span>' : ''}</p></section>
-      ${host ? `<button class="btn big" data-a="start" ${V.players.length < 2 ? 'disabled' : ''}>${V.players.length < 2 ? 'Waiting for players…' : 'Kick off'}</button>` : ''}
-      <section class="card you"><span class="eb">You're playing as</span><button class="namebtn" data-a="rename">${esc((me() || {}).name || '')} <small>Change</small></button></section>
+      ${host ? `<button class="btn big" data-a="start" ${inPlay().length < 2 ? 'disabled' : ''}>${inPlay().length < 2 ? 'Waiting for players…' : 'Kick off'}</button>` : ''}
+      ${(me() || {}).w ? `<section class="card you"><span class="eb">You're the quiz master</span><p class="note">You run the quiz from this phone. Players answer on theirs.</p></section>` : `<section class="card you"><span class="eb">You're playing as</span><button class="namebtn" data-a="rename">${esc((me() || {}).name || '')} <small>Change</small></button></section>`}
       ${cfg}<p class="err">${esc(flash)}</p><button class="btn big" id="leave">Leave room</button>`;
     $('#share').onclick = () => { const url = `https://${link}`, text = `Join my football quiz on The Daily Kick Off. Code ${V.code}`; if (navigator.share) navigator.share({ title: 'The Daily Kick Off', text, url }).catch(() => {}); else { navigator.clipboard && navigator.clipboard.writeText(`${text}: ${url}`); flash = 'Invite copied.'; draw(true); } };
     $('#leave').onclick = () => leave('');
@@ -244,13 +276,13 @@
   }
   function scores(g) {
     const pts = id => g.score[id] || 0, rows = standings(pts), ask = (g.type === 'fb' || g.type === 'rh') && g.step === 'q' && Array.isArray(g.ansd);
-    return `<section class="lbwrap"><span class="eb">Leaderboard</span><ol class="table live">${rows.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}${g.alive && !g.alive.includes(s.id) ? ' out' : ''}${ask && (!g.alive || g.alive.includes(s.id)) ? (g.ansd.includes(s.id) ? ' in' : ' wait') : ''}"><span class="pos">${i && pts(rows[i - 1].id) === pts(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><b>${fmt(pts(s.id))}</b></li>`).join('')}</ol></section>`;
+    return `<section class="lbwrap"><span class="eb">Leaderboard</span><ol class="table live">${cut(rows.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}${g.alive && !g.alive.includes(s.id) ? ' out' : ''}${ask && (!g.alive || g.alive.includes(s.id)) ? (g.ansd.includes(s.id) ? ' in' : ' wait') : ''}"><span class="pos">${i && pts(rows[i - 1].id) === pts(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><b>${fmt(pts(s.id))}</b></li>`), rows)}</ol></section>`;
   }
 
   function fb(g) {
     const mine = g.mine || (pend && pend.k === qkey() ? { o: pend.o } : null), done = mine && 'ok' in mine;
     const opts = g.o.map(o => `<button class="opt ${mine && mine.o === o ? (done ? (mine.ok ? 'right' : 'wrong') : 'picked') : ''}" data-a="fb" data-o="${esc(o)}" ${mine || TV ? 'disabled' : ''}>${esc(o)}</button>`).join('');
-    const res = done ? (mine.ok ? `<span class="ok">✓ Right · +${fmt(mine.pts)}</span>` : `<span class="bad">✗ Wrong · 0</span>`) : mine ? 'Locked in' : `${g.answered} of ${V.tb && V.tb.live ? V.players.filter(tbIn).length : V.players.length} answered`;
+    const res = done ? (mine.ok ? `<span class="ok">✓ Right · +${fmt(mine.pts)}</span>` : `<span class="bad">✗ Wrong · 0</span>`) : mine ? 'Locked in' : `${g.answered} of ${V.tb && V.tb.live ? V.players.filter(tbIn).length : inPlay().length} answered`;
     return `<h2 class="q">${esc(g.q)}</h2><div class="opts">${opts}</div>${TV ? '' : `<p class="status"><b>${cd(g.until)}s</b> · ${res}</p>`}${scores(g)}`;
   }
   function wtb(g) {
@@ -316,10 +348,10 @@
   // between rounds and games: everyone taps Ready (shown to all and on the TV); once all are in, the game moves on by itself.
   // The host can still start straight away.
   function nextBar(label, only) {
-    const here = V.players.filter(p => p.here !== false && (!only || only(p))), R = new Set(V.ready || []), mine = R.has(V.me), n = here.filter(p => R.has(p.pid)).length, inIt = !only || here.some(p => p.pid === V.me);
-    const chips = `<ul class="readyl">${here.map(p => `<li class="${R.has(p.pid) ? 'on' : ''}${p.pid === V.me ? ' me' : ''}">${R.has(p.pid) ? '✓ ' : ''}${esc(p.name)}</li>`).join('')}</ul>`;
+    const here = V.players.filter(p => !p.w && p.here !== false && (!only || only(p))), R = new Set(V.ready || []), mine = R.has(V.me), n = here.filter(p => R.has(p.pid)).length, inIt = !only || here.some(p => p.pid === V.me);
+    const chips = here.length > 8 ? '' : `<ul class="readyl">${here.map(p => `<li class="${R.has(p.pid) ? 'on' : ''}${p.pid === V.me ? ' me' : ''}">${R.has(p.pid) ? '✓ ' : ''}${esc(p.name)}</li>`).join('')}</ul>`;
     const head = `<p class="readyh">${V.allReady ? "Everyone's ready" : `Ready: <b>${n} of ${here.length}</b>`}</p>`;
-    const btn = TV || V.allReady ? '' : !inIt ? `<p class="status">You're watching the tie-breaker.</p>` : mine ? `<p class="status">You're ready. Waiting for the others…</p>` : `<button class="btn big" data-a="ready">I'm ready</button>`;
+    const btn = TV || V.allReady || V.master ? '' : !inIt ? `<p class="status">You're watching the tie-breaker.</p>` : mine ? `<p class="status">You're ready. Waiting for the others…</p>` : `<button class="btn big" data-a="ready">I'm ready</button>`;
     const host = !TV && V.isHost && !V.allReady ? `<button class="link startnow" data-a="next">${esc(label)} now</button>` : '';
     return `<section class="readybox">${head}${chips}${btn}${host}</section>`;
   }
@@ -357,12 +389,12 @@
     // one table for phones and TV: last round's points beside the running total
     // phones: one table (this game and the quiz total side by side) so the whole screen fits without scrolling
     const tot = id => V.quiz[id] || 0, qt = standings(tot);
-    const one = qt.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}"><span class="pos">${i && tot(qt[i - 1].id) === tot(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><small class="gp">+${fmt(pts(s.id))}</small><b>${fmt(tot(s.id))}</b></li>`).join('');
+    const one = cut(qt.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}"><span class="pos">${i && tot(qt[i - 1].id) === tot(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><small class="gp">+${fmt(pts(s.id))}</small><b>${fmt(tot(s.id))}</b></li>`), qt);
     return `<section class="card ftc"><h3>Full time · ${esc(GAMES[last.g])}</h3><p class="cols"><span></span><span></span><span>Last round</span><span>Total</span></p><ol class="table">${one}</ol></section>${upNext(next)}${nextBar('Start ' + GAMES[next.g])}`;
   }
   // what's coming, so everyone can read it before the host starts the countdown
   function upNext(x) {
-    const n = Math.max(2, V.players.length), k = LENS[x.g][x.len];
+    const n = Math.max(2, inPlay().length), k = LENS[x.g][x.len];
     return `<section class="card upnext"><span class="eb"><b class="un">Up next</b> · Game ${V.gi + 2} of ${V.config.games.length}</span>${GT(x.g)}<p class="unmeta">${LN[x.len]} · ${k} ${k === 1 ? LENS[x.g].u.replace(/s$/, '') : LENS[x.g].u} · about ${MIN(EST(x.g, x.len, n))}</p><p>${DESC[x.g]}</p></section>`;
   }
   // Final whistle graph: running quiz totals after every score, one line per player or team
@@ -466,9 +498,9 @@
     if (key !== draftKey) { typed = ''; draftKey = key; }
     let html = ''; dockPh = null;
     if (V.phase === 'lobby') { syncDock(); lobby(); bind(); tvFit(); return; }
-    if (V.phase === 'game' && V.game) { const g = V.game, body = ({ fb, wtb, cs, rh }[g.type])(g) + hostBar();
-      if (V.watching) { dockPh = null; html = gameHead(g) + `<p class="watchb">You're watching the tie-breaker: ${esc(V.tb.sides.map(id => sideName(id)).join(' v '))}</p><div class="watching">${body}</div>`; }
-      else html = gameHead(g) + body; }
+    if (V.phase === 'game' && V.game) { const g = V.game, body = ({ fb, wtb, cs, rh }[g.type])(g);
+      if (V.watching) { dockPh = null; html = gameHead(g) + `<p class="watchb">${V.master ? "You're the quiz master. Players answer on their phones." : `You're watching the tie-breaker: ${esc(V.tb.sides.map(id => sideName(id)).join(' v '))}`}</p><div class="watching">${body}</div>` + hostBar(); }
+      else html = gameHead(g) + body + hostBar(); }
     else if (V.phase === 'countdown') html = countdown();
     else if (V.phase === 'between') html = between();
     else if (V.phase === 'tiebreak') html = tiebreak();
@@ -485,11 +517,12 @@
   function bind() {
     app.querySelectorAll('[data-a]').forEach(el => {
       const a = el.dataset.a;
-      if (el.tagName === 'INPUT') { el.onchange = () => a === 'chat' ? send({ type: 'chatset', on: el.checked }) : toggleGame(el.dataset.g, el.checked); return; }
+      if (el.tagName === 'INPUT') { el.onchange = () => a === 'chat' ? send({ type: 'chatset', on: el.checked }) : a === 'play' ? send({ type: 'play', on: el.checked }) : toggleGame(el.dataset.g, el.checked); return; }
       const fire = e => {
         e.preventDefault();
         if (a === 'sec') { const k = el.dataset.s; SHUT.has(k) ? SHUT.delete(k) : SHUT.add(k); lobby(); bind(); const b = app.querySelector(`[data-a="sec"][data-s="${k}"]`); if (b) b.focus(); return; }
         if (a === 'info') { const g = el.dataset.g; INFO.has(g) ? INFO.delete(g) : INFO.add(g); lobby(); bind(); const b = app.querySelector(`.info[data-g="${g}"]`); if (b) b.focus(); return; }
+        if (a === 'locked') return upsell(el.dataset.f);
         if (a === 'len') return setLen(el.dataset.g, el.dataset.l);
         if (a === 'mode') return send({ type: 'mode', mode: el.dataset.m, teams: +el.dataset.n || 2 });
         if (a === 'team') { const p = V.players.find(p => p.pid === el.dataset.p), ids = V.teams.map(t => t.id); return send({ type: 'team', pid: el.dataset.p, team: ids[(ids.indexOf(p.side) + 1) % ids.length] }); }
