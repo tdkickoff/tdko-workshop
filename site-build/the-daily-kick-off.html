@@ -60,7 +60,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 :root[data-tdko="dark"] .modes a.mpmode{border-color:#4D8DFF;box-shadow:inset 0 -4px 0 #4D8DFF}
 .modes a.dpmode.on{background:color-mix(in oklab,var(--accent) 10%,var(--surface))}.modes .chev{display:inline-block;transition:transform .2s}.modes a.on .chev{transform:rotate(180deg)}
 .modes a:hover{filter:brightness(1.03)}
-.tdko-test .daily:not(.open){display:none}
+.tdko-test .daily:not(.open),.mp-live .daily:not(.open){display:none}
 .hero{display:flex;flex-direction:column;gap:12px;padding-block:6px 2px}
 .hero h1{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(58px,18vw,104px);line-height:.84;margin:0;text-transform:uppercase;letter-spacing:-.01em}
 .hero h1 i{font-style:normal;color:var(--accent)}
@@ -196,7 +196,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 (function(){ var d=document.getElementById('daily'), b=document.getElementById('dpBtn'); if(!d||!b) return;
   var set=function(o){ d.classList.toggle('open',o); b.classList.toggle('on',o); b.setAttribute('aria-expanded',o?'true':'false'); try{ sessionStorage.setItem('tdko-daily-open',o?'1':''); }catch(e){} };
   var was=false; try{ was=sessionStorage.getItem('tdko-daily-open')==='1'; }catch(e){}
-  set(was || /^#c\d/.test(location.hash));
+  set(was || /^#c\d|^#daily$/.test(location.hash));
   b.addEventListener('click',function(e){ e.preventDefault(); var o=!d.classList.contains('open'); set(o); if(o) d.scrollIntoView({behavior:'smooth',block:'start'}); });
 })();
 </script>
