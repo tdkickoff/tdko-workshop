@@ -116,7 +116,7 @@ FAQ_TABS = '''<style>
 </script>'''
 open('/home/claude/site-build/faq.html','w').write(page('FAQ', 'The <i>FAQ</i>', FAQ_TABS))
 open('/home/claude/site-build/multiplayer-faq.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=faq.html#multiplayer"><link rel="canonical" href="faq.html"><title>FAQ</title><script>location.replace("faq.html#multiplayer")</script></head><body><a href="faq.html#multiplayer">Multiplayer FAQ</a></body></html>')
-open('/home/claude/site-build/how-to-host.html','w').write(page('How to host', 'How to <i>host</i>', open('/home/claude/site-build/host_body.html').read()).replace('<head>','<head><meta name="robots" content="noindex,nofollow">',1))
+open('/home/claude/site-build/how-to-host.html','w').write(page('How to host', 'How to <i>host</i>', open('/home/claude/site-build/host_body.html').read()))
 open('/home/claude/site-build/tester.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=training-ground.html"><link rel="canonical" href="training-ground.html"><title>Training Ground</title></head><body><a href="training-ground.html">Training Ground</a></body></html>')
 open('/home/claude/site-build/stats-login.html','w').write(page('Stats login', 'Stats <i>login</i>', open('/home/claude/site-build/stats_body.html').read()))
 open('/home/claude/site-build/terms.html','w').write(page('Terms', 'Terms of <i>use</i>', open('/home/claude/site-build/terms_body.html').read()))
