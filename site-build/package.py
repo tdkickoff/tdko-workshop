@@ -4,9 +4,9 @@ R='/home/claude/site-build/'; OUT='/home/claude/tdko-site/'
 ICONS='<link rel="icon" type="image/png" href="/icon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#13221A">'
 HEAD=('<!doctype html><html lang="en"><head><meta charset="utf-8">'
       '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+ICONS+
-      '<meta name="description" content="Nine daily football puzzles. New every midnight.">'
-      '<meta property="og:title" content="The Daily Kick Off"><meta property="og:description" content="Nine daily football puzzles. New every midnight.">'
-      '<meta property="og:image" content="https://tdko.app/og-image.png"><meta property="og:url" content="https://tdko.app/"><meta name="twitter:card" content="summary_large_image">')
+      '<meta name="description" content="Twelve football puzzles every day, new at midnight. Play solo, or take on your mates live in Multiplayer.">'
+      '<meta property="og:title" content="The Daily Kick Off"><meta property="og:description" content="Twelve football puzzles every day, new at midnight. Play solo, or take on your mates live in Multiplayer.">'
+      '<meta property="og:image" content="https://tdko.app/og-image-v2.png"><meta property="og:url" content="https://tdko.app/"><meta name="twitter:card" content="summary_large_image">')
 h=open(R+'the-daily-kick-off.html').read()
 open(OUT+'index.html','w').write(HEAD+'</head><body>'+h+'</body></html>')
 for f in ['fast-break','whos-that-baller','in-the-mixer','link-up-play','squad-goals','shirt-swap','tiki-taka-toe','offside','top-four','ranked-highly','clean-sweep','cup-run','contact','privacy','performance','tester','training-ground','stats-login','terms','multiplayer','tv','how-to-host','multiplayer-faq','faq']:
