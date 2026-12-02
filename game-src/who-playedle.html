@@ -191,7 +191,7 @@ const GAME_URL = 'https://claude.ai/artifact/S3t3x3KoCUa9Ddc5X6u3Sf';
 const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 (months count from 0). Before that date every day plays No. 1
 const LIVES = 5;
 /* New points (2 Dec 2026, Training Ground only until go-live): start on 100, hints as before (30 in all), -10 per wrong guess, game over at 0. Name all eleven to finish */
-const NEWPTS = !!window.TDKO_TEST, WRONGC = 10;
+const NEWPTS = tdkoNewPts(), WRONGC = 10;
 /* Starting XIs from each final's team sheet. rows run attack → goalkeeper, left → right as seen from the stand.
    Each player: [name, position, tag]; tag is nationality for club sides and club at the time for national sides. */
 const XIS = TDKO_DATA.XIS;
@@ -220,7 +220,7 @@ const formation = X.rows.slice(0,-1).map(r=>r.length).reverse().join('-');
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.found)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['squad-goals']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['squad-goals']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, found:[], hints:[], tried:[], over:false};
 

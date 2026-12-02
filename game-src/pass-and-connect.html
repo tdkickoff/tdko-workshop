@@ -196,7 +196,7 @@ const GAME_URL = 'https://claude.ai/artifact/N9rCpAVMKXnfZLpw8uHjp9';
 const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 (months count from 0). Before that date every day plays No. 1
 const LIVES = 5, FOUL = 10, SKIP = 20;
 /* New points (2 Dec 2026, Training Ground only until go-live): 20 per player, a letter hint costs 5, a skip scores 0 for that player, wrong guesses are free */
-const NEWPTS = !!window.TDKO_TEST, PER = 20, HINTC = 5;
+const NEWPTS = tdkoNewPts(), PER = 20, HINTC = 5;
 
 /* ---------- link types ---------- */
 const TYPES = {club:'Club teammates', intl:'International teammates', swap:'Transfer swap', boss:'Manager link', family:'Family', youth:'Boyhood club'};
@@ -223,7 +223,7 @@ const challenge = (mh && +mh[1]===dayNo && +mh[2]<=100) ? +mh[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.res)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['link-up-play']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['link-up-play']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, idx:0, used:0, res:[], fouls:Array(N).fill(0), hinted:Array(N).fill(false), tried:[], over:false, won:false, gaveUp:false};
 // res[i]: 'ok' clean, 'foul' solved after a hint or wrong guess, 'skip' skipped (name shown, costs SKIP points)

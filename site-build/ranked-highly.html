@@ -217,6 +217,8 @@ textarea.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font
 <script>
 /* Streak = days in a row this game was played to full time on this device. Giving up or missing a day resets it.
    Today's puzzle not played yet keeps yesterday's streak alive until midnight. */
+/* New points structures (owner, 2 Dec 2026): Training Ground first, then everyone from midnight on Thu 3 Dec 2026, the player's own time */
+function tdkoNewPts(){ return !!window.TDKO_TEST || Date.now() >= new Date(2026,11,3).getTime(); }
 function tdkoDateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function tdkoDoneDates(gid, gave){ const out=new Set();
   try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), m=/^tdko:(\d{4}-\d\d-\d\d)#\d+$/.exec(k||''); if(!m) continue;
@@ -236,7 +238,7 @@ function tdkoStreak(gid){
 }
 function tdkoStreakCard(gid){
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
-  const note = s.gaveToday ? `<div class="note bad">${window.TDKO_TEST?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
+  const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
     : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
     : s.cur===1 ? '<div class="note">Day one. Come back tomorrow to make it two.</div>'
     : '<div class="note">Play to full time tomorrow to start a streak.</div>';
@@ -309,14 +311,14 @@ const challenge = (m && +m[1]===dayNo && +m[2]<=100) ? +m[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.calls)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date>#<no> → {gameId: {status, gaveUp}} */
-function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['ranked-highly']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('ranked-highly',dayKey,all['ranked-highly']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'ranked-highly',all['ranked-highly']); }catch(e){} }
+function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['ranked-highly']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('ranked-highly',dayKey,all['ranked-highly']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'ranked-highly',all['ranked-highly']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, calls:[], over:false, won:false, gaveUp:false};
 
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const right = () => S.calls.filter(Boolean).length;
 /* New points (2 Dec 2026, Training Ground only until go-live): start on 100, -20 per wrong call, play all five calls. All five wrong is 0 */
-const NEWPTS = !!window.TDKO_TEST;
+const NEWPTS = tdkoNewPts();
 const score = () => S.gaveUp ? 0 : NEWPTS ? 100 - PER*S.calls.filter(c=>c===false).length : right()*PER;
 const num = v => Number(v).toLocaleString('en-GB');
 const UPI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>', DNI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';

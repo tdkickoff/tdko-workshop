@@ -257,6 +257,8 @@ textarea.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font
 <script>
 /* Streak = days in a row this game was played to full time on this device. Giving up or missing a day resets it.
    Today's puzzle not played yet keeps yesterday's streak alive until midnight. */
+/* New points structures (owner, 2 Dec 2026): Training Ground first, then everyone from midnight on Thu 3 Dec 2026, the player's own time */
+function tdkoNewPts(){ return !!window.TDKO_TEST || Date.now() >= new Date(2026,11,3).getTime(); }
 function tdkoDateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function tdkoDoneDates(gid, gave){ const out=new Set();
   try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), m=/^tdko:(\d{4}-\d\d-\d\d)#\d+$/.exec(k||''); if(!m) continue;
@@ -276,7 +278,7 @@ function tdkoStreak(gid){
 }
 function tdkoStreakCard(gid){
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
-  const note = s.gaveToday ? `<div class="note bad">${window.TDKO_TEST?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
+  const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
     : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
     : s.cur===1 ? '<div class="note">Day one. Come back tomorrow to make it two.</div>'
     : '<div class="note">Play to full time tomorrow to start a streak.</div>';
@@ -362,14 +364,14 @@ const fuzzyHits = t => L.names.map((_,i)=>i).filter(i=>KEYS[i].some(k=>{ const a
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.found)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date>#<no> → {gameId: {status, gaveUp}} */
-function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['clean-sweep']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('clean-sweep',dayKey,all['clean-sweep']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'clean-sweep',all['clean-sweep']); }catch(e){} }
+function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['clean-sweep']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('clean-sweep',dayKey,all['clean-sweep']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'clean-sweep',all['clean-sweep']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 /* the clock keeps running from kick-off, even if the page is closed or reloaded */
 let S = load() || {started:false, t0:0, found:[], over:false, gaveUp:false, used:0};
 
 /* New points (2 Dec 2026, Training Ground only until go-live): the score is the time left. 100 at kick-off, running down to 0 at full time.
    Name them all in time to keep what's left; miss any and it's 0. Wrong guesses cost nothing (no time penalty either) */
-const NEWPTS = !!window.TDKO_TEST;
+const NEWPTS = tdkoNewPts();
 const ptsLeft = t => t<=0 ? 0 : Math.max(1, Math.ceil(100*t/SECS));
 const score = () => NEWPTS ? (S.found.length===N && S.used<SECS ? ptsLeft(SECS-S.used) : 0) : Math.round(S.found.length/N*100);
 const left = () => S.over ? 0 : Math.max(0, SECS - (Date.now()-S.t0)/1000);

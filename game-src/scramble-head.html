@@ -188,7 +188,7 @@ const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 
 const LIVES = 3, STEP = 30;                    // clean 100 / warning 70 / yellow 40 / red 0
 const STEPS = [{k:'w',l:'Warning'},{k:'y',l:'Yellow'},{k:'r',l:'Red'}];
 /* New points (2 Dec 2026, Training Ground only until go-live): start on 100, two hints at -30, four wrong guesses at -10. The 4th wrong guess is game over on 0 */
-const NEWPTS = !!window.TDKO_TEST, HINT_COST = 30, WRONG_COST = 10, MAXW = 4;
+const NEWPTS = tdkoNewPts(), HINT_COST = 30, WRONG_COST = 10, MAXW = 4;
 const wrongN = () => S.strikes.filter(x=>x.t==='g').length;
 
 /* ---------- puzzles: every phrase is an exact anagram of the name (checked) ---------- */
@@ -209,7 +209,7 @@ const challenge = (m && +m[1]===dayNo && +m[2]<=100) ? +m[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.strikes)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['in-the-mixer']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['in-the-mixer']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, strikes:[], hints:[], over:false, won:false, t0:null, t1:null};
 // strikes: [{t:'h',i}|{t:'g',label}]

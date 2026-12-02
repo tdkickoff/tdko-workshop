@@ -187,12 +187,12 @@ function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && s.m
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
 function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}');
   const ms=Object.values(S.modes); const done=ms.some(x=>x.over), open=ms.some(x=>x.g.length||x.started);
-  all['shirt-swap']={status: done?'done':open?'open':'ready', gaveUp: done && ms.filter(x=>x.over).every(x=>x.gaveUp), zero: !!window.TDKO_TEST && done && ms.filter(x=>x.over).every(x=>!x.gaveUp && score(x)===0)}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+  all['shirt-swap']={status: done?'done':open?'open':'ready', gaveUp: done && ms.filter(x=>x.over).every(x=>x.gaveUp), zero: tdkoNewPts() && done && ms.filter(x=>x.over).every(x=>!x.gaveUp && score(x)===0)}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, mode:(challenge&&challenge.m)||'e', modes:{e:{g:[],over:false,won:false},m:{g:[],over:false,won:false},h:{g:[],over:false,won:false}}};
 const M = () => MODES.find(m=>m.k===S.mode), st = () => S.modes[S.mode];
 /* New points (2 Dec 2026, Training Ground only until go-live): 100 first guess, -15 for each of the first five wrong guesses (100/85/70/55/40/25), a 6th wrong guess is -25: 0 and game over */
-const NEWPTS = !!window.TDKO_TEST;
+const NEWPTS = tdkoNewPts();
 const score = x => (x.gaveUp||!x.won) ? 0 : NEWPTS ? 100 - 15*(x.g.length-1) : 110 - 10*x.g.length;
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
