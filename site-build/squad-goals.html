@@ -332,14 +332,16 @@ let S = load() || {started:false, found:[], hints:[], tried:[], over:false};
 const hintCost = () => S.hints.reduce((a,k)=>a+HINTS.find(h=>h.k===k).cost,0);
 const score = () => S.gaveUp ? 0 : Math.max(0, Math.round(S.found.length*100/N) - hintCost());
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const surnameOf = n => { const w=n.split(' '); return w.length>1 ? w.slice(1).join(' ') : n; };
+/* players known by a first name or a two-word name: shown as known on the board, not by the last word */
+const SHOWN = {"Gilberto Silva":"Gilberto","Roberto Carlos":"Roberto Carlos","Roque Júnior":"Roque Júnior","Vinícius Júnior":"Vinícius Jr","Carlos Alberto":"Carlos Alberto","Júlio César":"Júlio César","Juan Carlos":"Juan Carlos","David Luiz":"David Luiz","Rui Costa":"Rui Costa","Abedi Pele":"Abedi Pele","Thiago Silva":"Thiago Silva","Diego Costa":"Diego Costa","Dani Alves":"Dani Alves"};
+const surnameOf = n => { if(SHOWN[n]) return SHOWN[n]; const w=n.split(' '); return w.length>1 ? w.slice(1).join(' ') : n; };
 
 /* ---------- matching: full name, surname (if unique in the XI), last word, small typos forgiven ---------- */
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/[-']/g,' ').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
 function lev(a,b){ const d=Array.from({length:b.length+1},(_,i)=>i);
   for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[b.length]; }
 const slack = s => s.length>=9 ? 2 : s.length>=5 ? 1 : 0;
-const ALIAS = {"Trent Alexander-Arnold":["trent","taa"],"Virgil van Dijk":["vvd"],"Kevin De Bruyne":["kdb"],"John Obi Mikel":["mikel"],"Xavi":["xavi hernandez"],"Pedro":["pedro rodriguez"],"Raúl":["raul gonzalez"],"Emiliano Martínez":["emi martinez","dibu martinez"],"Finidi George":["finidi"],"Neymar":["neymar jr"],"Ederson":["ederson moraes"],"Alisson":["alisson becker"],"Lúcio":["lucio"],"César":["cesar sanchez"],"Luis García":["luis garcia"],"Xabi Alonso":["xabi"],"Bernardo Silva":["bernardo"],"Julián Álvarez":["julian alvarez"],"Enzo Fernández":["enzo"],"Bobby Charlton":["sir bobby charlton"],"Jack Charlton":["big jack"]};
+const ALIAS = {"Trent Alexander-Arnold":["trent","taa"],"Virgil van Dijk":["vvd"],"Kevin De Bruyne":["kdb"],"John Obi Mikel":["mikel"],"Xavi":["xavi hernandez"],"Pedro":["pedro rodriguez"],"Raúl":["raul gonzalez"],"Emiliano Martínez":["emi martinez","dibu martinez"],"Finidi George":["finidi"],"Neymar":["neymar jr"],"Ederson":["ederson moraes"],"Alisson":["alisson becker"],"Lúcio":["lucio"],"César":["cesar sanchez"],"Luis García":["luis garcia"],"Xabi Alonso":["xabi"],"Bernardo Silva":["bernardo"],"Julián Álvarez":["julian alvarez"],"Enzo Fernández":["enzo"],"Bobby Charlton":["sir bobby charlton"],"Jack Charlton":["big jack"],"Gilberto Silva":["gilberto"],"Roque Júnior":["roque"],"Vinícius Júnior":["vinicius","vini","vini jr","vinicius jr"],"Cristiano Ronaldo":["cristiano","cr7"],"Bruno Fernandes":["bruno"],"Abedi Pele":["abedi","abedi pele"],"Khvicha Kvaratskhelia":["kvara","khvicha"],"Thiago Silva":["thiago"],"Juan Carlos":["juan carlos"],"Lamine Yamal":["lamine"]};
 const keysFor = p => { const f=norm(p.name), w=f.split(' '); const ks=new Set([f, ...(ALIAS[p.name]||[]).map(norm)]);
   if(w.length>1){ ks.add(w.slice(1).join(' ')); ks.add(w[w.length-1]); } if(w.length>2) ks.add(w.slice(-2).join(' '));
   return [...ks].filter(k=>k.length>=3); };
