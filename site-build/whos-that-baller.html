@@ -221,13 +221,13 @@ function tdkoDateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).pad
 function tdkoDoneDates(gid, gave){ const out=new Set();
   try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), m=/^tdko:(\d{4}-\d\d-\d\d)#\d+$/.exec(k||''); if(!m) continue;
     let r={}; try{ r=JSON.parse(localStorage.getItem(k)||'{}')[gid]; }catch(e){}
-    if(r && r.status==='done' && (gave ? r.gaveUp : !r.gaveUp)) out.add(m[1]); } }catch(e){}
+    if(r && r.status==='done' && (gave ? (r.gaveUp||r.zero) : !(r.gaveUp||r.zero))) out.add(m[1]); } }catch(e){}
   return out; }
 function tdkoStreak(gid){
   const done=tdkoDoneDates(gid), now=new Date(), todayKey=tdkoDateKey(now), today=done.has(todayKey);
   let cur=0; const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()); if(!today) x.setDate(x.getDate()-1);
   while(done.has(tdkoDateKey(x))){ cur++; x.setDate(x.getDate()-1); }
-  const gaveToday=tdkoDoneDates(gid,true).has(todayKey); if(gaveToday) cur=0;   // giving up today ends the run
+  const gaveToday=tdkoDoneDates(gid,true).has(todayKey); if(gaveToday) cur=0;   // giving up, or finishing on 0 (zero), today ends the run
   let best=0, run=0, prev=null;
   [...done].sort().forEach(k=>{ const [y,m,d]=k.split('-').map(Number), t=new Date(y,m-1,d);
     if(prev){ const n=new Date(prev); n.setDate(n.getDate()+1); run = tdkoDateKey(n)===k ? run+1 : 1; } else run=1;
@@ -236,7 +236,7 @@ function tdkoStreak(gid){
 }
 function tdkoStreakCard(gid){
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
-  const note = s.gaveToday ? '<div class="note bad">Giving up resets your streak. Play to full time tomorrow to start a new one.</div>'
+  const note = s.gaveToday ? `<div class="note bad">${window.TDKO_TEST?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
     : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
     : s.cur===1 ? '<div class="note">Day one. Come back tomorrow to make it two.</div>'
     : '<div class="note">Play to full time tomorrow to start a streak.</div>';
@@ -320,7 +320,7 @@ const challenge = (m && +m[1]===dayNo && +m[2]<=100) ? +m[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.marks)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['whos-that-baller']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp}; if(REPLAY){ tdkoReplayDone('whos-that-baller',dayKey,all['whos-that-baller']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'whos-that-baller',all['whos-that-baller']); }catch(e){} }
+function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['whos-that-baller']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('whos-that-baller',dayKey,all['whos-that-baller']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'whos-that-baller',all['whos-that-baller']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, marks:[], tried:[], over:false, won:false};
 // marks[i]: 'f' clue 1, given free at the start; 'o' opened by choice; 'x' opened by a wrong guess

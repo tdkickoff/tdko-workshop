@@ -221,13 +221,13 @@ function tdkoDateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).pad
 function tdkoDoneDates(gid, gave){ const out=new Set();
   try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), m=/^tdko:(\d{4}-\d\d-\d\d)#\d+$/.exec(k||''); if(!m) continue;
     let r={}; try{ r=JSON.parse(localStorage.getItem(k)||'{}')[gid]; }catch(e){}
-    if(r && r.status==='done' && (gave ? r.gaveUp : !r.gaveUp)) out.add(m[1]); } }catch(e){}
+    if(r && r.status==='done' && (gave ? (r.gaveUp||r.zero) : !(r.gaveUp||r.zero))) out.add(m[1]); } }catch(e){}
   return out; }
 function tdkoStreak(gid){
   const done=tdkoDoneDates(gid), now=new Date(), todayKey=tdkoDateKey(now), today=done.has(todayKey);
   let cur=0; const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()); if(!today) x.setDate(x.getDate()-1);
   while(done.has(tdkoDateKey(x))){ cur++; x.setDate(x.getDate()-1); }
-  const gaveToday=tdkoDoneDates(gid,true).has(todayKey); if(gaveToday) cur=0;   // giving up today ends the run
+  const gaveToday=tdkoDoneDates(gid,true).has(todayKey); if(gaveToday) cur=0;   // giving up, or finishing on 0 (zero), today ends the run
   let best=0, run=0, prev=null;
   [...done].sort().forEach(k=>{ const [y,m,d]=k.split('-').map(Number), t=new Date(y,m-1,d);
     if(prev){ const n=new Date(prev); n.setDate(n.getDate()+1); run = tdkoDateKey(n)===k ? run+1 : 1; } else run=1;
@@ -236,7 +236,7 @@ function tdkoStreak(gid){
 }
 function tdkoStreakCard(gid){
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
-  const note = s.gaveToday ? '<div class="note bad">Giving up resets your streak. Play to full time tomorrow to start a new one.</div>'
+  const note = s.gaveToday ? `<div class="note bad">${window.TDKO_TEST?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
     : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
     : s.cur===1 ? '<div class="note">Day one. Come back tomorrow to make it two.</div>'
     : '<div class="note">Play to full time tomorrow to start a streak.</div>';
@@ -309,13 +309,15 @@ const challenge = (m && +m[1]===dayNo && +m[2]<=100) ? +m[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.calls)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date>#<no> → {gameId: {status, gaveUp}} */
-function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['ranked-highly']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp}; if(REPLAY){ tdkoReplayDone('ranked-highly',dayKey,all['ranked-highly']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'ranked-highly',all['ranked-highly']); }catch(e){} }
+function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['ranked-highly']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('ranked-highly',dayKey,all['ranked-highly']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'ranked-highly',all['ranked-highly']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, calls:[], over:false, won:false, gaveUp:false};
 
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const right = () => S.calls.filter(Boolean).length;
-const score = () => S.gaveUp ? 0 : right()*PER;
+/* New points (2 Dec 2026, Training Ground only until go-live): start on 100, -20 per wrong call, play all five calls. All five wrong is 0 */
+const NEWPTS = !!window.TDKO_TEST;
+const score = () => S.gaveUp ? 0 : NEWPTS ? 100 - PER*S.calls.filter(c=>c===false).length : right()*PER;
 const num = v => Number(v).toLocaleString('en-GB');
 const UPI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>', DNI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
@@ -337,16 +339,16 @@ function intro(){
   app.innerHTML = `
   <section class="card enter"><div class="hero">
     <h1>Ranked<br><i>Highly</i></h1>
-    <p class="lede">Higher or lower? Make five right calls in a row to be ranked highly. One wrong call and you're out.</p>
+    <p class="lede">Higher or lower? ${NEWPTS?'Make five right calls to be ranked highly. Every wrong call costs you 20.':'Make five right calls in a row to be ranked highly. One wrong call and you\'re out.'}</p>
     ${challenge!==null?`<div class="challenge"><span>A friend scored this on today's chain. Can you beat them?</span><b>${challenge}</b></div>`:''}
     <ul class="rules">
       <li><span>Theme</span>One stat a day, like caps for one country or goals for one club</li>
       <li><span>Call</span>Has the next player got more or less than the last one?</li>
-      <li><span>Calls</span>Five in a row. They get closer as you go</li>
-      <li><span>Score</span>20 points for every right call. A wrong call ends it</li>
+      <li><span>Calls</span>${NEWPTS?'Five calls. They get closer as you go':'Five in a row. They get closer as you go'}</li>
+      <li><span>Score</span>${NEWPTS?'You start on 100. Each wrong call costs 20. Five wrong and it\'s 0':'20 points for every right call. A wrong call ends it'}</li>
     </ul>
     <div class="ladder" aria-label="Points by calls">
-      <div class="p100"><b>100</b><span>5 right</span></div><div class="p60"><b>60</b><span>3 right</span></div><div class="p30"><b>20</b><span>1 right</span></div><div class="p0"><b>0</b><span>First wrong</span></div>
+      <div class="p100"><b>100</b><span>5 right</span></div><div class="p60"><b>60</b><span>3 right</span></div><div class="p30"><b>20</b><span>1 right</span></div><div class="p0"><b>0</b><span>${NEWPTS?'5 wrong':'First wrong'}</span></div>
     </div>
     <button class="btn" id="go">Make your first call</button>
   </div></section>`;
@@ -382,7 +384,8 @@ function call(up){
   if(busy||S.over) return; busy=true;
   const pos=S.calls.length, a=P.chain[pos][1], b=P.chain[pos+1][1], ok = (b>a)===up;
   S.calls.push(ok);
-  if(!ok){ S.over=true; S.won=false; } else if(S.calls.length>=CALLS){ S.over=true; S.won=true; }
+  if(NEWPTS){ if(S.calls.length>=CALLS){ S.over=true; S.won=right()>0; } }
+  else if(!ok){ S.over=true; S.won=false; } else if(S.calls.length>=CALLS){ S.over=true; S.won=true; }
   save(); game(true);
   setTimeout(()=>{ busy=false; S.over ? result() : game(); }, ok ? 1100 : 1700);
 }

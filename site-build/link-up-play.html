@@ -236,13 +236,13 @@ function tdkoDateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).pad
 function tdkoDoneDates(gid, gave){ const out=new Set();
   try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), m=/^tdko:(\d{4}-\d\d-\d\d)#\d+$/.exec(k||''); if(!m) continue;
     let r={}; try{ r=JSON.parse(localStorage.getItem(k)||'{}')[gid]; }catch(e){}
-    if(r && r.status==='done' && (gave ? r.gaveUp : !r.gaveUp)) out.add(m[1]); } }catch(e){}
+    if(r && r.status==='done' && (gave ? (r.gaveUp||r.zero) : !(r.gaveUp||r.zero))) out.add(m[1]); } }catch(e){}
   return out; }
 function tdkoStreak(gid){
   const done=tdkoDoneDates(gid), now=new Date(), todayKey=tdkoDateKey(now), today=done.has(todayKey);
   let cur=0; const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()); if(!today) x.setDate(x.getDate()-1);
   while(done.has(tdkoDateKey(x))){ cur++; x.setDate(x.getDate()-1); }
-  const gaveToday=tdkoDoneDates(gid,true).has(todayKey); if(gaveToday) cur=0;   // giving up today ends the run
+  const gaveToday=tdkoDoneDates(gid,true).has(todayKey); if(gaveToday) cur=0;   // giving up, or finishing on 0 (zero), today ends the run
   let best=0, run=0, prev=null;
   [...done].sort().forEach(k=>{ const [y,m,d]=k.split('-').map(Number), t=new Date(y,m-1,d);
     if(prev){ const n=new Date(prev); n.setDate(n.getDate()+1); run = tdkoDateKey(n)===k ? run+1 : 1; } else run=1;
@@ -251,7 +251,7 @@ function tdkoStreak(gid){
 }
 function tdkoStreakCard(gid){
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
-  const note = s.gaveToday ? '<div class="note bad">Giving up resets your streak. Play to full time tomorrow to start a new one.</div>'
+  const note = s.gaveToday ? `<div class="note bad">${window.TDKO_TEST?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
     : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
     : s.cur===1 ? '<div class="note">Day one. Come back tomorrow to make it two.</div>'
     : '<div class="note">Play to full time tomorrow to start a streak.</div>';
@@ -302,6 +302,8 @@ document.addEventListener('click', e=>{ if(!e.target.closest || !e.target.closes
 const GAME_URL = 'https://tdko.app/';
 const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 (months count from 0). Before that date every day plays No. 1
 const LIVES = 5, FOUL = 10, SKIP = 20;
+/* New points (2 Dec 2026, Training Ground only until go-live): 20 per player, a letter hint costs 5, a skip scores 0 for that player, wrong guesses are free */
+const NEWPTS = !!window.TDKO_TEST, PER = 20, HINTC = 5;
 
 /* ---------- link types ---------- */
 const TYPES = {club:'Club teammates', intl:'International teammates', swap:'Transfer swap', boss:'Manager link', family:'Family', youth:'Boyhood club'};
@@ -328,13 +330,13 @@ const challenge = (mh && +mh[1]===dayNo && +mh[2]<=100) ? +mh[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.res)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['link-up-play']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp}; if(REPLAY){ tdkoReplayDone('link-up-play',dayKey,all['link-up-play']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'link-up-play',all['link-up-play']); }catch(e){} }
+function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['link-up-play']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('link-up-play',dayKey,all['link-up-play']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'link-up-play',all['link-up-play']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, idx:0, used:0, res:[], fouls:Array(N).fill(0), hinted:Array(N).fill(false), tried:[], over:false, won:false, gaveUp:false};
 // res[i]: 'ok' clean, 'foul' solved after a hint or wrong guess, 'skip' skipped (name shown, costs SKIP points)
 
 const solved = () => S.res.length, named = () => S.res.filter(r => r !== 'skip').length, skips = () => S.res.length - named();
-function score(){ return S.gaveUp ? 0 : S.won ? Math.max(0, 100 - FOUL*S.used - SKIP*skips()) : 10*named(); }
+function score(){ if(NEWPTS) return S.gaveUp ? 0 : Math.max(0, PER*N - PER*skips() - HINTC*PL.filter((_,k)=>S.hinted[k] && S.res[k]!=='skip').length); return S.gaveUp ? 0 : S.won ? Math.max(0, 100 - FOUL*S.used - SKIP*skips()) : 10*named(); }
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initials = n => n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 
@@ -397,7 +399,17 @@ function intro(){
     <h1>Link Up<br><i>Play</i></h1>
     <p class="lede">Five footballers, each linked to the next. Name them in order and complete the passing move.</p>
     ${challenge!==null?`<div class="challenge"><span>A friend scored this on today's chain. Can you beat them?</span><b>${challenge}</b></div>`:''}
-    <ul class="rules">
+    ${NEWPTS ? `<ul class="rules">
+      <li><span>Clues</span>Each player's position, nationality and how he links to the last one</li>
+      <li><span>Score</span>${PER} points for each player. Name all ${N} for 100</li>
+      <li><span>Hint</span>Show the letters of a name for ${HINTC} points</li>
+      <li><span>Skip</span>Stuck? Skip him and he scores 0. His name is shown and the move carries on</li>
+      <li><span>Guesses</span>Wrong guesses are free</li>
+    </ul>
+    <div class="types" aria-label="Kinds of link">${Object.values(TYPES).map(t=>`<span class="ltag">${t}</span>`).join('')}</div>
+    <div class="ladder" aria-label="Points">
+      <div class="a"><b>${PER}</b><span>Per player</span></div><div class="b"><b>−${HINTC}</b><span>Hint</span></div><div class="c"><b>0</b><span>Skipped</span></div><div class="d"><b>Free</b><span>Wrong guess</span></div>
+    </div>` : `<ul class="rules">
       <li><span>Clues</span>Each player's position, nationality and how he links to the last one</li>
       <li><span>Lives</span>Five for the whole chain. A wrong guess or a letter hint costs one</li>
       <li><span>Skip</span>Stuck on a player? Skip him for 20 points. His name is shown and the move carries on</li>
@@ -406,7 +418,7 @@ function intro(){
     <div class="types" aria-label="Kinds of link">${Object.values(TYPES).map(t=>`<span class="ltag">${t}</span>`).join('')}</div>
     <div class="ladder" aria-label="Points">
       <div class="a"><b>100</b><span>Clean</span></div><div class="b"><b>80</b><span>2 lives lost</span></div><div class="c"><b>60</b><span>4 lives lost</span></div><div class="d"><b>0–40</b><span>Broken</span></div>
-    </div>
+    </div>`}
     <button class="btn" id="go">Kick off the move</button>
   </div></section>`;
   onPress(document.getElementById('go'), ()=>{ S.started=true; save(); game(); });
@@ -429,7 +441,7 @@ function game(){
   <section class="card">
     ${track(i)}
     <div class="status">
-      <div class="lives" aria-label="${LIVES-S.used} lives left"><span class="eyebrow" style="margin-right:4px">Lives</span>${Array.from({length:LIVES},(_,k)=>`<span class="life${k>=LIVES-S.used?' used':''}"></span>`).join('')}</div>
+      ${NEWPTS ? `<div class="pts"><span class="eyebrow">Points</span><b>${score()}</b></div>` : `<div class="lives" aria-label="${LIVES-S.used} lives left"><span class="eyebrow" style="margin-right:4px">Lives</span>${Array.from({length:LIVES},(_,k)=>`<span class="life${k>=LIVES-S.used?' used':''}"></span>`).join('')}</div>`}
       <div class="pts"><span class="eyebrow">Named</span><b>${named()}/${N}</b></div>
     </div>
     <div class="pcard">
@@ -439,7 +451,7 @@ function game(){
       <div class="facts"><span><small>Position</small><b>${esc(P.pos)}</b></span><span><small>Nationality</small><b>${esc(P.nat)}</b></span></div>
       <div id="tiles">${tilesHTML(P.name, S.hinted[i]?'hint':'blank','')}</div>
       <div class="prow">
-        ${S.hinted[i] ? `<span class="eyebrow">Letters shown</span>` : `<button class="hbtn" id="hint">Show letters <span class="c">−1 life</span></button>`}
+        ${S.hinted[i] ? `<span class="eyebrow">Letters shown</span>` : `<button class="hbtn" id="hint">Show letters <span class="c">${NEWPTS?'−'+HINTC:'−1 life'}</span></button>`}
         <span class="eyebrow">${[...P.name].filter(c=>/\p{L}/u.test(c)).length} letters</span>
       </div>
     </div>
@@ -480,13 +492,14 @@ function loseLife(){
 function useHint(){
   if(S.over || S.hinted[S.idx]) return;
   S.hinted[S.idx]=true;
+  if(NEWPTS){ save(); fbMsg=`Letters shown. −${HINTC} points.`; fbCls='warn'; game(); return; }
   if(loseLife()) return;
   save(); fbMsg='Letters shown. One life used.'; fbCls='warn'; game();
 }
 let skipOpen=false;
 function drawSkip(){ // same confirm box as Give up
   const c=document.getElementById('skipc'); if(!c) return;
-  c.innerHTML = skipOpen ? `<div class="confirm"><p>Skip player ${S.idx+1}? You lose ${SKIP} points and his name is shown, but you keep your lives.</p>
+  c.innerHTML = skipOpen ? `<div class="confirm"><p>${NEWPTS?`Skip player ${S.idx+1}? He scores 0 and his name is shown.`:`Skip player ${S.idx+1}? You lose ${SKIP} points and his name is shown, but you keep your lives.`}</p>
     <div class="actions"><button class="btn ghost" id="skipno">Keep guessing</button><button class="btn danger" id="skipyes">Skip</button></div></div>` : '';
   if(skipOpen){ onPress(document.getElementById('skipno'),()=>{skipOpen=false;drawSkip();}); onPress(document.getElementById('skipyes'),()=>{skipOpen=false;drawSkip();skip();}); }
 }
@@ -495,7 +508,7 @@ function skip(){
   const P=PL[S.idx];
   S.res[S.idx]='skip'; S.tried=[];
   document.getElementById('tiles').innerHTML = tilesHTML(P.name,'ok');
-  const f=document.getElementById('fb'); f.className='fb warn'; f.textContent=`Skipped. It was ${P.name}. −${SKIP} points.`;
+  const f=document.getElementById('fb'); f.className='fb warn'; f.textContent=NEWPTS?`Skipped. It was ${P.name}. 0 points for him.`:`Skipped. It was ${P.name}. −${SKIP} points.`;
   ['gin','gbtn','skip'].forEach(id=>document.getElementById(id).disabled=true);
   if(S.idx===N-1){ S.over=true; S.won=true; save(); setTimeout(result,1400); return; }
   S.idx++; save(); setTimeout(game,1400);
@@ -513,8 +526,9 @@ function guess(){
     if(S.idx===N-1){ S.over=true; S.won=true; save(); setTimeout(result,700); return; }
     S.idx++; save(); setTimeout(game,700); return;
   }
-  if(S.tried.some(t=>norm(t)===norm(raw))){ const f=document.getElementById('fb'); f.className='fb warn'; f.textContent='Already tried that one. No life lost.'; inp.select(); return; }
+  if(S.tried.some(t=>norm(t)===norm(raw))){ const f=document.getElementById('fb'); f.className='fb warn'; f.textContent=NEWPTS?'Already tried that one.':'Already tried that one. No life lost.'; inp.select(); return; }
   S.tried.push(raw);
+  if(NEWPTS){ save(); fbMsg='Not him. Wrong guesses are free, try again.'; fbCls='bad'; game(); document.getElementById('gin').focus({preventScroll:true}); return; }
   if(loseLife()) return;
   save();
   const left=LIVES-S.used;
@@ -524,6 +538,7 @@ function guess(){
 
 /* ---------- result ---------- */
 function verdict(s){
+  if(NEWPTS && !S.gaveUp) return s===100 ? 'Total football' : s>=80 ? 'Slick passing move' : s>0 ? 'Got there, just' : 'Skipped the lot';
   if(S.won){ if(!named()) return 'Skipped the lot'; if(s===100) return 'Total football'; if(s>=80) return 'Slick passing move'; return 'Got there, just'; }
   if(S.gaveUp) return 'Gave up';
   return named()>=3 ? 'Cut out in the final third' : 'Possession lost';

@@ -399,12 +399,18 @@ function isRight(t){ const q=squash(t); if(ANS.has(q)) return true;
   return [...ANS].some(a=>{ const n=a.length>=10?2:a.length>=6?1:0; return n && lev(q,a)<=n; }); }
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && typeof s.shown==='number') return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date>#<no> → {gameId: {status, gaveUp}} */
-function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['cup-run']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['cup-run']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, shown:1, hints:[], wrong:[], over:false, won:false, gaveUp:false};
 /* 100 with only the first round showing; every extra round or hint costs 10; never below 10 if you get it */
-const score = () => S.won ? Math.max(10, 100 - 10*(S.shown-1) - 10*S.hints.length) : 0;
-const live = () => Math.max(10, 100 - 10*(S.shown-1) - 10*S.hints.length);
+/* New points (2 Dec 2026, Training Ground only until go-live): start on 100, each hint -20 (60 in all), each wrong guess -10 and shows the next round.
+   Four wrong guesses is game over on 0; so is hitting 0. Showing a round without guessing counts as a wrong guess (owner, 2 Dec) */
+const used = () => S.wrong.length + (S.pass||0);
+const NEWPTS = !!window.TDKO_TEST, HINTC2 = 20, WRONGC = 10, MAXW = 4;
+const newPts = () => Math.max(0, 100 - HINTC2*S.hints.length - WRONGC*S.wrong.length - 10*(S.pass||0));
+const score = () => NEWPTS ? (S.won ? newPts() : 0) : S.won ? Math.max(10, 100 - 10*(S.shown-1) - 10*S.hints.length) : 0;
+const live = () => NEWPTS ? newPts() : Math.max(10, 100 - 10*(S.shown-1) - 10*S.hints.length);
+const endIfZero = () => { if(NEWPTS && !S.over && newPts()<=0){ S.over=true; S.won=false; save(); result(); return true; } return false; };
 
 let swallowUntil = 0;
 document.addEventListener('pointerdown', ()=>{ swallowUntil = 0; }, true);
@@ -431,8 +437,8 @@ function intro(){
     <ul class="rules">
       <li><span>Route</span>The run starts with the first round. Each new round brings you closer to the final</li>
       <li><span>Guess</span>Name the winners. A wrong guess shows the next round</li>
-      <li><span>Hints</span>Competition, year and final score, if you need them</li>
-      <li><span>Score</span>100 off the first round. Each extra round or hint costs 10. Five wrong guesses and it's over</li>
+      <li><span>Hints</span>Competition, year and final score, if you need them${NEWPTS?`. ${HINTC2} points each`:''}</li>
+      <li><span>Score</span>${NEWPTS?`You start on 100. Each wrong guess, or showing the next round yourself, costs ${WRONGC} and uses a guess. ${MAXW} used, or 0 points, and it's over`:'100 off the first round. Each extra round or hint costs 10. Five wrong guesses and it\'s over'}</li>
     </ul>
     <button class="btn" id="go">Start the run</button>
   </div></section>`;
@@ -449,7 +455,7 @@ function route(all, fresh){
 }
 const HINTS = [['comp','Competition'],['year','Year'],['final','Final score']];
 function hintsHTML(all){ return `<div class="hints">${HINTS.map(([k,l])=>{ const used=all||S.hints.includes(k);
-  return `<button type="button" class="hint${used?' used':''}" data-h="${k}" aria-disabled="${used}"><span>${l}</span><b>${used?esc(R[k]):'−10'}</b></button>`; }).join('')}</div>`; }
+  return `<button type="button" class="hint${used?' used':''}" data-h="${k}" aria-disabled="${used}"><span>${l}</span><b>${used?esc(R[k]):NEWPTS?'−'+HINTC2:'−10'}</b></button>`; }).join('')}</div>`; }
 
 /* Phones and tablets get the on-page keyboard; a laptop types on its own keyboard. */
 const TOUCH = matchMedia('(pointer: coarse)').matches;
@@ -475,22 +481,22 @@ function game(fresh){
   const pts=live();
   app.innerHTML = `
   <section class="card play" id="play">
-    <div class="status"><div class="lives" aria-label="${LIVES-S.wrong.length} guesses left">${Array.from({length:LIVES},(_,i)=>`<i class="${i<S.wrong.length?'gone':''}"></i>`).join('')}</div>
+    <div class="status"><div class="lives" aria-label="${NEWPTS?MAXW-used():LIVES-S.wrong.length} guesses left">${Array.from({length:NEWPTS?MAXW:LIVES},(_,i)=>`<i class="${i<(NEWPTS?used():S.wrong.length)?'gone':''}"></i>`).join('')}</div>
       <div class="pts"><span class="eyebrow">Points</span><b class="${pts<=30?'low':pts<=60?'mid':''}">${pts}</b></div></div>
     ${route(false, fresh)}
     ${hintsHTML(false)}
     <div class="entry">
       ${TOUCH ? `<div class="typed empty" id="guess" role="textbox" aria-label="Your guess"><span id="tv"></span><i class="caret" aria-hidden="true"></i><span class="ph">Who won it?</span></div>`
         : `<div class="row"><input id="guess" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Who won it?" aria-label="Who won it?"><button class="btn" id="gbtn" type="button">Guess</button></div>`}
-      <div class="fb ${S.wrong.length?'bad':''}" id="fb" aria-live="polite">${S.wrong.length?`Not ${esc(S.wrong[S.wrong.length-1])}`:'Name the team that won it'}</div>
+      <div class="fb ${S.wrong.length?'bad':''}" id="fb" aria-live="polite">${S.wrong.length?`Not ${esc(S.wrong[S.wrong.length-1])}${NEWPTS?(MAXW-used()===1?'. Last guess: one more wrong and it\u2019s game over':`. −${WRONGC}`):''}`:'Name the team that won it'}</div>
     </div>
-    ${S.shown<NR?`<div class="more"><button class="linkbtn" id="nextrd">Show the next round (−10)</button></div>`:''}
+    ${S.shown<NR?`<div class="more"><button class="linkbtn" id="nextrd">${NEWPTS?(MAXW-used()===1?'Show the next round (last guess: game over)':'Show the next round (uses a guess, −10)'):'Show the next round (−10)'}</button></div>`:''}
   </section>
   <div style="display:flex;justify-content:center"><button class="linkbtn" id="gu">Give up</button></div>
   ${TOUCH?keyboard():''}`;
   
-  app.querySelectorAll('[data-h]').forEach(b=>onPress(b,()=>{ const k=b.dataset.h; if(S.hints.includes(k)) return; S.hints.push(k); save(); game(); }));
-  onPress(document.getElementById('nextrd'), ()=>{ if(S.shown<NR){ S.shown++; save(); game(S.shown-1); } });
+  app.querySelectorAll('[data-h]').forEach(b=>onPress(b,()=>{ const k=b.dataset.h; if(S.hints.includes(k)) return; S.hints.push(k); save(); if(endIfZero()) return; game(); }));
+  onPress(document.getElementById('nextrd'), ()=>{ if(S.shown<NR){ S.shown++; if(NEWPTS){ S.pass=(S.pass||0)+1; if(used()>=MAXW){ S.over=true; S.won=false; save(); return result(); } } save(); if(endIfZero()) return; game(S.shown-1); } });
   onPress(document.getElementById('gu'), ()=>{ S.over=true; S.won=false; S.gaveUp=true; save(); result(); });
   if(TOUCH){
     document.documentElement.classList.add('cs-kb'); typed='';
@@ -511,7 +517,8 @@ function guess(){
   const raw=getV().trim(), t=norm(raw); if(!t) return;
   if(isRight(t)){ S.over=true; S.won=true; save(); return result(); }
   S.wrong.push(raw); setV('');
-  if(S.wrong.length>=LIVES){ S.over=true; S.won=false; save(); return result(); }
+  if(NEWPTS ? used()>=MAXW : S.wrong.length>=LIVES){ S.over=true; S.won=false; save(); return result(); }
+  if(endIfZero()) return;
   if(S.shown<NR){ S.shown++; save(); game(S.shown-1); } else { save(); game(); }
   const g=box(); if(g && !reduce){ g.classList.add('shake'); }
 }

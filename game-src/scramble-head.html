@@ -187,6 +187,9 @@ const GAME_URL = 'https://claude.ai/artifact/2LoQMavgN1EeCrF4dpPPEo';
 const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 (months count from 0). Before that date every day plays No. 1
 const LIVES = 3, STEP = 30;                    // clean 100 / warning 70 / yellow 40 / red 0
 const STEPS = [{k:'w',l:'Warning'},{k:'y',l:'Yellow'},{k:'r',l:'Red'}];
+/* New points (2 Dec 2026, Training Ground only until go-live): start on 100, two hints at -30, four wrong guesses at -10. The 4th wrong guess is game over on 0 */
+const NEWPTS = !!window.TDKO_TEST, HINT_COST = 30, WRONG_COST = 10, MAXW = 4;
+const wrongN = () => S.strikes.filter(x=>x.t==='g').length;
 
 /* ---------- puzzles: every phrase is an exact anagram of the name (checked) ---------- */
 const PUZZLES = TDKO_DATA.PUZZLES;
@@ -206,12 +209,12 @@ const challenge = (m && +m[1]===dayNo && +m[2]<=100) ? +m[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.strikes)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['in-the-mixer']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['in-the-mixer']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, strikes:[], hints:[], over:false, won:false, t0:null, t1:null};
 // strikes: [{t:'h',i}|{t:'g',label}]
 
-const score = () => (S.over && !S.won) ? 0 : 100 - STEP*S.strikes.length;
+const score = () => (S.over && !S.won) ? 0 : NEWPTS ? Math.max(0, 100 - HINT_COST*S.hints.length - WRONG_COST*wrongN()) : 100 - STEP*S.strikes.length;
 const letters = P.name.replace(/[^A-Za-z]/g,'').length;
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -251,9 +254,17 @@ function intro(){
   app.innerHTML = `
   <section class="card enter"><div class="hero">
     <h1>In The<br><i>Mixer</i></h1>
-    <p class="lede">A footballer's name, shuffled into nonsense. Unscramble it before the ref sends you off.</p>
+    <p class="lede">A footballer's name, shuffled into nonsense. ${NEWPTS?'Unscramble it before your points run out.':'Unscramble it before the ref sends you off.'}</p>
     ${challenge!==null?`<div class="challenge"><span>A friend scored this on today's scramble. Can you beat them?</span><b>${challenge}</b></div>`:''}
-    <ul class="rules">
+    ${NEWPTS ? `<ul class="rules">
+      <li><span>Puzzle</span>The letters spell one footballer's name</li>
+      <li><span>Start</span>You start on 100 points</li>
+      <li><span>Hints</span>Two hints, 30 points each</li>
+      <li><span>Guesses</span>Four wrong guesses, 10 points each. The fourth is game over</li>
+    </ul>
+    <div class="ladder" aria-label="Points">
+      <div class="p100"><b>100</b><span>Clean</span></div><div class="p70"><b>−30</b><span>Per hint</span></div><div class="p40"><b>−10</b><span>Wrong guess</span></div><div class="p0"><b>0</b><span>4th wrong</span></div>
+    </div>` : `<ul class="rules">
       <li><span>Puzzle</span>The letters spell one footballer's name</li>
       <li><span>Fouls</span>A wrong guess or a hint is a foul</li>
       <li><span>Ref</span>First foul is a warning, second a yellow card, third a red</li>
@@ -261,7 +272,7 @@ function intro(){
     </ul>
     <div class="ladder" aria-label="Points by discipline">
       <div class="p100"><b>100</b><span>Clean</span></div><div class="p70"><b>70</b><span>Warning</span></div><div class="p40"><b>40</b><span>Yellow</span></div><div class="p0"><b>0</b><span>Red</span></div>
-    </div>
+    </div>`}
     <button class="btn" id="go">Show the scramble</button>
   </div></section>`;
   onPress(document.getElementById('go'), ()=>{ S.started=true; S.t0=Date.now(); save(); game(true); });
@@ -279,11 +290,12 @@ function game(anim){
       <span class="count">${letters} letters · ${P.name.split(' ').length} ${P.name.split(' ').length===1?'word':'words'} in the name</span>
     </div>
     <div class="status">
-      <div class="disc" aria-label="${['No fouls yet','On a warning','On a yellow card'][used]||''}">${STEPS.map((st,i)=>`<div class="slot ${st.k}${i<used?' on':''}"><i>${st.k==='w'?'!':''}</i><span>${st.l}</span></div>`).join('')}</div>
+      ${NEWPTS ? `<div class="disc" aria-label="${MAXW-wrong.length} wrong guesses left">${Array.from({length:MAXW},(_,i)=>`<div class="slot ${i===MAXW-1?'r':'y'}${i<wrong.length?' on':''}"><i>${i<wrong.length?'✕':''}</i><span>${i===MAXW-1?'Last':'Guess'}</span></div>`).join('')}</div>`
+      : `<div class="disc" aria-label="${['No fouls yet','On a warning','On a yellow card'][used]||''}">${STEPS.map((st,i)=>`<div class="slot ${st.k}${i<used?' on':''}"><i>${st.k==='w'?'!':''}</i><span>${st.l}</span></div>`).join('')}</div>`}
       <div class="pts"><span class="eyebrow">Points</span><b class="${sc<=40?'low':sc<=70?'mid':''}">${sc}</b></div>
     </div>
     <div class="hints">${[0,1].map(i=>{ const u=S.hints.includes(i);
-      return `<div role="button" tabindex="${u?-1:0}" class="hbtn" data-h="${i}" aria-disabled="${u}"><span>${u?'Hint '+(i+1)+' used':'Hint '+(i+1)}</span><span class="c">${u?'':'−'+STEP}</span></div>`; }).join('')}</div>
+      return `<div role="button" tabindex="${u?-1:0}" class="hbtn" data-h="${i}" aria-disabled="${u}"><span>${u?'Hint '+(i+1)+' used':'Hint '+(i+1)}</span><span class="c">${u?'':'−'+(NEWPTS?HINT_COST:STEP)}</span></div>`; }).join('')}</div>
     ${S.hints.length?`<div class="hlist">${S.hints.map(i=>`<div class="hint"><b>Hint ${i+1}</b>${esc(P.hints[i])}</div>`).join('')}</div>`:''}
     <div class="pad"></div>
   </section>
@@ -292,7 +304,8 @@ function game(anim){
       <input id="gin" type="text" autocapitalize="words" spellcheck="false" placeholder="Name the footballer" aria-label="Your guess">
       <button class="btn" type="submit" id="gbtn">Guess</button>
     </div>
-    <div class="fb ${used===LIVES-1?'warn':''}" id="fb">${used===1?'On a warning from the ref.':used===2?'On a yellow. One more foul and it\u2019s a red.':''}</div>
+    ${NEWPTS ? `<div class="fb ${wrong.length===MAXW-1?'warn':''}" id="fb">${wrong.length===MAXW-1?lastMsg():''}</div>`
+    : `<div class="fb ${used===LIVES-1?'warn':''}" id="fb">${used===1?'On a warning from the ref.':used===2?'On a yellow. One more foul and it\u2019s a red.':''}</div>`}
     ${wrong.length?`<div class="tried" aria-label="Wrong guesses">${wrong.map(w=>`<span>${esc(w.label)}</span>`).join('')}</div>`:''}
   </form>
   <div id="giveup"></div>`;
@@ -313,8 +326,10 @@ function drawGiveUp(){
   if(confirmOpen){ onPress(document.getElementById('keep'),()=>{confirmOpen=false;drawGiveUp();}); onPress(document.getElementById('quit'),()=>{confirmOpen=false;S.over=true;S.won=false;S.gaveUp=true;S.t1=Date.now();save();result();}); }
   else onPress(document.getElementById('gu'),()=>{confirmOpen=true;drawGiveUp();});
 }
+function lastMsg(){ const h=2-S.hints.length; return `Last guess. One more wrong guess and it\u2019s game over.${h?` Try ${h===2?'a hint':'your last hint'} first.`:''}`; }
 function strike(s){
   S.strikes.push(s);
+  if(NEWPTS){ if(wrongN()>=MAXW || score()<=0){ S.over=true; S.won=false; S.t1=Date.now(); save(); result(); return true; } save(); return false; }
   if(S.strikes.length>=LIVES){ S.over=true; S.won=false; S.t1=Date.now(); save(); result(); return true; }
   save(); return false;
 }
@@ -331,6 +346,7 @@ function guess(){
   if(strike({t:'g',label:raw})) return;
   game(false);
   const f=document.getElementById('fb'), left=LIVES-S.strikes.length;
+  if(NEWPTS){ const l=MAXW-wrongN(); f.className = l===1?'fb warn':'fb bad'; f.textContent = l===1 ? 'Not him. '+lastMsg() : `Not him. −${WRONG_COST}. ${l} wrong guesses left.`; document.getElementById('gin').focus({preventScroll:true}); return; }
   f.className = left===1?'fb warn':'fb bad';
   f.textContent = left===1 ? 'Not him. Yellow card. One more foul and it\u2019s a red.' : 'Not him. That\u2019s a warning from the ref.';
   document.getElementById('gin').focus({preventScroll:true});
@@ -339,6 +355,7 @@ function guess(){
 /* ---------- result ---------- */
 function verdict(s){
   if(S.gaveUp) return 'Gave up';
+  if(NEWPTS) return s===100 ? 'Clean sheet' : s>=70 ? 'Nicely done' : s>0 ? 'Scraped through' : 'Out of guesses';
   if(s===100) return 'Clean sheet';
   if(s===70) return 'Spoken to by the ref';
   if(s===40) return 'Booked';
@@ -350,6 +367,7 @@ const fmt = t => t==null?'—':t>=60?`${Math.floor(t/60)}m ${t%60}s`:`${t}s`;
 function inviteUrl(){ return `${GAME_URL}#c${dayNo}-${score()}`; }
 function inviteText(){
   const head = S.won ? `🔤 In The Mixer No. ${dayNo}: unscrambled for ${score()}/100${secs()?` in ${fmt(secs())}`:''}` : (S.gaveUp ? `🔤 In The Mixer No. ${dayNo}: 🏳️ gave up (0/100)` : `🔤 In The Mixer No. ${dayNo}: sent off today`);
+  if(NEWPTS){ const d=('❌'.repeat(wrongN())+'💡'.repeat(S.hints.length))||'✅ Clean'; return `${S.won?`🔤 In The Mixer No. ${dayNo}: unscrambled for ${score()}/100${secs()?` in ${fmt(secs())}`:''}`:S.gaveUp?`🔤 In The Mixer No. ${dayNo}: 🏳️ gave up (0/100)`:`🔤 In The Mixer No. ${dayNo}: out of guesses today`}\n${d}\n\nOne scrambled footballer a day. Can you crack it cleaner?\nTry today's scramble: ${inviteUrl()}`; }
   const disc = S.strikes.length ? ['⚠️','🟨','🟥'].slice(0,S.strikes.length).join('') : '✅ No fouls';
   return `${head}\n${disc}\n\nOne scrambled footballer a day. Can you crack it cleaner?\nTry today's scramble: ${inviteUrl()}`;
 }
@@ -457,14 +475,15 @@ async function drawCard(){
   cond('normal'); x.font='600 48px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('/100',Pd+sw+10,Pd+545);
   cond('condensed'); x.font='800 52px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=s?C.acc:C.bad; x.fillText(verdict(s).toUpperCase(),Pd,Pd+620);
   const fillc=[C.ink,C.warn,C.bad], cw=70, ch=96;
-  STEPS.forEach((st,i)=>{ const on=i<S.strikes.length; x.save(); x.translate(Pd+i*(cw+40)+cw/2, Pd+668+ch/2);
+  if(NEWPTS){ cond('normal'); x.font='600 30px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText(`${wrongN()} WRONG ${wrongN()===1?'GUESS':'GUESSES'} · ${S.hints.length} ${S.hints.length===1?'HINT':'HINTS'}`,Pd,Pd+700); }
+  else STEPS.forEach((st,i)=>{ const on=i<S.strikes.length; x.save(); x.translate(Pd+i*(cw+40)+cw/2, Pd+668+ch/2);
     if(on){ x.rotate(-0.14); x.fillStyle=fillc[i]; x.fillRect(-cw/2,-ch/2,cw,ch); if(i===0){ x.fillStyle=C.bg; x.font='800 54px Archivo,sans-serif'; x.textAlign='center'; x.fillText('!',0,18); } }
     else { x.setLineDash([10,8]); x.strokeStyle=C.muted; x.lineWidth=3; x.strokeRect(-cw/2,-ch/2,cw,ch); }
     x.restore(); });
   x.textAlign='left';
   const by=W-Pd-20;
   cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink; x.fillText('CAN YOU CRACK IT CLEANER?',Pd,by-46);
-  cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('ONE SCRAMBLED FOOTBALLER · WARNING, YELLOW, RED · ONE GO A DAY',Pd,by);
+  cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText(NEWPTS?'ONE SCRAMBLED FOOTBALLER · TWO HINTS · FOUR GUESSES · ONE GO A DAY':'ONE SCRAMBLED FOOTBALLER · WARNING, YELLOW, RED · ONE GO A DAY',Pd,by);
   return new Promise(r=>c.toBlob(b=>r(b),'image/png'));
 }
 

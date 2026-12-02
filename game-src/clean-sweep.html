@@ -255,12 +255,16 @@ const fuzzyHits = t => L.names.map((_,i)=>i).filter(i=>KEYS[i].some(k=>{ const a
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.found)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date>#<no> → {gameId: {status, gaveUp}} */
-function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['clean-sweep']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['clean-sweep']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:!!window.TDKO_TEST && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 /* the clock keeps running from kick-off, even if the page is closed or reloaded */
 let S = load() || {started:false, t0:0, found:[], over:false, gaveUp:false, used:0};
 
-const score = () => Math.round(S.found.length/N*100);
+/* New points (2 Dec 2026, Training Ground only until go-live): the score is the time left. 100 at kick-off, running down to 0 at full time.
+   Name them all in time to keep what's left; miss any and it's 0. Wrong guesses cost nothing (no time penalty either) */
+const NEWPTS = !!window.TDKO_TEST;
+const ptsLeft = t => t<=0 ? 0 : Math.max(1, Math.ceil(100*t/SECS));
+const score = () => NEWPTS ? (S.found.length===N && S.used<SECS ? ptsLeft(SECS-S.used) : 0) : Math.round(S.found.length/N*100);
 const left = () => S.over ? 0 : Math.max(0, SECS - (Date.now()-S.t0)/1000);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mmss = t => { t=Math.ceil(t); return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`; };
@@ -291,8 +295,9 @@ function intro(){
       <li><span>Today</span><div>${esc(L.q)}: ${N} names · ${esc(mins)} on the clock${L.note?`<small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">${esc(L.note)}</small>`:''}</div></li>
       <li><span>Type</span>A name goes in the moment it's right. No button to press</li>
       <li><span>Surname</span>The surname is enough. Accents and small typos are fine</li>
-      <li><span>Free</span>Wrong guesses cost nothing but time</li>
-      <li><span>Score</span>Every name is worth the same. All ${N} for 100</li>
+      ${NEWPTS ? `<li><span>Free</span>Wrong guesses cost nothing</li>
+      <li><span>Score</span>You start on 100 and the points run down with the clock. Name all ${N} to keep what's left. Miss any and it's 0</li>` : `<li><span>Free</span>Wrong guesses cost nothing but time</li>
+      <li><span>Score</span>Every name is worth the same. All ${N} for 100</li>`}
     </ul>
     <button class="btn" id="go">Start the clock</button>
   </div></section>`;
@@ -345,7 +350,7 @@ function game(){
   app.innerHTML = `
   <section class="card play" id="play">
     <div class="status">
-      <div class="clock"><span class="eyebrow">Clock</span><b id="clk">${mmss(left())}</b></div>
+      <div class="clock"><span class="eyebrow">Clock</span><b id="clk">${mmss(left())}</b>${NEWPTS?`<span class="eyebrow" id="cpts">${ptsLeft(left())} pts</span>`:''}</div>
       <div class="got"><b id="got">${S.found.length}</b><span class="of">/ ${N}</span></div>
     </div>
     <div class="tbar"><i id="tb"></i></div>
@@ -401,6 +406,7 @@ function tick(){
   if(!c){ clearInterval(clockT); return; }
   const cls = t<=10 ? 'low' : t<=30 ? 'mid' : '';
   c.textContent=mmss(t); c.className=cls; b.className=cls; b.style.transform=`scaleX(${t/SECS})`;
+  const cp=document.getElementById('cpts'); if(cp) cp.textContent=ptsLeft(t)+' pts';
   if(t<=0) fullTime();
 }
 function fullTime(){ if(S.over) return; clearInterval(clockT); S.over=true; S.used=SECS; save(); result(); }
@@ -417,6 +423,7 @@ function drawGiveUp(){
 
 /* ---------- result ---------- */
 function verdict(s){
+  if(NEWPTS){ if(S.found.length<N) return S.found.length>=N*0.8 ? 'So close to the sweep' : 'Swept away'; return s>=70 ? 'Clean sweep, in a hurry' : s>=40 ? 'Clean sweep' : 'Clean sweep, on the whistle'; }
   if(s===100) return S.used<SECS ? 'Clean sweep' : 'Clean sweep, on the whistle';
   if(s>=80) return 'So close to the sweep';
   if(s>=60) return 'Solid shift';
