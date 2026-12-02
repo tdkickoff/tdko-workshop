@@ -58,7 +58,10 @@ th,td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--line);white
 th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;vertical-align:bottom}
 thead tr:first-child th{border-bottom:0;padding-bottom:2px;text-align:center;color:var(--ink)}
 thead tr:first-child th[colspan]{border-bottom:1.5px solid var(--line)}
-th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+/* only the name column sticks when the table scrolls sideways (the second header row's first cell is a number column, so it must not stick) */
+thead tr:first-child th:first-child,tbody td:first-child,tfoot td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:2;box-shadow:inset -1px 0 0 var(--line)}
+thead tr:first-child th:first-child{vertical-align:bottom}
+tbody td[colspan]:first-child{position:static;box-shadow:none}
 td:first-child{font-weight:700}
 .grp{border-left:1px solid var(--line)}
 tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
