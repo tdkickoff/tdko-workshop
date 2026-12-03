@@ -239,3 +239,12 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 6. Pub night: hosts can run the same Cup Special in Multiplayer over that weekend.
 7. One reusable social template (12 Days reel builder): swap name, colours, dates.
 Suggested first: 1 and 3, for the FA Cup Third Round (9-10 Jan 2027).
+
+# Cup Special ideas: owner decisions (3 Dec 2026)
+1. YES, mixed games: not all 12. Pick games per event by type (FA Cup round, final, major derby) and by window length; certain games suit certain events.
+2. Schedule already trim; owner will review. Keep it light for now; get more adventurous as the bank grows.
+3. YES "Remind me" calendar invite on the next-up bar: noted, build when Cup Specials are built.
+4. YES collectible badges: tie into the streaks/stats page once sign-in exists (Pro).
+5. YES results recap posts (open and honest about results), once there are enough players.
+6. Pro: access to past Cup Specials to replay (Archive for Cup Specials).
+7. Reusable template is fine, but stay current: regularly make on-trend posts off what is trending (like the GTA posts), not only templates.
