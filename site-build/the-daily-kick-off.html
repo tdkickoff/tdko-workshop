@@ -179,6 +179,89 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
     <p class="lede"><span class="dpl"><span id="ng">Nine</span> puzzles on today's fixture list. Get them all to full time before the next round drops at midnight.</span><span class="mpl">Twelve fresh football puzzles every day. Play them solo, or take on your mates live in Multiplayer.</span></p>
   </section>
 
+<!--tdko-cupsp-->
+<style>
+/* Cup Specials: themed puzzle sets that sit above Daily and Multiplayer while an event runs, and tease the next one in between.
+   They don't count towards daily streaks or stats, except 12 Days of Christmas, which keeps its own streak. Training Ground only for now. */
+:root{--cs:#6D28D9;--cs-soft:#F1EBFD;--xg:#0F4D2E;--xg2:#0B3A22;--xr:#A3122D;--xgold:#E9C25A}
+:root[data-tdko="dark"]{--cs:#A78BFA;--cs-soft:#1E1631}
+.cupsp{display:none}
+html.tdko-test .cupsp{display:block}
+.cupsp a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--ink);box-sizing:border-box;width:100%}
+.cupsp .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.cupsp b{font-family:var(--f-display);font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:1}
+.cupsp .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cupsp .go{font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:15px;text-transform:uppercase;white-space:nowrap}
+/* purple: a live Cup Special (full button) and the slim "next up" bar */
+.cupsp .live{border:1.5px solid var(--cs);box-shadow:inset 0 -4px 0 var(--cs);background:var(--surface);padding:12px 14px 16px;min-height:80px}
+.cupsp .live b{font-size:clamp(18px,5.2vw,22px)}
+.cupsp .live .k{color:var(--cs)}
+.cupsp .live .go{color:var(--cs)}
+.cupsp .slim{border:1.5px dashed var(--cs);background:var(--cs-soft);padding:9px 12px}
+.cupsp .slim b{font-size:15px}
+.cupsp .slim .k{color:var(--cs)}
+.cupsp .slim .when{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;text-align:right}
+/* 12 Days of Christmas: its own festive look */
+.cupsp .xmas{position:relative;overflow:hidden;background:var(--xg);color:#fff;border:0;box-shadow:inset 0 -4px 0 var(--xr);
+  background-image:radial-gradient(circle at 12% 22%,rgba(255,255,255,.55) 0 1.4px,transparent 2px),radial-gradient(circle at 38% 70%,rgba(255,255,255,.4) 0 1.2px,transparent 1.8px),
+  radial-gradient(circle at 63% 30%,rgba(255,255,255,.5) 0 1.4px,transparent 2px),radial-gradient(circle at 84% 78%,rgba(255,255,255,.35) 0 1.1px,transparent 1.7px),
+  radial-gradient(circle at 92% 18%,rgba(255,255,255,.45) 0 1.3px,transparent 1.9px),radial-gradient(circle at 25% 88%,rgba(255,255,255,.35) 0 1px,transparent 1.6px);
+  background-size:120px 70px}
+.cupsp .xmas .k{color:var(--xgold)}
+.cupsp .xmas b{color:#fff}
+.cupsp .xmas b i{font-style:normal;color:var(--xgold)}
+.cupsp .xmas .go{color:#fff;background:var(--xr);padding:8px 10px}
+.cupsp .xmas.live{padding:12px 14px 16px;min-height:80px}
+.cupsp .xmas.slim{padding:10px 12px 13px}
+.cupsp .xmas .when{color:rgba(255,255,255,.8)}
+.cupsp .baubles{display:flex;gap:4px;margin-top:3px}
+.cupsp .baubles i{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);box-sizing:border-box}
+.cupsp .baubles i.on{background:var(--xgold);border-color:var(--xgold)}
+.cupsp .baubles i.today{background:var(--xr);border-color:#fff}
+.cupsp svg{flex:none}
+.cupsp{margin-bottom:-10px}   /* menu column gap is 18px: sit 8px above the mode buttons */
+</style>
+<div class="cupsp" id="cupsp"></div>
+<script>
+(function(){
+  /* the calendar of Cup Specials (dates are the player's own calendar days, inclusive) */
+  var EVENTS = [
+    {id:'xmas26', name:'12 Days of Christmas', start:'2026-12-14', end:'2026-12-25', xmas:true, streak:true, n:12}
+  ];
+  var el=document.getElementById('cupsp'); if(!el || !window.TDKO_TEST) return;
+  var q=location.search, m=/[?&]csdate=(\d{4}-\d\d-\d\d)/.exec(q), demo=/[?&]csdemo=1/.test(q);
+  if(demo) EVENTS=[{id:'demo', name:'Derby Day', start:'2026-01-01', end:'2026-12-31', n:6, blurb:'Six puzzles on the biggest derbies'}];
+  var d=new Date(); if(m){ var p=m[1].split('-').map(Number); d=new Date(p[0],p[1]-1,p[2],12); }
+  var key=function(x){ return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }, today=key(d);
+  var dayDiff=function(a,b){ var A=a.split('-').map(Number), B=b.split('-').map(Number); return Math.round((Date.UTC(B[0],B[1]-1,B[2])-Date.UTC(A[0],A[1]-1,A[2]))/864e5); };
+  var nice=function(s){ var p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); };
+  var STAR='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.7 8.8l6.7-.6z" fill="#E9C25A"/></svg>';
+  var TREE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z" fill="#E9C25A"/></svg>';
+  var live=EVENTS.find(function(e){ return today>=e.start && today<=e.end; });
+  var next=EVENTS.filter(function(e){ return e.start>today; }).sort(function(a,b){ return a.start<b.start?-1:1; })[0];
+  var html='';
+  if(live && live.xmas){ var day=dayDiff(live.start,today)+1;
+    html='<a class="live xmas" href="#cupsp" data-cs="'+live.id+'"><span class="tx"><span class="k">Cup Special · Day '+day+' of 12</span><b>12 Days of <i>Christmas</i></b>'
+      +'<span class="baubles" aria-label="Day '+day+' of 12">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span></span>'
+      +'<span class="go">Play today’s</span></a>';
+  } else if(live){
+    html='<a class="live" href="#cupsp" data-cs="'+live.id+'"><span class="tx"><span class="k">Cup Special · '+live.n+' puzzles</span><b>'+live.name+'</b></span><span class="go">Play ›</span></a>';
+  } else if(next && next.xmas){ var n=dayDiff(today,next.start);
+    html='<a class="slim xmas" href="#cupsp" data-cs="'+next.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Next Cup Special</span><b>12 Days of <i>Christmas</i></b></span><span class="when">Starts '+nice(next.start)+'<br>'+n+' day'+(n===1?'':'s')+' to go</span></a>';
+  } else if(next){ var n2=dayDiff(today,next.start);
+    html='<a class="slim" href="#cupsp" data-cs="'+next.id+'"><span class="tx" style="flex:1"><span class="k">Next Cup Special</span><b>'+next.name+'</b></span><span class="when">Starts '+nice(next.start)+'<br>'+n2+' days to go</span></a>';
+  } else {
+    html='<a class="slim" href="#cupsp" data-cs=""><span class="tx" style="flex:1"><span class="k">Next Cup Special</span><b>Coming soon</b></span><span class="when">Watch this space</span></a>';
+  }
+  el.innerHTML=html;
+  el.addEventListener('click',function(e){ var a=e.target.closest('a'); if(!a) return; e.preventDefault();
+    var w=document.createElement('div'); w.className='prosheet'; w.innerHTML='<div class="box"><span class="eb">Cup Special</span><h2>'+(live?(live.xmas?'12 Days of Christmas':live.name):next?(next.xmas?'12 Days of Christmas':next.name):'Coming soon')+'</h2><p>'
+      +(live&&live.xmas?'A Christmas puzzle every day from 14 to 25 December. These keep their own streak, but don’t touch your daily puzzles.':live?'A themed set of puzzles just for fun. They don’t count towards your daily streaks or stats.':next?'Starts '+nice(next.start)+'. A themed set of puzzles just for fun, on top of your daily puzzles.':'The next Cup Special will be announced here.')
+      +'</p><p style="color:var(--muted);font-size:13px">Training Ground preview: the puzzles aren’t built yet.</p><button type="button" id="csOk">Got it</button></div>';
+    document.body.appendChild(w); var c=function(){ w.remove(); }; w.addEventListener('click',function(ev){ if(ev.target===w) c(); }); w.querySelector('#csOk').addEventListener('click',c); });
+})();
+</script>
+<!--/tdko-cupsp-->
   <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small></a><a class="mpmode" href="multiplayer.html"><b>Multiplayer</b><small>Play with friends · TV ready</small></a></nav>
 <!--tdko-pro-->
 <style>

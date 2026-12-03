@@ -108,6 +108,7 @@ for src, gid in GAMES.items():
 import re as _re
 _h = open(ROOT+'/the-daily-kick-off.html').read()
 _h = _re.sub(r"<!--tdko-gate-->.*?<!--/tdko-gate-->\n", lambda m: open(ROOT+'/gate.html').read(), _h, count=1, flags=_re.S)
+_h = _re.sub(r"<!--tdko-cupsp-->.*?<!--/tdko-cupsp-->\n", lambda m: open(ROOT+'/cup-special.html').read(), _h, count=1, flags=_re.S)
 _h = _re.sub(r"<!--tdko-pro-->.*?<!--/tdko-pro-->\n", lambda m: open(ROOT+'/pro-soon.html').read(), _h, count=1, flags=_re.S)
 _h, _n = _re.subn(r"<!--tdko-chrome-->.*?<!--/tdko-chrome-->\n", lambda m: open(ROOT+'/footer.html').read(), _h, flags=_re.S)
 assert _n == 1
