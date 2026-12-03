@@ -229,3 +229,13 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 # 12 Days of Christmas socials (3 Dec 2026)
 - social/xmas12: stage.html (feed/story posters), reel/stage.html + render.cjs + audio.py (20s reels, Jingle Bells chorus arrangement, public domain), captions.txt.
 - Social Kit: new first section "12 Days of Christmas" (v/17 coming soon, v/18 live, 4 images). Live kit page copy: social/kit/tdko-social-kit-live.html (build_kit.py output is older; patch this copy next time).
+
+# Cup Special ideas to keep in mind (user liked all, 3 Dec 2026; not yet approved to build)
+1. Mixed-game format: one themed puzzle from each of ~6 different games per Cup Special.
+2. Keep them rare: max one per weekend, biggest occasions only.
+3. "Remind me" on the next-up bar: downloads a calendar invite (.ics), no accounts.
+4. Collectible badges per event on the device; share card shows "4 of 12 Cup Specials"; carries over to Pro accounts.
+5. Results recap post after each window (finishers, fastest set, hardest puzzle) from the stats page.
+6. Pub night: hosts can run the same Cup Special in Multiplayer over that weekend.
+7. One reusable social template (12 Days reel builder): swap name, colours, dates.
+Suggested first: 1 and 3, for the FA Cup Third Round (9-10 Jan 2027).
