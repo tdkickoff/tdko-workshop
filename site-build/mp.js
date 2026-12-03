@@ -109,14 +109,13 @@
   function upsell(k) {
     const [h, t] = PERKS[k] || ['A TDKO Pro feature', ''];
     const m = document.createElement('div'); m.className = 'upsell'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-    m.innerHTML = `<div class="upbox"><span class="eb">${LOCK} TDKO Pro</span><h2>${esc(h)}</h2><p>${esc(t)}</p><p class="upprice"><b>£9.99 a year</b> or £1.49 a month</p>
+    m.innerHTML = `<div class="upbox"><span class="eb">${LOCK} TDKO Pro <span class="soon">Coming soon</span></span><h2>${esc(h)}</h2><p>${esc(t)}</p>
       <ul class="upl"><li>Every past puzzle</li><li>Your stats, streaks and leaderboards on every device</li><li>Extra Time to save a streak</li><li>Unlimited Multiplayer, up to 20 players</li></ul>
-      <button class="btn big" id="upgo">Get TDKO Pro</button><button class="btn ghost" id="upx">Not now</button>
-      ${store.get('tdko-tester') ? '<p class="note">Training Ground: payments aren\'t switched on yet. Use "Test as paid" on the Training Ground page to try paid features.</p>' : ''}</div>`;
+      <button class="btn big" id="upx">Got it</button>
+      ${store.get('tdko-tester') ? '<p class="note">Training Ground: to try these now, switch "Test as" to TDKO Pro on the Training Ground page.</p>' : ''}</div>`;
     document.body.appendChild(m);
     const close = () => m.remove(); m.onclick = e => { if (e.target === m) close(); };
-    m.querySelector('#upx').onclick = close; m.querySelector('#upgo').onclick = () => { m.querySelector('.note') ? m.querySelector('.note').classList.add('hi') : close(); };
-    m.querySelector('#upgo').focus();
+    m.querySelector('#upx').onclick = close; m.querySelector('#upx').focus();
   }
   const sideName = id => (V.sides.find(s => s.id === id) || {}).name || (V.players.find(p => p.pid === id) || {}).name || '?';
   const mySide = () => V && (V.mode === 'teams' ? (me() || {}).side : pid);

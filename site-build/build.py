@@ -78,7 +78,7 @@ for src, gid in GAMES.items():
         s = s.replace("Full time · No. ${dayNo}", "Full time${window.TDKO_TEST?' · Training Ground':' · No. '+dayNo}")
         s = s.replace("File No. ${String(dayNo).padStart(3,'0')}", "${window.TDKO_TEST?'Training file':'File No. '+String(dayNo).padStart(3,'0')}")
         s = s.replace("Scramble No. ${String(dayNo).padStart(3,'0')}", "${window.TDKO_TEST?'Training scramble':'Scramble No. '+String(dayNo).padStart(3,'0')}")
-        s = s.replace('<script>', open(ROOT+'/reset.html').read() + open(ROOT+'/streak.html').read() + '<script>', 1)  # site reset runs before the game reads its save
+        s = s.replace('<script>', open(ROOT+'/reset.html').read() + open(ROOT+'/streak.html').read() + open(ROOT+'/pro-soon.html').read() + '<script>', 1)  # site reset runs before the game reads its save
         # the day's puzzles live in data/<game>.js (see bank/final/inject.py); the ?v= hash makes browsers fetch a new copy when it changes
         _d = open(f'{ROOT}/data/{gid}.js').read(); import hashlib as _hl
         s = f'<script src="data/{gid}.js?v={_hl.md5(_d.encode()).hexdigest()[:8]}"></script>\n' + s
@@ -108,6 +108,7 @@ for src, gid in GAMES.items():
 import re as _re
 _h = open(ROOT+'/the-daily-kick-off.html').read()
 _h = _re.sub(r"<!--tdko-gate-->.*?<!--/tdko-gate-->\n", lambda m: open(ROOT+'/gate.html').read(), _h, count=1, flags=_re.S)
+_h = _re.sub(r"<!--tdko-pro-->.*?<!--/tdko-pro-->\n", lambda m: open(ROOT+'/pro-soon.html').read(), _h, count=1, flags=_re.S)
 _h, _n = _re.subn(r"<!--tdko-chrome-->.*?<!--/tdko-chrome-->\n", lambda m: open(ROOT+'/footer.html').read(), _h, flags=_re.S)
 assert _n == 1
 open(ROOT+'/the-daily-kick-off.html','w').write(_h)

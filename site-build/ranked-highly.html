@@ -245,7 +245,7 @@ function tdkoStreakCard(gid){
   return `<section class="card streakcard"><div class="inner">
     <div class="sk${s.cur?' on':''}"><span class="eyebrow">Streak</span><b>${s.cur}<small>${day(s.cur)}</small></b></div>
     <div class="sk"><span class="eyebrow">Best</span><b>${s.best}<small>${day(s.best)}</small></b></div>
-    ${note}</div></section>`;
+    ${note}</div></section>` + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], 'Training Ground preview. None of this is switched on yet.', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
 }
 </script>
 <script>
@@ -269,6 +269,61 @@ function tdkoPlay(day, game, event, gaveUp){ try{ if(window.TDKO_TEST || !day ||
   let vid=localStorage.getItem('tdko-vid'); if(!vid){ vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)); localStorage.setItem('tdko-vid',vid); }
   fetch('/api/play',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game,event,gaveUp:!!gaveUp})}).catch(()=>{}); }catch(e){} }
 </script>
+<!--tdko-pro-->
+<style>
+/* TDKO Pro "coming soon" previews: Training Ground only until the owner sets a go-live date. Locked, faded, badged; a tap explains the feature */
+.procard{display:none}
+html.tdko-test .procard{display:block}
+.procard{background:var(--surface);border:1px solid var(--line);margin:14px 0 0}
+.procard .phd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.procard .phd b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.procard .phd b i{font-style:normal;color:var(--accent)}
+.prosoon{display:inline-block;font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap}
+.procard .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.procard .pt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);padding:12px 14px 13px;display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
+.procard .pt>*{opacity:.55}
+.procard .pt:hover>*,.procard .pt:focus-visible>*{opacity:.8}
+.procard .pt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.procard .pt .pn{font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:15px;line-height:1.1;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.procard .pt .pd{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.procard .pt svg{flex:none}
+.procard .pt.wide{grid-column:1/-1}
+.procard .pfoot{padding:10px 16px;font-family:var(--f-mono);font-size:11px;letter-spacing:.03em;color:var(--muted);border-top:1px solid var(--line)}
+.prosheet{position:fixed;inset:0;z-index:80;background:rgba(6,12,35,.55);display:grid;place-items:center;padding:16px}
+.prosheet .box{background:var(--surface);color:var(--ink);border:2px solid var(--ink);max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.prosheet h2{margin:0;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:30px;line-height:.95;text-transform:uppercase}
+.prosheet p{margin:0;font-size:15px;line-height:1.45}
+.prosheet ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5}
+.prosheet .eb{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.prosheet button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:17px;text-transform:uppercase}
+.prosheet button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+var TDKO_PRO = (function(){
+  var LOCK='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  var F={
+    signin:['Sign in','Google or Apple. Your progress on every device.','Sign in with Google or Apple and your scores, streaks and stats follow you to any phone, tablet or laptop.',['No passwords to remember','Pick a player name from a few quick questions']],
+    archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['All 12 games, every past matchday','First score counts']],
+    stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with all 12 done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
+    boards:['World leaderboards','Top 100, updated every day.','See where you rank against everyone playing TDKO.',['World top 100 for every game and overall','Up and down arrows against yesterday','Make any top 100 and your name turns gold']],
+    extra:['Extra Time','Missed a day? Save your streak.','Extra Time lets you play a missed day from the last 30 days and keep your streak going.',['One for each game to start','Earn another after a month without using one','Save up to 3 per game']],
+    mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','All 12 games in Multiplayer']]
+  };
+  function tile(k,label,wide){ var f=F[k]; return '<button type="button" class="pt'+(wide?' wide':'')+'" data-pro="'+k+'" aria-label="'+(label||f[0])+': coming soon"><span class="pn">'+LOCK+(label||f[0])+'</span><span class="pd">'+f[1]+'</span></button>'; }
+  function card(keys, title, labels){ labels=labels||{};
+    return '<section class="procard" aria-label="TDKO Pro, coming soon"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'
+      + '<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
+      + (title?'<div class="pfoot">'+title+'</div>':'')+'</section>'; }
+  function sheet(k){ var f=F[k]; if(!f) return; var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>'+f[0]+'</h2><p>'+f[2]+'</p><ul>'+f[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
+    document.body.appendChild(m); var close=function(){ m.remove(); };
+    m.addEventListener('click',function(e){ if(e.target===m) close(); }); m.querySelector('#proOk').addEventListener('click',close); m.querySelector('#proOk').focus();
+    document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
+  document.addEventListener('click',function(e){ var t=e.target.closest && e.target.closest('[data-pro]'); if(t){ e.preventDefault(); sheet(t.getAttribute('data-pro')); } });
+  return {card:card, sheet:sheet};
+})();
+</script>
+<!--/tdko-pro-->
 <script>var TDKO_T={"id": "season-goals", "theme": "Premier League goals in one season", "unit": "goals", "chain": [["Mohamed Salah (2017–18)", 32], ["Ruud van Nistelrooy (2002–03)", 25], ["Luis Suárez (2013–14)", 31], ["Frank Lampard (2009–10)", 22], ["Jamie Vardy (2015–16)", 24], ["Sergio Agüero (2014–15)", 26]]};</script>
 <script>
 /* Replay: play today's puzzle again just for fun. The first result stays saved, and stays on the menu, until the next puzzle at midnight. */
