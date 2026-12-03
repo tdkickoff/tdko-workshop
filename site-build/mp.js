@@ -99,8 +99,8 @@
   const me = () => V && V.players.find(p => p.pid === pid);
   const inPlay = () => V.players.filter(p => !p.w);
   // Training Ground: "Test as paid" switch (until sign-in and payments exist)
-  // TDKO Pro is Training Ground-only until its go-live date: everyone else sees today's Multiplayer, with no locks
-  const PRO_UI = () => !!store.get('tdko-tester');
+  // TDKO Pro options are shown to everyone, locked and badged coming soon (3 Dec 2026); only Training Ground testers can switch them on
+  const PRO_UI = () => true;   // from 3 Dec 2026 everyone sees the locked Pro options, badged coming soon
   const PAID = () => store.get('tdko-tester') && store.get('tdko-paid-test') === '1';
   const LOCK = '<svg class="lk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   const PERKS = { host20: ['Host bigger quizzes', 'Run a quiz for up to 20 players, and choose whether you play or just host. Perfect for pub quiz nights.'],

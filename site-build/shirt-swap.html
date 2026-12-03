@@ -228,7 +228,7 @@ function tdkoStreakCard(gid){
   return `<section class="card streakcard"><div class="inner">
     <div class="sk${s.cur?' on':''}"><span class="eyebrow">Streak</span><b>${s.cur}<small>${day(s.cur)}</small></b></div>
     <div class="sk"><span class="eyebrow">Best</span><b>${s.best}<small>${day(s.best)}</small></b></div>
-    ${note}</div></section>` + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], 'Training Ground preview. None of this is switched on yet.', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
+    ${note}</div></section>` + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], 'Coming soon. Nothing here is switched on yet.', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
 }
 </script>
 <script>
@@ -254,12 +254,11 @@ function tdkoPlay(day, game, event, gaveUp){ try{ if(window.TDKO_TEST || !day ||
 </script>
 <!--tdko-pro-->
 <style>
-/* TDKO Pro "coming soon" previews: Training Ground only until the owner sets a go-live date. Locked, faded, badged; a tap explains the feature */
+/* TDKO Pro "coming soon" previews. Locked, faded, badged; a tap explains the feature */
 /* Pro colour: gold (it matches the gold names for anyone in a top 100) */
 :root{--gold:#A97C14;--gold-soft:#F6EED9}
 :root[data-tdko="dark"]{--gold:#E8B93B;--gold-soft:#2A2414}
-.procard{display:none}
-html.tdko-test .procard{display:block}
+/* shown to everyone from 3 Dec 2026 (owner); nothing is switched on yet */
 .procard{background:var(--surface);border:1.5px solid var(--gold);box-shadow:inset 0 -4px 0 var(--gold);margin:14px 0 0}
 .procard.fold{margin:-10px 0 0}   /* the menu column has an 18px gap; -10 makes it sit 8px under the mode buttons, like a third button */
 .procard .phd i,.procard .phd b i{color:var(--gold)}
