@@ -1,11 +1,9 @@
 <!--tdko-cupsp-->
 <style>
 /* Cup Specials: themed puzzle sets that sit above Daily and Multiplayer while an event runs, and tease the next one in between.
-   They don't count towards daily streaks or stats, except 12 Days of Christmas, which keeps its own streak. Training Ground only for now. */
+   They don't count towards daily streaks or stats, except 12 Days of Christmas, which keeps its own streak. Shown to everyone from 3 Dec 2026. */
 :root{--cs:#6D28D9;--cs-soft:#F1EBFD;--xg:#0F4D2E;--xg2:#0B3A22;--xr:#A3122D;--xgold:#E9C25A}
 :root[data-tdko="dark"]{--cs:#A78BFA;--cs-soft:#1E1631}
-.cupsp{display:none}
-html.tdko-test .cupsp{display:block}
 .cupsp a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--ink);box-sizing:border-box;width:100%}
 .cupsp .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .cupsp b{font-family:var(--f-display);font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:1}
@@ -48,8 +46,8 @@ html.tdko-test .cupsp{display:block}
     {id:'xmas26', name:'12 Days of Christmas', start:'2026-12-25', end:'2027-01-05', xmas:true, streak:true, n:12},
     {id:'derby', name:'Derby Day', n:6, tbc:true}   // placeholder until the owner names and dates the next one
   ];
-  var el=document.getElementById('cupsp'); if(!el || !window.TDKO_TEST) return;
-  var q=location.search, m=/[?&]csdate=(\d{4}-\d\d-\d\d)/.exec(q), demo=/[?&]csdemo=1/.test(q);
+  var el=document.getElementById('cupsp'); if(!el) return;
+  var q=window.TDKO_TEST?location.search:'', m=/[?&]csdate=(\d{4}-\d\d-\d\d)/.exec(q), demo=/[?&]csdemo=1/.test(q);
   if(demo) EVENTS=[{id:'demo', name:'Derby Day', start:'2026-01-01', end:'2026-12-31', n:6, blurb:'Six puzzles on the biggest derbies'}];
   var d=new Date(); if(m){ var p=m[1].split('-').map(Number); d=new Date(p[0],p[1]-1,p[2],12); }
   var key=function(x){ return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }, today=key(d);
@@ -78,7 +76,7 @@ html.tdko-test .cupsp{display:block}
   el.addEventListener('click',function(e){ var a=e.target.closest('a'); if(!a) return; e.preventDefault();
     var w=document.createElement('div'); w.className='prosheet'; w.innerHTML='<div class="box"><span class="eb">Cup Special</span><h2>'+(live?(live.xmas?'12 Days of Christmas':live.name):next?(next.xmas?'12 Days of Christmas':next.name):'Coming soon')+'</h2><p>'
       +(live&&live.xmas?'A Christmas puzzle every day from Christmas Day to 5 January. These keep their own streak, but don’t touch your daily puzzles.':live?'A themed set of puzzles just for fun. They don’t count towards your daily streaks or stats.':next?(next.start?'Starts '+nice(next.start)+'. ':'Dates coming soon. ')+(next.xmas?'One Christmas puzzle a day from Christmas Day to 5 January, with its own streak. It doesn\u2019t touch your daily puzzles.':'A themed set of puzzles, open for a few days. One go only, and your total time is on the share card.'):'The next Cup Special will be announced here.')
-      +'</p><p style="color:var(--muted);font-size:13px">Training Ground preview: the puzzles aren’t built yet. Here’s how the share card will look:</p><img id="csCard" alt="Sample share card" style="width:100%;border:1px solid var(--line)"><button type="button" id="csOk">Got it</button></div>';
+      +'</p><p style="color:var(--muted);font-size:13px">'+(window.TDKO_TEST?'Training Ground preview: the puzzles aren’t built yet. ':'')+'Here’s how your share card will look:</p><img id="csCard" alt="Sample share card" style="width:100%;border:1px solid var(--line)"><button type="button" id="csOk">Got it</button></div>';
     document.body.appendChild(w); var c=function(){ w.remove(); }; w.addEventListener('click',function(ev){ if(ev.target===w) c(); }); w.querySelector('#csOk').addEventListener('click',c);
     var ev=live||next||{name:'Cup Special',n:6}; tdkoCupCard(ev.xmas?{xmas:true,name:ev.name,day:5,score:410,n:5,streak:5,time:0}:{name:ev.name,n:ev.n||6,score:470,time:1124}).then(function(b){ var im=w.querySelector('#csCard'); if(b&&im) im.src=URL.createObjectURL(b); }); });
 })();
