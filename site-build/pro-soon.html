@@ -1,12 +1,28 @@
 <!--tdko-pro-->
 <style>
 /* TDKO Pro "coming soon" previews: Training Ground only until the owner sets a go-live date. Locked, faded, badged; a tap explains the feature */
+/* Pro colour: gold (it matches the gold names for anyone in a top 100) */
+:root{--gold:#A97C14;--gold-soft:#F6EED9}
+:root[data-tdko="dark"]{--gold:#E8B93B;--gold-soft:#2A2414}
 .procard{display:none}
 html.tdko-test .procard{display:block}
-.procard{background:var(--surface);border:1px solid var(--line);margin:14px 0 0}
+.procard{background:var(--surface);border:1.5px solid var(--gold);box-shadow:inset 0 -4px 0 var(--gold);margin:14px 0 0}
+.procard.fold{margin:-10px 0 0}   /* the menu column has an 18px gap; -10 makes it sit 8px under the mode buttons, like a third button */
+.procard .phd i,.procard .phd b i{color:var(--gold)}
+.procard.fold .phd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 16px;min-height:77px}
+.procard.fold .phd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.procard.fold .phd .pl{display:flex;flex-direction:column;gap:2px}
+.procard.fold .phd b{font-size:clamp(18px,5.2vw,22px)}
+.procard.fold .phd small{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.procard.fold .chev{display:inline-block;transition:transform .2s}
+.procard.fold.open .chev{transform:rotate(180deg)}
+.procard.fold .pbody{display:none;border-top:1px solid var(--line);padding-bottom:4px}
+.procard.fold.open .pbody{display:block}
+.procard.fold.open{background:color-mix(in oklab,var(--gold) 6%,var(--surface))}
+.prosoon{border-color:var(--gold) !important;color:var(--gold) !important}
 .procard .phd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
 .procard .phd b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
-.procard .phd b i{font-style:normal;color:var(--accent)}
+.procard .phd b i{font-style:normal;color:var(--gold)}
 .prosoon{display:inline-block;font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap}
 .procard .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
 .procard .pt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);padding:12px 14px 13px;display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
@@ -39,16 +55,19 @@ var TDKO_PRO = (function(){
     mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','All 12 games in Multiplayer']]
   };
   function tile(k,label,wide){ var f=F[k]; return '<button type="button" class="pt'+(wide?' wide':'')+'" data-pro="'+k+'" aria-label="'+(label||f[0])+': coming soon"><span class="pn">'+LOCK+(label||f[0])+'</span><span class="pd">'+f[1]+'</span></button>'; }
-  function card(keys, title, labels){ labels=labels||{};
-    return '<section class="procard" aria-label="TDKO Pro, coming soon"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'
-      + '<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
-      + (title?'<div class="pfoot">'+title+'</div>':'')+'</section>'; }
+  function card(keys, title, labels, fold){ labels=labels||{};
+    var body='<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
+      + (title?'<div class="pfoot">'+title+'</div>':'');
+    if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon"><button type="button" class="phd" aria-expanded="false" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, leaderboards &amp; more <span class="chev" aria-hidden="true">▾</span></small></span><span class="prosoon">Coming soon</span></button><div class="pbody">'+body+'</div></section>';
+    return '<section class="procard" aria-label="TDKO Pro, coming soon"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
   function sheet(k){ var f=F[k]; if(!f) return; var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
     m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>'+f[0]+'</h2><p>'+f[2]+'</p><ul>'+f[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
     document.body.appendChild(m); var close=function(){ m.remove(); };
     m.addEventListener('click',function(e){ if(e.target===m) close(); }); m.querySelector('#proOk').addEventListener('click',close); m.querySelector('#proOk').focus();
     document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
-  document.addEventListener('click',function(e){ var t=e.target.closest && e.target.closest('[data-pro]'); if(t){ e.preventDefault(); sheet(t.getAttribute('data-pro')); } });
+  document.addEventListener('click',function(e){ var f=e.target.closest && e.target.closest('[data-profold]');
+    if(f){ var c=f.closest('.procard'), o=!c.classList.contains('open'); c.classList.toggle('open',o); f.setAttribute('aria-expanded',o?'true':'false'); return; }
+    var t=e.target.closest && e.target.closest('[data-pro]'); if(t){ e.preventDefault(); sheet(t.getAttribute('data-pro')); } });
   return {card:card, sheet:sheet};
 })();
 </script>
