@@ -225,3 +225,7 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 - 23 Nov 19:20 LIVE (commit 70c4b1f): every game to 31 Dec, Tiki paused from 14 Dec, live checklist on GitHub.
 - User on Link Up: loves long cross-team chains (Ramos → Dugarry); do more in 2027 but keep players recognisable ("balance is always for players to come back tomorrow").
 - 23 Nov 19:58: workshop saved to GitHub tdkickoff/tdko-workshop (private). Save with /home/claude/workshop/save.sh at the end of each session; restore steps in its README.
+
+# 12 Days of Christmas socials (3 Dec 2026)
+- social/xmas12: stage.html (feed/story posters), reel/stage.html + render.cjs + audio.py (20s reels, Jingle Bells chorus arrangement, public domain), captions.txt.
+- Social Kit: new first section "12 Days of Christmas" (v/17 coming soon, v/18 live, 4 images). Live kit page copy: social/kit/tdko-social-kit-live.html (build_kit.py output is older; patch this copy next time).
