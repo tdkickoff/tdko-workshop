@@ -332,6 +332,25 @@ document.addEventListener('click',e=>{ const k=e.target.closest&&e.target.closes
 setup(); load();
 /* overall visits: the same all-time counter as the eye icon in the site's top bar (reading it does not count a visit) */
 fetch('/api/hit').then(r=>r.json()).then(d=>{ if(typeof d.visits==='number') $('ovis').textContent=fmt(d.visits); }).catch(()=>{});
+/* sorting: tap a Total or Unique heading to sort that table by it (highest first; tap again for lowest first; a third tap goes back to the usual order).
+   The order is kept when the filters redraw the rows. The totals row stays at the bottom. */
+(function(){
+  const num=td=>{ const v=parseFloat((td?td.textContent:'').replace(/[^0-9.\-]/g,'')); return isNaN(v)?-Infinity:v; };
+  document.querySelectorAll('.tcard table').forEach(tb=>{
+    const head=tb.tHead && tb.tHead.rows[1], body=tb.tBodies[0]; if(!head||!body) return;
+    const st={col:-1,dir:0}; let mo=null;
+    const apply=()=>{ const rows=[...body.rows]; if(rows.length<2 || rows.some(r=>r.cells.length<2)) return;
+      rows.forEach((r,i)=>{ if(r.dataset.o===undefined) r.dataset.o=i; });
+      const k=st.col+1, by=st.dir? (a,b)=>st.dir*(num(b.cells[k])-num(a.cells[k])) || (+a.dataset.o)-(+b.dataset.o) : (a,b)=>(+a.dataset.o)-(+b.dataset.o);
+      rows.sort(by).forEach(r=>body.appendChild(r)); if(mo) mo.takeRecords(); };   /* drop the moves just made, or the observer would sort again forever */
+    [...head.cells].forEach((th,i)=>{ th.style.cursor='pointer'; th.setAttribute('role','button'); th.tabIndex=0; th.title='Sort by this column';
+      const go=()=>{ if(st.col!==i){ st.col=i; st.dir=1; } else st.dir = st.dir===1 ? -1 : st.dir===-1 ? 0 : 1;
+        [...head.cells].forEach(h=>{ h.dataset.s=''; h.textContent=h.textContent.replace(/ [▼▲]$/,''); });
+        if(st.dir){ th.textContent+= st.dir===1?' ▼':' ▲'; } apply(); };
+      th.addEventListener('click',go); th.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
+    mo=new MutationObserver(()=>apply()); mo.observe(body,{childList:true});
+  });
+})();
 
 /* the charts measure their width, so redraw when the Stats tab is shown */
 addEventListener('tdko-stats-shown',function(){ try{ if(S.data) draw(); }catch(e){} });
