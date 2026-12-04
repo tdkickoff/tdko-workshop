@@ -245,7 +245,7 @@ function tdkoStreakCard(gid){
   return `<section class="card streakcard"><div class="inner">
     <div class="sk${s.cur?' on':''}"><span class="eyebrow">Streak</span><b>${s.cur}<small>${day(s.cur)}</small></b></div>
     <div class="sk"><span class="eyebrow">Best</span><b>${s.best}<small>${day(s.best)}</small></b></div>
-    ${note}</div></section>` + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], 'Coming soon. Nothing here is switched on yet.', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
+    ${note}</div></section>` + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], '', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
 }
 </script>
 <script>
