@@ -1,0 +1,71 @@
+"""Builds twelve-days.html (12 Days of Christmas, Training Ground only for now) from the built fast-break.html.
+Day 1 = Fast Break, 30 questions from bank/xmas/day1_fb.py (approved 5 Dec 2026), badged Medium / Hard / Super hard, 12 seconds each.
+Separate page, separate saved progress (xmas12:...), never writes the daily status, streaks or stats, and doesn't touch the question bank.
+Run after build.py, before package.py (package.py runs it)."""
+import re, json, random, sys, importlib.util
+R='/home/claude/site-build/'
+spec=importlib.util.spec_from_file_location('d1','/home/claude/bank/xmas/day1_fb.py'); d1=importlib.util.module_from_spec(spec); spec.loader.exec_module(d1)
+Q=[[q,[a]+w,{'E':'e','M':'m','H':'h'}[d]] for q,a,w,d,src in d1.Q]
+# ---- shared festive look (both light and dark mode: it's Christmas) ----
+FESTIVE="""<style id="xmas">
+:root:root,:root:root[data-tdko="dark"]{--bg:#0B3A22;--surface:#0F4529;--ink:#FFFFFF;--muted:#B9CFC2;--line:#2B6646;--accent:#E9C25A;--accent-ink:#2A1E00;--warn:#E9C25A;--bad:#E8475F;--soft:#175634;--gold:#E9C25A;--gold-soft:#1C4A2C;--red:#C8193A;color-scheme:dark}
+html{background:#0A3520}
+body{background:radial-gradient(120% 60% at 50% 0%,#17623C 0%,#0F4D2E 40%,#0A3520 100%) fixed!important}
+.wrap{position:relative;z-index:1}
+#xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.card{border-color:var(--line);border-top:4px solid var(--red)}
+.top{border-bottom-color:var(--gold)}
+.mark i{color:var(--red)}
+.lvl{border-color:#fff;color:#fff}
+.btn:not(.ghost):not(.danger){background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.xbb{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:-4px 0 0}
+.xbb a,.xbb span{position:relative;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font:800 11px var(--f-display);color:rgba(255,255,255,.55);text-decoration:none}
+.xbb .on{border-color:var(--gold);background:radial-gradient(circle at 35% 30%,#FFF1BE 0,#E9C25A 40%,#B98A1E 100%);color:#3A2A00}
+.xbb .now{border-color:#fff;background:radial-gradient(circle at 35% 30%,#FF8095 0,#D41F43 40%,#8A0B22 100%);color:#fff;box-shadow:0 0 14px rgba(212,31,67,.6)}
+</style>"""
+SNOW="""<canvas id="xsnow" aria-hidden="true"></canvas><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('xsnow'),x=c.getContext('2d'),F=[],W,H;function sz(){W=c.width=innerWidth;H=c.height=innerHeight}sz();addEventListener('resize',sz);
+for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.00025+Math.random()*.0006,d:Math.random()*6});
+(function f(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(k){k.y+=k.v;if(k.y>1.02)k.y=-.02;x.globalAlpha=.2+k.r/6;x.beginPath();x.arc(k.x*W+Math.sin(t/1600+k.d)*14,k.y*H,k.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();</script>"""
+def BAUBLES(n): return '<div class="xbb" aria-label="Day %d of 12">'%n+''.join('<span class="%s">%d</span>'%('now' if i==n else ('on' if i<n else ''),i) for i in range(1,13))+'</div>'
+GAMES={1:'Fast Break',2:'Who’s That Baller'}
+BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html'}
+HUB=open(R+'twelve-days-hub.tpl').read().replace('/*FESTIVE*/',FESTIVE).replace('/*SNOW*/',SNOW).replace('/*GAMES*/',json.dumps(GAMES)).replace('/*BUILT*/',json.dumps(BUILT))
+s=open(R+'fast-break.html').read()
+def rep(a,b,n=1):
+    global s
+    c=s.count(a); assert c==n, (a[:80],c); s=s.replace(a,b)
+s,k=re.subn(r'<script src="data/fast-break\.js\?v=[0-9a-f]+"></script>', '<script>window.XMAS='+json.dumps({'Q':Q},ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>', s); assert k==1
+rep('<title>Fast Break</title>','<title>12 Days of Christmas · Day 1</title>')
+rep('function inviteUrl(){ return `${GAME_URL}#fast-break-c${dayNo}-${total()}`; }','function inviteUrl(){ return GAME_URL+\'twelve-days.html\'; }')
+rep('const Q = TDKO_DATA.Q;','const Q = XMAS.Q;')
+rep('const DAYS = TDKO_DATA.DAYS;','const DAYS = [{e:[0,1,2,3,4,5,6,7,8,9],m:[10,11,12,13,14,15,16,17,18,19],h:[20,21,22,23,24,25,26,27,28,29]}];')
+rep("const TIERS = {e:'Easy', m:'Medium', h:'Hard'};","const TIERS = {e:'Medium', m:'Hard', h:'Super hard'};   // 12 Days badges (owner, 5 Dec 2026)")
+rep('const QN = 20,','const QN = 30,')
+rep('const MODES_ON = !!window.TDKO_TEST;','const MODES_ON = false;   // same clock for every question')
+rep("const rand = rng(hash(window.TDKO_TEST ? 'fastbreak:test-day' : 'fastbreak:'+dayKey));","const rand = rng(hash('xmas12:day1'));")
+s,k=re.subn(r"  let DD = DAYS\[d\]; if\(window\.TDKO_TEST\)\{[^\n]*\n", "  let DD = DAYS[0];\n", s); assert k==1
+rep("QUIZ = (DD.o || [...shuffle(DD.e), ...shuffle(DD.m), ...DD.h]).map(make);","QUIZ = [...shuffle(DD.e), ...shuffle(DD.m), ...shuffle(DD.h)].map(make);")
+rep("KEY = 'fastbreak:v2:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');","KEY = 'xmas12:d1' + (REPLAY?':replay':'');")
+s,k=re.subn(r"function report\(\)\{[^\n]*\n", "function report(){}   // 12 Days never touches the daily status, streaks or stats\n", s); assert k==1
+rep("function total(){return state.gaveUp ? 0 : state.results.reduce((a,r)=>a+r.pts,0)}","function total(){return state.gaveUp ? 0 : Math.round(state.results.reduce((a,r)=>a+r.pts,0)*100/150)}   // 30 questions x 5 = 150, shown out of 100")
+rep("meta.textContent = `No. ${dayNo} · ${dateLabel}`;","meta.textContent = '12 Days of Christmas · Day 1';")
+rep("<h1>Fast<br><i>Break</i></h1>","<span class=\"eyebrow\" style=\"color:#B3122F\">12 Days of Christmas · Day 1</span>\n    <h1>Fast<br><i>Break</i></h1>")
+rep("<p class=\"lede\">Twenty football questions. ${{10:'Ten',12:'Twelve',15:'Fifteen',20:'Twenty'}[LIMIT]} seconds each. One shot a day, so get on the counter quickly.</p>","<p class=\"lede\">Thirty football questions. ${{10:'Ten',12:'Twelve',15:'Fifteen',20:'Twenty'}[LIMIT]} seconds each. Medium, then hard, then super hard.</p>")
+rep("<li><span>Format</span>20 multiple-choice questions</li>","<li><span>Format</span>30 multiple-choice questions</li>")
+rep("<li><span>Difficulty</span>Q1–10 easy, Q11–19 medium, Q20 hard</li>","<li><span>Difficulty</span>Q1–10 medium, Q11–20 hard, Q21–30 super hard</li>")
+rep("<li><span>Score</span>Up to 5 points a question, 100 in total</li>","<li><span>Score</span>Up to 5 points a question, scaled to 100</li>")
+rep("const rows = [all.slice(0,10),all.slice(10,20)]","const rows = [all.slice(0,10),all.slice(10,20),all.slice(20,30)]")
+rep("return `⚡ Fast Break No. ${dayNo}${MODES_ON?' · '+FB_MODES[modeKey()].name:''}:","return `🎄 12 Days of Christmas · Day 1 · Fast Break:")
+rep("Think you're quicker? 20 football questions,","Think you're quicker? 30 football questions,")
+rep("${typeof tdkoStreakCard==='function'?tdkoStreakCard('fast-break'):''}","")
+rep("'20 QUESTIONS · 12 SECONDS EACH · ONE GO A DAY'","'12 DAYS OF CHRISTMAS · DAY 1 · 30 QUESTIONS'")
+rep("grid-template-columns:repeat(20,1fr)","grid-template-columns:repeat(30,1fr)")
+rep("'See all 20 answers'","'See all 30 answers'")
+rep("function report(){}   // 12 Days never touches the daily status, streaks or stats","function report(){ if(state.done) try{localStorage.setItem('xmas12:done:d1',JSON.stringify({score:total()}))}catch(e){} }   // 12 Days never touches the daily status, streaks or stats; it only records completion for the 12 Days page")
+rep('<a class="back" href="./">← The Daily Kick Off</a>','<a class="back" href="twelve-days.html">← 12 Days of Christmas</a>')
+rep('<span class="eyebrow" style="color:#B3122F">','<span class="eyebrow" style="color:var(--gold)">')
+rep('<div class="strip" id="strip" aria-hidden="true"></div>', BAUBLES(1)+'\n  <div class="strip" id="strip" aria-hidden="true"></div>')
+s=s.replace('</body>', FESTIVE+SNOW+'</body>',1)
+open(R+'twelve-days-1.html','w').write(s); print('built twelve-days-1.html', len(Q),'questions')
+exec(open(R+'make_xmas_d2.py').read())
+open(R+'twelve-days.html','w').write(HUB); print('built twelve-days.html (hub)')

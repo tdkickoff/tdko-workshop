@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12 Days of Christmas</title>
+<script>/* 12 Days of Christmas hub. Training Ground only for now. Day N opens at midnight on 25 Dec + (N-1). Every opened day stays playable, so a newcomer on Day 12 can play all 12. One go each. */
+var TEST=false;try{TEST=localStorage.getItem('tdko-tester')==='4'}catch(e){} if(!TEST)location.replace('./');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--f-display:"Archivo","Arial Narrow",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--f-display);padding:0 max(16px,env(safe-area-inset-left,0px));-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:20px 0 48px;display:flex;flex-direction:column;gap:18px}
+.back{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.k{font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{margin:4px 0 0;font-weight:900;font-stretch:68%;text-transform:uppercase;line-height:.88;font-size:clamp(48px,15vw,88px)}
+h1 b{display:block;color:var(--gold)}
+.lede{margin:0;color:var(--muted);font-size:16px;line-height:1.45}
+.prog{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+.day{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 12px;border-radius:14px;text-align:center;cursor:default}
+.day .ball{position:relative;width:min(84px,22vw);aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.28);display:grid;place-items:center;font-weight:900;font-stretch:75%;font-size:30px;color:rgba(255,255,255,.5);margin-top:10px}
+.day .ball::before{content:'';position:absolute;top:-11px;left:50%;width:18px;height:10px;margin-left:-9px;background:#cfcfcf;border-radius:3px 3px 0 0}
+.day .g{font-weight:700;font-size:13px;line-height:1.2;color:#fff;min-height:2.4em;display:flex;align-items:center}
+.day .w{font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.day.open{cursor:pointer}
+.day.open .ball{border-color:#fff;background:radial-gradient(circle at 35% 30%,#FF8095 0,#D41F43 40%,#8A0B22 100%);color:#fff;box-shadow:0 0 22px rgba(212,31,67,.55)}
+.day.open .w{color:#fff;font-weight:600}
+.day.done{cursor:pointer}
+.day.done .ball{border-color:var(--gold);background:radial-gradient(circle at 35% 30%,#FFF1BE 0,#E9C25A 40%,#B98A1E 100%);color:#3A2A00}
+.day.done .w{color:var(--gold);font-weight:600}
+.day.open:focus-visible,.day.done:focus-visible{outline:2px solid var(--gold)}
+.rules{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);padding:16px 18px}
+.rules summary{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.rules ul{margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.5;font-size:15px}
+.tg{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:#C98A00;padding:4px 8px;align-self:flex-start}
+</style>
+<style id="xmas">
+:root:root,:root:root[data-tdko="dark"]{--bg:#0B3A22;--surface:#0F4529;--ink:#FFFFFF;--muted:#B9CFC2;--line:#2B6646;--accent:#E9C25A;--accent-ink:#2A1E00;--warn:#E9C25A;--bad:#E8475F;--soft:#175634;--gold:#E9C25A;--gold-soft:#1C4A2C;--red:#C8193A;color-scheme:dark}
+html{background:#0A3520}
+body{background:radial-gradient(120% 60% at 50% 0%,#17623C 0%,#0F4D2E 40%,#0A3520 100%) fixed!important}
+.wrap{position:relative;z-index:1}
+#xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.card{border-color:var(--line);border-top:4px solid var(--red)}
+.top{border-bottom-color:var(--gold)}
+.mark i{color:var(--red)}
+.lvl{border-color:#fff;color:#fff}
+.btn:not(.ghost):not(.danger){background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.xbb{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:-4px 0 0}
+.xbb a,.xbb span{position:relative;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font:800 11px var(--f-display);color:rgba(255,255,255,.55);text-decoration:none}
+.xbb .on{border-color:var(--gold);background:radial-gradient(circle at 35% 30%,#FFF1BE 0,#E9C25A 40%,#B98A1E 100%);color:#3A2A00}
+.xbb .now{border-color:#fff;background:radial-gradient(circle at 35% 30%,#FF8095 0,#D41F43 40%,#8A0B22 100%);color:#fff;box-shadow:0 0 14px rgba(212,31,67,.6)}
+</style>
+</head><body>
+<div class="wrap">
+  <a class="back" href="./">← The Daily Kick Off</a>
+  <span class="tg" id="tg">Training Ground preview</span>
+  <div><span class="k">A Cup Special</span><h1>12 Days of<b>Christmas</b></h1></div>
+  <p class="lede">A new football puzzle every day from Christmas Day to 5 January. Missed a day? Every day that has opened stays open, so you can catch up any time. One go at each.</p>
+  <div class="prog" id="prog"></div>
+  <div class="grid" id="grid"></div>
+  <details class="rules"><summary>How it works</summary><ul>
+    <li>A new puzzle opens at midnight every day, 25 December to 5 January.</li>
+    <li>Days you've missed stay open. Join on Day 12 and you can still play all 12.</li>
+    <li>One go at each day. Finished days show your score.</li>
+    <li>It's separate from the daily puzzles, so it doesn't touch your daily scores, streaks or stats.</li>
+  </ul></details>
+</div>
+<canvas id="xsnow" aria-hidden="true"></canvas><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('xsnow'),x=c.getContext('2d'),F=[],W,H;function sz(){W=c.width=innerWidth;H=c.height=innerHeight}sz();addEventListener('resize',sz);
+for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.00025+Math.random()*.0006,d:Math.random()*6});
+(function f(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(k){k.y+=k.v;if(k.y>1.02)k.y=-.02;x.globalAlpha=.2+k.r/6;x.beginPath();x.arc(k.x*W+Math.sin(t/1600+k.d)*14,k.y*H,k.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();</script>
+<script>
+(function(){
+  var GAMES={"1": "Fast Break", "2": "Who\u2019s That Baller"}, BUILT={"1": "twelve-days-1.html", "2": "twelve-days-2.html"}, START=new Date(2026,11,25);
+  var m=TEST&&/[?&]csdate=(\d{4})-(\d\d)-(\d\d)/.exec(location.search), now=m?new Date(+m[1],m[2]-1,+m[3],12):new Date();
+  var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function score(n){ try{ var v=JSON.parse(localStorage.getItem('xmas12:done:d'+n)); if(v&&typeof v.score==='number') return v.score; }catch(e){} return null; }
+  var html='', played=0;
+  for(var n=1;n<=12;n++){
+    var d=new Date(START.getFullYear(),START.getMonth(),START.getDate()+n-1), opened=now>=d || (TEST&&BUILT[n]), sc=BUILT[n]?score(n):null;
+    var cls=sc!==null?'done':(opened&&BUILT[n]?'open':''), w;
+    if(sc!==null){ played++; w=sc+' / 100'; }
+    else if(opened&&BUILT[n]) w=now>=d?'Play now':'Preview';
+    else if(opened) w='Coming soon';
+    else w='Opens '+DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
+    var tag=cls?'a href="'+BUILT[n]+'"':'div';
+    html+='<'+tag+' class="day '+cls+'"><span class="ball">'+n+'</span><span class="g">'+(GAMES[n]&&(opened||TEST)?GAMES[n]:'Day '+n)+'</span><span class="w">'+w+'</span></'+(cls?'a':'div')+'>';
+  }
+  document.getElementById('grid').innerHTML=html;
+  document.getElementById('prog').textContent=played+' of 12 complete';
+})();
+</script>
+</body></html>

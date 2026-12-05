@@ -182,7 +182,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 <!--tdko-cupsp-->
 <style>
 /* Cup Specials: themed puzzle sets that sit above Daily and Multiplayer while an event runs, and tease the next one in between.
-   They don't count towards daily streaks or stats, except 12 Days of Christmas, which keeps its own streak. Shown to everyone from 3 Dec 2026. */
+   They don't count towards daily streaks or stats, 12 Days of Christmas tracks completion (X of 12), not a streak: missed days stay open (owner, 5 Dec 2026). Shown to everyone from 3 Dec 2026. */
 :root{--cs:#6D28D9;--cs-soft:#F1EBFD;--xg:#0F4D2E;--xg2:#0B3A22;--xr:#A3122D;--xgold:#E9C25A}
 :root[data-tdko="dark"]{--cs:#A78BFA;--cs-soft:#1E1631}
 .cupsp a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--ink);box-sizing:border-box;width:100%}
@@ -257,8 +257,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
   el.innerHTML=html;
   el.addEventListener('click',function(e){ var a=e.target.closest('a'); if(!a) return; e.preventDefault();
     var w=document.createElement('div'); w.className='prosheet'; w.innerHTML='<div class="box"><span class="eb">Cup Special</span><h2>'+(live?(live.xmas?'12 Days of Christmas':live.name):next?(next.xmas?'12 Days of Christmas':next.name):'Coming soon')+'</h2><p>'
-      +(live&&live.xmas?'A Christmas puzzle every day from Christmas Day to 5 January. It has its own streak.':live?'A themed set of puzzles just for fun. They don’t count towards your daily streaks or stats.':next?(next.start?'Starts '+nice(next.start)+'. ':'Dates coming soon. ')+(next.xmas?'One Christmas puzzle a day from Christmas Day to 5 January, with its own streak.':'A themed set of puzzles, open for a few days. One go only, and your total time is on the share card.'):'The next Cup Special will be announced here.')
-      +'</p><button type="button" id="csOk">Got it</button></div>';
+      +(live&&live.xmas?'A Christmas puzzle every day from Christmas Day to 5 January. Missed one? Catch up any time and complete all 12.':live?'A themed set of puzzles just for fun. They don’t count towards your daily streaks or stats.':next?(next.start?'Starts '+nice(next.start)+'. ':'Dates coming soon. ')+(next.xmas?'One Christmas puzzle a day from Christmas Day to 5 January. Missed one? Catch up any time and complete all 12.':'A themed set of puzzles, open for a few days. One go only, and your total time is on the share card.'):'The next Cup Special will be announced here.')
+      +'</p>'+(window.TDKO_TEST?'<a href="twelve-days.html" style="display:block;text-align:center;margin:0 0 10px;padding:12px;border-radius:12px;background:#0F4D2E;color:#fff;font-weight:700;text-decoration:none">Training Ground: open 12 Days of Christmas</a>':'')+'<button type="button" id="csOk">Got it</button></div>';
     document.body.appendChild(w); var c=function(){ w.remove(); }; w.addEventListener('click',function(ev){ if(ev.target===w) c(); }); w.querySelector('#csOk').addEventListener('click',c); });
 })();
 </script>
@@ -279,17 +279,17 @@ async function tdkoCupCard(o){
   x.fillStyle=X?C.red:C.ink; x.fillRect(Pd,Pd+80,W-2*Pd,4);
   var max=X?(o.n*100):(o.n*100), mm=function(t){ return Math.floor(t/60)+'m '+String(t%60).padStart(2,'0')+'s'; };
   x.font='600 28px "IBM Plex Mono",monospace'; x.fillStyle=C.muted;
-  x.fillText(X?('DAY '+o.day+' OF 12 · '+o.n+' PLAYED SO FAR'):('ALL '+o.n+' PUZZLES DONE IN '+mm(o.time).toUpperCase()),Pd,Pd+170);
+  x.fillText(X?('DAY '+o.day+' OF 12 · 25 DEC TO 5 JAN'):('ALL '+o.n+' PUZZLES DONE IN '+mm(o.time).toUpperCase()),Pd,Pd+170);
   cond('condensed'); x.font='900 300px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink; var s=String(o.score), sw=x.measureText(s).width; x.fillText(s,Pd-8,Pd+460);
   cond('normal'); x.font='600 48px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('/'+max,Pd+sw+10,Pd+460);
-  cond('condensed'); x.font='800 52px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.acc; x.fillText(X?(o.streak+' DAY STREAK'):(o.score>=max*0.8?'TOP OF THE TABLE':o.score>=max*0.5?'SOLID SHIFT':'GOT THROUGH IT'),Pd,Pd+540);
+  cond('condensed'); x.font='800 52px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.acc; x.fillText(X?(o.streak+' OF 12 COMPLETE'):(o.score>=max*0.8?'TOP OF THE TABLE':o.score>=max*0.5?'SOLID SHIFT':'GOT THROUGH IT'),Pd,Pd+540);
   var N=X?12:o.n, step=Math.min(110,(W-2*Pd)/N);
   for(var k=0;k<N;k++){ var cx=Pd+18+k*step, cy=Pd+640; if(k){ x.fillStyle=C.line; x.fillRect(cx-step+18,cy-2,step-36,4); }
     x.beginPath(); x.arc(cx,cy,16,0,Math.PI*2); x.fillStyle=X?(k<o.day-1?C.acc:k===o.day-1?C.red:C.line):C.acc; x.fill();
     if(X){ x.fillStyle=C.ink; x.fillRect(cx-3,cy-22,6,6); } }
-  cond('normal'); x.font='600 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText(X?'ONE CHRISTMAS PUZZLE A DAY · 25 DEC TO 5 JAN':('TOTAL TIME '+mm(o.time).toUpperCase()+' · ONE GO ONLY'),Pd,Pd+710);
+  cond('normal'); x.font='600 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText(X?'MISSED A DAY? CATCH UP ANY TIME':('TOTAL TIME '+mm(o.time).toUpperCase()+' · ONE GO ONLY'),Pd,Pd+710);
   var by=W-Pd-20;
-  cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink; x.fillText(X?'CAN YOU KEEP THE RUN GOING?':'CAN YOU DO IT QUICKER?',Pd,by-46);
+  cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink; x.fillText(X?'CAN YOU COMPLETE ALL 12?':'CAN YOU DO IT QUICKER?',Pd,by-46);
   cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('TDKO.APP · A CUP SPECIAL FROM THE DAILY KICK OFF',Pd,by);
   return new Promise(function(r){ c.toBlob(function(b){ r(b); },'image/png'); });
 }
