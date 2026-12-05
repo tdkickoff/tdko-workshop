@@ -10,7 +10,7 @@ t=open(R+'whos-that-baller.html').read()
 def r2(a,b,n=1):
     global t
     c=t.count(a); assert c==n,(a[:80],c); t=t.replace(a,b)
-t,k=re.subn(r'<script src="data/whos-that-baller\.js\?v=[0-9a-f]+"></script>','<script>window.XMASP='+json.dumps(LLORIS,ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>',t); assert k==1
+t,k=re.subn(r'<script src="data/whos-that-baller\.js\?v=[0-9a-f]+"></script>','<script>window.XMASP='+json.dumps(LLORIS,ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>'+GUARD(2),t); assert k==1
 r2("<title>Who's That Baller</title>","<title>12 Days of Christmas · Day 2</title>")
 r2("const PLAYERS = TDKO_DATA.PLAYERS;","const PLAYERS = [XMASP];")
 r2('''  ["Nationality", p=>[p.nationality]],

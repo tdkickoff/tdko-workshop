@@ -18,7 +18,7 @@ t=open(R+'squad-goals.html').read()
 def r4(a,b,n=1):
     global t
     c=t.count(a); assert c==n,(a[:80],c); t=t.replace(a,b)
-t,k=re.subn(r'<script src="data/squad-goals\.js\?v=[0-9a-f]+"></script>','<script>window.XMASX='+json.dumps(LIV,ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>',t); assert k==1
+t,k=re.subn(r'<script src="data/squad-goals\.js\?v=[0-9a-f]+"></script>','<script>window.XMASX='+json.dumps(LIV,ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>'+GUARD(4),t); assert k==1
 r4("<title>Squad Goals</title>","<title>12 Days of Christmas · Day 4</title>")
 r4("const XIS = TDKO_DATA.XIS;","const XIS = [XMASX];")
 r4("const X = window.TDKO_TEST ? TDKO_T : XIS[(dayNo-1) % XIS.length];","const X = XMASX;")

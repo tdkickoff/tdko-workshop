@@ -12,7 +12,7 @@ t=open(R+'ranked-highly.html').read()
 def r3(a,b,n=1):
     global t
     c=t.count(a); assert c==n,(a[:80],c); t=t.replace(a,b)
-t,k=re.subn(r'<script src="data/ranked-highly\.js\?v=[0-9a-f]+"></script>','<script>window.XMASC='+json.dumps(CAL,ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>',t); assert k==1
+t,k=re.subn(r'<script src="data/ranked-highly\.js\?v=[0-9a-f]+"></script>','<script>window.XMASC='+json.dumps(CAL,ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>'+GUARD(3),t); assert k==1
 r3("<title>Ranked Highly</title>","<title>12 Days of Christmas · Day 3</title>")
 r3("const CHAINS = TDKO_DATA.CHAINS;","const CHAINS = [XMASC];")
 r3("const P = window.TDKO_TEST ? TDKO_T : CHAINS[(dayNo-1) % CHAINS.length];","const P = XMASC;")

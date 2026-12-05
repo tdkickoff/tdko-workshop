@@ -26,6 +26,9 @@ body{background:radial-gradient(120% 60% at 50% 0%,#17623C 0%,#0F4D2E 40%,#0A352
 SNOW="""<canvas id="xsnow" aria-hidden="true"></canvas><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('xsnow'),x=c.getContext('2d'),F=[],W,H;function sz(){W=c.width=innerWidth;H=c.height=innerHeight}sz();addEventListener('resize',sz);
 for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.00025+Math.random()*.0006,d:Math.random()*6});
 (function f(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(k){k.y+=k.v;if(k.y>1.02)k.y=-.02;x.globalAlpha=.2+k.r/6;x.beginPath();x.arc(k.x*W+Math.sin(t/1600+k.d)*14,k.y*H,k.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();</script>"""
+def GUARD(n):  # day pages: not open yet (players only) or previous day not complete -> back to the 12 Days page
+    return ('<script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",o=new Date(2026,11,25+%d),p=%d;'
+            'if((!t&&new Date()<o)||(p&&!localStorage.getItem("xmas12:done:d"+p)))location.replace("twelve-days.html");}catch(e){}})();</script>')%(n-1,n-1)
 def BAUBLES(n): return '<div class="xbb" aria-label="Day %d of 12">'%n+''.join('<span class="%s">%d</span>'%('now' if i==n else ('on' if i<n else ''),i) for i in range(1,13))+'</div>'
 GAMES={1:'Fast Break',2:'Who’s That Baller',3:'Ranked Highly',4:'Squad Goals'}
 BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html',3:'twelve-days-3.html',4:'twelve-days-4.html'}
@@ -34,7 +37,7 @@ s=open(R+'fast-break.html').read()
 def rep(a,b,n=1):
     global s
     c=s.count(a); assert c==n, (a[:80],c); s=s.replace(a,b)
-s,k=re.subn(r'<script src="data/fast-break\.js\?v=[0-9a-f]+"></script>', '<script>window.XMAS='+json.dumps({'Q':Q},ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>', s); assert k==1
+s,k=re.subn(r'<script src="data/fast-break\.js\?v=[0-9a-f]+"></script>', '<script>window.XMAS='+json.dumps({'Q':Q},ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>'+GUARD(1), s); assert k==1
 rep('<title>Fast Break</title>','<title>12 Days of Christmas · Day 1</title>')
 rep('function inviteUrl(){ return `${GAME_URL}#fast-break-c${dayNo}-${total()}`; }','function inviteUrl(){ return GAME_URL+\'twelve-days.html\'; }')
 rep('const Q = TDKO_DATA.Q;','const Q = XMAS.Q;')

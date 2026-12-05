@@ -25,6 +25,8 @@ h1 b{display:block;color:var(--gold)}
 .day.open .ball{border-color:#fff;background:radial-gradient(circle at 35% 30%,#FF8095 0,#D41F43 40%,#8A0B22 100%);color:#fff;box-shadow:0 0 22px rgba(212,31,67,.55)}
 .day.open .w{color:#fff;font-weight:600}
 .day.done{cursor:pointer}
+.day.wait .ball{border-color:rgba(255,255,255,.7);color:#fff}
+.day.wait .w{color:#fff}
 .day.done .ball{border-color:var(--gold);background:radial-gradient(circle at 35% 30%,#FFF1BE 0,#E9C25A 40%,#B98A1E 100%);color:#3A2A00}
 .day.done .w{color:var(--gold);font-weight:600}
 .day.open:focus-visible,.day.done:focus-visible{outline:2px solid var(--gold)}
@@ -55,16 +57,17 @@ body{background:radial-gradient(120% 60% at 50% 0%,#17623C 0%,#0F4D2E 40%,#0A352
   <a class="back" href="./">← The Daily Kick Off</a>
   <span class="tg" id="tg">Training Ground preview</span>
   <div><span class="k">A Cup Special</span><h1>12 Days of<b>Christmas</b></h1></div>
-  <p class="lede">A new football puzzle every day from Christmas Day to 5 January. Missed a day? Every day that has opened stays open, so you can catch up any time. One go at each.</p>
+  <p class="lede">A new football puzzle every day from Christmas Day to 5 January. Play them in order: finish a day to unlock the next. Missed some? Opened days stay open, so you can catch up any time. One go at each.</p>
   <div class="prog" id="prog"></div>
   <div class="grid" id="grid"></div>
   <details class="rules"><summary>How it works</summary><ul>
     <li>A new puzzle opens at midnight every day, 25 December to 5 January.</li>
+    <li>Play them in order: finish a day to unlock the next one.</li>
     <li>Days you've missed stay open. Join on Day 12 and you can still play all 12.</li>
     <li>One go at each day. Finished days show your score.</li>
     <li>It's separate from the daily puzzles, so it doesn't touch your daily scores, streaks or stats.</li>
   </ul></details>
-  <button type="button" class="reset" id="reset" hidden>Training Ground: reset all 12 days to unplayed</button>
+  <button type="button" class="reset" id="reset" hidden>Training Ground: reset to Day 1</button>
 </div>
 <canvas id="xsnow" aria-hidden="true"></canvas><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('xsnow'),x=c.getContext('2d'),F=[],W,H;function sz(){W=c.width=innerWidth;H=c.height=innerHeight}sz();addEventListener('resize',sz);
 for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.00025+Math.random()*.0006,d:Math.random()*6});
@@ -77,14 +80,16 @@ for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2
   function score(n){ try{ var v=JSON.parse(localStorage.getItem('xmas12:done:d'+n)); if(v&&typeof v.score==='number') return v.score; }catch(e){} return null; }
   var html='', played=0;
   for(var n=1;n<=12;n++){
-    var d=new Date(START.getFullYear(),START.getMonth(),START.getDate()+n-1), opened=now>=d || (TEST&&BUILT[n]), sc=BUILT[n]?score(n):null;
-    var cls=sc!==null?'done':(opened&&BUILT[n]?'open':''), w;
-    if(sc!==null){ played++; w=sc+' / 100'; }
-    else if(opened&&BUILT[n]) w=now>=d?'Play now':'Preview';
-    else if(opened) w='Coming soon';
-    else w='Opens '+DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
-    var tag=cls?'a href="'+BUILT[n]+'"':'div';
-    html+='<'+tag+' class="day '+cls+'"><span class="ball">'+n+'</span><span class="g">'+(GAMES[n]&&(opened||TEST)?GAMES[n]:'Day '+n)+'</span><span class="w">'+w+'</span></'+(cls?'a':'div')+'>';
+    /* Day n opens at midnight on its date (Training Ground: every day is open). Days are played in order: Day n needs Day n-1 complete. */
+    var d=new Date(START.getFullYear(),START.getMonth(),START.getDate()+n-1), opened=TEST || now>=d, sc=score(n), prevDone=n===1 || score(n-1)!==null;
+    var cls='', w, link=false;
+    if(sc!==null){ played++; cls='done'; w=sc+' / 100'; link=!!BUILT[n]; }
+    else if(!opened) w='Opens '+DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
+    else if(!prevDone){ cls='wait'; w='Open · finish Day '+(n-1)+' first'; }
+    else if(!BUILT[n]) w='Coming soon';
+    else { cls='open'; w='Play now'; link=true; }
+    var tag=link?'a href="'+BUILT[n]+'"':'div';
+    html+='<'+tag+' class="day '+cls+'"><span class="ball">'+n+'</span><span class="g">'+(GAMES[n]&&opened?GAMES[n]:'Day '+n)+'</span><span class="w">'+w+'</span></'+(link?'a':'div')+'>';
   }
   document.getElementById('grid').innerHTML=html;
   var rb=document.getElementById('reset'); if(TEST){ rb.hidden=false; rb.onclick=function(){ /* Training Ground only: wipes this device's 12 Days progress (xmas12:*) so every day is unplayed again */
