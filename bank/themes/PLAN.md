@@ -248,3 +248,9 @@ Suggested first: 1 and 3, for the FA Cup Third Round (9-10 Jan 2027).
 5. YES results recap posts (open and honest about results), once there are enough players.
 6. Pro: access to past Cup Specials to replay (Archive for Cup Specials).
 7. Reusable template is fine, but stay current: regularly make on-trend posts off what is trending (like the GTA posts), not only templates.
+
+# 12 Days of Christmas Day 1 (owner, 5 Dec 2026)
+- Fast Break, 30 questions, same clock each; questions approved; bank/xmas/day1_fb.py.
+- No dates/period in the wording: players should notice the Christmas link themselves.
+- Badge the tiers Medium (1-10), Hard (11-20), Super hard (21-30).
+- To build: 30-question Fast Break mode for the Cup Special (Training Ground first).
