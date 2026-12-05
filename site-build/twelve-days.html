@@ -86,7 +86,7 @@ for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2
 (function f(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(k){k.y+=k.v;if(k.y>1.02)k.y=-.02;x.globalAlpha=.2+k.r/6;x.beginPath();x.arc(k.x*W+Math.sin(t/1600+k.d)*14,k.y*H,k.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();</script>
 <script>
 (function(){
-  var GAMES={"1": "Fast Break", "2": "Who\u2019s That Baller", "3": "Ranked Highly", "4": "Squad Goals", "5": "Shirt Swap"}, BUILT={"1": "twelve-days-1.html", "2": "twelve-days-2.html", "3": "twelve-days-3.html", "4": "twelve-days-4.html", "5": "twelve-days-5.html"}, START=new Date(2026,11,25);
+  var GAMES={"1": "Fast Break", "2": "Who\u2019s That Baller", "3": "Ranked Highly", "4": "Squad Goals", "5": "Shirt Swap", "6": "Link Up Play"}, BUILT={"1": "twelve-days-1.html", "2": "twelve-days-2.html", "3": "twelve-days-3.html", "4": "twelve-days-4.html", "5": "twelve-days-5.html", "6": "twelve-days-6.html"}, START=new Date(2026,11,25);
   var m=TEST&&/[?&]csdate=(\d{4})-(\d\d)-(\d\d)/.exec(location.search), now=m?new Date(+m[1],m[2]-1,+m[3],12):new Date();
   var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function score(n){ try{ var v=JSON.parse(localStorage.getItem('xmas12:done:d'+n)); if(v&&typeof v.score==='number') return v.score; }catch(e){} return null; }

@@ -35,8 +35,8 @@ def GUARD(n):  # day pages: not open yet (players only) or previous day not comp
             'fetch("/api/xmas",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({vid:v,day:n,score:Math.round(sc),gaveUp:!!g,test:T})})'
             '.then(function(r){if(r.ok)localStorage.setItem("xmas12:sent:d"+n,"1");}).catch(function(){});}catch(e){}};</script>')%(n-1,n-1)
 def BAUBLES(n): return '<div class="xbb" aria-label="Day %d of 12">'%n+''.join('<span class="%s">%d</span>'%('now' if i==n else ('on' if i<n else ''),i) for i in range(1,13))+'</div>'
-GAMES={1:'Fast Break',2:'Who’s That Baller',3:'Ranked Highly',4:'Squad Goals',5:'Shirt Swap'}
-BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html',3:'twelve-days-3.html',4:'twelve-days-4.html',5:'twelve-days-5.html'}
+GAMES={1:'Fast Break',2:'Who’s That Baller',3:'Ranked Highly',4:'Squad Goals',5:'Shirt Swap',6:'Link Up Play'}
+BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html',3:'twelve-days-3.html',4:'twelve-days-4.html',5:'twelve-days-5.html',6:'twelve-days-6.html'}
 HUB=open(R+'twelve-days-hub.tpl').read().replace('/*FESTIVE*/',FESTIVE).replace('/*SNOW*/',SNOW).replace('/*GAMES*/',json.dumps(GAMES)).replace('/*BUILT*/',json.dumps(BUILT))
 s=open(R+'fast-break.html').read()
 def rep(a,b,n=1):
@@ -79,6 +79,7 @@ exec(open(R+'make_xmas_d2.py').read())
 exec(open(R+'make_xmas_d3.py').read())
 exec(open(R+'make_xmas_d4.py').read())
 exec(open(R+'make_xmas_d5.py').read())
+exec(open(R+'make_xmas_d6.py').read())
 exec(open(R+'xmas_cracker.py').read())
 for _n in BUILT:   # a Christmas cracker before every day's game
     _f=R+BUILT[_n]; _t=open(_f).read(); assert _t.count('</body>')==1; open(_f,'w').write(_t.replace('</body>',CRACKER(_n)+'</body>'))
