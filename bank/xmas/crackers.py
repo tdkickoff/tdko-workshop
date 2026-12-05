@@ -30,7 +30,7 @@ C=[
   "Two days before Christmas 2006, Paul Scholes hit a 25-yard volley in off the bar at Aston Villa. He rated it the best goal of his career.",PLFEST),
 ]
 
-# Festive football names: the owner's list (5 Dec 2026). Each cracker draws one at random, and a device doesn't get the same name twice
-# until all 13 have come out. (The name in each C row above is no longer used.)
-NAMES=["Erling Garland","Coal Palmer","Candy Kane","Tinsel van Dijk","Julian Unwrappe","Heung Mince Pie","Jolly Watkins",
- "Sleigh-ton Baines","Bauble Pogba","Santi Clause-orla","Martin Snowdegaard","Thierry On-Tree","Luka Mod-grinch"]
+# Festive football names: the owner's list (5 Dec 2026), one per day, the same for everyone (Bauble Pogba dropped).
+# Tinsel van Dijk is on Day 5, not Day 4, so it doesn't hint at Day 4's Liverpool XI.
+NAMES=["Erling Garland","Coal Palmer","Candy Kane","Julian Unwrappe","Tinsel van Dijk","Heung Mince Pie","Jolly Watkins",
+ "Sleigh-ton Baines","Santi Clause-orla","Martin Snowdegaard","Thierry On-Tree","Luka Mod-grinch"]

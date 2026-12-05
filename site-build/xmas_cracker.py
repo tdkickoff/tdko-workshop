@@ -50,15 +50,12 @@ def CRACKER(n):
   <span class="hint" id="xhint">Tap, tap, tap to pull</span>
   <div class="prize" id="xprize">
     <div class="slip"><div class="lab">Cracker joke</div><p>{e(q)}</p><p class="ans">{e(a)}</p></div>
-    <div class="slip"><div class="lab">Your festive football name</div><div class="nm" id="xnm"></div></div>
+    <div class="slip"><div class="lab">Your festive football name</div><div class="nm">{e(_c.NAMES[n-1])}</div></div>
     <div class="slip"><div class="lab">Christmas football fact</div><p>{e(fact)}</p></div>
     <button type="button" class="go2" id="xgo">On to Day {n}</button>
   </div>
 </div>
 <script>(function(){{var K='xmas12:cracker:d{n}';try{{if(localStorage.getItem(K))return;}}catch(e){{}}
-var NAMES={json.dumps(_c.NAMES,ensure_ascii=False)},used=[];try{{used=JSON.parse(localStorage.getItem('xmas12:names')||'[]')}}catch(e){{}}
-var left=NAMES.filter(function(x){{return used.indexOf(x)<0}});if(!left.length){{left=NAMES.slice();used=[];}}
-var NM=left[Math.floor(Math.random()*left.length)];document.getElementById('xnm').textContent=NM;
 var o=document.getElementById('xcr');o.hidden=false;document.documentElement.style.overflow='hidden';
 var st=document.getElementById('xst'),L=st.querySelector('.l'),R=st.querySelector('.r'),bar=document.getElementById('xbar'),N=8,t=0,done=false;
 function pull(){{if(done)return;t++;var p=t/N;L.style.transform='translateX('+(-p*26)+'px) rotate('+(-p*4)+'deg)';R.style.transform='translateX('+(p*26)+'px) rotate('+(p*4)+'deg)';bar.style.width=(p*100)+'%';
@@ -66,7 +63,7 @@ function pull(){{if(done)return;t++;var p=t/N;L.style.transform='translateX('+(-
   if(t>=N){{done=true;document.getElementById('xbang').classList.add('go');try{{navigator.vibrate&&navigator.vibrate([30,40,60])}}catch(e){{}}
     L.style.transform='translateX(-140px) rotate(-28deg)';R.style.transform='translateX(140px) rotate(28deg)';L.style.opacity=R.style.opacity='0';L.style.transition=R.style.transition='transform .6s ease-out,opacity .6s';
     setTimeout(function(){{st.style.display='none';bar.parentNode.style.display='none';document.getElementById('xhint').style.display='none';o.querySelector('h2').innerHTML='Cracker<br>pulled!';document.getElementById('xprize').classList.add('on');document.getElementById('xgo').focus();}},650);
-    try{{localStorage.setItem(K,NM);used.push(NM);localStorage.setItem('xmas12:names',JSON.stringify(used))}}catch(e){{}} }} }}
+    try{{localStorage.setItem(K,'1')}}catch(e){{}} }} }}
 st.addEventListener('click',pull);st.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();pull();}}}});
 document.getElementById('xgo').addEventListener('click',function(){{o.remove();document.documentElement.style.overflow='';}});
 }})();</script>"""
