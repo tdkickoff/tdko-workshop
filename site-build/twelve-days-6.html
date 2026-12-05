@@ -16,7 +16,7 @@ function tdkoTestBox(){return '<section class="card replaybox"><div class="inner
   max=(a==='right'||a==='end')?x-e:a==='center'?2*Math.min(x,W-x)-2*e:W-e-x; if(max>0&&w>max) return f.call(this,t,x,y,max);}
   return f.apply(this,arguments);};}catch(e){}})();</script>
 <!--/tdko-gate-->
-</head><body><script>window.XMASL={"d": "m", "start": {"p": ["Garry Monk", "Manager", "England", ["monk"]], "clubs": "Swansea City manager from February 2014 until he was sacked on 9 December 2015"}, "links": [{"p": ["Francesco Guidolin", "Manager", "Italy", ["guidolin"]], "t": "boss", "x": "The next permanent Swansea manager after him, from January 2016"}, {"p": ["Bob Bradley", "Manager", "United States", ["bradley"]], "t": "boss", "x": "Replaced him at Swansea in October 2016, then was sacked on 27 December after 85 days"}, {"p": ["Paul Clement", "Manager", "England", ["clement"]], "t": "boss", "x": "The next permanent Swansea manager after him, from January 2017. Sacked on 20 December 2017"}, {"p": ["Carlos Carvalhal", "Manager", "Portugal", ["carvalhal"]], "t": "boss", "x": "Took the Swansea job eight days after his December sacking"}]};if(!window.TDKO_TEST)location.replace("./");</script><script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",o=new Date(2026,11,25+5),p=5;if((!t&&new Date()<o)||(p&&!localStorage.getItem("xmas12:done:d"+p)))location.replace("twelve-days.html");}catch(e){}})();window.tdkoXmasSend=function(n,sc,g){try{var T=!!window.TDKO_TEST;if(localStorage.getItem("xmas12:sent:d"+n)==="1"||(!T&&localStorage.getItem("tdko-nocount")==="1"))return;var v=localStorage.getItem("tdko-vid");if(!v){v=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);localStorage.setItem("tdko-vid",v);}fetch("/api/xmas",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({vid:v,day:n,score:Math.round(sc),gaveUp:!!g,test:T})}).then(function(r){if(r.ok)localStorage.setItem("xmas12:sent:d"+n,"1");}).catch(function(){});}catch(e){}};</script>
+</head><body><script>window.XMASL={"d": "e", "start": {"p": ["Fernando Torres", "Forward", "Spain", ["torres", "nando"]], "clubs": "Atlético Madrid, Liverpool, Chelsea, AC Milan"}, "links": [{"p": ["Andy Carroll", "Forward", "England", ["carroll"]], "t": "jan", "x": "Liverpool signed him for £35m on deadline day in January 2011, the night they sold the last player to Chelsea for £50m"}, {"p": ["Luis Suárez", "Forward", "Uruguay", ["suarez", "luis suarez"]], "t": "jan", "x": "Signed by Liverpool from Ajax on that same deadline day"}, {"p": ["Philippe Coutinho", "Midfielder", "Brazil", ["coutinho", "phil coutinho"]], "t": "jan", "x": "Joined him at Liverpool from Inter in January 2013"}, {"p": ["Virgil van Dijk", "Defender", "Netherlands", ["van dijk", "vvd", "virgil"]], "t": "jan", "x": "Joined Liverpool for £75m in January 2018, the same window the last player was sold to Barcelona"}]};if(!window.TDKO_TEST)location.replace("./");</script><script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",o=new Date(2026,11,25+5),p=5;if((!t&&new Date()<o)||(p&&!localStorage.getItem("xmas12:done:d"+p)))location.replace("twelve-days.html");}catch(e){}})();window.tdkoXmasSend=function(n,sc,g){try{var T=!!window.TDKO_TEST;if(localStorage.getItem("xmas12:sent:d"+n)==="1"||(!T&&localStorage.getItem("tdko-nocount")==="1"))return;var v=localStorage.getItem("tdko-vid");if(!v){v=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);localStorage.setItem("tdko-vid",v);}fetch("/api/xmas",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({vid:v,day:n,score:Math.round(sc),gaveUp:!!g,test:T})}).then(function(r){if(r.ok)localStorage.setItem("xmas12:sent:d"+n,"1");}).catch(function(){});}catch(e){}};</script>
 <title>12 Days of Christmas · Day 6</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -382,7 +382,7 @@ const LIVES = 5, FOUL = 10, SKIP = 20;
 const NEWPTS = tdkoNewPts(), PER = 20, HINTC = 5;
 
 /* ---------- link types ---------- */
-const TYPES = {club:'Club teammates', intl:'International teammates', swap:'Transfer swap', boss:'Manager link', family:'Family', youth:'Boyhood club'};
+const TYPES = {jan:'January window', club:'Club teammates', intl:'International teammates', swap:'Transfer swap', boss:'Manager link', family:'Family', youth:'Boyhood club'};
 
 /* ---------- chains: start player + 4 links. Each link describes how this player connects to the one before. ----------
    p: [name, position, nationality, aliases[], noSurname?]   */
@@ -474,10 +474,10 @@ function intro(){
   <section class="card enter"><div class="hero">
     <span class="eyebrow" style="color:var(--gold)">12 Days of Christmas · Day 6</span>
     <h1>Link Up<br><i>Play</i></h1>
-    <p class="lede">Five managers, each one taking over from the last. Name them in order and complete the move.</p>
+    <p class="lede">Five January signings, each linked to the next. Name them in order and complete the passing move.</p>
     ${challenge!==null?`<div class="challenge"><span>A friend scored this on today's chain. Can you beat them?</span><b>${challenge}</b></div>`:''}
     ${NEWPTS ? `<ul class="rules">
-      <li><span>Clues</span>Each manager's nationality and how he followed the last one</li>
+      <li><span>Clues</span>Each player's position, nationality and how he links to the last one</li>
       <li><span>Score</span>${PER} points for each player. Name all ${N} for 100</li>
       <li><span>Hint</span>Show the letters of a name for ${HINTC} points</li>
       <li><span>Skip</span>Stuck? Skip him and he scores 0. His name is shown and the move carries on</li>
@@ -487,7 +487,7 @@ function intro(){
     <div class="ladder" aria-label="Points">
       <div class="a"><b>${PER}</b><span>Per player</span></div><div class="b"><b>−${HINTC}</b><span>Hint</span></div><div class="c"><b>0</b><span>Skipped</span></div><div class="d"><b>Free</b><span>Wrong guess</span></div>
     </div>` : `<ul class="rules">
-      <li><span>Clues</span>Each manager's nationality and how he followed the last one</li>
+      <li><span>Clues</span>Each player's position, nationality and how he links to the last one</li>
       <li><span>Lives</span>Five for the whole chain. A wrong guess or a letter hint costs one</li>
       <li><span>Skip</span>Stuck on a player? Skip him for 20 points. His name is shown and the move carries on</li>
       <li><span>Score</span>Complete the chain for 100, minus 10 per life lost and 20 per skip. Run out and you get 10 per player named</li>
@@ -522,9 +522,9 @@ function game(){
       <div class="pts"><span class="eyebrow">Named</span><b>${named()}/${N}</b></div>
     </div>
     <div class="pcard">
-      <div class="phead"><span class="eyebrow">Manager ${i+1} of ${N}${i===0?' · The kick-off':''}</span>${i?`<span class="ltag">${TYPES[P.t]}</span>`:''}</div>
+      <div class="phead"><span class="eyebrow">Player ${i+1} of ${N}${i===0?' · The kick-off':''}</span>${i?`<span class="ltag">${TYPES[P.t]}</span>`:''}</div>
       ${i ? `<div class="link"><span class="from">Linked to <b>${esc(prev.name)}</b></span><p>${esc(P.x)}</p></div>`
-          : `<div class="link"><span class="from">His job</span><p>${esc(P.clubs)}</p></div>`}
+          : `<div class="link"><span class="from">His clubs</span><p>${esc(P.clubs)}</p></div>`}
       <div class="facts"><span><small>Position</small><b>${esc(P.pos)}</b></span><span><small>Nationality</small><b>${esc(P.nat)}</b></span></div>
       <div id="tiles">${tilesHTML(P.name, S.hinted[i]?'hint':'blank','')}</div>
       <div class="prow">
@@ -535,7 +535,7 @@ function game(){
   </section>
   <form class="guess" id="gform" autocomplete="off">
     <div class="grow">
-      <input id="gin" type="text" autocapitalize="words" spellcheck="false" placeholder="Name manager ${i+1}" aria-label="Your guess for manager ${i+1}">
+      <input id="gin" type="text" autocapitalize="words" spellcheck="false" placeholder="Name player ${i+1}" aria-label="Your guess for player ${i+1}">
       <button class="btn" type="submit" id="gbtn">Guess</button>
       <button class="btn ghost" type="button" id="skip">Skip</button>
     </div>
@@ -626,7 +626,7 @@ function inviteText(){
   const sq={ok:'🟩',foul:'🟨',skip:'⬜',miss:'🟥'};
   const row = PL.map((_,i)=>sq[nodeCls(i)]).join('➡️');
   const head = S.won ? `🎄 12 Days of Christmas · Day 6 · Link Up Play: completed the move for ${score()}/100` : (S.gaveUp ? `🎄 12 Days of Christmas · Day 6 · Link Up Play: 🏳️ gave up (0/100)` : `🎄 12 Days of Christmas · Day 6 · Link Up Play: move broken down at ${named()}/${N}`);
-  return `${head}\n${row}\n\nFive managers, each taking over from the last. Can you name them all?\nTry it: ${inviteUrl()}`;
+  return `${head}\n${row}\n\nFive January signings, each linked to the next. Can you complete the chain?\nTry it: ${inviteUrl()}`;
 }
 let cdTimer=0;
 function result(){
@@ -643,7 +643,7 @@ function result(){
       <p class="verdict">${verdict(s)}</p>
       ${vs}
       <ol class="chain">${PL.map((p,i)=>`<li><span class="node ${nodeCls(i)}">${i+1}</span><div class="who"><b>${esc(p.name)}</b><small>${i?`<span class="ltag">${TYPES[p.t]}</span> ${esc(p.x)}`:esc(p.clubs)}</small></div></li>`).join('')}</ol>
-      <p class="xstory" style="margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--muted)">Swansea sacked a manager in three Decembers in a row: Garry Monk on 9 December 2015, Bob Bradley on 27 December 2016 and Paul Clement on 20 December 2017. Bradley lasted just 85 days.</p>
+      <p class="xstory" style="margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--muted)">The January transfer window opens on New Year's Day. On deadline day in 2011, the British transfer record was broken twice: Chelsea paid £50m for Torres, and Liverpool spent £35m on Carroll and £22.7m on Suárez. Seven years later, van Dijk arrived for £75m as Coutinho left for Barcelona.</p>
     </div>
   </section>
   
