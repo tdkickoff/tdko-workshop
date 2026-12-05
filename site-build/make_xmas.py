@@ -79,4 +79,7 @@ exec(open(R+'make_xmas_d2.py').read())
 exec(open(R+'make_xmas_d3.py').read())
 exec(open(R+'make_xmas_d4.py').read())
 exec(open(R+'make_xmas_d5.py').read())
+exec(open(R+'xmas_cracker.py').read())
+for _n in BUILT:   # a Christmas cracker before every day's game
+    _f=R+BUILT[_n]; _t=open(_f).read(); assert _t.count('</body>')==1; open(_f,'w').write(_t.replace('</body>',CRACKER(_n)+'</body>'))
 open(R+'twelve-days.html','w').write(HUB); print('built twelve-days.html (hub)')
