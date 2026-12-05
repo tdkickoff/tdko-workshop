@@ -29,3 +29,8 @@ C=[
  ("Which team loves playing in the snow?","Brrr-mingham City.","Andrés Tinsel-iesta",
   "Two days before Christmas 2006, Paul Scholes hit a 25-yard volley in off the bar at Aston Villa. He rated it the best goal of his career.",PLFEST),
 ]
+
+# Festive football names: the owner's list (5 Dec 2026). Each cracker draws one at random, and a device doesn't get the same name twice
+# until all 13 have come out. (The name in each C row above is no longer used.)
+NAMES=["Erling Garland","Coal Palmer","Candy Kane","Tinsel van Dijk","Julian Unwrappe","Heung Mince Pie","Jolly Watkins",
+ "Sleigh-ton Baines","Bauble Pogba","Santi Clause-orla","Martin Snowdegaard","Thierry On-Tree","Luka Mod-grinch"]
