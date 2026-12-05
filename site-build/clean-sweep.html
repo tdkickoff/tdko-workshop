@@ -426,7 +426,7 @@ const N = L.names.length, SECS = L.secs;
 /* ---------- matching ----------
    Ignore accents, capitals, hyphens, apostrophes and full stops. Surname alone is enough, and a surname shared
    by two names on the list gets both. Small typos: 1 wrong letter for 5–8 letters, 2 for 9 or more; shorter must be exact. */
-const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ø/gi,'o').replace(/ß/g,'ss').replace(/[đð]/gi,'d').replace(/ł/gi,'l')
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đð]/gi,'d').replace(/þ/gi,'th').replace(/ø/gi,'o').replace(/æ/gi,'ae').replace(/œ/gi,'oe').replace(/ß/g,'ss').replace(/ł/gi,'l').replace(/ı/g,'i').replace(/ø/gi,'o').replace(/ß/g,'ss').replace(/[đð]/gi,'d').replace(/ł/gi,'l')
   .toLowerCase().replace(/['’.\-]/g,' ').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 const KEYS = L.names.map(x=>{ const f=norm(x.n), w=f.split(' '); return [...new Set([f, w[w.length-1], ...(x.a||[]).map(norm)])].filter(Boolean); });
 function lev(a,b){ if(Math.abs(a.length-b.length)>2) return 9; let p=[...Array(b.length+1).keys()];

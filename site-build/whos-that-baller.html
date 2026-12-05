@@ -410,7 +410,7 @@ function score(){
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- name matching: accents, punctuation and small typos forgiven ---------- */
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đð]/gi,'d').replace(/þ/gi,'th').replace(/ø/gi,'o').replace(/æ/gi,'ae').replace(/œ/gi,'oe').replace(/ß/g,'ss').replace(/ł/gi,'l').replace(/ı/g,'i').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 function lev(a,b){ const d=Array.from({length:b.length+1},(_,i)=>i);
   for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t; } } return d[b.length]; }
 const slack = s => s.length>=9 ? 2 : s.length>=5 ? 1 : 0;
