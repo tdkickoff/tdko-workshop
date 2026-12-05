@@ -8,7 +8,7 @@ spec=importlib.util.spec_from_file_location('d1','/home/claude/bank/xmas/day1_fb
 Q=[[q,[a]+w,{'E':'e','M':'m','H':'h'}[d]] for q,a,w,d,src in d1.Q]
 # ---- shared festive look (both light and dark mode: it's Christmas) ----
 FESTIVE="""<style id="xmas">
-:root:root,:root:root[data-tdko="dark"]{--bg:#0B3A22;--surface:#0F4529;--ink:#FFFFFF;--muted:#B9CFC2;--line:#2B6646;--accent:#E9C25A;--accent-ink:#2A1E00;--warn:#E9C25A;--bad:#E8475F;--soft:#175634;--gold:#E9C25A;--gold-soft:#1C4A2C;--red:#C8193A;color-scheme:dark}
+:root:root,:root:root[data-tdko="dark"]{--bg:#0B3A22;--surface:#0F4529;--ink:#FFFFFF;--muted:#B9CFC2;--line:#2B6646;--accent:#E9C25A;--accent-ink:#2A1E00;--warn:#E9C25A;--bad:#E8475F;--soft:#175634;--gold:#E9C25A;--gold-soft:#1C4A2C;--red:#C8193A;--pitch:#1B6B40;--pitch-line:rgba(255,255,255,.3);color-scheme:dark}
 html{background:#0A3520}
 body{background:radial-gradient(120% 60% at 50% 0%,#17623C 0%,#0F4D2E 40%,#0A3520 100%) fixed!important}
 .wrap{position:relative;z-index:1}
@@ -27,8 +27,8 @@ SNOW="""<canvas id="xsnow" aria-hidden="true"></canvas><script>(function(){if(ma
 for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.00025+Math.random()*.0006,d:Math.random()*6});
 (function f(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(k){k.y+=k.v;if(k.y>1.02)k.y=-.02;x.globalAlpha=.2+k.r/6;x.beginPath();x.arc(k.x*W+Math.sin(t/1600+k.d)*14,k.y*H,k.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();</script>"""
 def BAUBLES(n): return '<div class="xbb" aria-label="Day %d of 12">'%n+''.join('<span class="%s">%d</span>'%('now' if i==n else ('on' if i<n else ''),i) for i in range(1,13))+'</div>'
-GAMES={1:'Fast Break',2:'Who’s That Baller',3:'Ranked Highly'}
-BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html',3:'twelve-days-3.html'}
+GAMES={1:'Fast Break',2:'Who’s That Baller',3:'Ranked Highly',4:'Squad Goals'}
+BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html',3:'twelve-days-3.html',4:'twelve-days-4.html'}
 HUB=open(R+'twelve-days-hub.tpl').read().replace('/*FESTIVE*/',FESTIVE).replace('/*SNOW*/',SNOW).replace('/*GAMES*/',json.dumps(GAMES)).replace('/*BUILT*/',json.dumps(BUILT))
 s=open(R+'fast-break.html').read()
 def rep(a,b,n=1):
@@ -69,4 +69,5 @@ s=s.replace('</body>', FESTIVE+SNOW+'</body>',1)
 open(R+'twelve-days-1.html','w').write(s); print('built twelve-days-1.html', len(Q),'questions')
 exec(open(R+'make_xmas_d2.py').read())
 exec(open(R+'make_xmas_d3.py').read())
+exec(open(R+'make_xmas_d4.py').read())
 open(R+'twelve-days.html','w').write(HUB); print('built twelve-days.html (hub)')
