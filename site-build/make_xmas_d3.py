@@ -18,7 +18,7 @@ r3("const CHAINS = TDKO_DATA.CHAINS;","const CHAINS = [XMASC];")
 r3("const P = window.TDKO_TEST ? TDKO_T : CHAINS[(dayNo-1) % CHAINS.length];","const P = XMASC;")
 r3("KEY = 'rankedhighly:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');","KEY = 'xmas12:d3' + (REPLAY?':replay':'');")
 r3("document.getElementById('meta').textContent = `No. ${dayNo} · ${dateLabel}`;","document.getElementById('meta').textContent = '12 Days of Christmas · Day 3';")
-t,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(S.over) try{localStorage.setItem('xmas12:done:d3',JSON.stringify({score:score()}))}catch(e){} }   // never touches the daily status, streaks or stats\n",t); assert k==1
+t,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(S.over){ try{localStorage.setItem('xmas12:done:d3',JSON.stringify({score:score()}))}catch(e){} tdkoXmasSend(3,score(),!!S.gaveUp); } }   // never touches the daily status, streaks or stats\n",t); assert k==1
 r3("<h1>Ranked<br><i>Highly</i></h1>","<span class=\"eyebrow\" style=\"color:var(--gold)\">12 Days of Christmas · Day 3</span>\n    <h1>Ranked<br><i>Highly</i></h1>")
 r3("<li><span>Theme</span>One stat a day, like caps for one country or goals for one club</li>","<li><span>Theme</span>The most goals scored in one calendar year, for club and country</li>")
 r3("`📈 Ranked Highly No. ${dayNo}:","`🎄 12 Days of Christmas · Day 3 · Ranked Highly:",2)

@@ -25,7 +25,7 @@ r4("const X = window.TDKO_TEST ? TDKO_T : XIS[(dayNo-1) % XIS.length];","const X
 r4("{k:'comp', label:'Final', cost:5, val:x=>x.comp},","{k:'comp', label:'Match', cost:5, val:x=>x.comp},")
 r4("KEY = 'playedle:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');","KEY = 'xmas12:d4' + (REPLAY?':replay':'');")
 r4("document.getElementById('meta').textContent = `No. ${dayNo} · ${dateLabel}`;","document.getElementById('meta').textContent = '12 Days of Christmas · Day 4';")
-t,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(S.over) try{localStorage.setItem('xmas12:done:d4',JSON.stringify({score:score()}))}catch(e){} }   // never touches the daily status, streaks or stats\n",t); assert k==1
+t,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(S.over){ try{localStorage.setItem('xmas12:done:d4',JSON.stringify({score:score()}))}catch(e){} tdkoXmasSend(4,score(),!!S.gaveUp); } }   // never touches the daily status, streaks or stats\n",t); assert k==1
 r4("<h1>Squad<br><i>Goals</i></h1>","<span class=\"eyebrow\" style=\"color:var(--gold)\">12 Days of Christmas · Day 4</span>\n    <h1>Squad<br><i>Goals</i></h1>")
 r4("A famous starting XI from a final, with the names wiped off the team sheet.","A famous starting XI, with the names wiped off the team sheet.")
 r4("`🧩 Squad Goals No. ${dayNo}:","`🎄 12 Days of Christmas · Day 4 · Squad Goals:",2)

@@ -16,7 +16,7 @@ function tdkoTestBox(){return '<section class="card replaybox"><div class="inner
   max=(a==='right'||a==='end')?x-e:a==='center'?2*Math.min(x,W-x)-2*e:W-e-x; if(max>0&&w>max) return f.call(this,t,x,y,max);}
   return f.apply(this,arguments);};}catch(e){}})();</script>
 <!--/tdko-gate-->
-</head><body><script>window.XMASC={"id": "xmas-calendar-goals", "theme": "Goals in one calendar year", "unit": "goals", "chain": [["Pelé (1958)", 75], ["Harry Kane (2017)", 56], ["Lionel Messi (2012)", 91], ["Cristiano Ronaldo (2013)", 69], ["Gerd Müller (1972)", 85], ["Robert Lewandowski (2021)", 69]]};if(!window.TDKO_TEST)location.replace("./");</script><script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",o=new Date(2026,11,25+2),p=2;if((!t&&new Date()<o)||(p&&!localStorage.getItem("xmas12:done:d"+p)))location.replace("twelve-days.html");}catch(e){}})();</script>
+</head><body><script>window.XMASC={"id": "xmas-calendar-goals", "theme": "Goals in one calendar year", "unit": "goals", "chain": [["Pelé (1958)", 75], ["Harry Kane (2017)", 56], ["Lionel Messi (2012)", 91], ["Cristiano Ronaldo (2013)", 69], ["Gerd Müller (1972)", 85], ["Robert Lewandowski (2021)", 69]]};if(!window.TDKO_TEST)location.replace("./");</script><script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",o=new Date(2026,11,25+2),p=2;if((!t&&new Date()<o)||(p&&!localStorage.getItem("xmas12:done:d"+p)))location.replace("twelve-days.html");}catch(e){}})();window.tdkoXmasSend=function(n,sc,g){try{var T=!!window.TDKO_TEST;if(localStorage.getItem("xmas12:sent:d"+n)==="1"||(!T&&localStorage.getItem("tdko-nocount")==="1"))return;var v=localStorage.getItem("tdko-vid");if(!v){v=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);localStorage.setItem("tdko-vid",v);}fetch("/api/xmas",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({vid:v,day:n,score:Math.round(sc),gaveUp:!!g,test:T})}).then(function(r){if(r.ok)localStorage.setItem("xmas12:sent:d"+n,"1");}).catch(function(){});}catch(e){}};</script>
 <title>12 Days of Christmas · Day 3</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -385,7 +385,7 @@ const challenge = (m && +m[1]===dayNo && +m[2]<=100) ? +m[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.calls)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date>#<no> → {gameId: {status, gaveUp}} */
-function report(){ if(S.over) try{localStorage.setItem('xmas12:done:d3',JSON.stringify({score:score()}))}catch(e){} }   // never touches the daily status, streaks or stats
+function report(){ if(S.over){ try{localStorage.setItem('xmas12:done:d3',JSON.stringify({score:score()}))}catch(e){} tdkoXmasSend(3,score(),!!S.gaveUp); } }   // never touches the daily status, streaks or stats
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, calls:[], over:false, won:false, gaveUp:false};
 

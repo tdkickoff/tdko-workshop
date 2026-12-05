@@ -36,7 +36,7 @@ r2('function inviteUrl(){ return `${GAME_URL}#whos-that-baller-c${dayNo}-${score
 r2("const P = window.TDKO_TEST ? TDKO_T : PLAYERS[(dayNo-1) % PLAYERS.length];","const P = XMASP;")
 r2("KEY = 'wtb:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');","KEY = 'xmas12:d2' + (REPLAY?':replay':'');")
 r2("document.getElementById('meta').textContent = `No. ${dayNo} · ${dateLabel}`;","document.getElementById('meta').textContent = '12 Days of Christmas · Day 2';")
-t,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(S.over) try{localStorage.setItem('xmas12:done:d2',JSON.stringify({score:score()}))}catch(e){} }   // never touches the daily status, streaks or stats\n",t); assert k==1
+t,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(S.over){ try{localStorage.setItem('xmas12:done:d2',JSON.stringify({score:score()}))}catch(e){} tdkoXmasSend(2,score(),!!S.gaveUp); } }   // never touches the daily status, streaks or stats\n",t); assert k==1
 r2("<h1>Who's That<br><i>Baller</i></h1>","<span class=\"eyebrow\" style=\"color:var(--gold)\">12 Days of Christmas · Day 2</span>\n    <h1>Who's That<br><i>Baller</i></h1>")
 r2("<p class=\"lede\">One mystery footballer a day. Read his file one clue at a time and name him before it runs out.</p>","<p class=\"lede\">One mystery footballer. Read his file one clue at a time and name him before it runs out.</p>")
 r2("<li><span>Start</span>You get his position, his nationality and 100 points</li>","<li><span>Start</span>You get his date of birth, his nationality and 100 points</li>")

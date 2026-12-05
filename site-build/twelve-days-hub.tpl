@@ -43,6 +43,8 @@ h1 b{display:block;color:var(--gold)}
 .rules summary{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .rules ul{margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.5;font-size:15px}
 .reset{all:unset;box-sizing:border-box;text-align:center;padding:14px;border:2px dashed #C98A00;color:#F2C14E;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.avgs{display:flex;gap:10px}.avgs div{flex:1;border:1px solid var(--line);background:var(--surface);padding:10px 12px}.avgs b{display:block;font-weight:900;font-stretch:75%;font-size:30px;line-height:1;color:var(--gold)}.avgs span{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.day .avg{color:var(--muted);font-weight:500}
 .tg{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:#C98A00;padding:4px 8px;align-self:flex-start}
 </style>
 /*FESTIVE*/
@@ -53,6 +55,7 @@ h1 b{display:block;color:var(--gold)}
   <div><span class="k">A Cup Special</span><h1>12 Days of<b>Christmas</b></h1></div>
   <p class="lede">A new football puzzle every day from Christmas Day to 5 January. Play them in order: finish a day to unlock the next. Missed some? Opened days stay open, so you can catch up any time. One go at each.</p>
   <div class="prog" id="prog"></div>
+  <div class="avgs" id="avgs" hidden></div>
   <div class="grid" id="grid"></div>
   <details class="rules"><summary>How it works</summary><ul>
     <li>A new puzzle opens at midnight every day, 25 December to 5 January.</li>
@@ -70,12 +73,12 @@ h1 b{display:block;color:var(--gold)}
   var m=TEST&&/[?&]csdate=(\d{4})-(\d\d)-(\d\d)/.exec(location.search), now=m?new Date(+m[1],m[2]-1,+m[3],12):new Date();
   var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function score(n){ try{ var v=JSON.parse(localStorage.getItem('xmas12:done:d'+n)); if(v&&typeof v.score==='number') return v.score; }catch(e){} return null; }
-  var html='', played=0;
+  var html='', played=0, mine=[];
   for(var n=1;n<=12;n++){
     /* Day n opens at midnight on its date (Training Ground: every day is open). Days are played in order: Day n needs Day n-1 complete. */
     var d=new Date(START.getFullYear(),START.getMonth(),START.getDate()+n-1), opened=TEST || now>=d, sc=score(n), prevDone=n===1 || score(n-1)!==null;
     var cls='', w, link=false;
-    if(sc!==null){ played++; cls='done'; w=sc+' / 100'; link=!!BUILT[n]; }
+    if(sc!==null){ played++; mine.push(sc); cls='done'; w=sc+' / 100<br><span class="avg" data-avg="'+n+'"></span>'; link=!!BUILT[n]; }
     else if(!opened) w='Opens '+DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
     else if(!prevDone){ cls='wait'; w='Open<br>after Day '+(n-1); }
     else if(!BUILT[n]) w='Coming soon';
@@ -111,6 +114,14 @@ h1 b{display:block;color:var(--gold)}
   var rb=document.getElementById('reset'); if(TEST){ rb.hidden=false; rb.onclick=function(){ /* Training Ground only: wipes this device's 12 Days progress (xmas12:*) so every day is unplayed again */
     var ks=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('xmas12:')===0) ks.push(k); } ks.forEach(function(k){ localStorage.removeItem(k); }); location.reload(); }; }
   document.getElementById('prog').textContent=played+' of 12 complete';
+  /* averages: yours (from this device) and everyone's (stored on the server; Training Ground plays have their own) */
+  var you=mine.length?Math.round(mine.reduce(function(a,b){return a+b},0)/mine.length):null;
+  function showAvgs(all){ var el=document.getElementById('avgs'), o=all&&all.overall;
+    if(you===null && !(o&&o.avg!==null)) return;
+    el.innerHTML='<div><b>'+(you===null?'–':you)+'</b><span>Your average</span></div><div><b>'+(o&&o.avg!==null?o.avg:'–')+'</b><span>Everyone’s average'+(TEST?' (TG)':'')+'</span></div>'; el.hidden=false;
+    if(all&&all.days) [].forEach.call(document.querySelectorAll('[data-avg]'),function(sp){ var d=all.days[sp.getAttribute('data-avg')]; if(d&&d.avg!==null) sp.textContent='Avg '+d.avg; }); }
+  showAvgs(null);
+  fetch('/api/xmas'+(TEST?'?test=1':''),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(showAvgs).catch(function(){});
 })();
 </script>
 </body></html>

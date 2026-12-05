@@ -28,7 +28,12 @@ for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2
 (function f(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(k){k.y+=k.v;if(k.y>1.02)k.y=-.02;x.globalAlpha=.2+k.r/6;x.beginPath();x.arc(k.x*W+Math.sin(t/1600+k.d)*14,k.y*H,k.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();</script>"""
 def GUARD(n):  # day pages: not open yet (players only) or previous day not complete -> back to the 12 Days page
     return ('<script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",o=new Date(2026,11,25+%d),p=%d;'
-            'if((!t&&new Date()<o)||(p&&!localStorage.getItem("xmas12:done:d"+p)))location.replace("twelve-days.html");}catch(e){}})();</script>')%(n-1,n-1)
+            'if((!t&&new Date()<o)||(p&&!localStorage.getItem("xmas12:done:d"+p)))location.replace("twelve-days.html");}catch(e){}})();'
+            # store this device's score on the server once (Training Ground plays are stored apart, and resent after a reset)
+            'window.tdkoXmasSend=function(n,sc,g){try{var T=!!window.TDKO_TEST;if(localStorage.getItem("xmas12:sent:d"+n)==="1"||(!T&&localStorage.getItem("tdko-nocount")==="1"))return;'
+            'var v=localStorage.getItem("tdko-vid");if(!v){v=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);localStorage.setItem("tdko-vid",v);}'
+            'fetch("/api/xmas",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({vid:v,day:n,score:Math.round(sc),gaveUp:!!g,test:T})})'
+            '.then(function(r){if(r.ok)localStorage.setItem("xmas12:sent:d"+n,"1");}).catch(function(){});}catch(e){}};</script>')%(n-1,n-1)
 def BAUBLES(n): return '<div class="xbb" aria-label="Day %d of 12">'%n+''.join('<span class="%s">%d</span>'%('now' if i==n else ('on' if i<n else ''),i) for i in range(1,13))+'</div>'
 GAMES={1:'Fast Break',2:'Who’s That Baller',3:'Ranked Highly',4:'Squad Goals'}
 BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html',3:'twelve-days-3.html',4:'twelve-days-4.html'}
@@ -64,7 +69,7 @@ rep("${typeof tdkoStreakCard==='function'?tdkoStreakCard('fast-break'):''}","")
 rep("'20 QUESTIONS · 12 SECONDS EACH · ONE GO A DAY'","'12 DAYS OF CHRISTMAS · DAY 1 · 30 QUESTIONS'")
 rep("grid-template-columns:repeat(20,1fr)","grid-template-columns:repeat(30,1fr)")
 rep("'See all 20 answers'","'See all 30 answers'")
-rep("function report(){}   // 12 Days never touches the daily status, streaks or stats","function report(){ if(state.done) try{localStorage.setItem('xmas12:done:d1',JSON.stringify({score:total()}))}catch(e){} }   // 12 Days never touches the daily status, streaks or stats; it only records completion for the 12 Days page")
+rep("function report(){}   // 12 Days never touches the daily status, streaks or stats","function report(){ if(state.done){ try{localStorage.setItem('xmas12:done:d1',JSON.stringify({score:total()}))}catch(e){} tdkoXmasSend(1,total(),!!state.gaveUp); } }   // 12 Days never touches the daily status, streaks or stats; it only records completion for the 12 Days page")
 rep('<a class="back" href="./">← The Daily Kick Off</a>','<a class="back" href="twelve-days.html">← 12 Days of Christmas</a>')
 rep('<span class="eyebrow" style="color:#B3122F">','<span class="eyebrow" style="color:var(--gold)">')
 rep('<div class="strip" id="strip" aria-hidden="true"></div>', BAUBLES(1)+'\n  <div class="strip" id="strip" aria-hidden="true"></div>')
