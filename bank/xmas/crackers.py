@@ -32,5 +32,5 @@ C=[
 
 # Festive football names: the owner's list (5 Dec 2026), one per day, the same for everyone (Bauble Pogba dropped).
 # Tinsel van Dijk is on Day 5, not Day 4, so it doesn't hint at Day 4's Liverpool XI.
-NAMES=["Erling Garland","Coal Palmer","Candy Kane","Julian Unwrappe","Tinsel van Dijk","Heung Mince Pie","Jolly Watkins",
+NAMES=["Erling Garland","Coal Palmer","Candy Kane","Kylian Unwrappé","Tinsel van Dijk","Heung Mince Pie","Jolly Watkins",
  "Sleigh-ton Baines","Santi Clause-orla","Martin Snowdegaard","Thierry On-Tree","Luka Mod-grinch"]
