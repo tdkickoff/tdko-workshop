@@ -33,7 +33,7 @@ MIX=[
  ('Alexander Isak','Relaxed Kansai',['isak'],["Born in Stockholm and came through AIK's academy.","Became the youngest scorer in Allsvenskan history, aged 16 years and 199 days."],"Scored 12 goals in his first 12 Eredivisie games, on loan at Willem II in 2019.",'M','Isak'),
  ('Ilkay Gundogan','Young King Lada',['gundogan','ilkay'],["Born in Gelsenkirchen and played for Nürnberg before Borussia Dortmund.","Scored a penalty for Dortmund in the 2013 Champions League final."],"Scored the quickest goal in FA Cup final history, after 12 seconds, in 2023.",'M','Gundogan'),
  ('Raheem Sterling','German Shelter I',['sterling'],["Born in Kingston, Jamaica.","Liverpool signed him from Queens Park Rangers as a teenager in 2010."],"Joined Manchester City in 2015 for an initial £44 million, then the most paid for an English player.",'E','Sterling'),
- ('Joao Cancelo','Ja Cool Canoe',['cancelo'],["Born in Barreiro, Portugal, and came through Benfica.","Scored on his Portugal debut, a 5–0 win over Gibraltar in 2016."],"Recorded as the first player to win league titles in five of Europe's top leagues.",'M','Cancelo'),
+ ('Joao Cancelo','Ja Cool Canoe',['cancelo'],["Born in Barreiro, Portugal, and came through Benfica.","Scored on his Portugal debut, a 5–0 win over Gibraltar in 2016."],"Left Manchester City on loan twice: to Bayern Munich in 2022–23, then Barcelona in 2023–24.",'M','Cancelo'),
  ('Bernardo Silva','Brave Lords Ian',['bernardo','bernardo silva'],["Born in Lisbon and came through Benfica's academy.","Joined Monaco in 2015, first on loan."],"In 2021 he became the first player to complete every pass in a Champions League match, against PSG.",'M','BSilva'),
  ('Kieran Trippier','Kipper Train Ire',['trippier'],["Born in Bury and joined Manchester City's academy aged nine.","Played for Burnley before Tottenham signed him in 2015."],"Scored a free kick against Croatia in the 2018 World Cup semi-final.",'E','Trippier'),
 ]
@@ -69,7 +69,7 @@ FB=[
  dict(q="Who was the top scorer at the 2004 Olympic football tournament?",a="Carlos Tevez",wrong=["Javier Saviola","Ronaldinho","Fernando Torres"],d='H',s='Tevez'),
  dict(q="Which club did Manchester City sign David Silva from in 2010?",a="Valencia",wrong=["Real Madrid","Sevilla","Atlético Madrid"],d='E',s='DSilva'),
  dict(q="Which club did Vincent Kompany join from Anderlecht in 2006?",a="Hamburger SV",wrong=["PSV","Ajax","Bayer Leverkusen"],d='M',s='Kompany'),
- dict(q="Who was the first player to win league titles in five of Europe's top leagues?",a="João Cancelo",wrong=["Zlatan Ibrahimović","Kingsley Coman","Arturo Vidal"],d='H',s='Cancelo'),
+ dict(q="Which German club did João Cancelo join on loan from Manchester City in 2022–23?",a="Bayern Munich",wrong=["Borussia Dortmund","RB Leipzig","Bayer Leverkusen"],d='M',s='Cancelo'),
  dict(q="Which club did Manchester City sign Bernardo Silva from?",a="Monaco",wrong=["Porto","Lille","Sporting CP"],d='E',s='BSilva'),
  dict(q="Which club did Manchester City sign Rúben Dias from?",a="Benfica",wrong=["Porto","Sporting CP","Braga"],d='E',s='Dias'),
 ]
