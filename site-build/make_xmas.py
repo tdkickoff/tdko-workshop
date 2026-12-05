@@ -27,8 +27,8 @@ SNOW="""<canvas id="xsnow" aria-hidden="true"></canvas><script>(function(){if(ma
 for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.00025+Math.random()*.0006,d:Math.random()*6});
 (function f(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(k){k.y+=k.v;if(k.y>1.02)k.y=-.02;x.globalAlpha=.2+k.r/6;x.beginPath();x.arc(k.x*W+Math.sin(t/1600+k.d)*14,k.y*H,k.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();</script>"""
 def BAUBLES(n): return '<div class="xbb" aria-label="Day %d of 12">'%n+''.join('<span class="%s">%d</span>'%('now' if i==n else ('on' if i<n else ''),i) for i in range(1,13))+'</div>'
-GAMES={1:'Fast Break',2:'Who’s That Baller'}
-BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html'}
+GAMES={1:'Fast Break',2:'Who’s That Baller',3:'Ranked Highly'}
+BUILT={1:'twelve-days-1.html',2:'twelve-days-2.html',3:'twelve-days-3.html'}
 HUB=open(R+'twelve-days-hub.tpl').read().replace('/*FESTIVE*/',FESTIVE).replace('/*SNOW*/',SNOW).replace('/*GAMES*/',json.dumps(GAMES)).replace('/*BUILT*/',json.dumps(BUILT))
 s=open(R+'fast-break.html').read()
 def rep(a,b,n=1):
@@ -68,4 +68,5 @@ rep('<div class="strip" id="strip" aria-hidden="true"></div>', BAUBLES(1)+'\n  <
 s=s.replace('</body>', FESTIVE+SNOW+'</body>',1)
 open(R+'twelve-days-1.html','w').write(s); print('built twelve-days-1.html', len(Q),'questions')
 exec(open(R+'make_xmas_d2.py').read())
+exec(open(R+'make_xmas_d3.py').read())
 open(R+'twelve-days.html','w').write(HUB); print('built twelve-days.html (hub)')

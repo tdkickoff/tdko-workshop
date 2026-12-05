@@ -31,6 +31,7 @@ h1 b{display:block;color:var(--gold)}
 .rules{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);padding:16px 18px}
 .rules summary{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .rules ul{margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.5;font-size:15px}
+.reset{all:unset;box-sizing:border-box;text-align:center;padding:14px;border:2px dashed #C98A00;color:#F2C14E;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .tg{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:#C98A00;padding:4px 8px;align-self:flex-start}
 </style>
 /*FESTIVE*/
@@ -48,6 +49,7 @@ h1 b{display:block;color:var(--gold)}
     <li>One go at each day. Finished days show your score.</li>
     <li>It's separate from the daily puzzles, so it doesn't touch your daily scores, streaks or stats.</li>
   </ul></details>
+  <button type="button" class="reset" id="reset" hidden>Training Ground: reset all 12 days to unplayed</button>
 </div>
 /*SNOW*/
 <script>
@@ -68,6 +70,8 @@ h1 b{display:block;color:var(--gold)}
     html+='<'+tag+' class="day '+cls+'"><span class="ball">'+n+'</span><span class="g">'+(GAMES[n]&&(opened||TEST)?GAMES[n]:'Day '+n)+'</span><span class="w">'+w+'</span></'+(cls?'a':'div')+'>';
   }
   document.getElementById('grid').innerHTML=html;
+  var rb=document.getElementById('reset'); if(TEST){ rb.hidden=false; rb.onclick=function(){ /* Training Ground only: wipes this device's 12 Days progress (xmas12:*) so every day is unplayed again */
+    var ks=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('xmas12:')===0) ks.push(k); } ks.forEach(function(k){ localStorage.removeItem(k); }); location.reload(); }; }
   document.getElementById('prog').textContent=played+' of 12 complete';
 })();
 </script>
