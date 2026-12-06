@@ -785,6 +785,8 @@ body:has(> .statusbar){margin-top:0}
 .statusbar .themebtn{width:20px;height:20px}
 .statusbar .themebtn svg{width:11px;height:11px}
 .statusbar .themebtn::before{content:'';position:absolute;inset:-8px}
+/* the numbers now live on the performance page, so keep the strip tall enough for the toggle on its own */
+.statusbar{min-height:30px;box-sizing:border-box}
 .statusbar .testertag{color:#F2C14E;border-color:#F2C14E}
 .statusbar .testertag.on{background:#F2C14E;color:#111}
 :root[data-tdko="dark"] .statusbar{background:#000;box-shadow:inset 0 -1px 0 #26302B}
@@ -906,7 +908,7 @@ header.top{margin-bottom:-6px}
   var NOC=false; try{ NOC=localStorage.getItem('tdko-nocount')==='1'; }catch(e){}
   if(!TEST) try{ fetch('/api/hit',NOC?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid:vid,visit:visit,page:location.pathname.replace(/^.*\//,'').replace(/\.html$/,''),day:(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date())})})
     .then(function(r){ return r.ok?r.json():null; })
-    .then(function(d){ if(!d||typeof d.visits!=='number') return; document.getElementById('tdko-visits').textContent=fmt(d.visits); document.getElementById('tdko-uniques').textContent=fmt(d.uniques); document.getElementById('tdko-done').textContent=fmt(d.completed||0); if(typeof d.mpDone==='number'&&Date.now()>=Date.UTC(2026,10,30)){ document.getElementById('tdko-mp').textContent=fmt(d.mpDone); document.getElementById('tdko-mpwrap').hidden=false; } bar.querySelector('.counts').hidden=false; })
+    .then(function(d){ if(!d||typeof d.visits!=='number') return; document.getElementById('tdko-visits').textContent=fmt(d.visits); document.getElementById('tdko-uniques').textContent=fmt(d.uniques); document.getElementById('tdko-done').textContent=fmt(d.completed||0); if(typeof d.mpDone==='number'&&Date.now()>=Date.UTC(2026,10,30)){ document.getElementById('tdko-mp').textContent=fmt(d.mpDone); document.getElementById('tdko-mpwrap').hidden=false; } /* numbers show on the performance page only (owner, 6 Dec 2026); every page still counts the visit */ })
     .catch(function(){}); }catch(e){}
   /* self-healing stats: once a day, re-send what this device's saved progress shows for the last 7 days; anything already counted is ignored,
      anything lost (e.g. the server was down) is added. Days run from 16 Nov 2026 (No. 1). */

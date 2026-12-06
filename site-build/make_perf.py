@@ -62,9 +62,30 @@ try{{if(!localStorage.getItem('tdko-stats-key'))location.replace('stats-login.ht
 .tabs button[aria-selected="true"]{{color:var(--ink);border-bottom-color:var(--accent)}}
 .panel{{display:flex;flex-direction:column;gap:14px}}.panel[hidden]{{display:none}}
 {sched_css}
-</style></head><body><div class="wrap">
+/* scoreboard strip: the site totals, moved here from the public pages (6 Dec 2026) */
+body{{margin-top:0}}
+.pbar{{position:relative;width:100vw;margin-inline:calc(50% - 50vw);box-sizing:border-box;background:#0D1712;color:#fff;min-height:32px;padding:6px 52px;display:flex;justify-content:center;align-items:center}}
+:root[data-tdko="dark"] .pbar{{background:#000;box-shadow:inset 0 -1px 0 #26302B}}
+.pbar .counts{{display:flex;gap:14px;font:600 11px var(--f-mono);letter-spacing:.04em;white-space:nowrap}}
+.pbar .c{{display:inline-flex;align-items:center;gap:4px;position:relative;cursor:default}}
+.pbar .c svg{{width:13px;height:13px;fill:none;stroke:#AEB8B2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
+.pbar .c.tip::after{{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:50;white-space:nowrap;background:#0D1712;color:#fff;border:1px solid #3A453F;padding:5px 8px;font:500 11px var(--f-mono)}}
+@media (hover:hover){{.pbar .c:hover::after{{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:50;white-space:nowrap;background:#0D1712;color:#fff;border:1px solid #3A453F;padding:5px 8px;font:500 11px var(--f-mono)}}}}
+.pbar .themebtn{{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;border:1px solid #3A453F;color:#fff}}
+.pbar .themebtn:hover{{border-color:#fff}}
+.pbar .themebtn svg{{width:11px;height:11px}}
+.pbar .themebtn::before{{content:'';position:absolute;inset:-8px}}
+@media (max-width:380px){{.pbar .counts{{gap:9px;font-size:9.5px}}.pbar{{padding:6px 44px 6px 12px}}}}
+</style></head><body>
+<div class="pbar"><span class="counts" id="pcounts">
+<span class="c" data-tip="Visits" title="Visits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="p-v">–</span></span>
+<span class="c" data-tip="Unique visits" title="Unique visits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="p-u">–</span></span>
+<span class="c" data-tip="Daily puzzles finished" title="Daily puzzles finished"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg><span id="p-d">–</span></span>
+<span class="c" data-tip="Multiplayer games finished" title="Multiplayer games finished"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 15.2a4.5 4.5 0 0 1 8 3.3"/></svg><span id="p-m">–</span></span>
+</span><button type="button" class="themebtn" id="themebtn"></button></div>
+<div class="wrap">
 <a class="back" href="./">← The Daily Kick Off</a>
-<div class="phead"><h1>TDKO <i>performance</i></h1><button type="button" class="themebtn" id="themebtn"></button></div>
+<div class="phead"><h1>TDKO <i>performance</i></h1></div>
 <div class="tabs" role="tablist"><button role="tab" id="t-stats" aria-controls="stats" aria-selected="true">Stats</button><button role="tab" id="t-sched" aria-controls="sched" aria-selected="false">Scheduler</button></div>
 <div class="panel" id="stats" role="tabpanel">
 {stats_body}
@@ -80,6 +101,12 @@ try{{if(!localStorage.getItem('tdko-stats-key'))location.replace('stats-login.ht
   b.onclick=function(){{ var n=root.getAttribute('data-tdko')==='dark'?'light':'dark'; root.setAttribute('data-tdko',n); try{{localStorage.setItem('tdko-theme',n)}}catch(e){{}} paint(); }};
   addEventListener('storage',function(e){{ if(e.key==='tdko-theme'&&(e.newValue==='light'||e.newValue==='dark')){{ root.setAttribute('data-tdko',e.newValue); paint(); }} }});
   paint();
+  /* site totals for the strip (read only: opening this page is not counted as a visit) */
+  (function(){{ var f=function(n){{ return Number(n||0).toLocaleString('en-GB'); }};
+    fetch('/api/hit',{{cache:'no-store'}}).then(function(r){{ return r.ok?r.json():null; }}).then(function(d){{ if(!d) return;
+      document.getElementById('p-v').textContent=f(d.visits); document.getElementById('p-u').textContent=f(d.uniques); document.getElementById('p-d').textContent=f(d.completed); document.getElementById('p-m').textContent=f(d.mpDone); }}).catch(function(){{}});
+    var c=document.getElementById('pcounts'); c.addEventListener('click',function(e){{ var k=e.target.closest('.c'); [].forEach.call(c.querySelectorAll('.tip'),function(x){{ if(x!==k) x.classList.remove('tip'); }}); if(k){{ k.classList.toggle('tip'); clearTimeout(k._t); k._t=setTimeout(function(){{k.classList.remove('tip')}},2500); }} }});
+  }})();
   /* tabs: #scheduler opens the Scheduler tab; the choice is kept in the address so refresh and bookmarks land on it */
   window.tdkoTab=function(which,push){{
     var s=which==='sched';
