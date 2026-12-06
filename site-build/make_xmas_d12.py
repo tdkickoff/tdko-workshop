@@ -10,6 +10,14 @@ if not _os.path.exists(D12): D12='/home/claude/bank/xmas/day12_gw13_test.py'
 _s=_iu.spec_from_file_location('d12',D12); _m=_iu.module_from_spec(_s); _s.loader.exec_module(_m); GW=_m.GW
 KEYS={'ga':'ga','xg':'xg','tk':'tk','sot':'sot'}
 PL=[{"name":n,"clubs":[c],"nat":[],"C":[],"W":[],"B":[],"G":[],"st":{"ga":ga,"xg":xg,"tk":tk,"sot":so}} for n,c,ga,xg,tk,so in GW['players']]
+# Columns kept simple (owner, 6 Dec 2026): G/A (scored or assisted), and the club's highest xG and most tackles in that game.
+# "Highest"/"most" is worked out per club from the match figures; a tie means every tied player counts.
+for k in ('xg','tk'):
+    for club in {p['clubs'][0] for p in PL}:
+        top=max(p['st'][k] for p in PL if p['clubs'][0]==club)
+        for p in PL:
+            if p['clubs'][0]==club: p['st']['top_'+k]=1 if (top>0 and p['st'][k]==top) else 0
+GW['cols']=[["stat","ga",1,"G/A"],["stat","top_xg",1,"Highest xG"],["stat","top_tk",1,"Most tackles"]]
 assert len({p['name'] for p in PL})==len(PL)
 def fits(p,r,c): return r[1] in p['clubs'] and p['st'][c[1]]>=c[2]
 cells=[[p['name'] for p in PL if fits(p,r,c)] for r in GW['rows'] for c in GW['cols']]
@@ -31,14 +39,14 @@ r12("const PLAYERS = TDKO_PLAYERS;","const PLAYERS = XMASG.P;")
 r12("const G = window.TDKO_TEST ? TDKO_T : GRIDS[(dayNo-1) % GRIDS.length];","const G = XMASG.G;")
 r12("if(!window.TDKO_TEST && dayNo > GRIDS.length){","if(false){")
 r12("  if(k==='club') return p.clubs.includes(v) ? true : p.partial ? null : false;","  if(k==='club') return p.clubs.includes(v) ? true : p.partial ? null : false;\n  if(k==='stat') return (p.st[v]||0) >= c[2];")
-r12("  if(k==='club') return `${p.name} never played for ${v}`;","  if(k==='club') return `${p.name} played for ${p.clubs[0]} that gameweek, not ${v}`;\n  if(k==='stat') return `${p.name} didn't manage ${G.cl[G.c.findIndex(x=>x[1]===v)].toLowerCase()} that gameweek`;")
+r12("  if(k==='club') return `${p.name} never played for ${v}`;","  if(k==='club') return `${p.name} played for ${p.clubs[0]} that gameweek, not ${v}`;\n  if(k==='stat') return v==='ga' ? `${p.name} didn't score or assist that gameweek` : `${p.name} didn't have ${v==='top_xg'?'the highest xG':'the most tackles'} for ${p.clubs[0]} that gameweek`;")
 r12("KEY = 'tikitaka:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');","KEY = 'xmas12:d12' + (REPLAY?':replay':'');")
 r12("document.getElementById('meta').textContent = `No. ${dayNo} · ${dateLabel}`;","document.getElementById('meta').textContent = '12 Days of Christmas · Day 12';")
 t,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(S.over){ try{localStorage.setItem('xmas12:done:d12',JSON.stringify({score:score()}))}catch(e){} tdkoXmasSend(12,score(),!!S.gaveUp); } }   // never touches the daily status, streaks or stats\n",t); assert k==1
 r12("<h1>Tiki-Taka<br><i>-Toe</i></h1>","<span class=\"eyebrow\" style=\"color:var(--gold)\">12 Days of Christmas · Day 12</span>\n    <h1>Tiki-Taka<br><i>-Toe</i></h1>")
 r12("Fill the grid. Every square needs a footballer who fits both its row and its column.","Fill the grid from one Premier League gameweek: ${esc(XMASG.label)}, ${esc(XMASG.dates)}. Every square needs a player who fits both its row and its column.")
 r12("<li><span>Rows</span>A club or a country the player represented</li>","<li><span>Rows</span>A club that played that gameweek</li>")
-r12("<li><span>Columns</span>A country, club, trophy or other fact about his career</li>","<li><span>Columns</span>Something he did in that game, from the Stats Hub match stats</li>")
+r12("<li><span>Columns</span>A country, club, trophy or other fact about his career</li>","<li><span>Columns</span>G/A: scored or assisted. Highest xG and Most tackles: the top player for his club in that game, and ties all count</li>")
 r12("<li><span>Rules</span>Any player who fits counts, but each player only once. Where a club meets a trophy, he must have won it while at that club</li>","<li><span>Rules</span>Any player who played for that club that gameweek and hit that stat counts, each player only once</li>")
 r12("`Who played for <b>${esc(G.rl[r])}</b> and fits <b>${esc(G.cl[c])}</b>?`","`Who played for <b>${esc(G.rl[r])}</b> that gameweek and hit <b>${esc(G.cl[c])}</b>?`")
 r12("say(`We don't have ${raw} on our books yet. No life lost, try another.`,'warn')","say(`${raw} didn't play in these games. No life lost, try another.`,'warn')")

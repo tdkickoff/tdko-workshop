@@ -171,6 +171,18 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .wrap > details.support{margin-top:-10px}
 .wrap > .legal{margin-top:-10px}
 .wrap > .procard{margin-top:-10px}
+/* one title size for every menu button, small enough that DAILY PUZZLES fits on one line like MULTIPLAYER (owner, 6 Dec 2026) */
+:root{--btn-title:clamp(12px,calc(6.25vw - 7.5px),22px)}   /* = (half the column minus padding) / 8, so the longest title, DAILY PUZZLES, always fits */
+.modes a b{font-size:var(--btn-title) !important;white-space:nowrap}
+.cupsp b{font-size:var(--btn-title) !important}
+.procard.fold .phd b{font-size:var(--btn-title) !important}
+.support b{font-size:var(--btn-title) !important}
+/* the line under each title fits on one line too, at one size across the buttons */
+:root{--btn-sub:clamp(8px,calc((50vw - 59px)/13),11px)}
+.modes a small{font-size:var(--btn-sub) !important;white-space:nowrap}
+.procard.fold .phd small{font-size:var(--btn-sub) !important;white-space:nowrap}
+.cupsp .k{font-size:var(--btn-sub) !important;white-space:nowrap}
+.support .k{font-size:var(--btn-sub) !important}
 </style>
 
 <div class="wrap">
@@ -301,7 +313,7 @@ async function tdkoCupCard(o){
 }
 </script>
 <!--/tdko-cupsp-->
-  <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small></a><a class="mpmode" href="multiplayer.html"><b>Multiplayer</b><small>Play with friends · TV ready</small></a></nav>
+  <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small></a><a class="mpmode" href="multiplayer.html"><b>Multiplayer</b><small>Play with friends</small></a></nav>
 <!--tdko-pro-->
 <style>
 /* TDKO Pro "coming soon" previews. Locked, faded, badged; a tap explains the feature */
