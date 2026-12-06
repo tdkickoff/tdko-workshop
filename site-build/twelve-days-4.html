@@ -804,6 +804,10 @@ body:has(> .statusbar){margin-top:0}
 .statusbar .sb-count + .sb-count::before{content:'·';margin:0 7px;color:#56635C}
 .statusbar .themebtn{background:transparent;border-color:#3A453F;color:#fff;border-radius:50%}
 .statusbar .themebtn:hover{border-color:#fff}
+/* sits inside the bar with room above and below (owner, 6 Dec 2026); bigger invisible tap area */
+.statusbar .themebtn{width:20px;height:20px}
+.statusbar .themebtn svg{width:11px;height:11px}
+.statusbar .themebtn::before{content:'';position:absolute;inset:-8px}
 .statusbar .testertag{color:#F2C14E;border-color:#F2C14E}
 .statusbar .testertag.on{background:#F2C14E;color:#111}
 :root[data-tdko="dark"] .statusbar{background:#000;box-shadow:inset 0 -1px 0 #26302B}
