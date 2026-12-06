@@ -1,0 +1,951 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>try{var t=localStorage.getItem('tdko-theme');document.documentElement.setAttribute('data-tdko',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-tdko','light')}</script><!--tdko-gate-->
+<script>/* Gate: Training Ground (tester) mode.
+   Testers only ever get Test day: one fixed set of test puzzles (test-day.json, built in by build.py),
+   unlimited replays, and nothing saved to scores, streaks, times or the visit counters.
+   Unlock: the Training Ground page only (the code is checked by the server, /api/tester; it is never in the page). ?tester=off, or Exit Training Ground, locks the device again. */
+var TDKO_TEST_NO=14;
+(function(){var tester=false,FLAG=(Date.now()>=Date.UTC(2026,10,30)?'4':'3');
+try{var q=location.search.match(/[?&]tester=([^&#]+)/);if(q){var v=decodeURIComponent(q[1]).toUpperCase();if(v==='OFF')localStorage.removeItem('tdko-tester');}
+tester=localStorage.getItem('tdko-tester')===FLAG;window.TDKO_TEST=tester;if(tester)document.documentElement.classList.add('tdko-test');}catch(e){window.TDKO_TEST=false;}})();
+function tdkoTestBox(){return '<section class="card replaybox"><div class="inner"><span class="eyebrow">Training Ground · doesn’t count</span><p>Same puzzle every time. Nothing here touches your scores, streaks or stats.</p><button class="btn ghost" type="button" data-replay>Play again</button></div></section>';}
+</script>
+<script>/* Share cards: Safari draws canvas text without the condensed font width, so long lines could run off the card.
+   Any line on a 1080px card that would pass the margin is squeezed to fit (the browser's own maxWidth). */
+(function(){try{var P=CanvasRenderingContext2D.prototype,f=P.fillText;P.fillText=function(t,x,y,m){
+  if(m===undefined&&this.canvas&&this.canvas.width>=1000){var a=this.textAlign,W=this.canvas.width,e=60,w=this.measureText(t).width,
+  max=(a==='right'||a==='end')?x-e:a==='center'?2*Math.min(x,W-x)-2*e:W-e-x; if(max>0&&w>max) return f.call(this,t,x,y,max);}
+  return f.apply(this,arguments);};}catch(e){}})();</script>
+<!--/tdko-gate-->
+</head><body><script>window.XMASG={"G": {"r": [["club", "Liverpool"], ["club", "Man City"], ["club", "Chelsea"]], "c": [["stat", "ga", 1], ["stat", "xg", 0.3], ["stat", "tk", 2]], "rl": ["Liverpool", "Man City", "Chelsea"], "cl": ["Scored or assisted", "0.3+ xG", "2+ tackles"], "ex": ["Florian Wirtz", "Jérémy Jacquet", "Trey Nyoni", "Jérémy Doku", "Erling Haaland", "Marc Guéhi", "Estêvão", "Levi Colwill", "Pedro Neto"]}, "P": [{"name": "Florian Wirtz", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.23, "tk": 1, "sot": 2}}, {"name": "Virgil van Dijk", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.07, "tk": 0, "sot": 1}}, {"name": "Rio Ngumoha", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Miloš Kerkez", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Jérémy Jacquet", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.3, "tk": 1, "sot": 1}}, {"name": "Bradley Barcola", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.64, "tk": 1, "sot": 1}}, {"name": "Dominik Szoboszlai", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.19, "tk": 1, "sot": 1}}, {"name": "Víctor Muñoz", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.29, "tk": 0, "sot": 0}}, {"name": "Kostas Tsimikas", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Trey Nyoni", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.11, "tk": 2, "sot": 0}}, {"name": "Jeremie Frimpong", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Ronald Araújo", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.07, "tk": 2, "sot": 0}}, {"name": "Alexis Mac Allister", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.11, "tk": 1, "sot": 0}}, {"name": "Lewis Koumas", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.1, "tk": 0, "sot": 1}}, {"name": "Alexander Isak", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.6, "tk": 0, "sot": 0}}, {"name": "Alisson", "clubs": ["Liverpool"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Nordi Mukiele", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.04, "tk": 7, "sot": 0}}, {"name": "Jules Ahoka", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.01, "tk": 1, "sot": 1}}, {"name": "Reinildo Mandava", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 4, "sot": 0}}, {"name": "Wilson Isidor", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.47, "tk": 1, "sot": 1}}, {"name": "Chris Rigg", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.08, "tk": 2, "sot": 0}}, {"name": "Nilson Angulo", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Kevin Danso", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Chemsdine Talbi", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.02, "tk": 1, "sot": 0}}, {"name": "Luke O'Nien", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 2, "sot": 0}}, {"name": "Noah Sadiki", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.1, "tk": 2, "sot": 0}}, {"name": "Dayann Methalie", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Trai Hume", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Robin Roefs", "clubs": ["Sunderland"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Marc Guéhi", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 4, "sot": 0}}, {"name": "Jérémy Doku", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.06, "tk": 1, "sot": 0}}, {"name": "Erling Haaland", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.57, "tk": 0, "sot": 1}}, {"name": "Abdukodir Khusanov", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.07, "tk": 2, "sot": 0}}, {"name": "Enzo Fernández", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.11, "tk": 0, "sot": 1}}, {"name": "Iliman Ndiaye", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.09, "tk": 0, "sot": 1}}, {"name": "Joško Gvardiol", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Ayyoub Bouaddi", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.03, "tk": 0, "sot": 0}}, {"name": "Elliot Anderson", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.05, "tk": 0, "sot": 0}}, {"name": "Gianluigi Donnarumma", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Matheus Nunes", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 4, "sot": 0}}, {"name": "Antoine Semenyo", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.05, "tk": 0, "sot": 0}}, {"name": "Mateo Kovačić", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Allan", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Nico O'Reilly", "clubs": ["Man City"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Anton Stach", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.04, "tk": 3, "sot": 0}}, {"name": "Daniel James", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.06, "tk": 4, "sot": 0}}, {"name": "Ao Tanaka", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 4, "sot": 0}}, {"name": "Brenden Aaronson", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 2, "sot": 0}}, {"name": "Melvin Bard", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 4, "sot": 0}}, {"name": "Tarik Muharemović", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.13, "tk": 2, "sot": 0}}, {"name": "Ethan Ampadu", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.04, "tk": 2, "sot": 0}}, {"name": "Lukas Nmecha", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Joe Rodon", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.07, "tk": 4, "sot": 1}}, {"name": "James Justin", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.14, "tk": 1, "sot": 0}}, {"name": "Sean Longstaff", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Noah Okafor", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.02, "tk": 0, "sot": 0}}, {"name": "Harry Wilson", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Dominic Calvert-Lewin", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Nico Elvedi", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "James Trafford", "clubs": ["Leeds"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Estêvão", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.14, "tk": 2, "sot": 2}}, {"name": "Levi Colwill", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.35, "tk": 1, "sot": 2}}, {"name": "Pedro Neto", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.09, "tk": 3, "sot": 0}}, {"name": "Cole Palmer", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.13, "tk": 1, "sot": 2}}, {"name": "Moisés Caicedo", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.05, "tk": 2, "sot": 0}}, {"name": "Josh Acheampong", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.08, "tk": 1, "sot": 0}}, {"name": "Morgan Rogers", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.17, "tk": 1, "sot": 2}}, {"name": "Valentín Barco", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Emmanuel Emegha", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.67, "tk": 1, "sot": 2}}, {"name": "Pep Chavarría", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Jordan Henderson", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Roméo Lavia", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.03, "tk": 2, "sot": 0}}, {"name": "Danny Welbeck", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.09, "tk": 0, "sot": 0}}, {"name": "Emiliano Martínez", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Malo Gusto", "clubs": ["Chelsea"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.06, "tk": 0, "sot": 0}}, {"name": "Dean Henderson", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Yéremy Pino", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.07, "tk": 1, "sot": 1}}, {"name": "Daichi Kamada", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 2, "sot": 0}}, {"name": "Jean-Philippe Mateta", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 1, "xg": 0.71, "tk": 0, "sot": 1}}, {"name": "Jefferson Lerma", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Chris Richards", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Anan Khalaili", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 3, "sot": 0}}, {"name": "Tyrick Mitchell", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 1, "sot": 0}}, {"name": "Quinten Timber", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 2, "sot": 0}}, {"name": "Jaydee Canvot", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Will Hughes", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 0, "sot": 0}}, {"name": "Jørgen Strand Larsen", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.13, "tk": 0, "sot": 0}}, {"name": "Ben Chilwell", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0, "tk": 2, "sot": 0}}, {"name": "Dwight McNeil", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.21, "tk": 0, "sot": 0}}, {"name": "Adam Wharton", "clubs": ["Crystal Palace"], "nat": [], "C": [], "W": [], "B": [], "G": [], "st": {"ga": 0, "xg": 0.11, "tk": 0, "sot": 0}}], "label": "Gameweek 13", "dates": "1–3 December 2026"};if(!window.TDKO_TEST)location.replace("./");</script><script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",o=new Date(2026,11,25+11),p=11;if((!t&&new Date()<o)||(p&&!localStorage.getItem("xmas12:done:d"+p)))location.replace("twelve-days.html");}catch(e){}})();window.tdkoXmasSend=function(n,sc,g){try{var T=!!window.TDKO_TEST;if(localStorage.getItem("xmas12:sent:d"+n)==="1"||(!T&&localStorage.getItem("tdko-nocount")==="1"))return;var v=localStorage.getItem("tdko-vid");if(!v){v=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);localStorage.setItem("tdko-vid",v);}fetch("/api/xmas",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({vid:v,day:n,score:Math.round(sc),gaveUp:!!g,test:T})}).then(function(r){if(r.ok)localStorage.setItem("xmas12:sent:d"+n,"1");}).catch(function(){});}catch(e){}};</script>
+<script src="data/tiki-taka-toe.js?v=4757c7c3"></script>
+<title>12 Days of Christmas · Day 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: Fast Break family. One narrow column; the 3×3 grid with its row and column clues is the pitch. */
+:root{
+  --bg:#F2F4F1; --surface:#FFFFFF; --ink:#0E1712; --muted:#5D6A62; --line:#D7DDD8;
+  --accent:#0A8A4A; --accent-ink:#FFFFFF; --warn:#C98A00; --bad:#C93A2B; --soft:#E7ECE8;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root[data-tdko="dark"]{
+  --bg:#0B110E; --surface:#121A16; --ink:#EAF0EC; --muted:#8A988F; --line:#24302A;
+  --accent:#34D27F; --accent-ink:#06120B; --warn:#F2B53A; --bad:#FF6B5A; --soft:#1A241F; color-scheme:dark}}
+:root[data-tdko="dark"]{
+  --bg:#0B110E; --surface:#121A16; --ink:#EAF0EC; --muted:#8A988F; --line:#24302A;
+  --accent:#34D27F; --accent-ink:#06120B; --warn:#F2B53A; --bad:#FF6B5A; --soft:#1A241F; color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:18px;min-height:100%;box-sizing:border-box}
+main{display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.mark{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:28px;letter-spacing:.01em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.mark i{font-style:normal;color:var(--accent)}
+.meta{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line)}
+.inner{padding:20px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.hero{display:flex;flex-direction:column;gap:14px;padding:26px 20px 22px}
+.hero h1{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(56px,17vw,96px);line-height:.86;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 i{font-style:normal;color:var(--accent)}
+.lede{font-size:17px;color:var(--muted);margin:0;max-width:36ch}
+.challenge{border:1.5px solid var(--accent);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.challenge span{font-size:15px}
+.challenge b{font-family:var(--f-display);font-weight:900;font-stretch:70%;font-size:34px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.rules li{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.rules li>span{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+
+.btn{all:unset;box-sizing:border-box;display:block;text-align:center;cursor:pointer;background:var(--ink);color:var(--bg);touch-action:manipulation;
+  font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:18px;text-transform:uppercase;letter-spacing:.03em;padding:15px 12px;white-space:nowrap;transition:background .12s}
+.btn:hover{background:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.danger{background:var(--bad);color:#fff}
+.linkbtn{all:unset;cursor:pointer;align-self:center;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px}
+.linkbtn:hover{color:var(--ink)}
+.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.confirm{border:1.5px solid var(--bad);padding:14px;display:flex;flex-direction:column;gap:10px}
+.confirm p{margin:0;font-size:15px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.flag{align-self:flex-start;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;background:var(--bad);color:#fff}
+
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.lives{display:flex;align-items:center;gap:6px}
+.life{width:14px;height:14px;background:var(--accent)}
+.life.used{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pts{display:flex;align-items:baseline;gap:6px}
+.pts b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:36px;line-height:.85;font-variant-numeric:tabular-nums}
+.pts small{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:fit-content(118px) repeat(3,minmax(0,1fr));gap:6px;padding:16px 14px}
+.clue{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 6px;min-height:50px;min-width:0;
+  font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:14px;line-height:1.12;letter-spacing:.01em;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.clue.col{align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.clue.row{justify-content:flex-start;text-align:left;border-right:2px solid var(--ink);padding:6px 10px 6px 2px}
+.corner{display:grid;place-items:center;font-family:var(--f-mono);font-size:10px;color:var(--muted);text-align:center;line-height:1.2}
+.sq{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;aspect-ratio:1;max-width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--soft);border:2px solid transparent;text-align:center;padding:4px}
+.sq:hover:not(.ok):not(.over){border-color:var(--muted)}
+.sq.sel{border-color:var(--ink);background:var(--surface)}
+.sq:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sq .q{font-family:var(--f-display);font-weight:900;font-size:26px;color:var(--muted);line-height:1}
+.sq.ok{background:var(--accent);color:var(--accent-ink);cursor:default}
+.sq.rev{background:color-mix(in oklab,var(--bad) 18%,var(--bg));color:var(--ink);cursor:default}
+.sq.over{cursor:default}
+.sq b{font-weight:800;font-size:12.5px;line-height:1.15;overflow-wrap:normal;word-break:normal;hyphens:auto;-webkit-hyphens:auto;max-width:100%}
+.sq small{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+@keyframes pop{0%{transform:scale(1.12)}100%{transform:none}}
+.sq.new{animation:pop .3s ease-out}
+
+.ask{display:flex;flex-direction:column;gap:8px}
+.ask .for{font-size:15px}
+.ask .for b{font-weight:800}
+.grow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.grow input{box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;font-weight:500;padding:13px 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;-webkit-appearance:none}
+.grow input:focus{outline:none;border-color:var(--ink)}
+.grow input::placeholder{color:var(--muted)}
+.grow .btn{padding:0 20px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.sugg button{all:unset;cursor:pointer;touch-action:manipulation;font-size:14px;font-weight:600;padding:7px 10px;border:1.5px solid var(--line);background:var(--surface)}
+.sugg button:hover{border-color:var(--ink)}
+.sugg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb{font-family:var(--f-mono);font-size:12px;letter-spacing:.03em;min-height:18px;color:var(--muted)}
+.fb.bad{color:var(--bad)} .fb.good{color:var(--accent)} .fb.warn{color:var(--warn)}
+.tried{display:flex;flex-wrap:wrap;gap:6px}
+.tried span{font-size:13px;padding:3px 8px;background:color-mix(in oklab,var(--bad) 12%,var(--surface));color:var(--bad);text-decoration:line-through}
+
+/* result */
+.score{display:flex;align-items:baseline;gap:8px}
+.score b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(88px,26vw,130px);line-height:.82;font-variant-numeric:tabular-nums}
+.score span{font-family:var(--f-mono);font-size:20px;color:var(--muted)}
+.verdict{font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:22px;margin:0;text-transform:uppercase}
+.vs{font-family:var(--f-mono);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.vs b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--f-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 14px 14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;display:inline-block}
+.share{display:flex;flex-direction:column;gap:10px}
+.share h3{margin:0;font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:18px;text-transform:uppercase;letter-spacing:.03em}
+.share img{display:block;width:100%;max-width:100%;aspect-ratio:1;border:1px solid var(--line);background:var(--soft)}
+.share p{margin:0;font-size:13px;color:var(--muted)}
+.sendto{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.targets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tgt{display:block;text-align:center;padding:13px 8px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;touch-action:manipulation}
+.tgt:hover{border-color:var(--ink)}
+.tgt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tgt.wa{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 12%,var(--surface))}
+textarea.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font-size:13px;background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:10px;min-height:130px}
+.next{text-align:center;display:flex;flex-direction:column;gap:2px}
+.next b{font-family:var(--f-mono);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:var(--f-mono);font-size:13px;padding:10px 16px;max-width:calc(100% - 40px);text-align:center;z-index:5}
+@keyframes fadein{from{opacity:.35}to{opacity:1}}
+.enter{animation:fadein .18s ease-out}
+@media (max-width:380px){.grid{padding:12px 10px;gap:4px}.clue{font-size:12.5px;padding-inline:4px}.clue.row{padding-right:8px}.sq b{font-size:11px}}
+@media (prefers-reduced-motion: reduce){.enter,.sq.new{animation:none}.btn{transition:none}}
+.replaying .sharecard{display:none}.replaying header.top::after{content:"Replay · doesn’t count";flex-basis:100%;font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.back{align-self:flex-start;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:4px 0;margin-bottom:-8px}.back:hover{color:var(--ink)}.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <a class="back" href="twelve-days.html">← 12 Days of Christmas</a>
+  <header class="top">
+    <div class="mark">Tiki-Taka-<i>Toe</i></div>
+    <div class="meta" id="meta"></div>
+  </header>
+  <div class="xbb" aria-label="Day 12 of 12"><span class="on">1</span><span class="on">2</span><span class="on">3</span><span class="on">4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span><span class="on">8</span><span class="on">9</span><span class="on">10</span><span class="on">11</span><span class="now">12</span></div>
+  <main id="app"></main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* Site reset: bump TDKO_EPOCH to wipe every saved game and menu status the next time a page on this site opens. */
+(function(){ var TDKO_EPOCH='2026-11-09-reset-1';
+  try{ if(localStorage.getItem('tdko:epoch')===TDKO_EPOCH) return;
+    var P=['tdko:','tdko-t:','tdko-all8:','fastbreak:','wtb:','scramble:','passconnect:','playedle:','shirtswap:','tikitaka:','offside:','topfour:','rankedhighly:','cleansweep:','cuprun:'], ks=[];
+    for(var i=0;i<localStorage.length;i++) ks.push(localStorage.key(i));
+    ks.forEach(function(k){ if(P.some(function(p){return k.indexOf(p)===0})) localStorage.removeItem(k); });
+    localStorage.setItem('tdko:epoch',TDKO_EPOCH);
+  }catch(e){} })();
+</script>
+<script>
+/* Launch clear: the first time a page opens on or after Mon 16 Nov 2026 (player's own clock), wipe all progress, streaks and times saved before that date, so Day 1 and every streak start fresh at launch. Runs once per device. */
+(function(){ try{ var d=new Date(), k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  if(k<20261116 || localStorage.getItem('tdko-launch')==='1') return;
+  var P=['tdko:','tdko-t:','tdko-all8:','fastbreak:','wtb:','scramble:','passconnect:','playedle:','shirtswap:','tikitaka:','offside:','topfour:','rankedhighly:','cleansweep:','cuprun:'], ks=[];
+  for(var i=0;i<localStorage.length;i++) ks.push(localStorage.key(i));
+  ks.forEach(function(x){ if(!x || x==='tdko:epoch' || !P.some(function(p){return x.indexOf(p)===0})) return;
+    var m=/(\d{4})-(\d\d)-(\d\d)/.exec(x); if(!m || (+m[1])*10000+(+m[2])*100+(+m[3]) < 20261116) localStorage.removeItem(x); });
+  localStorage.setItem('tdko-launch','1');
+}catch(e){} })();
+</script>
+<style>
+/* streaks: kept on this device only, read from the daily status the games already save */
+.streakcard .inner{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.streakcard .sk{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.streakcard .sk+.sk{border-left:1px solid var(--line)}
+.streakcard .sk b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:52px;line-height:.85;font-variant-numeric:tabular-nums}
+.streakcard .sk b small{font-family:var(--f-mono);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.streakcard .sk.on b{color:var(--accent)}
+.streakcard .note{grid-column:1/-1;border-top:1px solid var(--line);padding:10px 20px;font-family:var(--f-mono);font-size:12px;letter-spacing:.03em;color:var(--muted)}
+.streakcard .note.bad{color:var(--bad)}
+</style>
+<script>
+/* Streak = days in a row this game was played to full time on this device. Giving up or missing a day resets it.
+   Today's puzzle not played yet keeps yesterday's streak alive until midnight. */
+/* New points structures (owner, 2 Dec 2026): Training Ground first, then everyone from midnight on Thu 3 Dec 2026, the player's own time */
+function tdkoNewPts(){ return !!window.TDKO_TEST || Date.now() >= new Date(2026,11,3).getTime(); }
+function tdkoDateKey(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function tdkoDoneDates(gid, gave){ const out=new Set();
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i), m=/^tdko:(\d{4}-\d\d-\d\d)#\d+$/.exec(k||''); if(!m) continue;
+    let r={}; try{ r=JSON.parse(localStorage.getItem(k)||'{}')[gid]; }catch(e){}
+    if(r && r.status==='done' && (gave ? (r.gaveUp||r.zero) : !(r.gaveUp||r.zero))) out.add(m[1]); } }catch(e){}
+  return out; }
+function tdkoStreak(gid){
+  const done=tdkoDoneDates(gid), now=new Date(), todayKey=tdkoDateKey(now), today=done.has(todayKey);
+  let cur=0; const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()); if(!today) x.setDate(x.getDate()-1);
+  while(done.has(tdkoDateKey(x))){ cur++; x.setDate(x.getDate()-1); }
+  const gaveToday=tdkoDoneDates(gid,true).has(todayKey); if(gaveToday) cur=0;   // giving up, or finishing on 0 (zero), today ends the run
+  let best=0, run=0, prev=null;
+  [...done].sort().forEach(k=>{ const [y,m,d]=k.split('-').map(Number), t=new Date(y,m-1,d);
+    if(prev){ const n=new Date(prev); n.setDate(n.getDate()+1); run = tdkoDateKey(n)===k ? run+1 : 1; } else run=1;
+    prev=t; best=Math.max(best,run); });
+  return {cur, best:Math.max(best,cur), today, gaveToday};
+}
+function tdkoStreakCard(gid){
+  const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
+  const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
+    : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
+    : s.cur===1 ? '<div class="note">Day one. Come back tomorrow to make it two.</div>'
+    : '<div class="note">Play to full time tomorrow to start a streak.</div>';
+  return `<section class="card streakcard"><div class="inner">
+    <div class="sk${s.cur?' on':''}"><span class="eyebrow">Streak</span><b>${s.cur}<small>${day(s.cur)}</small></b></div>
+    <div class="sk"><span class="eyebrow">Best</span><b>${s.best}<small>${day(s.best)}</small></b></div>
+    ${note}</div></section>` + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], '', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
+}
+</script>
+<script>
+/* Kick-off and full-time times for each game, kept beside the daily status (tdko-t:<date>#<no>) so the menu can show how long all eight took */
+function tdkoStamp(k, gid, r){ try{ if(!r || r.status==='ready') return; const tk=k.replace(/^tdko:/,'tdko-t:'), all=JSON.parse(localStorage.getItem(tk)||'{}'), t=all[gid]||{}, now=Date.now();
+  const day=(/^tdko:(\d{4}-\d\d-\d\d)/.exec(k)||[])[1];
+  if(!t.s){ t.s=now; tdkoPlay(day, gid, 'start'); } if(r.status==='done' && !t.e){ t.e=now; tdkoPlay(day, gid, 'finish', !!r.gaveUp); }
+  all[gid]=t; localStorage.setItem(tk, JSON.stringify(all)); }catch(e){} }
+/* Replays: each replay run played to full time is counted once in "total completes" (run number kept per game and day on this device) */
+function tdkoReplayNew(gid){ try{ const k='tdko-rp:'+gid, o=JSON.parse(localStorage.getItem(k)||'{}'), d=new Date(), day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const n={day, run:(o.day===day?o.run||0:0)+1, sent:o.day===day?o.sent||0:0}; localStorage.setItem(k, JSON.stringify(n));
+  /* replay started (stats: total started) */
+  const vid=localStorage.getItem('tdko-vid'); if(!window.TDKO_TEST && vid && localStorage.getItem('tdko-nocount')!=='1')
+    fetch('/api/play',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game:gid,event:'rstart',run:n.run})}).catch(()=>{}); }catch(e){} }
+function tdkoReplayDone(gid, day, r){ try{ if(window.TDKO_TEST || !r || r.status!=='done' || localStorage.getItem('tdko-nocount')==='1') return; const k='tdko-rp:'+gid, o=JSON.parse(localStorage.getItem(k)||'{}');
+  if(o.day!==day || !o.run || o.sent>=o.run) return; o.sent=o.run; localStorage.setItem(k, JSON.stringify(o));
+  let vid=localStorage.getItem('tdko-vid'); if(!vid) return;
+  fetch('/api/play',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game:gid,event:'replay',run:o.run,gaveUp:!!r.gaveUp})}).catch(()=>{}); }catch(e){} }
+/* Anonymous play counts (how many start and finish each game) so we can see where players stop. First goes count once per device; replays are counted separately (tdkoReplayDone). Never sent for test puzzles. */
+function tdkoPlay(day, game, event, gaveUp){ try{ if(window.TDKO_TEST || !day || localStorage.getItem('tdko-nocount')==='1') return;
+  let vid=localStorage.getItem('tdko-vid'); if(!vid){ vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)); localStorage.setItem('tdko-vid',vid); }
+  fetch('/api/play',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game,event,gaveUp:!!gaveUp})}).catch(()=>{}); }catch(e){} }
+</script>
+<!--tdko-pro-->
+<style>
+/* TDKO Pro "coming soon" previews. Locked, faded, badged; a tap explains the feature */
+/* Pro colour: gold (it matches the gold names for anyone in a top 100) */
+:root{--gold:#A97C14;--gold-soft:#F6EED9}
+:root[data-tdko="dark"]{--gold:#E8B93B;--gold-soft:#2A2414}
+/* shown to everyone from 3 Dec 2026 (owner); nothing is switched on yet */
+.procard{background:var(--surface);border:1.5px solid var(--gold);box-shadow:inset 0 -4px 0 var(--gold);margin:14px 0 0}
+.procard.fold{margin:-10px 0 0}   /* the menu column has an 18px gap; -10 makes it sit 8px under the mode buttons, like a third button */
+.procard .phd i,.procard .phd b i{color:var(--gold)}
+.procard.fold .phd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 16px;min-height:77px}
+.procard.fold .phd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.procard.fold .phd .pl{display:flex;flex-direction:column;gap:2px}
+.procard.fold .phd b{font-size:clamp(18px,5.2vw,22px)}
+.procard.fold .phd small{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.procard.fold .chev{display:inline-block;transition:transform .2s}
+.procard.fold.open .chev{transform:rotate(180deg)}
+.procard.fold .pbody{display:none;border-top:1px solid var(--line);padding-bottom:4px}
+.procard.fold.open .pbody{display:block}
+.procard.fold.open{background:color-mix(in oklab,var(--gold) 6%,var(--surface))}
+.prosoon{border-color:var(--gold) !important;color:var(--gold) !important}
+.procard .phd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.procard .phd b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.procard .phd b i{font-style:normal;color:var(--gold)}
+.prosoon{display:inline-block;font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap}
+.procard .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.procard .pt{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);padding:12px 14px 13px;display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
+.procard .pt>*{opacity:.55}
+.procard .pt:hover>*,.procard .pt:focus-visible>*{opacity:.8}
+.procard .pt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.procard .pt .pn{font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:15px;line-height:1.1;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.procard .pt .pd{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.procard .pt svg{flex:none}
+.procard .pt.wide{grid-column:1/-1}
+.procard .pfoot{padding:10px 16px;font-family:var(--f-mono);font-size:11px;letter-spacing:.03em;color:var(--muted);border-top:1px solid var(--line)}
+.prosheet{position:fixed;inset:0;z-index:80;background:rgba(6,12,35,.55);display:grid;place-items:center;padding:16px}
+.prosheet .box{background:var(--surface);color:var(--ink);border:2px solid var(--ink);max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.prosheet h2{margin:0;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:30px;line-height:.95;text-transform:uppercase}
+.prosheet p{margin:0;font-size:15px;line-height:1.45}
+.prosheet ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5}
+.prosheet .eb{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.prosheet button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:17px;text-transform:uppercase}
+.prosheet button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+var TDKO_PRO = (function(){
+  var LOCK='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  var F={
+    signin:['Sign in','Google or Apple. Your progress on every device.','Sign in with Google or Apple and your scores, streaks and stats follow you to any phone, tablet or laptop.',['No passwords to remember','Pick a player name from a few quick questions']],
+    archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['All 12 games, every past matchday','First score counts']],
+    stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with all 12 done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
+    boards:['World leaderboards','Top 100, updated every day.','See where you rank against everyone playing TDKO.',['World top 100 for every game and overall','Up and down arrows against yesterday','Make any top 100 and your name turns gold']],
+    extra:['Extra Time','Missed a day? Save your streak.','Extra Time lets you play a missed day from the last 30 days and keep your streak going.',['One for each game to start','Earn another after a month without using one','Save up to 3 per game']],
+    mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','All 12 games in Multiplayer']]
+  };
+  function tile(k,label,wide){ var f=F[k]; return '<button type="button" class="pt'+(wide?' wide':'')+'" data-pro="'+k+'" aria-label="'+(label||f[0])+': coming soon"><span class="pn">'+LOCK+(label||f[0])+'</span><span class="pd">'+f[1]+'</span></button>'; }
+  function card(keys, title, labels, fold){ labels=labels||{};
+    var body='<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
+      + (title?'<div class="pfoot">'+title+'</div>':'');
+    if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon"><button type="button" class="phd" aria-expanded="false" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, leaderboards &amp; more <span class="chev" aria-hidden="true">▾</span></small></span><span class="prosoon">Coming soon</span></button><div class="pbody">'+body+'</div></section>';
+    return '<section class="procard" aria-label="TDKO Pro, coming soon"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
+  function sheet(k){ var f=F[k]; if(!f) return; var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>'+f[0]+'</h2><p>'+f[2]+'</p><ul>'+f[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
+    document.body.appendChild(m); var close=function(){ m.remove(); };
+    m.addEventListener('click',function(e){ if(e.target===m) close(); }); m.querySelector('#proOk').addEventListener('click',close); m.querySelector('#proOk').focus();
+    document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
+  document.addEventListener('click',function(e){ var f=e.target.closest && e.target.closest('[data-profold]');
+    if(f){ var c=f.closest('.procard'), o=!c.classList.contains('open'); c.classList.toggle('open',o); f.setAttribute('aria-expanded',o?'true':'false'); return; }
+    var t=e.target.closest && e.target.closest('[data-pro]'); if(t){ e.preventDefault(); sheet(t.getAttribute('data-pro')); } });
+  return {card:card, sheet:sheet};
+})();
+</script>
+<!--/tdko-pro-->
+<script>var TDKO_T={"r": [["club", "Inter"], ["club", "AC Milan"], ["club", "Real Madrid"]], "c": [["league", "MLS"], ["nat", "Netherlands"], ["hon", "C"]], "rl": ["Inter", "AC Milan", "Real Madrid"], "cl": ["Played in MLS", "Netherlands", "Won the Champions League"], "ex": ["Zlatan Ibrahimović", "Dennis Bergkamp", "Nwankwo Kanu", "Olivier Giroud", "Ruud Gullit", "Marcel Desailly", "David Beckham", "Arjen Robben", "Nicolas Anelka"]};</script>
+<script>
+/* Replay: play today's puzzle again just for fun. The first result stays saved, and stays on the menu, until the next puzzle at midnight. */
+function tdkoIsReplay(gid, dayKey, dayNo){ if(window.TDKO_TEST) return true; if(location.hash!=='#replay') return false;
+  try{ const r=JSON.parse(localStorage.getItem('tdko:'+dayKey+'#'+dayNo)||'{}')[gid]; return !!r && r.status==='done'; }catch(e){ return false; } }
+function tdkoReplayBox(on){ if(window.TDKO_TEST) return tdkoTestBox(); return `<section class="card replaybox"><div class="inner">
+    <span class="eyebrow">${on?'Replay · just for fun':'Fancy another go?'}</span>
+    <p>${on?'This one doesn’t count. Your first score today stays on the board.':'Replay today’s puzzle as often as you like. Your first score stays on the board.'}</p>
+    <button class="btn ghost" type="button" data-replay>${on?'Replay again':'Replay'}</button>
+  </div></section>`; }
+let tdkoReplayKey='';
+document.addEventListener('click', e=>{ if(!e.target.closest || !e.target.closest('[data-replay]')) return;
+  try{ if(tdkoReplayKey) localStorage.removeItem(tdkoReplayKey); }catch(_){} tdkoReplayNew('tiki-taka-toe');
+  history.replaceState(null,'',location.pathname+location.search+'#replay'); location.reload(); });
+</script>
+<script>
+(function(){
+const GAME_URL = 'https://tdko.app/';
+const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 (months count from 0). Before that date every day plays No. 1
+const LIVES = 5;
+/* short names for the grid headers so they fit a phone; the question line still uses the full name */
+const SHORT = {'Manchester City':'Man City','Manchester United':'Man Utd','Tottenham':'Spurs','Paris Saint-Germain':'PSG','Bayern Munich':'Bayern',
+  'Won the Champions League':'UCL winner','Won the World Cup':'World Cup winner',"Won the Ballon d'Or":"Ballon d'Or winner",
+  'Premier League Golden Boot':'PL Golden Boot','Played in Serie A':'Played in Serie\u00a0A','Played in MLS':'Played in MLS'};
+const short = t => SHORT[t] || t;
+const GRIDS = TDKO_DATA.GRIDS;
+/* Player database (bank/tiki/build_players.py) loads from data/tiki-players.js as TDKO_PLAYERS. Honours (C W B G) list the club he was at when he won it; partial=1: club history not complete */
+const PLAYERS = XMASG.P;
+/* Squares are judged against PLAYERS: clubs, nation, and honours (true / false / null = not confirmed).
+   A known player who doesn't fit costs a life; a name we don't have, or an unconfirmed honour, never does. */
+const LEAGUES = {MLS:['New York Red Bulls','LA Galaxy','Inter Miami','New York City','LAFC','Orlando City','Chicago Fire','Toronto FC','DC United','Vancouver Whitecaps','Montreal Impact','New York MetroStars'],
+  SAU:['Al-Nassr','Al-Hilal','Al-Ittihad','Al-Ahli','Al-Ettifaq'],
+  ITA:['Juventus','AC Milan','Inter','Roma','Lazio','Napoli','Parma','Fiorentina','Sampdoria','Brescia','Genoa','Bologna','Torino','Udinese','Verona','Cagliari','Atalanta','Monza','Como','Perugia','Salernitana','Piacenza','Padova','Vicenza','Reggina','Pisa','Lumezzane']};
+const HON = {W:'won the World Cup', B:"won the Ballon d'Or", C:'won the Champions League', G:'won the Premier League Golden Boot'};
+
+const now = new Date();
+const dayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+const dayNo = window.TDKO_TEST ? TDKO_TEST_NO : LAUNCH==null ? 1 : Math.max(1, Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) - LAUNCH)/864e5) + 1);
+if(false){   /* paused: no new grid for today (never repeat old ones) */
+  document.getElementById('app').innerHTML='<section class="card" style="text-align:center;padding:28px 18px"><h2 style="margin:0 0 8px">Back soon</h2><p style="margin:0 0 14px">Tiki-Taka-Toe is taking a short break while we build new grids.</p><a class="btn" href="./">Play today\'s other puzzles</a></section>';
+  throw new Error('tiki paused');
+}
+const G = XMASG.G;
+const dateLabel = now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const REPLAY = tdkoIsReplay('tiki-taka-toe', dayKey, dayNo), KEY = 'xmas12:d12' + (REPLAY?':replay':'');
+if(REPLAY){ tdkoReplayKey = KEY; document.documentElement.classList.add('replaying'); }
+const app = document.getElementById('app');
+/* long single words (BARCELONA, NETHERLANDS) shrink a touch rather than break mid-word */
+function fitText(){ app.querySelectorAll('.clue, .sq b').forEach(e=>{ e.style.fontSize=''; let f=parseFloat(getComputedStyle(e).fontSize);
+  while(e.scrollWidth>e.clientWidth+1 && f>9){ f-=0.5; e.style.fontSize=f+'px'; } }); }
+new MutationObserver(fitText).observe(app,{childList:true});
+addEventListener('resize', fitText);
+document.getElementById('meta').textContent = '12 Days of Christmas · Day 12';
+const mh = /^#c(\d+)-(\d{1,3})$/.exec(location.hash);
+const challenge = (mh && +mh[1]===dayNo && +mh[2]<=100) ? +mh[2] : null;
+
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.cells)) return s; }catch(e){} return null; }
+/* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
+function report(){ if(S.over){ try{localStorage.setItem('xmas12:done:d12',JSON.stringify({score:score()}))}catch(e){} tdkoXmasSend(12,score(),!!S.gaveUp); } }   // never touches the daily status, streaks or stats
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
+let S = load() || {started:false, cells:Array(9).fill(null), tried:[], lost:0, over:false, gaveUp:false};
+const filled = () => S.cells.filter(Boolean).length;
+const score = () => S.gaveUp ? 0 : Math.round(filled()*100/9);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const surname = n => { const w=n.split(' '); return w.length>1 ? w.slice(1).join(' ') : n; };
+
+/* ---------- judging ---------- */
+const BY = {}; PLAYERS.forEach(p=>BY[p.name]=p);
+function test(p, c){ // true / false / null (not confirmed)
+  const [k,v]=c;
+  if(k==='club') return p.clubs.includes(v) ? true : p.partial ? null : false;
+  if(k==='stat') return (p.st[v]||0) >= c[2];
+  if(k==='nat') return p.nat.includes(v) ? true : p.nat.length ? false : null;
+  if(k==='hon') return p[v].length>0;
+  if(k==='league') return p.clubs.some(x=>LEAGUES[v].includes(x)) ? true : p.partial ? null : false;
+}
+/* A club square crossed with a trophy needs the trophy won WHILE at that club (e.g. Ballon d'Or while at Chelsea).
+   Country or league squares crossed with a trophy only need the trophy at some point. */
+const clubHon = (a,b) => a[0]==='club'&&b[0]==='hon' ? [a,b] : b[0]==='club'&&a[0]==='hon' ? [b,a] : null;
+function judge(p, a, b){ // {ok:true|false|null, why}
+  const ch=clubHon(a,b);
+  if(ch){ const [cl,h]=ch;
+    if(p[h[1]].includes(cl[1])) return {ok:true};
+    if(p[h[1]].length) return {ok:false, why:`${p.name} ${HON[h[1]]}, but not while at ${cl[1]}`};
+    const t=test(p,cl); if(t===false) return {ok:false, why:why(p,cl)};
+    return {ok:false, why:why(p,h)}; }
+  const x=test(p,a), y=test(p,b);
+  if(x===true && y===true) return {ok:true};
+  if(x===false) return {ok:false, why:why(p,a)};
+  if(y===false) return {ok:false, why:why(p,b)};
+  return {ok:null};
+}
+function why(p, c){
+  const [k,v]=c;
+  if(k==='club') return `${p.name} played for ${p.clubs[0]} that gameweek, not ${v}`;
+  if(k==='stat') return `${p.name} didn't manage ${G.cl[G.c.findIndex(x=>x[1]===v)].toLowerCase()} that gameweek`;
+  if(k==='nat') return `${p.name} played for ${p.nat.join(' and ')}, not ${v}`;
+  if(k==='hon') return `${p.name} never ${HON[v]}`;
+  if(k==='league') return `${p.name} never played in ${({MLS:'MLS',SAU:'the Saudi Pro League',ITA:'Serie A'})[v]}`;
+}
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đð]/gi,'d').replace(/þ/gi,'th').replace(/ø/gi,'o').replace(/æ/gi,'ae').replace(/œ/gi,'oe').replace(/ß/g,'ss').replace(/ł/gi,'l').replace(/ı/g,'i').replace(/ı/g,'i').replace(/[-'.]/g,' ').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+const IDX = PLAYERS.map(p=>({p, f:norm(p.name), s:norm(surname(p.name))}));
+function lev(a,b){ const d=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){ let q=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const t=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,q+(a[i-1]===b[j-1]?0:1)); q=t; } } return d[b.length]; }
+function find(raw){ // exact full name, unique surname, or a close spelling of either
+  const g=norm(raw); if(g.length<3) return [];
+  let hit=IDX.filter(x=>x.f===g); if(hit.length) return hit.map(x=>x.p);
+  hit=IDX.filter(x=>x.s===g); if(hit.length) return hit.map(x=>x.p);
+  const sl=s=>s.length>=9?2:s.length>=5?1:0;
+  return IDX.filter(x=>lev(g,x.f)<=sl(x.f) || (x.s.length>=5 && lev(g,x.s)<=sl(x.s))).map(x=>x.p);
+}
+function suggest(raw){
+  const g=norm(raw); if(g.length<2) return [];
+  const used=new Set(S.cells.filter(Boolean));
+  return IDX.filter(x=>!used.has(x.p.name) && (x.f.startsWith(g) || x.s.startsWith(g) || x.f.includes(' '+g))).slice(0,6).map(x=>x.p.name);
+}
+
+let swallowUntil = 0;
+document.addEventListener('pointerdown', ()=>{ swallowUntil = 0; }, true);
+document.addEventListener('click', e=>{ if(performance.now() < swallowUntil){ swallowUntil = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+function onPress(el, fn){
+  let fired = false;
+  const off = () => el.disabled || el.getAttribute('aria-disabled')==='true';
+  el.addEventListener('pointerdown', e=>{ if(e.button!==0 || off()) return; e.preventDefault();
+    if(e.pointerType==='mouse') fired = true; else swallowUntil = performance.now() + 600; fn(); });
+  el.addEventListener('click', ()=>{ if(fired){ fired=false; return; } if(!off()) fn(); });
+}
+let tt=0;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+
+/* ---------- intro ---------- */
+function intro(){
+  app.innerHTML = `
+  <section class="card enter"><div class="hero">
+    <span class="eyebrow" style="color:var(--gold)">12 Days of Christmas · Day 12</span>
+    <h1>Tiki-Taka<br><i>-Toe</i></h1>
+    <p class="lede">Fill the grid from one Premier League gameweek: ${esc(XMASG.label)}, ${esc(XMASG.dates)}. Every square needs a player who fits both its row and its column.</p>
+    ${challenge!==null?`<div class="challenge"><span>A friend scored this on today's grid. Can you beat them?</span><b>${challenge}</b></div>`:''}
+    <ul class="rules">
+      <li><span>Rows</span>A club that played that gameweek</li>
+      <li><span>Columns</span>Something he did in that game, from the Stats Hub match stats</li>
+      <li><span>Rules</span>Any player who played for that club that gameweek and hit that stat counts, each player only once</li>
+      <li><span>Lives</span>Five. A player who doesn't fit costs one</li>
+      <li><span>Score</span>About 11 points a square, 100 for a full grid</li>
+    </ul>
+    <button class="btn" id="go">Start the grid</button>
+  </div></section>`;
+  onPress(document.getElementById('go'), ()=>{ S.started=true; save(); game(); });
+}
+
+/* ---------- game ---------- */
+let sel=-1, fbMsg='', fbCls='', confirmOpen=false, fresh=-1;
+function gridHTML(final){
+  let h=`<div class="grid" role="grid" aria-label="Three by three grid"><div class="corner">${final?'':'Tap a<br>square'}</div>`;
+  h+=G.cl.map(c=>`<div class="clue col" title="${esc(c)}">${esc(short(c))}</div>`).join('');
+  for(let r=0;r<3;r++){
+    h+=`<div class="clue row" title="${esc(G.rl[r])}">${esc(short(G.rl[r]))}</div>`;
+    for(let c=0;c<3;c++){ const i=r*3+c, v=S.cells[i];
+      if(v) h+=`<div class="sq ok${i===fresh?' new':''}" role="gridcell" aria-label="${esc(G.rl[r])} and ${esc(G.cl[c])}: ${esc(v)}"><b>${esc(surname(v))}</b></div>`;
+      else if(final) h+=`<div class="sq rev" role="gridcell" aria-label="${esc(G.rl[r])} and ${esc(G.cl[c])}: missed, for example ${esc(G.ex[i])}"><small>e.g.</small><b>${esc(surname(G.ex[i]))}</b></div>`;
+      else h+=`<button class="sq${i===sel?' sel':''}" data-i="${i}" aria-label="${esc(G.rl[r])} and ${esc(G.cl[c])}"><span class="q">?</span></button>`;
+    }
+  }
+  return h+'</div>';
+}
+/* finalBoard: after the last correct answer, show the completed board for a moment before full time (result() is then called once) */
+function game(finalBoard){
+  if(S.over && !finalBoard) return result();
+  const lost=S.lost;
+  const r=Math.floor(sel/3), c=sel%3;
+  app.innerHTML = `
+  <section class="card">
+    <div class="status">
+      <div class="lives" aria-label="${LIVES-lost} lives left"><span class="eyebrow" style="margin-right:4px">Lives</span>${Array.from({length:LIVES},(_,k)=>`<span class="life${k>=LIVES-lost?' used':''}"></span>`).join('')}</div>
+      <div class="pts"><b>${filled()}/9</b><small>squares</small></div>
+    </div>
+    ${gridHTML(false)}
+  </section>
+  <form class="ask" id="ask" autocomplete="off">
+    <div class="for">${sel<0?'Pick a square, then name a player who fits it.':(clubHon(G.r[r],G.c[c]) ? `Who ${esc(HON[clubHon(G.r[r],G.c[c])[1][1]])} while at <b>${esc(clubHon(G.r[r],G.c[c])[0][1])}</b>?` : `Who played for <b>${esc(G.rl[r])}</b> that gameweek and hit <b>${esc(G.cl[c])}</b>?`)}</div>
+    <div class="grow">
+      <input id="gin" type="text" autocapitalize="words" spellcheck="false" placeholder="${sel<0?'Pick a square first':'Type a player'}" aria-label="Player name" ${sel<0?'disabled':''}>
+      <button class="btn" type="submit" id="gbtn" ${sel<0?'disabled':''}>Play</button>
+    </div>
+    <div class="sugg" id="sugg"></div>
+    <div class="fb ${fbCls}" id="fb" aria-live="polite">${esc(fbMsg)}</div>
+    ${S.tried.length?`<div class="tried" aria-label="Wrong answers">${S.tried.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+  </form>
+  <div id="giveup"></div>`;
+  fbMsg=''; fbCls=''; fresh=-1;
+  app.querySelectorAll('button.sq').forEach(b=>onPress(b,()=>{ sel=+b.dataset.i; game(); const i=document.getElementById('gin'); if(i) i.focus({preventScroll:true}); }));
+  const inp=document.getElementById('gin');
+  inp.addEventListener('input',()=>{ const box=document.getElementById('sugg'); box.innerHTML=suggest(inp.value).map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+    box.querySelectorAll('button').forEach(b=>onPress(b,()=>{ inp.value=b.dataset.n; play(); })); });
+  document.getElementById('ask').addEventListener('submit',e=>{ e.preventDefault(); play(); });
+  drawGiveUp();
+}
+function say(m,cls){ const f=document.getElementById('fb'); if(f){ f.className='fb '+cls; f.textContent=m; } }
+function play(){
+  if(sel<0||S.over) return;
+  const inp=document.getElementById('gin'), raw=inp.value.trim(); if(!raw) return;
+  const hits=find(raw);
+  if(!hits.length){ say(`${raw} didn't play in these games. No life lost, try another.`,'warn'); inp.select(); return; }
+  if(hits.length>1){ say('More than one player fits that name. Use his full name.','warn'); inp.select(); return; }
+  const p=hits[0];
+  if(S.cells.includes(p.name)){ say(`${p.name} is already on the grid. Each player can only be used once.`,'warn'); inp.select(); return; }
+  const r=Math.floor(sel/3), c=sel%3, J=judge(p,G.r[r],G.c[c]);
+  if(J.ok===true){ S.cells[sel]=p.name; fresh=sel; sel=-1;
+    if(filled()===9){ S.over=true; save(); fbMsg=''; game(true); setTimeout(result,700); return; }
+    save(); fbMsg=`${p.name}. ${9-filled()} squares to go.`; fbCls='good'; game(); return; }
+  if(J.ok===false){
+    S.tried.push(p.name); S.lost++;
+    const reason = J.why;
+    if(S.lost>=LIVES){ S.over=true; save(); result(); return; }
+    save(); const left=LIVES-S.lost; fbMsg=`${reason}. ${left===1?'Last life left.':left+' lives left.'}`; fbCls=left===1?'warn':'bad'; game(); return;
+  }
+  say(`We can't confirm that one for ${p.name} yet. No life lost, try another.`,'warn'); inp.select();
+}
+function drawGiveUp(){
+  const g=document.getElementById('giveup'); if(!g) return;
+  g.innerHTML = confirmOpen ? `<div class="confirm"><p>Are you sure? Giving up ends today's game on 0 points and reveals the answer.</p>
+    <div class="actions"><button class="btn ghost" id="keep">Keep playing</button><button class="btn danger" id="quit">Give up</button></div></div>`
+    : `<div style="display:flex;justify-content:center"><button class="linkbtn" id="gu">Give up</button></div>`;
+  if(confirmOpen){ onPress(document.getElementById('keep'),()=>{confirmOpen=false;drawGiveUp();}); onPress(document.getElementById('quit'),()=>{confirmOpen=false;S.over=true;S.gaveUp=true;save();result();}); }
+  else onPress(document.getElementById('gu'),()=>{confirmOpen=true;drawGiveUp();});
+}
+
+/* ---------- result ---------- */
+function verdict(s){
+  if(S.gaveUp) return 'Gave up';
+  const f=filled();
+  if(f===9) return S.lost? 'Full grid' : 'Total football';
+  if(f>=7) return 'Nearly there';
+  if(f>=4) return 'Half a grid';
+  if(f>=1) return 'A few touches';
+  return 'Never got on the ball';
+}
+function inviteUrl(){ return GAME_URL+'twelve-days.html'; }
+function inviteText(){
+  const rows=[0,1,2].map(r=>[0,1,2].map(c=>S.cells[r*3+c]?'🟩':'🟥').join('')).join('\n');
+  const head = S.gaveUp ? `🎄 12 Days of Christmas · Day 12 · Tiki-Taka-Toe: 🏳️ gave up (0/100)` : `🎄 12 Days of Christmas · Day 12 · Tiki-Taka-Toe: ${filled()}/9 for ${score()}/100`;
+  return `${head}\n${rows}\n\nA 3×3 football grid. Can you fill more squares?\nTry today's grid: ${inviteUrl()}`;
+}
+let cdTimer=0;
+function result(){
+  const s=score();
+  let vs='';
+  if(challenge!==null){ const d=s-challenge; vs=`<div class="vs">Your friend: <b>${challenge}</b> · ${d>0?`You win by <b>${d}</b>`:d<0?`They win by <b>${-d}</b>`:'<b>Level</b>, a draw'}</div>`; }
+  app.innerHTML = `
+  <section class="card enter">
+    <div class="inner">
+      <span class="eyebrow">Full time${window.TDKO_TEST?' · Training Ground':' · No. '+dayNo}</span>
+      ${S.gaveUp?'<span class="flag">Gave up</span>':''}
+      <div class="score"><b id="scr">0</b><span>/ 100</span></div>
+      <p class="verdict">${verdict(s)}</p>
+      ${vs}
+    </div>
+    ${gridHTML(true)}
+    <div class="legend"><span><i style="background:var(--accent)"></i>Your answer</span><span><i style="background:color-mix(in oklab,var(--bad) 18%,var(--bg))"></i>Missed: one player who fits</span></div>
+  </section>
+  
+  <section class="card sharecard"><div class="inner share">
+    <h3>Challenge &amp; share</h3>
+    <img id="cardimg" alt="Tiki-Taka-Toe share card showing a score of ${s} out of 100">
+    <p>Share today's puzzle and your score with friends and see if they can beat it.</p>
+    <button class="btn" id="shareBtn">Share now</button>
+    <div class="sendto" id="sendto" hidden>
+      <span class="eyebrow">Send with</span>
+      <div class="targets">
+        <a class="tgt wa" id="t-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="tgt" id="t-x" target="_blank" rel="noopener">X</a>
+        <a class="tgt" id="t-tg" target="_blank" rel="noopener">Telegram</a>
+        <a class="tgt" id="t-fb" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <button class="linkbtn" id="copyInvite">Or copy the invite</button>
+    </div>
+  </div></section>
+  ${tdkoReplayBox(REPLAY)}
+  <a class="btn ghost" href="twelve-days.html" style="text-align:center;text-decoration:none">Back to 12 Days of Christmas</a>`;
+  const el=document.getElementById('scr'), t0=performance.now(), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function up(){const p=reduce?1:Math.min(1,(performance.now()-t0)/800); el.textContent=Math.round(s*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(up)})();
+  let cardBlob=null;
+  drawCard().then(b=>{ cardBlob=b; if(b) document.getElementById('cardimg').src=URL.createObjectURL(b); });
+  const full=inviteText(), url=inviteUrl(), noUrl=full.replace(/\nTry today's grid: .*$/,'\nTry today\'s grid:'), E=encodeURIComponent;
+  document.getElementById('t-wa').href=`https://wa.me/?text=${E(full)}`;
+  document.getElementById('t-x').href=`https://x.com/intent/post?text=${E(noUrl)}&url=${E(url)}`;
+  document.getElementById('t-tg').href=`https://t.me/share/url?url=${E(url)}&text=${E(noUrl)}`;
+  document.getElementById('t-fb').href=`https://www.facebook.com/sharer/sharer.php?u=${E(url)}`;
+  const sendto=document.getElementById('sendto');
+  const showTargets=()=>{ sendto.hidden=false; sendto.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); };
+  document.getElementById('shareBtn').addEventListener('click', async ()=>{
+    if(!navigator.share) return showTargets();
+    const data={title:'Tiki-Taka-Toe', text:full};
+    try{ const f=cardBlob&&new File([cardBlob],`tiki-taka-toe-${dayNo}.png`,{type:'image/png'}); if(f&&navigator.canShare&&navigator.canShare({files:[f]})) data.files=[f]; }catch(e){}
+    try{ await navigator.share(data); }catch(e){ if(e&&e.name==='AbortError') return; showTargets(); }
+  });
+  document.getElementById('copyInvite').addEventListener('click', ()=>{
+    const fb=()=>{ const t=document.createElement('textarea'); t.className='copybox'; t.readOnly=true; t.value=full; document.getElementById('copyInvite').replaceWith(t); t.focus(); t.select(); toast('Select the text and copy it'); };
+    try{ navigator.clipboard.writeText(full).then(()=>toast('Invite copied. Paste it to a friend'),fb); }catch(e){ fb(); }
+  });
+  clearInterval(cdTimer);
+  const tick=()=>{const n=new Date(),mid=new Date(n);mid.setHours(24,0,0,0);const d=Math.max(0,(mid-n)/1000|0);
+    if(d===0){ clearInterval(cdTimer); return location.reload(); }
+    const c=document.getElementById('cd'); if(c) c.textContent=`${String(d/3600|0).padStart(2,'0')}:${String(d%3600/60|0).padStart(2,'0')}:${String(d%60).padStart(2,'0')}`;};
+  tick(); cdTimer=setInterval(tick,1000);
+}
+
+/* ---------- share card (1080×1080: 3×3 of filled and missed squares, never names) ---------- */
+async function drawCard(){
+  try{ await Promise.all([document.fonts.load('900 100px Archivo'),document.fonts.load('800 40px Archivo'),document.fonts.load('600 30px "IBM Plex Mono"')]); }catch(e){}
+  const W=1080, c=document.createElement('canvas'); c.width=c.height=W;
+  const x=c.getContext('2d'); if(!x) return null;
+  const K={bg:'#0B110E',ink:'#EAF0EC',muted:'#8A988F',line:'#24302A',acc:'#34D27F',bad:'#FF6B5A'};
+  const cond=v=>{ if('fontStretch' in x) x.fontStretch=v; };
+  const Pd=80, s=score();
+  x.fillStyle=K.bg; x.fillRect(0,0,W,W);
+  cond('condensed'); x.font='900 60px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=K.ink;
+  x.fillText('TIKI-TAKA-',Pd,Pd+50); const w=x.measureText('TIKI-TAKA-').width; x.fillStyle=K.acc; x.fillText('TOE',Pd+w,Pd+50);
+  cond('normal'); x.font='600 24px "IBM Plex Mono",monospace'; x.fillStyle=K.muted; x.textAlign='right';
+  x.fillText('12 DAYS · DAY 12',W-Pd,Pd+46); x.textAlign='left';
+  x.fillStyle=K.ink; x.fillRect(Pd,Pd+80,W-2*Pd,4);
+  x.font='600 28px "IBM Plex Mono",monospace'; x.fillStyle=K.muted; x.fillText(S.gaveUp?'I GAVE UP TODAY':`I FILLED ${filled()} OF 9 FOR`,Pd,Pd+170);
+  cond('condensed'); x.font='900 300px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=K.ink;
+  const sw=x.measureText(String(s)).width; x.fillText(String(s),Pd-8,Pd+430);
+  cond('normal'); x.font='600 44px "IBM Plex Mono",monospace'; x.fillStyle=K.muted; x.fillText('/100',Pd+sw+10,Pd+430);
+  cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=(s&&!S.gaveUp)?K.acc:K.bad; x.fillText(verdict(s).toUpperCase(),Pd,Pd+500);
+  const cell=96, gap=12, gx=W-Pd-3*cell-2*gap, gy=Pd+150;
+  for(let i=0;i<9;i++){ x.fillStyle=S.cells[i]?K.acc:K.bad; x.fillRect(gx+(i%3)*(cell+gap), gy+Math.floor(i/3)*(cell+gap), cell, cell); }
+  const by=W-Pd-20;
+  cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=K.ink; x.fillText('CAN YOU FILL THE GRID?',Pd,by-46);
+  cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=K.muted; x.fillText('12 DAYS OF CHRISTMAS · DAY 12 · GAMEWEEK STATS',Pd,by);
+  return new Promise(r=>c.toBlob(b=>r(b),'image/png'));
+}
+
+/* ---------- day rollover: always the player's own calendar day. If the page is left open past midnight, load the new day's puzzle when they come back. ---------- */
+const openedOn = (d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`)(new Date());
+const rollCheck = () => { const d=new Date(); if(`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`!==openedOn) location.reload(); };
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) rollCheck(); });
+addEventListener('focus', rollCheck);
+
+/* ---------- boot ---------- */
+if(S.over) result(); else if(S.started) game(); else intro();
+})();
+</script>
+<p class="tdko-report"><a id="tdko-report" href="mailto:hello@tdko.app" target="_blank" rel="noopener">Report a problem</a></p><style>.tdko-report{text-align:center;margin:8px 0 0;padding:0 16px}.tdko-report a{font-family:var(--f-mono,ui-monospace,monospace);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5D6A62);text-decoration:underline;text-underline-offset:3px}.tdko-report a:hover{color:var(--ink,#0E1712)}</style><script>(function(){try{var d=new Date(),L=Date.UTC(2026,10,16),n=Math.max(1,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-L)/864e5)+1);var g="Tiki-Taka-Toe",when=window.TDKO_TEST?"Training Ground":"No. "+n+" ("+d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+")";var sub="Problem: "+g+" · "+when, body="Game: "+g+"\nPuzzle: "+when+"\n\nWhat went wrong? (e.g. a wrong answer, a correct answer that wasn't accepted, a typo)\n\n";var m=document.querySelector("main"),r=document.querySelector(".tdko-report");if(m&&r)m.insertAdjacentElement("afterend",r);document.getElementById("tdko-report").href="mailto:hello@tdko.app?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);}catch(e){}})();</script><!--tdko-chrome-->
+<style>
+/* shared chrome on every page: beta status bar (with counters + light/dark switch) at the top, support box and footer at the bottom */
+.statusbar{max-width:560px;margin:0 auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 9px;border-bottom:1px dashed var(--line);
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.themebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+}
+.statusbar b{color:var(--ink);font-weight:600}
+.statusbar .sb-right{display:flex;align-items:center;gap:12px}
+.statusbar .sb-count{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.statusbar .sb-count svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.statusbar .counts{display:flex;gap:10px}
+.statusbar .counts[hidden]{display:none}
+.testertag{all:unset;cursor:pointer;font:inherit;letter-spacing:inherit;color:var(--warn);border:1px dashed var(--warn);padding:3px 6px}
+@media (max-width:400px){.statusbar.is-tester .counts{display:none}}
+.statusbar .sb-count[hidden]{display:none}
+.testertag.on{background:var(--warn);color:#111;border-style:solid}
+/* test day: label the header, as replays do */
+.tdko-test.replaying header.top::after,.tdko-test header.top::after{content:none;display:none}
+.tdko-test header.top{flex-wrap:nowrap !important}
+.tdko-test .sharecard,.tdko-test .streakcard,.tdko-test .stk,.tdko-test .next:not(.clue){display:none !important}
+.testertag:hover{background:var(--warn);color:#111}
+.testertag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.themebtn{all:unset;box-sizing:border-box;width:26px;height:26px;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);touch-action:manipulation}
+.themebtn:hover{border-color:var(--ink)}
+.themebtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:360px){.statusbar{font-size:9.5px;letter-spacing:.05em}.statusbar .sb-right{gap:8px}}
+/* page header: both headings stay on one line, shrinking a touch on narrow phones */
+header.top:has(.meta){flex-wrap:nowrap !important;align-items:baseline}
+header.top:has(.meta) > *{white-space:nowrap}
+header.top:has(.meta) > :first-child{flex:none}
+header.top .meta{flex:none;font-size:clamp(9.5px,2.75vw,12px)}
+header.top .eyebrow{font-size:clamp(9.5px,2.75vw,12px)}
+header.top .mark{font-size:clamp(20px,6.4vw,28px)}
+.replaying header.top{flex-wrap:wrap !important}
+/* one line: eyebrow (with mark) and matchday the same size, centred on the mark */
+header.top:has(.meta){align-items:center !important}
+header.top .eyebrow,header.top .meta{font-size:clamp(8px,2.45vw,12px) !important;letter-spacing:.06em !important;line-height:1}
+@media (max-width:340px){header.top .eyebrow,header.top .meta{letter-spacing:.03em !important}header.top:has(.meta){gap:4px 8px}}
+/* support box + footer */
+/* support: a black button the size of the Cup Special bar; tap to open the passage and the Ko-fi link (owner, 6 Dec 2026) */
+.support{margin-top:8px;box-sizing:border-box}
+.support summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;min-height:80px;padding:12px 14px 16px;
+  background:#141414;color:#fff;box-shadow:inset 0 -4px 0 #000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.support summary::-webkit-details-marker{display:none}
+.support summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.support .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.support .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B5B5B5}
+.support b{font-family:var(--f-display);font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:1;font-size:clamp(18px,5.2vw,22px)}
+.support .go{font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:15px;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.support .chev{display:inline-block;transition:transform .2s}
+.support[open] .chev{transform:rotate(180deg)}
+.support .body{border:1.5px solid #141414;border-top:0;background:var(--surface);padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.support p{margin:0;font-size:15px;line-height:1.45;color:var(--muted);max-width:34ch}
+:root[data-tdko="dark"] .support summary{background:#000;box-shadow:inset 0 0 0 1.5px #3A3A3A,inset 0 -4px 0 #3A3A3A}
+:root[data-tdko="dark"] .support .body{border-color:#3A3A3A}
+@media (prefers-color-scheme: dark){:root:not([data-tdko="light"]) .support summary{background:#000;box-shadow:inset 0 0 0 1.5px #3A3A3A,inset 0 -4px 0 #3A3A3A}:root:not([data-tdko="light"]) .support .body{border-color:#3A3A3A}}
+@media (prefers-reduced-motion: reduce){.support .chev{transition:none}}
+.kofi{display:inline-block;box-sizing:border-box;margin-top:4px;text-decoration:none;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:17px;text-transform:uppercase;letter-spacing:.03em;padding:12px 18px;white-space:nowrap;transition:background .12s}
+.kofi:hover{background:var(--accent);color:var(--accent-ink)}
+.kofi:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.legal{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin-top:2px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.legal p{margin:0;line-height:1.6}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px}
+.legal a{color:var(--ink);text-underline-offset:3px;padding:4px}
+.legal a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* follow links: just the logos, in the text colour */
+.socials{display:flex;justify-content:center;gap:18px}
+.soc{display:block;width:26px;height:26px;padding:4px;background:var(--ink);background-clip:content-box;-webkit-mask:var(--m) center/26px no-repeat;mask:var(--m) center/26px no-repeat;opacity:.85}
+.soc:hover{opacity:1;background-color:var(--accent)}
+.soc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.soc-fb{--m:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTkuMTAxIDIzLjY5MXYtNy45OEg2LjYyN3YtMy42NjdoMi40NzR2LTEuNThjMC00LjA4NSAxLjg0OC01Ljk3OCA1Ljg1OC01Ljk3OC40MDEgMCAuOTU1LjA0MiAxLjQ2OC4xMDNhOC42OCA4LjY4IDAgMCAxIDEuMTQxLjE5NXYzLjMyNWE4LjYyMyA4LjYyMyAwIDAgMC0uNjUzLS4wMzYgMjYuODA1IDI2LjgwNSAwIDAgMC0uNzMzLS4wMDljLS43MDcgMC0xLjI1OS4wOTYtMS42NzUuMzA5YTEuNjg2IDEuNjg2IDAgMCAwLS42NzkuNjIyYy0uMjU4LjQyLS4zNzQuOTk1LS4zNzQgMS43NTJ2MS4yOTdoMy45MTlsLS4zODYgMi4xMDMtLjI4NyAxLjU2NGgtMy4yNDZ2OC4yNDVDMTkuMzk2IDIzLjIzOCAyNCAxOC4xNzkgMjQgMTIuMDQ0YzAtNi42MjctNS4zNzMtMTItMTItMTJzLTEyIDUuMzczLTEyIDEyYzAgNS42MjggMy44NzQgMTAuMzUgOS4xMDEgMTEuNjQ3WiIvPjwvc3ZnPg==)}
+.soc-ig{--m:url(data:image/svg+xml;base64,PHN2ZyBhcmlhLWhpZGRlbj0idHJ1ZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjk1LjQyLDZjLTUzLjIsMi41MS04OS41MywxMS0xMjEuMjksMjMuNDgtMzIuODcsMTIuODEtNjAuNzMsMzAtODguNDUsNTcuODJTNDAuODksMTQzLDI4LjE3LDE3NS45MmMtMTIuMzEsMzEuODMtMjAuNjUsNjguMTktMjMsMTIxLjQyUzIuMywzNjcuNjgsMi41Niw1MDMuNDYsMy40Miw2NTYuMjYsNiw3MDkuNmMyLjU0LDUzLjE5LDExLDg5LjUxLDIzLjQ4LDEyMS4yOCwxMi44MywzMi44NywzMCw2MC43Miw1Ny44Myw4OC40NVMxNDMsOTY0LjA5LDE3Niw5NzYuODNjMzEuOCwxMi4yOSw2OC4xNywyMC42NywxMjEuMzksMjNzNzAuMzUsMi44NywyMDYuMDksMi42MSwxNTIuODMtLjg2LDIwNi4xNi0zLjM5Uzc5OS4xLDk4OCw4MzAuODgsOTc1LjU4YzMyLjg3LTEyLjg2LDYwLjc0LTMwLDg4LjQ1LTU3Ljg0Uzk2NC4xLDg2Miw5NzYuODEsODI5LjA2YzEyLjMyLTMxLjgsMjAuNjktNjguMTcsMjMtMTIxLjM1LDIuMzMtNTMuMzcsMi44OC03MC40MSwyLjYyLTIwNi4xN3MtLjg3LTE1Mi43OC0zLjQtMjA2LjEtMTEtODkuNTMtMjMuNDctMTIxLjMyYy0xMi44NS0zMi44Ny0zMC02MC43LTU3LjgyLTg4LjQ1Uzg2Miw0MC44Nyw4MjkuMDcsMjguMTljLTMxLjgyLTEyLjMxLTY4LjE3LTIwLjctMTIxLjM5LTIzUzYzNy4zMywyLjMsNTAxLjU0LDIuNTYsMzQ4Ljc1LDMuNCwyOTUuNDIsNm01Ljg0LDkwMy44OGMtNDguNzUtMi4xMi03NS4yMi0xMC4yMi05Mi44Ni0xNy0yMy4zNi05LTQwLTE5Ljg4LTU3LjU4LTM3LjI5cy0yOC4zOC0zNC4xMS0zNy41LTU3LjQyYy02Ljg1LTE3LjY0LTE1LjEtNDQuMDgtMTcuMzgtOTIuODMtMi40OC01Mi42OS0zLTY4LjUxLTMuMjktMjAycy4yMi0xNDkuMjksMi41My0yMDJjMi4wOC00OC43MSwxMC4yMy03NS4yMSwxNy05Mi44NCw5LTIzLjM5LDE5Ljg0LTQwLDM3LjI5LTU3LjU3czM0LjEtMjguMzksNTcuNDMtMzcuNTFjMTcuNjItNi44OCw0NC4wNi0xNS4wNiw5Mi43OS0xNy4zOCw1Mi43My0yLjUsNjguNTMtMywyMDItMy4yOXMxNDkuMzEuMjEsMjAyLjA2LDIuNTNjNDguNzEsMi4xMiw3NS4yMiwxMC4xOSw5Mi44MywxNywyMy4zNyw5LDQwLDE5LjgxLDU3LjU3LDM3LjI5czI4LjQsMzQuMDcsMzcuNTIsNTcuNDVjNi44OSwxNy41NywxNS4wNyw0NCwxNy4zNyw5Mi43NiwyLjUxLDUyLjczLDMuMDgsNjguNTQsMy4zMiwyMDJzLS4yMywxNDkuMzEtMi41NCwyMDJjLTIuMTMsNDguNzUtMTAuMjEsNzUuMjMtMTcsOTIuODktOSwyMy4zNS0xOS44NSw0MC0zNy4zMSw1Ny41NnMtMzQuMDksMjguMzgtNTcuNDMsMzcuNWMtMTcuNiw2Ljg3LTQ0LjA3LDE1LjA3LTkyLjc2LDE3LjM5LTUyLjczLDIuNDgtNjguNTMsMy0yMDIuMDUsMy4yOXMtMTQ5LjI3LS4yNS0yMDItMi41M200MDcuNi02NzQuNjFhNjAsNjAsMCwxLDAsNTkuODgtNjAuMSw2MCw2MCwwLDAsMC01OS44OCw2MC4xTTI0NS43Nyw1MDNjLjI4LDE0MS44LDExNS40NCwyNTYuNDksMjU3LjIxLDI1Ni4yMlM3NTkuNTIsNjQzLjgsNzU5LjI1LDUwMiw2NDMuNzksMjQ1LjQ4LDUwMiwyNDUuNzYsMjQ1LjUsMzYxLjIyLDI0NS43Nyw1MDNtOTAuMDYtLjE4YTE2Ni42NywxNjYuNjcsMCwxLDEsMTY3LDE2Ni4zNCwxNjYuNjUsMTY2LjY1LDAsMCwxLTE2Ny0xNjYuMzQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yLjUgLTIuNSkiLz48L3N2Zz4=)}
+.soc-x{--m:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIxMjI3IiB2aWV3Qm94PSIwIDAgMTIwMCAxMjI3IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNNzE0LjE2MyA1MTkuMjg0TDExNjAuODkgMEgxMDU1LjAzTDY2Ny4xMzcgNDUwLjg4N0wzNTcuMzI4IDBIMEw0NjguNDkyIDY4MS44MjFMMCAxMjI2LjM3SDEwNS44NjZMNTE1LjQ5MSA3NTAuMjE4TDg0Mi42NzIgMTIyNi4zN0gxMjAwTDcxNC4xMzcgNTE5LjI4NEg3MTQuMTYzWk01NjkuMTY1IDY4Ny44MjhMNTIxLjY5NyA2MTkuOTM0TDE0NC4wMTEgNzkuNjk0NEgzMDYuNjE1TDYxMS40MTIgNTE1LjY4NUw2NTguODggNTgzLjU3OUwxMDU1LjA4IDExNTAuM0g4OTIuNDc2TDU2OS4xNjUgNjg3Ljg1NFY2ODcuODI4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==)}
+.soc-tt{--m:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyLjUzLjAyYzEuMzEtLjAyIDIuNjEtLjAxIDMuOTEtLjAyLjA4IDEuNTMuNjMgMy4wOSAxLjc1IDQuMTcgMS4xMiAxLjExIDIuNyAxLjYyIDQuMjQgMS43OXY0LjAzYy0xLjQ0LS4wNS0yLjg5LS4zNS00LjItLjk3LS41Ny0uMjYtMS4xLS41OS0xLjYyLS45My0uMDEgMi45Mi4wMSA1Ljg0LS4wMiA4Ljc1LS4wOCAxLjQtLjU0IDIuNzktMS4zNSAzLjk0LTEuMzEgMS45Mi0zLjU4IDMuMTctNS45MSAzLjIxLTEuNDMuMDgtMi44Ni0uMzEtNC4wOC0xLjAzLTIuMDItMS4xOS0zLjQ0LTMuMzctMy42NS01LjcxLS4wMi0uNS0uMDMtMS0uMDEtMS40OS4xOC0xLjkgMS4xMi0zLjcyIDIuNTgtNC45NiAxLjY2LTEuNDQgMy45OC0yLjEzIDYuMTUtMS43Mi4wMiAxLjQ4LS4wNCAyLjk2LS4wNCA0LjQ0LS45OS0uMzItMi4xNS0uMjMtMy4wMi4zNy0uNjMuNDEtMS4xMSAxLjA0LTEuMzYgMS43NS0uMjEuNTEtLjE1IDEuMDctLjE0IDEuNjEuMjQgMS42NCAxLjgyIDMuMDIgMy41IDIuODcgMS4xMi0uMDEgMi4xOS0uNjYgMi43Ny0xLjYxLjE5LS4zMy40LS42Ny40MS0xLjA2LjEtMS43OS4wNi0zLjU3LjA3LTUuMzYuMDEtNC4wMy0uMDEtOC4wNS4wMi0xMi4wN3oiLz48L3N2Zz4=)}
+</style>
+<script>
+/* status bar: beta notice, site-wide visit counters, light/dark switch */
+(function(){ var w=document.querySelector('.wrap'); if(!w || document.querySelector('.statusbar')) return;
+  var root=document.documentElement;
+  var cur=function(){ return root.getAttribute('data-tdko')==='dark'?'dark':'light'; };
+  var EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var USER='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+  var DONE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg>';
+  var MPQ='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 15.2a4.5 4.5 0 0 1 8 3.3"/></svg>';
+  var SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';
+  var bar=document.createElement('div'); bar.className='statusbar'; bar.setAttribute('role','note');
+  bar.innerHTML='<span></span>'
+    +'<span class="sb-right"><span class="counts" hidden><span class="sb-count" title="Total visits since 10 Nov 2026">'+EYE+'<span id="tdko-visits"></span><span class="sr" style="position:absolute;left:-9999px"> visits</span></span>'
+    +'<span class="sb-count" title="Unique players since 10 Nov 2026">'+USER+'<span id="tdko-uniques"></span><span class="sr" style="position:absolute;left:-9999px"> unique players</span></span>'
+    +'<span class="sb-count" title="Puzzles completed since launch, 16 Nov 2026">'+DONE+'<span id="tdko-done"></span><span class="sr" style="position:absolute;left:-9999px"> puzzles completed</span></span>'
+    +'<span class="sb-count" id="tdko-mpwrap" title="Multiplayer quizzes completed" hidden>'+MPQ+'<span id="tdko-mp"></span><span class="sr" style="position:absolute;left:-9999px"> multiplayer quizzes completed</span></span></span>'
+    +'<button type="button" class="themebtn"></button></span>';
+  document.body.insertBefore(bar, w);
+  /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
+  var TEST=!!window.TDKO_TEST;
+  if(TEST) try{ var right=bar.querySelector('.sb-right');
+    var tg=document.createElement('button'); tg.type='button'; tg.className='testertag on'; tg.textContent='Exit Training Ground'; tg.title='Leave the Training Ground on this device';
+    tg.addEventListener('click',function(){ try{localStorage.removeItem('tdko-tester')}catch(e){} location.replace('./'); });
+    right.insertBefore(tg, right.firstChild); bar.classList.add('is-tester'); }catch(e){}
+  if(TEST){ var mt=document.querySelector('header.top .meta'); if(mt && !document.getElementById('fixtures')) mt.textContent='Training Ground'; }
+  var btn=bar.querySelector('.themebtn');
+  var paint=function(){ var d=cur()==='dark'; btn.innerHTML=d?SUN:MOON; btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode'); btn.title=btn.getAttribute('aria-label'); };
+  btn.addEventListener('click',function(){ var next=cur()==='dark'?'light':'dark'; root.setAttribute('data-tdko',next); try{localStorage.setItem('tdko-theme',next)}catch(e){} paint(); });
+  addEventListener('storage',function(e){ if(e.key==='tdko-theme'&&(e.newValue==='light'||e.newValue==='dark')){ root.setAttribute('data-tdko',e.newValue); paint(); } });
+  paint();
+  /* counters: a visit = opening the site in a new tab or session; a unique player = a new device (random id, nothing personal) */
+  var vid=null, visit=false;
+  try{ vid=localStorage.getItem('tdko-vid'); if(!vid){ vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)); localStorage.setItem('tdko-vid',vid); } }catch(e){}
+  /* a visit = a new tab or session, or the first page of a new day in an open tab (so every device seen on a day has at least one visit that day) */
+  try{ var vd=(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date());
+    if(sessionStorage.getItem('tdko-sess')!==vd){ sessionStorage.setItem('tdko-sess',vd); visit=true; } }catch(e){}
+  var fmt=function(n){ return Number(n).toLocaleString('en-GB'); };
+  /* 'Don't count my visits' (privacy page) sets tdko-nocount: the counters are still shown, but this device is never counted */
+  var NOC=false; try{ NOC=localStorage.getItem('tdko-nocount')==='1'; }catch(e){}
+  if(!TEST) try{ fetch('/api/hit',NOC?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid:vid,visit:visit,page:location.pathname.replace(/^.*\//,'').replace(/\.html$/,''),day:(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date())})})
+    .then(function(r){ return r.ok?r.json():null; })
+    .then(function(d){ if(!d||typeof d.visits!=='number') return; document.getElementById('tdko-visits').textContent=fmt(d.visits); document.getElementById('tdko-uniques').textContent=fmt(d.uniques); document.getElementById('tdko-done').textContent=fmt(d.completed||0); if(typeof d.mpDone==='number'&&Date.now()>=Date.UTC(2026,10,30)){ document.getElementById('tdko-mp').textContent=fmt(d.mpDone); document.getElementById('tdko-mpwrap').hidden=false; } bar.querySelector('.counts').hidden=false; })
+    .catch(function(){}); }catch(e){}
+  /* self-healing stats: once a day, re-send what this device's saved progress shows for the last 7 days; anything already counted is ignored,
+     anything lost (e.g. the server was down) is added. Days run from 16 Nov 2026 (No. 1). */
+  if(!TEST && !NOC && vid) try{
+    var td=(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})(new Date());
+    if(localStorage.getItem('tdko-backfill')!==td){
+      var from=new Date(); from.setDate(from.getDate()-7);
+      var fk=from.getFullYear()+'-'+String(from.getMonth()+1).padStart(2,'0')+'-'+String(from.getDate()).padStart(2,'0');
+      var items=[], days={};
+      for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i), m=/^tdko:(20\d\d-\d\d-\d\d)#\d+$/.exec(k||''); if(!m) continue;
+        var day=m[1]; if(day<fk||day<'2026-11-16'||day>td) continue; var all={}; try{ all=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){}
+        for(var g in all){ var s=all[g]; if(!s) continue;
+          if(s.status==='open'||s.status==='done'){ items.push({day:day,game:g,event:'start'}); days[day]=1; }
+          if(s.status==='done') items.push({day:day,game:g,event:'finish',gaveUp:!!s.gaveUp}); }
+        if(localStorage.getItem('tdko-all8:'+day)) items.push({day:day,game:'all',event:'all8'}); }
+      var dl=Object.keys(days);
+      if(!items.length && !dl.length) localStorage.setItem('tdko-backfill',td);
+      else fetch('/api/backfill',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid:vid,items:items.slice(0,200),days:dl})})
+        .then(function(r){ if(r.ok) localStorage.setItem('tdko-backfill',td); }).catch(function(){});
+    } }catch(e){}
+})();
+/* long game names (Who's That Baller) shrink until the name and the date share one line */
+(function(){ var h=document.querySelector('header.top'); if(!h||!h.querySelector('.meta')) return; var t=h.firstElementChild;
+  var fit=function(){ t.style.fontSize=''; var f=parseFloat(getComputedStyle(t).fontSize), min=t.classList.contains('mark')?13:8;
+    while(h.scrollWidth>h.clientWidth+1 && f>min){ f-=0.5; t.style.fontSize=f+'px'; } };
+  fit(); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); })();
+(function(){ var w=document.querySelector('.wrap'); if(!w || w.querySelector('.legal')) return;
+  var s=document.createElement('details'); s.className='support';
+  s.innerHTML='<summary><span class="tx"><span class="k">Like what you see?</span><b>Support us</b></span><span class="go">☕ Ko-fi <span class="chev" aria-hidden="true">▾</span></span></summary><div class="body"><p>Like what you see? Help support our next big signings: accounts, progress that follows you across devices, access to the archives, all your stats, leaderboards, private leagues with your friends and more. Every cuppa counts.</p><a class="kofi" href="https://ko-fi.com/tdko" target="_blank" rel="noopener">☕ Support us on Ko-fi</a></div>';
+  w.appendChild(s);
+  var f=document.createElement('footer'); f.className='legal';
+  f.innerHTML='<div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div><nav class="flinks" aria-label="Site links"><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a id="tdko-genrep" href="mailto:hello@tdko.app" target="_blank" rel="noopener">Report a problem</a><a href="training-ground.html">Training Ground</a><a href="performance.html">Performance</a></nav><p>© 2026 The Daily Kick Off. All rights reserved.<br>Not affiliated with any club, league or player.</p>';
+  try{ var gr=f.querySelector('#tdko-genrep'), pf=location.pathname.replace(/^.*\//,''), pg=(document.title||'The Daily Kick Off')+(pf&&pf!=='index.html'?' ('+pf+')':''); gr.href='mailto:hello@tdko.app?subject='+encodeURIComponent('Problem on tdko.app: '+pg)+'&body='+encodeURIComponent('Page: '+pg+'\n\nWhat went wrong?\n\n'); }catch(e){}
+  w.appendChild(f); })();
+</script>
+<script>
+/* Share block: lifted out of the bottom 'Challenge a friend' card and placed straight under the score verdict, so it is seen
+   before people screenshot or move on. The card image is no longer shown (it is still drawn and attached when sharing).
+   Share funnel counted per device per day and game: 'share' (tapped the button), 'shared' (sent: share sheet completed,
+   a send-with link or copy), 'invite' (arrived from a friend's challenge link). */
+(function(){ var T='Challenge a friend to beat it, or post it to your story and tag The Daily Kick Off for a shot at our Hall of Fame.';
+  var st=document.createElement('style'); st.textContent=
+   '.share.share-top{margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}'+
+   '.share.share-top h3,.share.share-top img{display:none}'+
+   '.share.share-top .btn{order:-1;margin:0 0 2px;width:100%;padding-top:12px;padding-bottom:12px}'+
+   '.share.share-top p{display:none}.share.share-top p.storyline{display:block;margin:0;font-size:11.5px;line-height:1.35;color:var(--muted)}'+
+   '.share-top .replay-mini{order:-2}.replay-mini{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;line-height:1}'+
+   '.replay-mini svg{width:14px;height:14px}'+
+   '.replaying .share-top,.tdko-test .share-top{display:none !important}';
+  document.head.appendChild(st);
+  var TEST=!!window.TDKO_TEST, game=(location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'');
+  var day=function(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  var post=function(ev){ if(TEST||!game) return; var vid=null,noc=false; try{ vid=localStorage.getItem('tdko-vid'); noc=localStorage.getItem('tdko-nocount')==='1'; }catch(e){}
+    if(!vid||noc) return; try{ fetch('/api/play',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid:vid,day:day(),game:game,event:ev})}).catch(function(){}); }catch(e){} };
+  if(/^#c\d+-\d{1,3}/.test(location.hash)) post('invite');
+  try{ if(navigator.share){ var o=navigator.share.bind(navigator); Object.defineProperty(navigator,'share',{configurable:true,value:function(d){ return o(d).then(function(r){ post('shared'); return r; }); }}); } }catch(e){}
+  document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.share'); if(!t) return;
+    if(e.target.closest('.tgt,#copyInvite')) post('shared'); else if(e.target.closest('.btn')) post('share'); },true);
+  var lift=function(){ document.querySelectorAll('.sharecard .share').forEach(function(sh){
+      var p=sh.querySelector('p'); if(p&&!sh.querySelector('.storyline')){ var n=document.createElement('p'); n.className='storyline'; n.textContent=T; p.insertAdjacentElement('afterend',n); }
+      var b=sh.querySelector('.btn'); if(b&&!b.dataset.lifted){ b.dataset.lifted='1'; b.textContent='Share my score'; }
+      var v=document.querySelector('.verdict'), card=sh.closest('.sharecard');
+      if(v&&card){ sh.classList.add('share-top'); v.insertAdjacentElement('afterend',sh); card.remove();
+        /* tighter result card so the score, share, replay and stats fit on the first screen */
+        var bx=v.parentElement, cs=getComputedStyle(bx); if(parseFloat(cs.rowGap)>12) bx.style.rowGap='12px';
+        if(parseFloat(cs.paddingTop)>16 && !bx.style.paddingTop) bx.style.paddingTop='16px';
+        v.style.lineHeight='1.1';
+        /* results always sit below Share: whatever came before the score (answer reveal, board, route, line-up, list) moves under it.
+           Shirt Swap's Easy/Medium/Hard tabs stay at the top. */
+        var crd=bx.parentElement;
+        if(crd && crd.matches('section.card') && !crd.dataset.ro){ crd.dataset.ro='1'; var pre=[], moved=false;
+          for(var el=crd.firstElementChild; el && el!==bx; el=el.nextElementSibling) if(!el.matches('.modes')) pre.push(el);
+          var at=bx; pre.forEach(function(el){ at.insertAdjacentElement('afterend',el); at=el; moved=true; });
+          [].slice.call(bx.children).filter(function(k){ return k.matches('.reveal'); }).reverse().forEach(function(r){ sh.insertAdjacentElement('afterend',r); moved=true; });
+          if(moved && parseFloat(getComputedStyle(bx).paddingTop)<16) bx.style.paddingTop='16px'; } } });
+    /* Replay: a small button in the score row (the white space right of the score) instead of a card further down */
+    document.querySelectorAll('.replaybox').forEach(function(rb){ var ob=rb.querySelector('[data-replay]'), sc=document.querySelector('.verdict')&&document.querySelector('.score');
+      if(!ob||!sc||document.querySelector('.replay-mini')) return;
+      var mb=document.createElement('button'); mb.type='button'; mb.className='replay-mini'; mb.setAttribute('data-replay','');
+      mb.setAttribute('aria-label',ob.textContent.trim()+': play today\u2019s puzzle again. Your first score stays on the board.');
+      mb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'+(/again/i.test(ob.textContent)?'Replay again':'Replay today\u2019s puzzle');
+      /* thin full-width button straight above Share my score, the same on every game */
+      var top=document.querySelector('.share-top'), v=document.querySelector('.verdict');
+      if(top && !document.querySelector('.replaying')) top.insertBefore(mb, top.firstChild); else v.insertAdjacentElement('afterend',mb);
+      rb.remove(); }); };
+  new MutationObserver(lift).observe(document.body,{childList:true,subtree:true}); lift();
+})();
+</script>
+<!--/tdko-chrome-->
+<script src="osk.js?v=4ac609cb"></script><style id="xmas">
+:root:root,:root:root[data-tdko="dark"]{--bg:#0B3A22;--surface:#0F4529;--ink:#FFFFFF;--muted:#B9CFC2;--line:#2B6646;--accent:#E9C25A;--accent-ink:#2A1E00;--warn:#E9C25A;--bad:#E8475F;--soft:#175634;--gold:#E9C25A;--gold-soft:#1C4A2C;--red:#C8193A;--pitch:#1B6B40;--pitch-line:rgba(255,255,255,.3);color-scheme:dark}
+html{background:#0A3520}
+body{background:radial-gradient(120% 60% at 50% 0%,#17623C 0%,#0F4D2E 40%,#0A3520 100%) fixed!important}
+.wrap{position:relative;z-index:1}
+#xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.card{border-color:var(--line);border-top:4px solid var(--red)}
+.top{border-bottom-color:var(--gold)}
+.mark i{color:var(--red)}
+.lvl{border-color:#fff;color:#fff}
+.btn:not(.ghost):not(.danger){background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.xbb{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:-4px 0 0}
+.xbb a,.xbb span{position:relative;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font:800 11px var(--f-display);color:rgba(255,255,255,.55);text-decoration:none}
+.xbb .on{border-color:var(--gold);background:radial-gradient(circle at 35% 30%,#FFF1BE 0,#E9C25A 40%,#B98A1E 100%);color:#3A2A00}
+.xbb .now{border-color:#fff;background:radial-gradient(circle at 35% 30%,#FF8095 0,#D41F43 40%,#8A0B22 100%);color:#fff;box-shadow:0 0 14px rgba(212,31,67,.6)}
+</style><canvas id="xsnow" aria-hidden="true"></canvas><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('xsnow'),x=c.getContext('2d'),F=[],W,H;function sz(){W=c.width=innerWidth;H=c.height=innerHeight}sz();addEventListener('resize',sz);
+for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,v:.00025+Math.random()*.0006,d:Math.random()*6});
+(function f(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';F.forEach(function(k){k.y+=k.v;if(k.y>1.02)k.y=-.02;x.globalAlpha=.2+k.r/6;x.beginPath();x.arc(k.x*W+Math.sin(t/1600+k.d)*14,k.y*H,k.r,0,7);x.fill()});requestAnimationFrame(f)})(0)})();</script><style id="xcrk">
+#xcr{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 16px;
+  background:radial-gradient(120% 70% at 50% 30%,#17623C 0%,#0F4D2E 45%,#062A17 100%);color:#fff;text-align:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow-y:auto}
+#xcr .k{font:600 12px var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#E9C25A}
+#xcr h2{margin:0;font-family:var(--f-display,sans-serif);font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(34px,10vw,52px);line-height:.95}
+#xcr .stage{position:relative;width:min(340px,90vw);height:120px;cursor:pointer}
+#xcr .half{position:absolute;top:0;height:120px;width:50%;transition:transform .18s cubic-bezier(.2,.9,.3,1.3)}
+#xcr .half.l{left:0}#xcr .half.r{right:0}
+#xcr .stage.shake{animation:xsh .18s}
+@keyframes xsh{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+#xcr .bar{width:min(260px,70vw);height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+#xcr .bar i{display:block;height:100%;width:0;background:#E9C25A;transition:width .15s}
+#xcr .hint{font:500 13px var(--f-mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:#B9CFC2}
+#xcr .bang{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2);font-family:var(--f-display,sans-serif);font-weight:900;font-stretch:70%;font-size:64px;color:#FFD34D;opacity:0;pointer-events:none;text-shadow:0 0 24px rgba(255,211,77,.8)}
+#xcr .bang.go{animation:xbg .7s ease-out forwards}
+@keyframes xbg{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+#xcr .prize{display:none;flex-direction:column;gap:14px;width:min(420px,100%)}
+#xcr .prize.on{display:flex;animation:xin .45s ease-out}
+@keyframes xin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#xcr .slip{background:#FFFDF5;color:#1D1D1D;padding:16px 18px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+#xcr .slip .lab{font:600 11px var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#B3122F;margin-bottom:6px}
+#xcr .slip p{margin:0;font-size:17px;line-height:1.4}
+#xcr .slip .ans{margin-top:8px;font-weight:700}
+#xcr .slip .nm{font-family:var(--f-display,sans-serif);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:30px;line-height:1;color:#0F4D2E}
+#xcr .go2{all:unset;cursor:pointer;background:#C8193A;color:#fff;font-family:var(--f-display,sans-serif);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:18px;padding:16px;text-align:center}
+#xcr .go2:focus-visible{outline:3px solid #E9C25A}
+@media (prefers-reduced-motion: reduce){#xcr .half,#xcr .prize.on,#xcr .stage.shake{animation:none;transition:none}}
+</style><div id="xcr" role="dialog" aria-modal="true" aria-label="Christmas cracker" hidden>
+  <span class="k">12 Days of Christmas · Day 12</span>
+  <h2>Pull your<br>cracker!</h2>
+  <div class="stage" id="xst" role="button" tabindex="0" aria-label="Tap to pull the cracker"><svg class="half l" viewBox="0 0 170 120" aria-hidden="true"><path d="M6 34 L40 46 L40 74 L6 86 Z" fill="#E9C25A"/><path d="M40 40 L170 40 L162 50 L170 60 L162 70 L170 80 L40 80 Z" fill="#C8193A"/><rect x="40" y="40" width="10" height="40" fill="#E9C25A"/><path d="M70 40 L82 80 M100 40 L112 80 M130 40 L142 80" stroke="#FFD34D" stroke-width="5"/></svg><svg class="half r" viewBox="0 0 170 120" aria-hidden="true"><path d="M0 40 L8 50 L0 60 L8 70 L0 80 L130 80 L130 40 Z" fill="#C8193A"/><path d="M130 46 L164 34 L164 86 L130 74 Z" fill="#E9C25A"/><rect x="120" y="40" width="10" height="40" fill="#E9C25A"/><path d="M28 40 L40 80 M58 40 L70 80 M88 40 L100 80" stroke="#FFD34D" stroke-width="5"/></svg><span class="bang" id="xbang">BANG!</span></div>
+  <div class="bar" aria-hidden="true"><i id="xbar"></i></div>
+  <span class="hint" id="xhint">Tap, tap, tap to pull</span>
+  <div class="prize" id="xprize">
+    <div class="slip"><div class="lab">Cracker joke</div><p>Which team loves playing in the snow?</p><p class="ans">Brrr-mingham City.</p></div>
+    <div class="slip"><div class="lab">Your festive football name</div><div class="nm">Luka Mod-grinch</div></div>
+    <div class="slip"><div class="lab">Christmas football fact</div><p>Two days before Christmas 2006, Paul Scholes hit a 25-yard volley in off the bar at Aston Villa. He rated it the best goal of his career.</p></div>
+    <button type="button" class="go2" id="xgo">On to Day 12</button>
+  </div>
+</div>
+<script>(function(){var K='xmas12:cracker:d12';try{if(localStorage.getItem(K))return;}catch(e){}
+var o=document.getElementById('xcr');o.hidden=false;document.documentElement.style.overflow='hidden';
+var st=document.getElementById('xst'),L=st.querySelector('.l'),R=st.querySelector('.r'),bar=document.getElementById('xbar'),N=8,t=0,done=false;
+function pull(){if(done)return;t++;var p=t/N;L.style.transform='translateX('+(-p*26)+'px) rotate('+(-p*4)+'deg)';R.style.transform='translateX('+(p*26)+'px) rotate('+(p*4)+'deg)';bar.style.width=(p*100)+'%';
+  st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  if(t>=N){done=true;document.getElementById('xbang').classList.add('go');try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}
+    L.style.transform='translateX(-140px) rotate(-28deg)';R.style.transform='translateX(140px) rotate(28deg)';L.style.opacity=R.style.opacity='0';L.style.transition=R.style.transition='transform .6s ease-out,opacity .6s';
+    setTimeout(function(){st.style.display='none';bar.parentNode.style.display='none';document.getElementById('xhint').style.display='none';o.querySelector('h2').innerHTML='Cracker<br>pulled!';document.getElementById('xprize').classList.add('on');document.getElementById('xgo').focus();},650);
+    try{localStorage.setItem(K,'1')}catch(e){} } }
+st.addEventListener('click',pull);st.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pull();}});
+document.getElementById('xgo').addEventListener('click',function(){o.remove();document.documentElement.style.overflow='';});
+})();</script></body></html>

@@ -525,7 +525,7 @@ function guess(){
 
 /* ---------- result ---------- */
 function verdict(s){ if(S.gaveUp) return 'Gave up'; if(!S.won) return 'Knocked out';
-  if(s>=90) return 'Called it from round one'; if(s>=60) return 'Saw it coming'; if(s>=30) return 'Got there in the end'; return 'Scraped through'; }
+  if(s>=90 && S.shown<=1) return 'Called it from round one';   /* only when they named it with round one alone showing (a wrong guess shows round two) */ if(s>=60) return 'Saw it coming'; if(s>=30) return 'Got there in the end'; return 'Scraped through'; }
 function inviteUrl(){ return `${GAME_URL}#c${dayNo}-${score()}`; }
 function inviteText(){ const s=score();
   const head = S.won ? `🏆 Cup Run No. ${dayNo}: got it after ${S.shown} of ${NR} rounds${S.hints.length?`, ${S.hints.length} hint${S.hints.length>1?'s':''}`:''} (${s}/100)` : `🏆 Cup Run No. ${dayNo}: ${S.gaveUp?'🏳️ gave up':'knocked out'} (0/100)`;
