@@ -22,4 +22,10 @@ for f in os.listdir(R+'data'): shutil.copy(R+'data/'+f, OUT+'data/'+f)
 # old addresses go to the right tab of the Performance page
 for f, to in [('stats', 'performance.html'), ('scheduler', 'performance.html#scheduler')]:
     open(OUT+f+'.html','w').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>TDKO performance</title><script>location.replace("{to}")</script><meta http-equiv="refresh" content="0;url={to}"></head><body></body></html>')
+# every page uses the same theme start-up (pages built elsewhere, like 12 Days and Performance, still carry the old one)
+_old=open(R+'theme-init.old.html').read(); _new=open(R+'theme-init.html').read()
+for f in os.listdir(OUT):
+    if f.endswith('.html'):
+        x=open(OUT+f).read()
+        if _old in x: open(OUT+f,'w').write(x.replace(_old,_new))
 print('packaged into', OUT)
