@@ -303,3 +303,11 @@ button.chatopt.locked{display:flex;gap:10px;align-items:flex-start;width:100%;pa
 
 /* arriving from the home page's Host button: only the setting-up card shows (6 Dec 2026) */
 #mp.autohost > :not(#hostcard){display:none !important}
+
+/* centred locked options (owner, 6 Dec 2026): the 4–6 teams button and the host-only row line up like the rest */
+.seg button.locked{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;flex-wrap:wrap}
+.seg button.locked .lk{margin-right:0}
+button.chatopt.locked{align-items:center}
+button.chatopt.locked .lk{margin:0;flex:none}
+.sech button{line-height:1}
+.sech button small{line-height:1;align-self:center}

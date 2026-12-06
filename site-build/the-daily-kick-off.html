@@ -447,6 +447,7 @@ var TDKO_PRO = (function(){
     if(o && d && d.classList.contains('open') && db) db.click(); };
   var was=false; try{ was=sessionStorage.getItem('tdko-mp-open')==='1'; }catch(e){}
   set(was || location.hash==='#mpmenu');
+  if(location.hash==='#mpmenu'){ history.replaceState(null,'',location.pathname+location.search); setTimeout(function(){ document.querySelector('.modes').scrollIntoView({block:'start'}); },60); }
   b.addEventListener('click',function(e){ e.preventDefault(); var o=!m.classList.contains('open'); set(o); if(o) m.scrollIntoView({behavior:'smooth',block:'start'}); });
   if(db) db.addEventListener('click',function(){ setTimeout(function(){ if(d.classList.contains('open') && m.classList.contains('open')) set(false); },0); });
   var f=document.getElementById('mpjoin'), c=document.getElementById('mpcode'), er=document.getElementById('mperr');
