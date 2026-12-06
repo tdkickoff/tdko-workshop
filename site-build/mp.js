@@ -186,6 +186,8 @@
     $('#host').onclick = async () => { const pass = store.get('tdko-mp-pass'); if (!pass && Date.now() < LAUNCH) return askPass(); tryHost(pass); };
     $('#joinbtn').onclick = () => { const f = $('#jf'), open = f.hidden; f.hidden = !open; $('#joinbtn').setAttribute('aria-expanded', String(open)); if (open) $('#jc').focus(); };
     $('#jf').onsubmit = async e => { e.preventDefault(); const c = $('#jc').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)) return home('That code needs 4 letters.', true); join(c); };
+    // the home page's Multiplayer menu links here with #host (start hosting straight away) or #join (code box open)
+    if (location.hash === '#host' || location.hash === '#join') { const h = location.hash; history.replaceState(null, '', location.pathname); if (h === '#host') $('#host').click(); else if ($('#jf').hidden) $('#joinbtn').click(); }
   }
   async function join(c, quiet) {
     const r = await call('join', { code: c, pid });
