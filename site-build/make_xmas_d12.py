@@ -55,7 +55,7 @@ r12("function inviteUrl(){ return `${GAME_URL}#tiki-taka-toe-c${dayNo}-${score()
 r12("x.fillText(`NO. ${dayNo} · ${dateLabel.toUpperCase()}`,W-Pd,Pd+46);","x.fillText('12 DAYS · DAY 12',W-Pd,Pd+46);")
 r12("'A 3×3 FOOTBALL GRID · FIVE LIVES · ONE GO A DAY'","'12 DAYS OF CHRISTMAS · DAY 12 · GAMEWEEK STATS'")
 r12("${typeof tdkoStreakCard==='function'?tdkoStreakCard('tiki-taka-toe'):''}","")
-r12('<div class="next"><span class="eyebrow">Next grid in</span><b id="cd">--:--:--</b></div>','<a class="btn ghost" href="twelve-days.html" style="text-align:center;text-decoration:none">Back to 12 Days of Christmas</a>')
+r12('<div class="next"><span class="eyebrow">Next grid in</span><b id="cd">--:--:--</b></div>','<a class="btn" href="twelve-days.html" style="text-align:center;text-decoration:none">See your final score</a>')   # the last day: on to the thanks card
 r12('<a class="back" href="./">← The Daily Kick Off</a>','<a class="back" href="twelve-days.html">← 12 Days of Christmas</a>')
 t=t.replace('<main id="app"></main>',BAUBLES(12)+'\n  <main id="app"></main>',1)
 t=t.replace('</body>',FESTIVE+SNOW+'</body>',1)

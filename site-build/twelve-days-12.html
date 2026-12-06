@@ -620,7 +620,7 @@ function result(){
     </div>
   </div></section>
   ${tdkoReplayBox(REPLAY)}
-  <a class="btn ghost" href="twelve-days.html" style="text-align:center;text-decoration:none">Back to 12 Days of Christmas</a>`;
+  <a class="btn" href="twelve-days.html" style="text-align:center;text-decoration:none">See your final score</a>`;
   const el=document.getElementById('scr'), t0=performance.now(), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function up(){const p=reduce?1:Math.min(1,(performance.now()-t0)/800); el.textContent=Math.round(s*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(up)})();
   let cardBlob=null;

@@ -45,6 +45,20 @@ h1 b{display:block;color:var(--gold)}
 .reset{all:unset;box-sizing:border-box;text-align:center;padding:14px;border:2px dashed #C98A00;color:#F2C14E;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .avgs{display:flex;gap:10px}.avgs div{flex:1;border:1px solid var(--line);background:var(--surface);padding:10px 12px}.avgs b{display:block;font-weight:900;font-stretch:75%;font-size:30px;line-height:1;color:var(--gold)}.avgs span{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .day .avg{color:var(--muted);font-weight:500}
+.fin{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);padding:20px 18px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.fin .k{font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.fin h2{margin:0;font-weight:900;font-stretch:68%;text-transform:uppercase;line-height:.9;font-size:clamp(40px,12vw,64px)}
+.fin h2 b{color:var(--gold)}
+.fin .fs{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.fin .fs b{font-weight:900;font-stretch:75%;font-size:clamp(56px,18vw,84px);line-height:1}
+.fin .fs span{font:500 16px var(--f-mono);color:var(--muted)}
+.fin .fsub{margin:0;font:500 13px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.fin .fbb{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;max-width:340px;margin:4px 0}
+.fin .fbb span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 12px var(--f-display);background:radial-gradient(circle at 35% 30%,#FFF1BE 0,#E9C25A 40%,#B98A1E 100%);color:#3A2A00}
+.fin .fshare{all:unset;box-sizing:border-box;cursor:pointer;width:100%;text-align:center;background:var(--red);color:#fff;font-weight:800;font-stretch:85%;text-transform:uppercase;font-size:18px;padding:15px}
+.fin .fshare:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fin .fmsg{font:500 12px var(--f-mono);color:var(--gold);min-height:1em}
+.fin .fnext{margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
 .tg{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:#C98A00;padding:4px 8px;align-self:flex-start}
 </style>
 /*FESTIVE*/
@@ -54,6 +68,16 @@ h1 b{display:block;color:var(--gold)}
   <span class="tg" id="tg">Training Ground preview</span>
   <div><span class="k">A Cup Special</span><h1>12 Days of<b>Christmas</b></h1></div>
   <p class="lede">A new football puzzle every day from Christmas Day to 5 January. Play them in order: finish a day to unlock the next. Missed some? Opened days stay open, so you can catch up any time. One go at each.</p>
+  <section class="fin" id="fin" hidden>
+    <span class="k">Full time · all 12 days</span>
+    <h2>Thanks for<br><b>playing!</b></h2>
+    <div class="fs"><b id="finTot">0</b><span>/ 1200</span></div>
+    <p class="fsub" id="finSub"></p>
+    <div class="fbb" id="finBB"></div>
+    <button type="button" class="fshare" id="finShare">Share your 12 Days</button>
+    <span class="fmsg" id="finMsg" role="status"></span>
+    <p class="fnext">Stay tuned: more themed days are coming in 2027, starting with the FA Cup Third Round on 9–10 January.</p>
+  </section>
   <div class="prog" id="prog"></div>
   <div class="avgs" id="avgs" hidden></div>
   <div class="grid" id="grid"></div>
@@ -120,6 +144,35 @@ h1 b{display:block;color:var(--gold)}
     if(you===null && !(o&&o.avg!==null)) return;
     el.innerHTML='<div><b>'+(you===null?'–':you)+'</b><span>Your average</span></div><div><b>'+(o&&o.avg!==null?o.avg:'–')+'</b><span>Everyone’s average'+(TEST?' (TG)':'')+'</span></div>'; el.hidden=false;
     if(all&&all.days) [].forEach.call(document.querySelectorAll('[data-avg]'),function(sp){ var d=all.days[sp.getAttribute('data-avg')]; if(d&&d.avg!==null) sp.textContent='Avg '+d.avg; }); }
+
+  /* Full time: all 12 done -> thanks card with the total out of 1200, every day's score, a share card and button, and what's next */
+  (function(){ var sc=[]; for(var n=1;n<=12;n++){ var v=score(n); if(v===null) return; sc.push(v); }
+    var tot=sc.reduce(function(a,b){return a+b},0), avg=Math.round(tot/12), best=Math.max.apply(null,sc), bd=sc.indexOf(best)+1;
+    var f=document.getElementById('fin'); f.hidden=false;
+    document.getElementById('finTot').textContent=tot;
+    document.getElementById('finSub').textContent='Average '+avg+' a day · best Day '+bd+' ('+best+')';
+    document.getElementById('finBB').innerHTML=sc.map(function(v,i){return '<span title="Day '+(i+1)+'">'+v+'</span>'}).join('');
+    var TXT='🎄 12 Days of Christmas on The Daily Kick Off: all 12 done, '+tot+'/1200 (average '+avg+' a day).\nCan you beat it? '+location.origin+'/';
+    function card(cb){ var W=1080,H=1350,c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); try{ x.fontStretch='condensed'; }catch(e){}
+      var g=x.createRadialGradient(W/2,0,50,W/2,0,H*1.1); g.addColorStop(0,'#17623C'); g.addColorStop(.45,'#0F4D2E'); g.addColorStop(1,'#0A3520'); x.fillStyle=g; x.fillRect(0,0,W,H);
+      var sd=7,rn=function(){sd=(sd*16807)%2147483647;return sd/2147483647}; x.fillStyle='rgba(255,255,255,.55)'; for(var i=0;i<110;i++){x.beginPath();x.arc(rn()*W,rn()*H,1.5+rn()*4,0,7);x.fill()}
+      x.fillStyle='#C8193A'; x.fillRect(0,0,W,16); x.textAlign='center';
+      x.fillStyle='#E9C25A'; x.font='600 34px "IBM Plex Mono",monospace'; x.fillText('THE DAILY KICK OFF · CUP SPECIAL',W/2,120);
+      x.fillStyle='#fff'; x.font='900 150px Archivo, "Arial Narrow", sans-serif'; x.fillText('12 DAYS OF',W/2,290); x.fillStyle='#E9C25A'; x.fillText('CHRISTMAS',W/2,430);
+      x.fillStyle='#fff'; x.font='900 230px Archivo, "Arial Narrow", sans-serif'; x.fillText(String(tot),W/2,690); x.fillStyle='#B9CFC2'; x.font='500 44px "IBM Plex Mono",monospace'; x.fillText('/ 1200 · ALL 12 DONE',W/2,770);
+      for(var k=0;k<12;k++){ var cx=150+(k%6)*156, cy=880+Math.floor(k/6)*205, rg=x.createRadialGradient(cx-18,cy-20,6,cx,cy,64); rg.addColorStop(0,'#FFF1BE'); rg.addColorStop(.45,'#E9C25A'); rg.addColorStop(1,'#B98A1E');
+        x.fillStyle='#cfcfcf'; x.fillRect(cx-14,cy-80,28,18); x.fillStyle=rg; x.beginPath(); x.arc(cx,cy,64,0,7); x.fill();
+        x.fillStyle='#3A2A00'; x.font='900 44px Archivo, "Arial Narrow", sans-serif'; x.fillText(String(sc[k]),cx,cy+16); x.fillStyle='#B9CFC2'; x.font='500 22px "IBM Plex Mono",monospace'; x.fillText('DAY '+(k+1),cx,cy+100); }
+      x.fillStyle='#fff'; x.font='600 44px "IBM Plex Mono",monospace'; x.fillText('tdko.app',W/2,H-70);
+      c.toBlob(cb,'image/png'); }
+    var msg=document.getElementById('finMsg');
+    document.getElementById('finShare').onclick=function(){
+      var go=function(){ card(function(b){ var file=null; try{ file=new File([b],'tdko-12-days.png',{type:'image/png'}); }catch(e){}
+        if(file && navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file],text:TXT}).catch(function(){});
+        else if(navigator.share) navigator.share({text:TXT}).catch(function(){});
+        else { try{ navigator.clipboard.writeText(TXT); msg.textContent='Copied. Paste it anywhere.'; }catch(e){ msg.textContent=TXT; } } }); };
+      if(document.fonts&&document.fonts.load) Promise.all([document.fonts.load('900 150px Archivo'),document.fonts.load('600 34px "IBM Plex Mono"')]).then(go,go); else go(); };
+  })();
   showAvgs(null);
   fetch('/api/xmas'+(TEST?'?test=1':''),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(showAvgs).catch(function(){});
 })();
