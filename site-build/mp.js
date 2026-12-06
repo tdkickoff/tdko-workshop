@@ -16,7 +16,7 @@
     cs: "Name the players on the list before anyone else does. Each name is worth 1,000 at the start, dropping to 100 as the clock runs down, and once a name is taken it's gone.",
     rh: "Call higher or lower before the 10 seconds run out. A right call scores up to 100, more the quicker you are; a wrong one puts you out of the round. It starts easy and gets harder." };
   const INFO = new Set(); // games whose details are open in the lobby
-  const SHUT = new Set(); // lobby sections the viewer has collapsed ('players', 'quiz')
+  const SHUT = new Set(['players', 'quiz']); // lobby sections the viewer has collapsed; both start collapsed (owner, 6 Dec 2026), tap a heading to open
   const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>';
   const sec = (id, title, body, foot = '') => `<section class="card fold${SHUT.has(id) ? ' shut' : ''}"><h3 class="sech"><button type="button" data-a="sec" data-s="${id}" aria-expanded="${!SHUT.has(id)}">${title}${ARROW}</button></h3>${SHUT.has(id) ? '' : body}${foot}</section>`;
   const infoBtn = g => `<button class="info" type="button" data-a="info" data-g="${g}" aria-expanded="${INFO.has(g)}" aria-controls="d-${g}" aria-label="${INFO.has(g) ? 'Hide' : 'Show'} how ${GAMES[g]} works"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button>`;
@@ -74,7 +74,7 @@
     if (j.view) { offset = j.view.now - Date.now(); V = j.view; }
     return { ok: r.ok, ...j };
   }
-  function go(c) { code = c; lastSig = ''; if (TV && !(history.state && history.state.tv === c)) { history.replaceState(null, '', '/tv.html'); history.pushState({ tv: c }, '', '/tv.html?c=' + c); } if (!TV) { store.set('tdko-mp-code', c); history.replaceState(null, '', '/multiplayer.html?c=' + c); } poll(); }
+  function go(c) { app.classList.remove('autohost'); code = c; lastSig = ''; if (TV && !(history.state && history.state.tv === c)) { history.replaceState(null, '', '/tv.html'); history.pushState({ tv: c }, '', '/tv.html?c=' + c); } if (!TV) { store.set('tdko-mp-code', c); history.replaceState(null, '', '/multiplayer.html?c=' + c); } poll(); }
   async function poll() {
     clearTimeout(timer); if (!code) return;
     try {
