@@ -798,17 +798,34 @@ body:has(> .statusbar){margin-top:0}
 .statusbar{max-width:none !important;width:100vw;margin-inline:calc(50% - 50vw) !important;padding:8px max(16px,calc((100vw - 560px)/2)) !important;
   background:#0D1712;color:#AEB8B2;border-bottom:0 !important;font-size:10.5px}
 .statusbar b,.statusbar .sb-count span[id]{color:#fff;font-weight:600}
-.statusbar .sb-count svg{display:none}
 .statusbar .counts{gap:0}
 .statusbar .sb-count + .sb-count::before{content:'·';margin:0 7px;color:#56635C}
-.statusbar .sb-l{color:#AEB8B2}
 .statusbar .themebtn{background:transparent;border-color:#3A453F;color:#fff;border-radius:50%}
 .statusbar .themebtn:hover{border-color:#fff}
 .statusbar .testertag{color:#F2C14E;border-color:#F2C14E}
 .statusbar .testertag.on{background:#F2C14E;color:#111}
 :root[data-tdko="dark"] .statusbar{background:#000;box-shadow:inset 0 -1px 0 #26302B}
-@media (max-width:420px){.statusbar .sb-count:first-child{display:none}.statusbar .sb-count:first-child + .sb-count::before{content:none}}
-@media (max-width:340px){.statusbar{font-size:9.5px;letter-spacing:.04em}}
+/* all four numbers on one centred line (owner, 6 Dec 2026); the light/dark button always sits at the right, the tester tag at the left.
+   The line shrinks to fit narrow phones (tdkoFitSB below), in the condensed display font so it stays readable. */
+.statusbar{position:relative;justify-content:center !important}
+.statusbar > span:first-child{display:none}
+.statusbar .sb-right{flex:1;min-width:0;justify-content:center}
+.statusbar .counts{min-width:0;max-width:100%;padding:0 36px 0 0;box-sizing:border-box;justify-content:center;overflow:visible;
+  font-size:12px}
+.statusbar .sb-count span[id]{font-weight:700}
+.statusbar .sb-count + .sb-count::before{content:none}
+.statusbar .counts{gap:14px !important}
+.statusbar .counts .sb-count{gap:4px;flex:none;position:relative;cursor:default}
+.statusbar .sb-count svg{color:#AEB8B2}
+/* labels as tooltips (owner, 6 Dec 2026): hover on a computer, tap on a phone */
+.statusbar .sb-count.tip::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:50;white-space:nowrap;
+  background:#0D1712;color:#fff;border:1px solid #3A453F;padding:5px 8px;font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:none}
+@media (hover:hover){.statusbar .sb-count:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:50;white-space:nowrap;
+  background:#0D1712;color:#fff;border:1px solid #3A453F;padding:5px 8px;font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:none}}
+@media (min-width:600px){.statusbar .counts{padding:0 36px}}
+.statusbar .themebtn{position:absolute;right:max(16px,calc((100vw - 560px)/2));top:50%;transform:translateY(-50%)}
+.statusbar .testertag{position:absolute;left:max(16px,calc((100vw - 560px)/2));top:50%;transform:translateY(-50%)}
+.statusbar.is-tester .counts{padding-left:170px}
 /* tighter top (owner, 6 Dec 2026): slimmer status bar, less air above and below the page header */
 .statusbar{padding:6px 0 !important}
 .statusbar + .wrap,.statusbar ~ .wrap{padding-top:12px !important}
@@ -865,10 +882,10 @@ header.top{margin-bottom:-6px}
   var MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';
   var bar=document.createElement('div'); bar.className='statusbar'; bar.setAttribute('role','note');
   bar.innerHTML='<span></span>'
-    +'<span class="sb-right"><span class="counts" hidden><span class="sb-count" title="Total visits since 10 Nov 2026">'+EYE+'<span id="tdko-visits"></span><span class="sb-l"> visits</span></span>'
-    +'<span class="sb-count" title="Unique players since 10 Nov 2026">'+USER+'<span id="tdko-uniques"></span><span class="sb-l"> players</span></span>'
-    +'<span class="sb-count" title="Puzzles completed since launch, 16 Nov 2026">'+DONE+'<span id="tdko-done"></span><span class="sb-l"> finished</span></span>'
-    +'<span class="sb-count" id="tdko-mpwrap" title="Multiplayer quizzes completed" hidden>'+MPQ+'<span id="tdko-mp"></span><span class="sb-l"> multiplayer</span></span></span>'
+    +'<span class="sb-right"><span class="counts" hidden><span class="sb-count" title="Visits" data-tip="Visits">'+EYE+'<span id="tdko-visits"></span><span class="sr" style="position:absolute;left:-9999px"> visits</span></span>'
+    +'<span class="sb-count" title="Unique visits" data-tip="Unique visits">'+USER+'<span id="tdko-uniques"></span><span class="sr" style="position:absolute;left:-9999px"> unique visits</span></span>'
+    +'<span class="sb-count" title="Daily puzzles finished" data-tip="Daily puzzles finished">'+DONE+'<span id="tdko-done"></span><span class="sr" style="position:absolute;left:-9999px"> daily puzzles finished</span></span>'
+    +'<span class="sb-count" id="tdko-mpwrap" title="Multiplayer games finished" data-tip="Multiplayer games finished" hidden>'+MPQ+'<span id="tdko-mp"></span><span class="sr" style="position:absolute;left:-9999px"> multiplayer games finished</span></span></span>'
     +'<button type="button" class="themebtn"></button></span>';
   document.body.insertBefore(bar, w);
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
@@ -877,6 +894,18 @@ header.top{margin-bottom:-6px}
     var tg=document.createElement('button'); tg.type='button'; tg.className='testertag on'; tg.textContent='Exit Training Ground'; tg.title='Leave the Training Ground on this device';
     tg.addEventListener('click',function(){ try{localStorage.removeItem('tdko-tester')}catch(e){} location.replace('./'); });
     right.insertBefore(tg, right.firstChild); bar.classList.add('is-tester'); }catch(e){}
+  /* shrink the numbers line until it fits on one line (never below 8px) */
+  (function(){ var c=bar.querySelector('.counts'); if(!c) return;
+    function need(){ var k=[].filter.call(c.children,function(x){return !x.hidden}); if(!k.length) return 0; return k[k.length-1].getBoundingClientRect().right-k[0].getBoundingClientRect().left; }
+    function room(){ var t=bar.querySelector('.themebtn'), cs=getComputedStyle(bar), L=bar.getBoundingClientRect().left+parseFloat(cs.paddingLeft);
+      var tg=bar.querySelector('.testertag'); if(tg) L=tg.getBoundingClientRect().right+8; return (t?t.getBoundingClientRect().left-10:bar.getBoundingClientRect().right)-L; }
+    function fit(){ if(c.hidden) return; var f=10.5; c.style.fontSize=f+'px'; var r=room(); while(need()>r && f>7){ f-=0.25; c.style.fontSize=f+'px'; } }
+    window.tdkoFitSB=fit; addEventListener('resize',fit);
+    /* tap a number to see what it is (phones have no hover) */
+    c.addEventListener('click',function(e){ var k=e.target.closest('.sb-count'); [].forEach.call(c.querySelectorAll('.tip'),function(x){ if(x!==k) x.classList.remove('tip'); }); if(k){ k.classList.toggle('tip'); clearTimeout(k._t); k._t=setTimeout(function(){k.classList.remove('tip')},2500); } });
+    /* watch for the numbers arriving (text, or the hidden flag) but not our own font-size change, which would loop */
+    try{ var mo=new MutationObserver(function(){ fit(); mo.takeRecords(); }); mo.observe(c,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']}); }catch(e){}
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); })();
   if(TEST){ var mt=document.querySelector('header.top .meta'); if(mt && !document.getElementById('fixtures')) mt.textContent='Training Ground'; }
   var btn=bar.querySelector('.themebtn');
   var paint=function(){ var d=cur()==='dark'; btn.innerHTML=d?SUN:MOON; btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode'); btn.title=btn.getAttribute('aria-label'); };
