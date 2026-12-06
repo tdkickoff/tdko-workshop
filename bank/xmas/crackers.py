@@ -15,7 +15,7 @@ C=[
  ("Why was the snowman dropped from the team?","He kept melting under pressure.","Bauble Pogba",
   "Blackpool's 4–2 win over Blackburn on Christmas Day 1965 was the last English top-flight game played on 25 December.",NFM65),
  ("What did the goalkeeper ask Santa for?","A clean sheet.","Mince Pirlo",
-  "Olivier Giroud scored his scorpion kick against Crystal Palace on New Year's Day 2017.",PLFEST),
+  "In December 1996, Eric Cantona chipped Sunderland's goalkeeper, then turned slowly on the spot with his collar up.",PLFEST),
  ("Why does Santa never get booked?","He keeps his elves in check.","Rio Fir-dinand",
   "Hull manager Phil Brown once gave his half-time team talk on the pitch, with his side 4–0 down at Manchester City on Boxing Day 2008.",PLFEST),
  ("What goes on top of a footballer's Christmas tree?","The star man.","Kevin De Brrr-uyne",
@@ -25,7 +25,7 @@ C=[
  ("What's Rudolph's favourite position?","Up front, lighting the way.","Cristiano Snow-naldo",
   "Sunderland substitute Ji Dong-won scored a stoppage-time winner against Manchester City on New Year's Day 2012.",PLFEST),
  ("Why did the Christmas pudding get a red card?","It went in far too hot.","Sleigh-ton Baines",
-  "In December 1996, Eric Cantona chipped Sunderland's goalkeeper, then turned slowly on the spot with his collar up.",PLFEST),
+  "Olivier Giroud scored his scorpion kick against Crystal Palace on New Year's Day 2017.",PLFEST),
  ("Which team loves playing in the snow?","Brrr-mingham City.","Andrés Tinsel-iesta",
   "Two days before Christmas 2006, Paul Scholes hit a 25-yard volley in off the bar at Aston Villa. He rated it the best goal of his career.",PLFEST),
 ]
