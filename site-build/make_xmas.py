@@ -88,5 +88,9 @@ exec(open(R+'make_xmas_d11.py').read())
 exec(open(R+'make_xmas_d12.py').read())
 exec(open(R+'xmas_cracker.py').read())
 for _n in BUILT:   # a Christmas cracker before every day's game
-    _f=R+BUILT[_n]; _t=open(_f).read(); assert _t.count('</body>')==1; open(_f,'w').write(_t.replace('</body>',CRACKER(_n)+'</body>'))
+    _f=R+BUILT[_n]; _t=open(_f).read(); assert _t.count('</body>')==1; _t=_t.replace('</body>',CRACKER(_n)+'</body>')
+    # the festive colours also go in the head, so a returning player never sees the plain page flash up before them;
+    # the copy at the end of the body still wins any rule the page itself sets later
+    assert _t.count('</head>')==1; _t=_t.replace('</head>',FESTIVE.replace('id="xmas"','id="xmas-early"')+'</head>')
+    open(_f,'w').write(_t)
 open(R+'twelve-days.html','w').write(HUB); print('built twelve-days.html (hub)')
