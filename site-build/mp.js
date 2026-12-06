@@ -177,7 +177,7 @@
     const holding = pass => {
       clearTimeout(waitT); let n = 20;
       $('#hostcard').innerHTML = `<div class="busy"><span class="eb">Busy kick-off</span><h2>All our pitches are full</h2><p>Hang tight. We'll start your room as soon as one's free. Keep this page open; there's no need to refresh.</p>
-        <p class="busyn" aria-live="polite">Trying again in <b id="busys">20</b>s</p><button class="link" id="busyx" type="button">Cancel</button><p class="note">Already got a room code from a friend? Joining works as normal.</p></div>`;
+        <p class="busyn" aria-live="polite">Trying again in <b id="busys">20</b>s</p><button class="link" id="busyx" type="button">Cancel</button><p class="note">Already got a room code from a friend? Joining works as normal: <a href="./#mpmenu">join from the Multiplayer menu</a>.</p></div>`;
       $('#busyx').onclick = () => { clearTimeout(waitT); home(); };
       const tick = async () => { const el = $('#busys'); if (!el) return;   // left the screen: stop
         if (--n > 0) { el.textContent = n; waitT = setTimeout(tick, 1000); return; }

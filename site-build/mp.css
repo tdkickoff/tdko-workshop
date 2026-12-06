@@ -311,3 +311,5 @@ button.chatopt.locked{align-items:center}
 button.chatopt.locked .lk{margin:0;flex:none}
 .sech button{line-height:1}
 .sech button small{line-height:1;align-self:center}
+
+.busy .note a{color:var(--accent);font-weight:600}
