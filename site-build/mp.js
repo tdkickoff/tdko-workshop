@@ -151,6 +151,11 @@
   // ---------- screens ----------
   function home(msg, joinOpen) {
     app.classList.remove('autohost');
+    // the old Multiplayer landing page is gone (6 Dec 2026): Host and Join live in the home page's Multiplayer menu.
+    // Anything that would show it (Leave, a wrong code, a failed or cancelled host, an empty visit) goes back there, carrying any message.
+    if (!TV && Date.now() >= LAUNCH && !/[?&]host=1/.test(location.search) && location.hash !== '#host') {
+      clearTimeout(timer); try { sessionStorage.setItem('tdko-mp-msg', JSON.stringify({ m: msg || '', j: !!joinOpen })); } catch (_) {}
+      app.innerHTML = ''; location.replace('./#mpmenu'); return; }
     if (TV) {
       app.innerHTML = `<section class="tvjoin"><h1>The Daily Kick Off <i>on the TV</i></h1><p>Type the 4-letter room code from the host's phone.</p>
         <form id="tvf"><input id="tvc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="CODE"><button>Show quiz</button></form><p class="err">${esc(msg || '')}</p></section>`;
@@ -448,7 +453,7 @@
   }
   function final() {
     const rows = standings(id => V.quiz[id] || 0), w = rows[0];
-    const shareText = `⚽ The Daily Kick Off · Multiplayer\n${rows.map((s, i) => `${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${s.name} ${fmt(V.quiz[s.id])}`).join('\n')}\nHost your own: https://tdko.app/multiplayer.html`;
+    const shareText = `⚽ The Daily Kick Off · Multiplayer\n${rows.map((s, i) => `${['🥇', '🥈', '🥉'][i] || (i + 1) + '.'} ${s.name} ${fmt(V.quiz[s.id])}`).join('\n')}\nHost your own at https://tdko.app`;
     return `<section class="hero"><span class="eb">Final whistle${V.tb && V.tb.winner ? " · won on the tie-breaker" : ""}</span><h1>${w && w.id === mySide() && !TV ? (V.mode === 'teams' ? esc(w.name) : 'You') : esc(w ? w.name : '')} <i>win${V.mode === 'teams' || (w && w.id === mySide() && !TV) ? '' : 's'}</i></h1></section><div class="finw">${table('Final table')}${graph()}</div>
       ${TV ? '' : `<button class="btn big" id="sharefin">Share the result</button>${V.isHost ? '<button class="btn ghost" data-a="rematch">Rematch</button>' : '<p class="note">Waiting for the host to start a rematch…</p>'}<button class="btn ghost" id="leave">Leave room</button>`}
       <span hidden id="sharetext">${esc(shareText)}</span>`;
@@ -574,6 +579,6 @@
   const whenSeen = f => { if (document.visibilityState === 'visible') return f(); const h = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', h); f(); } }; document.addEventListener('visibilitychange', h); };
   if (!TV && q && /^[A-Z]{4}$/i.test(q)) { app.innerHTML = `<section class="card"><div class="busy"><span class="eb">Join a quiz</span><h2>Joining room ${esc(q.toUpperCase())}…</h2></div></section>`; whenSeen(() => join(q.toUpperCase())); }
   else if (TV && q && /^[A-Z]{4}$/i.test(q)) go(q.toUpperCase());
-  else if (saved) join(saved, true);
+  else if (saved && !/[?&]host=1/.test(location.search)) join(saved, true);   // Host from the home menu always starts a new room
   else home('');
 })();

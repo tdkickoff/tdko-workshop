@@ -342,7 +342,7 @@ async function tdkoCupCard(o){
 }
 </script>
 <!--/tdko-cupsp-->
-  <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small></a><a class="mpmode" id="mpBtn" href="multiplayer.html" aria-controls="mpmenu" aria-expanded="false"><b>Multiplayer</b><small>Play with friends <span class="chev" aria-hidden="true">▾</span></small></a></nav>
+  <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small></a><a class="mpmode" id="mpBtn" href="#mpmenu" aria-controls="mpmenu" aria-expanded="false"><b>Multiplayer</b><small>Play with friends <span class="chev" aria-hidden="true">▾</span></small></a></nav>
 <!--tdko-pro-->
 <style>
 /* TDKO Pro "coming soon" previews. Locked, faded, badged; a tap explains the feature */
@@ -451,6 +451,8 @@ var TDKO_PRO = (function(){
   b.addEventListener('click',function(e){ e.preventDefault(); var o=!m.classList.contains('open'); set(o); if(o) m.scrollIntoView({behavior:'smooth',block:'start'}); });
   if(db) db.addEventListener('click',function(){ setTimeout(function(){ if(d.classList.contains('open') && m.classList.contains('open')) set(false); },0); });
   var f=document.getElementById('mpjoin'), c=document.getElementById('mpcode'), er=document.getElementById('mperr');
+  /* a message sent back from the Multiplayer page (wrong code, room finished, couldn't host) shows here */
+  try{ var mm=JSON.parse(sessionStorage.getItem('tdko-mp-msg')||'null'); sessionStorage.removeItem('tdko-mp-msg'); if(mm){ set(true); if(mm.m) er.textContent=mm.m; if(mm.j) setTimeout(function(){ c.focus({preventScroll:true}); },80); } }catch(e){}
   c.addEventListener('input',function(){ c.value=c.value.toUpperCase().replace(/[^A-Z]/g,''); er.textContent=''; });
   f.addEventListener('submit',function(e){ e.preventDefault(); var v=c.value.trim().toUpperCase(); if(!/^[A-Z]{4}$/.test(v)){ er.textContent='Room codes are 4 letters.'; c.focus(); return; } location.href='multiplayer.html?c='+v; });
 })();
