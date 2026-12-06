@@ -717,8 +717,9 @@ if(S.over) result(); else if(S.started) game(); else intro();
 header.top:has(.meta){flex-wrap:nowrap !important;align-items:baseline}
 header.top:has(.meta) > *{white-space:nowrap}
 header.top:has(.meta) > :first-child{flex:none}
-header.top .meta{flex:none;font-size:clamp(9.5px,2.75vw,12px)}
-header.top .eyebrow{font-size:clamp(9.5px,2.75vw,12px)}
+header.top .meta{flex:none;font-size:clamp(7.5px,2.35vw,12px)}
+header.top .eyebrow{font-size:clamp(7.5px,2.35vw,12px)}
+@media (max-width:420px){header.top .meta,header.top .eyebrow{letter-spacing:.03em}}
 header.top .mark{font-size:clamp(20px,6.4vw,28px)}
 .replaying header.top{flex-wrap:wrap !important}
 /* one line: eyebrow (with mark) and matchday the same size, centred on the mark */
@@ -740,6 +741,23 @@ body:has(> .statusbar){margin-top:0}
 .statusbar .themebtn::before{content:'';position:absolute;inset:-8px}
 /* the numbers now live on the performance page, so keep the strip tall enough for the toggle on its own */
 .statusbar{min-height:30px;box-sizing:border-box}
+.statusbar[hidden]{display:none !important}
+.statusbar ~ .wrap header.top{position:relative}
+header.top .hend{display:inline-flex;align-items:center;gap:clamp(6px,2vw,10px);flex:none;white-space:nowrap;margin-left:auto}
+header.top .themebtn.in-head{all:unset;box-sizing:border-box;position:relative;flex:none;width:clamp(18px,5.4vw,24px);height:clamp(18px,5.4vw,24px);border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;align-self:center}
+header.top .themebtn.in-head svg{width:clamp(10px,3vw,13px);height:clamp(10px,3vw,13px);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+header.top .themebtn.in-head::before{content:'';position:absolute;inset:-9px}
+header.top .themebtn.in-head:hover{background:var(--ink);color:var(--bg)}
+header.top .themebtn.in-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top .themebtn.in-head.floating,.wrap > .themebtn.floating{position:absolute;top:16px;right:0;z-index:5}
+.wrap > .themebtn.in-head{all:unset;box-sizing:border-box;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;cursor:pointer;position:absolute;top:16px;right:0;z-index:5}
+.wrap > .themebtn.in-head svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.testerrow{display:flex;justify-content:flex-start}
+header.top:has(> .hend){flex-wrap:nowrap !important;align-items:center}
+header.top:has(> .hend) > h1{min-width:0}
+.testerrow .testertag{position:static !important;transform:none !important;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px}
+/* with no strip above, give the page its normal top space back */
+body:has(> .statusbar[hidden]) > .wrap{padding-top:16px !important}
 .statusbar .testertag{color:#F2C14E;border-color:#F2C14E}
 .statusbar .testertag.on{background:#F2C14E;color:#111}
 :root[data-tdko="dark"] .statusbar{background:#000;box-shadow:inset 0 -1px 0 #26302B}
@@ -826,6 +844,27 @@ header.top{margin-bottom:-6px}
     +'<span class="sb-count" id="tdko-mpwrap" title="Multiplayer games finished" data-tip="Multiplayer games finished" hidden>'+MPQ+'<span id="tdko-mp"></span><span class="sr" style="position:absolute;left:-9999px"> multiplayer games finished</span></span></span>'
     +'<button type="button" class="themebtn"></button></span>';
   document.body.insertBefore(bar, w);
+  /* 6 Dec 2026: the light/dark button sits at the end of the header line (logo · Daily football puzzles · date · button).
+     The black strip stays only for testers (it carries Exit Training Ground) and on pages with no header line. */
+  var HT=document.querySelector('header.top');
+  if(HT && HT.querySelector('.meta')){ var tb=bar.querySelector('.themebtn'), mt=HT.querySelector('.meta');
+    var end=document.createElement('span'); end.className='hend';
+    if(mt){ HT.insertBefore(end, mt); end.appendChild(mt); } else HT.appendChild(end);
+    end.appendChild(tb); tb.classList.add('in-head');
+    /* keep logo · Daily football puzzles · date · button on one line: shrink the text a little until the button fits */
+    var hfit=function(){ var els=[].slice.call(HT.querySelectorAll('.eyebrow,.meta,.mark')); els.forEach(function(e){ e.style.removeProperty('font-size'); });
+      var over=function(){ return tb.getBoundingClientRect().right > HT.getBoundingClientRect().right + 0.5; }, n=0;
+      while(over() && n++<40) els.forEach(function(e){ var f=parseFloat(getComputedStyle(e).fontSize); var min=e.classList.contains('mark')?14:7; if(f>min) e.style.setProperty('font-size',(f*0.97)+'px','important'); }); };
+    hfit(); addEventListener('resize',hfit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(hfit);
+    try{ new MutationObserver(function(m,o){ o.disconnect(); hfit(); o.observe(mt,{childList:true,characterData:true,subtree:true}); }).observe(mt,{childList:true,characterData:true,subtree:true}); }catch(e){} }
+  else { var tb2=bar.querySelector('.themebtn'); tb2.classList.add('in-head','floating'); w.style.position='relative'; var f0=w.firstElementChild; w.insertBefore(tb2, f0);
+    /* line it up with the first line of the page (the back link) */
+    var pos=function(){ if(!f0) return; tb2.style.top=Math.max(0, f0.offsetTop + f0.offsetHeight/2 - 12)+'px'; }; pos(); addEventListener('resize',pos); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pos); }
+  /* no black strip on public pages (owner, 6 Dec 2026): the counts live on the performance page only.
+     Testers get Exit Training Ground on its own line under the header instead. */
+  bar.hidden=true;
+  setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
+    if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
   var TEST=!!window.TDKO_TEST;
   if(TEST) try{ var right=bar.querySelector('.sb-right');
@@ -845,7 +884,7 @@ header.top{margin-bottom:-6px}
     try{ var mo=new MutationObserver(function(){ fit(); mo.takeRecords(); }); mo.observe(c,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']}); }catch(e){}
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); })();
   if(TEST){ var mt=document.querySelector('header.top .meta'); if(mt && !document.getElementById('fixtures')) mt.textContent='Training Ground'; }
-  var btn=bar.querySelector('.themebtn');
+  var btn=document.querySelector('.themebtn.in-head')||bar.querySelector('.themebtn');
   var paint=function(){ var d=cur()==='dark'; btn.innerHTML=d?SUN:MOON; btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode'); btn.title=btn.getAttribute('aria-label'); };
   btn.addEventListener('click',function(){ var next=cur()==='dark'?'light':'dark'; root.setAttribute('data-tdko',next); try{localStorage.setItem('tdko-theme',next)}catch(e){} paint(); });
   addEventListener('storage',function(e){ if(e.key==='tdko-theme'&&(e.newValue==='light'||e.newValue==='dark')){ root.setAttribute('data-tdko',e.newValue); paint(); } });
@@ -884,7 +923,7 @@ header.top{margin-bottom:-6px}
     } }catch(e){}
 })();
 /* long game names (Who's That Baller) shrink until the name and the date share one line */
-(function(){ var h=document.querySelector('header.top'); if(!h||!h.querySelector('.meta')) return; var t=h.firstElementChild;
+(function(){ var h=document.querySelector('header.top'); if(!h||!h.querySelector('.meta')||h.querySelector('.hend')) return; var t=h.firstElementChild;   /* the header-line fit above now does this job */
   var fit=function(){ t.style.fontSize=''; var f=parseFloat(getComputedStyle(t).fontSize), min=t.classList.contains('mark')?13:8;
     while(h.scrollWidth>h.clientWidth+1 && f>min){ f-=0.5; t.style.fontSize=f+'px'; } };
   fit(); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); })();
