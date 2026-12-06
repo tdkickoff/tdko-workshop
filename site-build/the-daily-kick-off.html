@@ -64,7 +64,15 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .mpmenu{display:none;flex-direction:column;gap:8px;--mpb:#1D4ED8}
 :root[data-tdko="dark"] .mpmenu{--mpb:#4D8DFF}
 .mpmenu.open{display:flex}
-.mpintro{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}
+.mpintro{margin:0;font-size:13.5px;line-height:1.4;color:var(--muted)}
+/* tighter than the daily cards (owner, 6 Dec 2026) */
+.mpfx .fx{padding:14px 16px 14px 18px;gap:10px 14px}
+.mpfx .fx h2{font-size:24px}
+.mpfx .fx p{font-size:14px}
+.mpfx .logo.mplogo{width:38px;height:38px}
+.mpfx .logo.mplogo svg{width:21px !important;height:21px !important}
+.mpfx .fx .btn{padding-top:10px;padding-bottom:10px}
+@media (max-width:420px){.mpfx .fx{gap:8px}}
 .mpintro b{color:var(--ink)}
 .mpfx .fx h2 i{color:var(--mpb)}
 .mpfx .fx::before{background:var(--mpb)}
@@ -72,7 +80,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .mpfx .logo.mplogo svg{display:block;margin:0;flex:none;width:24px !important;height:24px !important;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mpfx .fx:last-child{grid-template-columns:1fr}
 .mpjoin{display:flex;gap:8px;margin-top:6px}
-.mpjoin input{flex:1;min-width:0;box-sizing:border-box;height:46px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px var(--f-mono);letter-spacing:.3em;text-transform:uppercase;border-radius:0}
+.mpjoin input{flex:1;min-width:0;box-sizing:border-box;height:42px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px var(--f-mono);letter-spacing:.3em;text-transform:uppercase;border-radius:0}
 .mpjoin input:focus{outline:none;border-color:var(--mpb)}
 .mpjoin .btn{flex:none;border:0}
 .mperr{font-family:var(--f-mono);font-size:11px;color:var(--bad,#C93A2B);min-height:0}
@@ -424,9 +432,9 @@ var TDKO_PRO = (function(){
   <div class="mpmenu" id="mpmenu">
     <p class="mpintro">Play with up to five friends, each on your own phone. Host a quiz, share your room code so they can join, then kick off. Got a TV? <b>Make it a watch party:</b> open <b>tdko.app/tv</b> on it and type in your room code.</p>
     <ol class="fixtures mpfx">
-      <li class="fx"><div class="info"><div class="title"><span class="logo mplogo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 15.2a4.5 4.5 0 0 1 8 3.3"/></svg></span><h2>Host a <i>quiz</i></h2></div><p>Start a room, share the code with your mates and kick off.</p><span class="fmt">Up to 6 players · 4 games</span></div>
+      <li class="fx"><div class="info"><div class="title"><span class="logo mplogo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 15.2a4.5 4.5 0 0 1 8 3.3"/></svg></span><h2>Host a <i>quiz</i></h2></div><p>Start a room and share the code.</p><span class="fmt">Up to 6 players · 4 games</span></div>
         <div class="side"><a class="btn" href="multiplayer.html#host">Host</a></div></li>
-      <li class="fx"><div class="info"><div class="title"><span class="logo mplogo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/><path d="M3 12h11M10 8l4 4-4 4"/></svg></span><h2>Join a <i>quiz</i></h2></div><p>Got a room code from a mate? Pop it in and you're in.</p>
+      <li class="fx"><div class="info"><div class="title"><span class="logo mplogo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/><path d="M3 12h11M10 8l4 4-4 4"/></svg></span><h2>Join a <i>quiz</i></h2></div><p>Got a code from a mate? Pop it in.</p>
           <form class="mpjoin" id="mpjoin" novalidate><input id="mpcode" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="CODE" aria-label="Room code"><button class="btn" type="submit">Join</button></form><span class="mperr" id="mperr" aria-live="polite"></span></div></li>
     </ol>
     <div class="mpslim"><a href="how-to-host.html">How to host <span aria-hidden="true">→</span></a><a href="faq.html#multiplayer">FAQ <span aria-hidden="true">→</span></a></div>
