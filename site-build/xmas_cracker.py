@@ -7,13 +7,11 @@ CRACK_CSS="""<style id="xcrk">
   background:radial-gradient(120% 70% at 50% 30%,#17623C 0%,#0F4D2E 45%,#062A17 100%);color:#fff;text-align:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow-y:auto}
 #xcr .k{font:600 12px var(--f-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#E9C25A}
 #xcr h2{margin:0;font-family:var(--f-display,sans-serif);font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(34px,10vw,52px);line-height:.95}
-#xcr .stage{position:relative;width:min(340px,90vw);height:120px;cursor:pointer}
+#xcr .stage{position:relative;width:min(340px,90vw);height:120px;cursor:pointer;filter:saturate(.15) brightness(.5);transition:filter .2s}   /* starts dim; each tap lights it up (owner, 6 Dec 2026) */
 #xcr .half{position:absolute;top:0;height:120px;width:50%;transition:transform .18s cubic-bezier(.2,.9,.3,1.3)}
 #xcr .half.l{left:0}#xcr .half.r{right:0}
 #xcr .stage.shake{animation:xsh .18s}
 @keyframes xsh{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
-#xcr .bar{width:min(260px,70vw);height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
-#xcr .bar i{display:block;height:100%;width:0;background:#E9C25A;transition:width .15s}
 #xcr .hint{font:500 13px var(--f-mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:#B9CFC2}
 #xcr .bang{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2);font-family:var(--f-display,sans-serif);font-weight:900;font-stretch:70%;font-size:64px;color:#FFD34D;opacity:0;pointer-events:none;text-shadow:0 0 24px rgba(255,211,77,.8)}
 #xcr .bang.go{animation:xbg .7s ease-out forwards}
@@ -46,7 +44,6 @@ def CRACKER(n):
   <span class="k">12 Days of Christmas · Day {n}</span>
   <h2>Pull your<br>cracker!</h2>
   <div class="stage" id="xst" role="button" tabindex="0" aria-label="Tap to pull the cracker">{_half('l')}{_half('r')}<span class="bang" id="xbang">BANG!</span></div>
-  <div class="bar" aria-hidden="true"><i id="xbar"></i></div>
   <span class="hint" id="xhint">Tap, tap, tap to pull</span>
   <div class="prize" id="xprize">
     <div class="slip"><div class="lab">Cracker joke</div><p>{e(q)}</p><p class="ans">{e(a)}</p></div>
@@ -57,12 +54,12 @@ def CRACKER(n):
 </div>
 <script>(function(){{var K='xmas12:cracker:d{n}';try{{if(localStorage.getItem(K))return;}}catch(e){{}}
 var o=document.getElementById('xcr');o.hidden=false;document.documentElement.style.overflow='hidden';
-var st=document.getElementById('xst'),L=st.querySelector('.l'),R=st.querySelector('.r'),bar=document.getElementById('xbar'),N=8,t=0,done=false;
-function pull(){{if(done)return;t++;var p=t/N;L.style.transform='translateX('+(-p*26)+'px) rotate('+(-p*4)+'deg)';R.style.transform='translateX('+(p*26)+'px) rotate('+(p*4)+'deg)';bar.style.width=(p*100)+'%';
+var st=document.getElementById('xst'),L=st.querySelector('.l'),R=st.querySelector('.r'),N=8,t=0,done=false;
+function pull(){{if(done)return;t++;var p=t/N;L.style.transform='translateX('+(-p*26)+'px) rotate('+(-p*4)+'deg)';R.style.transform='translateX('+(p*26)+'px) rotate('+(p*4)+'deg)';st.style.filter='saturate('+(.15+.85*p).toFixed(2)+') brightness('+(.5+.5*p).toFixed(2)+') drop-shadow(0 0 '+Math.round(p*22)+'px rgba(255,211,77,'+(p*.75).toFixed(2)+'))';
   st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');try{{navigator.vibrate&&navigator.vibrate(12)}}catch(e){{}}
   if(t>=N){{done=true;document.getElementById('xbang').classList.add('go');try{{navigator.vibrate&&navigator.vibrate([30,40,60])}}catch(e){{}}
     L.style.transform='translateX(-140px) rotate(-28deg)';R.style.transform='translateX(140px) rotate(28deg)';L.style.opacity=R.style.opacity='0';L.style.transition=R.style.transition='transform .6s ease-out,opacity .6s';
-    setTimeout(function(){{st.style.display='none';bar.parentNode.style.display='none';document.getElementById('xhint').style.display='none';o.querySelector('h2').innerHTML='Cracker<br>pulled!';document.getElementById('xprize').classList.add('on');document.getElementById('xgo').focus();}},650);
+    setTimeout(function(){{st.style.display='none';document.getElementById('xhint').style.display='none';o.querySelector('h2').innerHTML='Cracker<br>pulled!';document.getElementById('xprize').classList.add('on');document.getElementById('xgo').focus();}},650);
     try{{localStorage.setItem(K,'1')}}catch(e){{}} }} }}
 st.addEventListener('click',pull);st.addEventListener('keydown',function(e){{if(e.key==='Enter'||e.key===' '){{e.preventDefault();pull();}}}});
 document.getElementById('xgo').addEventListener('click',function(){{o.remove();document.documentElement.style.overflow='';}});
