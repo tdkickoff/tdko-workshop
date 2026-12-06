@@ -150,6 +150,7 @@
 
   // ---------- screens ----------
   function home(msg, joinOpen) {
+    app.classList.remove('autohost');
     if (TV) {
       app.innerHTML = `<section class="tvjoin"><h1>The Daily Kick Off <i>on the TV</i></h1><p>Type the 4-letter room code from the host's phone.</p>
         <form id="tvf"><input id="tvc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="CODE"><button>Show quiz</button></form><p class="err">${esc(msg || '')}</p></section>`;
@@ -187,7 +188,14 @@
     $('#joinbtn').onclick = () => { const f = $('#jf'), open = f.hidden; f.hidden = !open; $('#joinbtn').setAttribute('aria-expanded', String(open)); if (open) $('#jc').focus(); };
     $('#jf').onsubmit = async e => { e.preventDefault(); const c = $('#jc').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)) return home('That code needs 4 letters.', true); join(c); };
     // the home page's Multiplayer menu links here with #host (start hosting straight away) or #join (code box open)
-    if (location.hash === '#host' || location.hash === '#join') { const h = location.hash; history.replaceState(null, '', location.pathname); if (h === '#host') $('#host').click(); else if ($('#jf').hidden) $('#joinbtn').click(); }
+    // the home page's Multiplayer menu links here with ?host=1 (or #host): go straight to setting up a room, showing only that,
+    // never the Host/Join page in between. Any error comes back to the normal page with the message.
+    const sp = new URLSearchParams(location.search), wantHost = sp.get('host') === '1' || location.hash === '#host', wantJoin = sp.get('join') === '1' || location.hash === '#join';
+    if (wantHost || wantJoin) history.replaceState(null, '', location.pathname);
+    if (wantHost) { app.classList.add('autohost'); $('#hostcard').innerHTML = `<div class="busy"><span class="eb">Host a quiz</span><h2>Setting up your room…</h2><p>Your room code will be ready in a moment.</p></div><button class="btn big" id="host" hidden>Host a quiz</button>`;
+      $('#host').onclick = async () => { const pass = store.get('tdko-mp-pass'); if (!pass && Date.now() < LAUNCH) { app.classList.remove('autohost'); return askPass(); } tryHost(pass); };
+      $('#host').click(); }
+    else if (wantJoin && $('#jf').hidden) $('#joinbtn').click();
   }
   async function join(c, quiet) {
     const r = await call('join', { code: c, pid });
@@ -564,7 +572,7 @@
   const q = new URLSearchParams(location.search).get('c'), saved = TV ? null : store.get('tdko-mp-code');
   // join only once the page is actually on screen (pages loaded in the background by link previews never join)
   const whenSeen = f => { if (document.visibilityState === 'visible') return f(); const h = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', h); f(); } }; document.addEventListener('visibilitychange', h); };
-  if (!TV && q && /^[A-Z]{4}$/i.test(q)) whenSeen(() => join(q.toUpperCase()));
+  if (!TV && q && /^[A-Z]{4}$/i.test(q)) { app.innerHTML = `<section class="card"><div class="busy"><span class="eb">Join a quiz</span><h2>Joining room ${esc(q.toUpperCase())}…</h2></div></section>`; whenSeen(() => join(q.toUpperCase())); }
   else if (TV && q && /^[A-Z]{4}$/i.test(q)) go(q.toUpperCase());
   else if (saved) join(saved, true);
   else home('');
