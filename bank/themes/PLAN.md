@@ -273,3 +273,8 @@ per-player per-match: passes, passesCompleted, keyPasses, duelsWon, interception
 # Squad Goals rules (owner, 7 Dec 2026)
 - Never use Greece's Euro 2004 final XI (too hard).
 - Favour FA Cup and League Cup finals, especially underdog winners.
+
+# Themed events are NOT the daily (owner, 7 Dec 2026)
+Themed days run as an event in the event section of the site (like 12 Days of Christmas): 12 themed puzzles, one game a day, across a 3–4 day event.
+The daily puzzles on those days stay ordinary. So a themed date needs BOTH its usual daily set and the event's puzzles.
+FA Cup third round event: 9–10 Jan 2027 (runs 3–4 days around it). Reserved in the bank for it: squad:wim88 (Wimbledon 1988), squad:mci26fa (Man City 2026).
