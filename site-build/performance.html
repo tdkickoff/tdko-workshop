@@ -104,6 +104,7 @@ td.na{color:var(--muted)}
 #sched .grid thead th.now span{color:var(--ink);font-weight:600}
 #sched .grid td.c{width:20px;min-width:20px;height:22px;border-radius:3px;cursor:pointer}
 #sched .grid td.c.now{box-shadow:inset 0 0 0 2px var(--ink)}
+#sched .grid td.e0{background:transparent;box-shadow:inset 0 0 0 1px var(--soft);cursor:default}
 #sched .grid td.c.sel{outline:2px solid var(--ink);outline-offset:1px}
 #sched .info{font-family:var(--f-mono);font-size:12px;min-height:18px;color:var(--ink)}
 #sched /* volume table */
@@ -199,6 +200,21 @@ body{margin-top:0}
   </div>
   <div class="gscroll" id="gscroll"><table class="grid"><thead id="gh"></thead><tbody id="gb"><tr><td class="g">Loading…</td></tr></tbody></table></div>
   <div class="info" id="info" aria-live="polite">Tap a square for the details.</div>
+</section>
+
+<section class="card">
+  <div class="top"><h2>Cup Specials calendar</h2><span class="eyebrow" id="erange"></span></div>
+  <div class="legend">
+    <span><i class="sq s-done"></i>Played</span>
+    <span><i class="sq s-today"></i>Today</span>
+    <span><i class="sq s-ready"></i>Approved, ready</span>
+    <span><i class="sq s-draft"></i>In bank, not approved</span>
+    <span><i class="sq s-none"></i>Nothing set up</span>
+    <span><i class="sq s-off"></i>Game not live yet</span>
+    <span><i class="sq s-paused"></i>Game paused</span>
+  </div>
+  <div class="gscroll" id="escroll"><table class="grid"><thead id="eh"></thead><tbody id="eb"><tr><td class="g">Loading…</td></tr></tbody></table></div>
+  <div class="info" id="einfo" aria-live="polite">Tap a square for the details. Blank days are outside the event.</div>
 </section>
 
 <section class="card" style="padding:14px 12px 4px"><h2>Question bank</h2>
@@ -431,6 +447,34 @@ addEventListener('tdko-stats-shown',function(){ try{ if(S.data) draw(); }catch(e
     const toToday=()=>{ const sc=$('gscroll'), cell=$('gb').querySelector(`td.c[data-n="${Math.max(1,today-3)}"]`);
       if(cell && sc.offsetWidth) sc.scrollLeft=cell.offsetLeft-sc.querySelector('td.g').offsetWidth-2; };
     toToday(); addEventListener('tdko-sched-shown',toToday);
+    // Cup Specials calendar: one row per event, same key, from the first event day to the last
+    const ev=v.events||[];
+    if(ev.length){
+      const iso=no=>date(no).toISOString().slice(0,10), num=s=>Math.round((Date.parse(s+'T00:00:00Z')-L)/DAY)+1;
+      const a=Math.min(...ev.map(e=>num(e.start))), z=Math.max(...ev.map(e=>num(e.end)));
+      $('erange').textContent=dm(date(a))+' – '+dm(date(z));
+      let eh='<tr><th class="g"></th>';
+      for(let no=a;no<=z;no++){ const d=date(no); eh+=`<th class="d${d.getUTCDay()===1?' mon':''}${no===today?' now':''}"><span>${dm(d)}</span></th>`; }
+      $('eh').innerHTML=eh+'</tr>';
+      const est=(e,no)=>{ const k=iso(no), x=e.days[k];
+        if(k<e.start||k>e.end) return '';
+        if(!x||x[0]<e.per_day) return 'none';
+        if(x[1]>0) return 'draft';
+        return no<today?'done':no===today?'today':'ready'; };
+      let eb='';
+      ev.forEach((e,i)=>{ eb+=`<tr><td class="g">${e.name}</td>`;
+        for(let no=a;no<=z;no++){ const s=est(e,no);
+          eb+=s?`<td class="c s-${s}${no===today?' now':''}" data-e="${i}" data-n="${no}" title="${e.name} · ${dm(date(no))} · ${LABEL[s]}"></td>`:'<td class="c e0"></td>'; }
+        eb+='</tr>'; });
+      $('eb').innerHTML=eb;
+      $('eb').addEventListener('click',ex=>{
+        const c=ex.target.closest('td.c[data-e]'); if(!c) return;
+        document.querySelectorAll('td.c.sel').forEach(x=>x.classList.remove('sel')); c.classList.add('sel');
+        const e=ev[+c.dataset.e], no=+c.dataset.n, d=date(no), x=e.days[iso(no)]||[0,0], s=est(e,no);
+        const span=e.start===e.end?'one day':`${e.n} puzzles across ${num(e.end)-num(e.start)+1} days`;
+        $('einfo').textContent=`${e.name} · ${WD[d.getUTCDay()]} ${dm(d)} · ${LABEL[s]} · ${x[0]} of ${e.per_day} set${x[1]?` (${x[1]} awaiting approval)`:''} · ${span}`;
+      });
+    } else $('eb').innerHTML='<tr><td class="g">No Cup Specials on the calendar.</td></tr>';
     // volume table
     const tot={E:0,M:0,H:0,U:0,a:0,unused:0,draft:0};
     const f=n=>n?n.toLocaleString('en-GB'):'<span class="na">–</span>';

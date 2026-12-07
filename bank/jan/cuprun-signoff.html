@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cup Run Sign-off Jan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>:root{--bg:#F2F4F1;--s:#fff;--ink:#0E1712;--mu:#5D6A62;--ln:#D7DDD8;--ac:#0A8A4A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B110E;--s:#121A16;--ink:#EAF0EC;--mu:#8A988F;--ln:#24302A;--ac:#34D27F}}
+:root[data-theme=dark]{--bg:#0B110E;--s:#121A16;--ink:#EAF0EC;--mu:#8A988F;--ln:#24302A;--ac:#34D27F}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif;padding:0 16px}.w{max-width:860px;margin:0 auto;padding:24px 0 60px}
+h1{font-weight:900;font-stretch:68%;text-transform:uppercase;font-size:clamp(38px,9vw,60px);line-height:.9;margin:0 0 10px}h1 i{font-style:normal;color:var(--ac)}
+p{color:var(--mu)}.note{background:var(--s);border:1px solid var(--ln);padding:12px 14px;color:var(--ink)}
+section{background:var(--s);border:1px solid var(--ln);padding:12px 14px;margin:14px 0}
+h2{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px;color:var(--mu)}h3{margin:0 0 10px;font-weight:900;font-stretch:80%;text-transform:uppercase;font-size:20px}
+.t{background:var(--ac);color:var(--bg);padding:2px 6px;margin-left:6px}
+.ln{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0}.p{border:1px solid var(--ln);padding:5px 8px;text-align:center;min-width:110px}.p b{display:block;font-size:14px}.p i{font:500 11px 'IBM Plex Mono',monospace;color:var(--mu);font-style:normal}
+.src{font-size:12.5px;margin:10px 0 0}.src a{color:var(--ac)}.r{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px;margin:2px 0}.r>span:first-child{font:500 11px 'IBM Plex Mono',monospace;color:var(--mu);text-transform:uppercase;padding-top:3px}
+.m{display:inline-flex;align-items:center;gap:5px;margin:0 12px 4px 0}.m b{font-weight:600}.m i{font:500 12px 'IBM Plex Mono',monospace;font-style:normal;color:var(--mu)}
+.flg{width:21px;height:14px;border:1px solid var(--ln)}.crest{width:17px;height:20px}.ans{display:flex;align-items:center;gap:8px}.ans svg{transform:scale(1.25)}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}details summary h3{display:inline}details summary:after{content:' +';color:var(--ac);font-weight:900}details[open] summary:after{content:' −'}</style></head><body><div class="w">
+<h1>Cup Run <i>sign-off</i></h1><p>14 cup runs for No. 47–60, Fri 1 to Thu 14 Jan 2027. Players see every team the winner beat (in order, with scores) and guess the winner. Tap a day to see the full run.</p>
+<p class="note"><b>Gaps filled:</b> the bank had World Cups 1966–2022 except 1990, so West Germany 1990 and Spain 2026 complete it. The missing Copa Américas (2001, 2004, 2007), AFCONs (2010, 2012, 2013, 2015) and Asian Cups (2015, 2023) are in too, plus three underdog English cup wins: Swansea (League Cup 2013), Newcastle (League Cup 2025) and Leicester (FA Cup 2021). None fall on the FA Cup weekend (8–11 Jan) as FA Cup puzzles.</p>
+<p class="note"><b>How they were checked:</b> every result comes from the page linked under each run (mostly RSSSF). Scores are from the winner's side, so a group defeat shows as 0–1. Penalty wins show the shoot-out score. <b>Left out:</b> Senegal AFCON 2025, because the title was later awarded to Morocco on appeal. <b>New:</b> 14 flags added to the game (Zambia, Uzbekistan, Palestine and others); please glance at them below.</p>
+<p class="note"><b>Same week as Squad Goals:</b> Spain 2026 is the Cup Run answer on 3 Jan and the Squad Goals XI on 13 Jan. Swansea and Newcastle sit on different days from the Squad Goals League Cup finals (Liverpool 11 Jan, Birmingham 14 Jan).</p>
+<div id="list"></div>
+<script>
+const FLAG = (()=>{
+  const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const h=(...c)=>c.map((f,i)=>R(0,+(20*i/c.length).toFixed(2),30,+(20/c.length+.05).toFixed(2),f)).join('');
+  const v=(...c)=>c.map((f,i)=>R(+(30*i/c.length).toFixed(2),0,+(30/c.length+.05).toFixed(2),20,f)).join('');
+  const h3=(a,b,c)=>h(a,b,c), v3=(a,b,c)=>v(a,b,c);
+  const star=(cx,cy,r,f)=>{ let p=''; for(let i=0;i<10;i++){ const a=Math.PI/2+i*Math.PI/5, rr=i%2?r*.4:r; p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(2)+' '+(cy-rr*Math.sin(a)).toFixed(2); } return `<path d="${p}Z" fill="${f}"/>`; };
+  const C=(cx,cy,r,f)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"/>`;
+  const P=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+  const nord=(bg,cr,inner)=>R(0,0,30,20,bg)+R(8,0,5,20,cr)+R(0,7.5,30,5,cr)+(inner?R(9.25,0,2.5,20,inner)+R(0,8.75,30,2.5,inner):'');
+  const stripes=(n,a,b)=>Array.from({length:n},(_,i)=>R(0,+(20*i/n).toFixed(3),30,+(20/n+.05).toFixed(3),i%2?b:a)).join('');
+  return {
+   ESP:R(0,0,30,20,'#AA151B')+R(0,5,30,10,'#F1BF00')+R(7,7.5,3.5,5,'#AA151B'),
+   CRO:h3('#FF0000','#fff','#171796')+'<rect x="12" y="5" width="6" height="7" fill="#fff" stroke="#FF0000" stroke-width=".6"/>'+P('M12 5h2v2h-2zM16 5h2v2h-2zM14 7h2v2h-2zM12 9h2v2h-2zM16 9h2v2h-2z','#FF0000'),
+   ITA:v3('#009246','#fff','#CE2B37'),
+   ALB:R(0,0,30,20,'#E41E20')+P('M15 5l2 2 3-1-1 3 2 2-3 1v3l-3-2-3 2v-3l-3-1 2-2-1-3 3 1z','#000'),
+   GEO:R(0,0,30,20,'#fff')+R(13,0,4,20,'#FF0000')+R(0,8,30,4,'#FF0000')+P('M6 3.5h1v1.5h1.5v1H7V7.5H6V6H4.5V5H6zM22 3.5h1v1.5h1.5v1H23V7.5h-1V6h-1.5V5H22zM6 12.5h1V14h1.5v1H7v1.5H6V15H4.5v-1H6zM22 12.5h1V14h1.5v1H23v1.5h-1V15h-1.5v-1H22z','#FF0000'),
+   GER:h3('#000','#DD0000','#FFCE00'),
+   FRG:h3('#000','#DD0000','#FFCE00'),
+   URS:R(0,0,30,20,'#CC0000')+star(5,4,2.2,'#FFD700'),
+   YUG:h3('#003893','#fff','#DE0000')+star(15,10,4,'#DE0000'),
+   BUL:h3('#fff','#00966E','#D62612'),
+   FRA:v3('#002654','#fff','#CE1126'),
+   ENG:R(0,0,30,20,'#fff')+R(12.5,0,5,20,'#CE1124')+R(0,7.5,30,5,'#CE1124'),
+   ALG:v('#006233','#fff')+C(15.5,10,4.6,'#D21034')+C(16.8,10,3.8,'#fff')+star(17.6,10,2.1,'#D21034'),
+   ARG:h3('#74ACDF','#fff','#74ACDF')+C(15,10,2.2,'#F6B40E'),
+   AUS:R(0,0,30,20,'#012169')+R(0,0,15,10,'#012169')+P('M0 0L15 10M15 0L0 10','none')+'<path d="M0 0L15 10M15 0L0 10" stroke="#fff" stroke-width="2"/><path d="M0 0L15 10M15 0L0 10" stroke="#C8102E" stroke-width=".7"/>'+R(6,0,3,10,'#fff')+R(0,3.5,15,3,'#fff')+R(6.75,0,1.5,10,'#C8102E')+R(0,4.25,15,1.5,'#C8102E')+star(7.5,15,2.4,'#fff')+star(22.5,4,1.2,'#fff')+star(26,9,1.2,'#fff')+star(19.5,10,1.2,'#fff')+star(22.5,16.5,1.2,'#fff'),
+   AUT:h3('#C8102E','#fff','#C8102E'),
+   BEL:v3('#000','#FDDA24','#EF3340'),
+   BFA:h('#EF2B2D','#009E49')+star(15,10,3,'#FCD116'),
+   BOL:h3('#D52B1E','#F9E300','#007934'),
+   BRA:R(0,0,30,20,'#009C3B')+P('M15 2L28 10L15 18L2 10Z','#FFDF00')+C(15,10,4.6,'#002776')+'<path d="M10.6 9.2q4.6-1.6 8.8 1.6" stroke="#fff" stroke-width=".8" fill="none"/>',
+   CAN:R(0,0,30,20,'#fff')+R(0,0,7.5,20,'#D52B1E')+R(22.5,0,7.5,20,'#D52B1E')+P('M15 4l1 2 1.6-.6-.5 3 2-1.6.6 1.4 2.2-.4-.8 2.2 1 .6-3.4 2.6.4 1.2-3.2-.4.1 3h-1l.1-3-3.2.4.4-1.2-3.4-2.6 1-.6-.8-2.2 2.2.4.6-1.4 2 1.6-.5-3 1.6.6z','#D52B1E'),
+   CHI:R(0,0,30,20,'#fff')+R(0,10,30,10,'#D52B1E')+R(0,0,10,10,'#0039A6')+star(5,5,2.6,'#fff'),
+   CHN:R(0,0,30,20,'#EE1C25')+star(5,5,3,'#FFDE00')+star(10,2,1,'#FFDE00')+star(12,4,1,'#FFDE00')+star(12,7,1,'#FFDE00')+star(10,9,1,'#FFDE00'),
+   CIV:v3('#F77F00','#fff','#009E60'),
+   CMR:v3('#007A5E','#CE1126','#FCD116')+star(15,10,2.6,'#FCD116'),
+   COD:R(0,0,30,20,'#007FFF')+P('M0 17L26 0H30V3L4 20H0Z','#F7D618')+P('M0 18.5L28 0H30V1.5L2 20H0Z','#CE1021')+star(5,5,3,'#F7D618'),
+   COL:R(0,0,30,10,'#FCD116')+R(0,10,30,5,'#003893')+R(0,15,30,5,'#CE1126'),
+   CPV:R(0,0,30,20,'#003893')+R(0,10,30,4,'#fff')+R(0,11.3,30,1.4,'#CF2027')+Array.from({length:10},(_,i)=>{const a=i*Math.PI/5;return C((11+4.2*Math.cos(a)).toFixed(2),(12-4.2*Math.sin(a)).toFixed(2),.6,'#F7D116');}).join(''),
+   CRC:R(0,0,30,20,'#002B7F')+R(0,3.33,30,13.34,'#fff')+R(0,6.67,30,6.66,'#CE1126'),
+   CZE:R(0,0,30,10,'#fff')+R(0,10,30,10,'#D7141A')+P('M0 0L15 10L0 20Z','#11457E'),
+   DEN:nord('#C8102E','#fff'),
+   ECU:R(0,0,30,10,'#FFDD00')+R(0,10,30,5,'#034EA2')+R(0,15,30,5,'#ED1C24')+C(15,10,2.4,'#7B5A2E'),
+   EGY:h3('#CE1126','#fff','#000')+R(14,8,2,4,'#C09300'),
+   EQG:h3('#3E9A00','#fff','#E32118')+P('M0 0L7 10L0 20Z','#0073CE')+R(14,8,2,4,'#7B7B7B'),
+   GAB:h3('#009E60','#FCD116','#3A75C4'),
+   GHA:h3('#CE1126','#FCD116','#006B3F')+star(15,10,3,'#000'),
+   GNB:R(0,0,30,10,'#FCD116')+R(0,10,30,10,'#009E49')+R(0,0,10,20,'#CE1126')+star(5,10,2.6,'#000'),
+   GRE:stripes(9,'#0D5EAF','#fff')+R(0,0,11.1,11.1,'#0D5EAF')+R(4.44,0,2.22,11.1,'#fff')+R(0,4.44,11.1,2.22,'#fff'),
+   GUI:v3('#CE1126','#FCD116','#009460'),
+   HON:h3('#00BCE4','#fff','#00BCE4')+star(15,10,1,'#00BCE4')+star(11,8.5,1,'#00BCE4')+star(19,8.5,1,'#00BCE4')+star(11,11.5,1,'#00BCE4')+star(19,11.5,1,'#00BCE4'),
+   HUN:h3('#CD2A3E','#fff','#436F4D'),
+   IRL:v3('#169B62','#fff','#FF883E'),
+   IRQ:h3('#CE1126','#fff','#000')+R(10.5,9,9,2,'#007A3D'),
+   ISL:nord('#02529C','#fff','#DC1E35'),
+   JPN:R(0,0,30,20,'#fff')+C(15,10,6,'#BC002D'),
+   KEN:R(0,0,30,20,'#fff')+R(0,0,30,6,'#000')+R(0,7,30,6,'#BB0000')+R(0,14,30,6,'#006600')+'<ellipse cx="15" cy="10" rx="2.6" ry="5.2" fill="#BB0000" stroke="#000" stroke-width=".6"/>',
+   KOR:R(0,0,30,20,'#fff')+P('M15 5a5 5 0 0 1 0 10a2.5 2.5 0 0 1 0-5a2.5 2.5 0 0 0 0-5','#0047A0')+P('M15 5a5 5 0 0 0 0 10a2.5 2.5 0 0 0 0-5a2.5 2.5 0 0 1 0-5','#CD2E3A')+'<g stroke="#000" stroke-width="1.1"><path d="M5 4l3 -2M5.8 5.2l3-2M6.6 6.4l3-2M21.2 15.6l3-2M22 16.8l3-2M22.8 18l3-2M5 16l3 2M5.8 14.8l3 2M6.6 13.6l3 2M21.2 4.4l3 2M22 3.2l3 2M22.8 2l3 2"/></g>',
+   KSA:R(0,0,30,20,'#006C35')+R(8,6,14,1.6,'#fff')+R(9,8.5,12,1.2,'#fff')+R(9,13,13,1,'#fff'),
+   LBN:R(0,0,30,20,'#fff')+R(0,0,30,5,'#ED1C24')+R(0,15,30,5,'#ED1C24')+P('M15 5.8L19 13.5H11Z','#00A651'),
+   MEX:v3('#006847','#fff','#CE1126')+C(15,10,2.2,'#8C5A2B'),
+   MLI:v3('#14B53A','#FCD116','#CE1126'),
+   MWI:h3('#000','#CE1126','#339E35')+P('M10 6.67a5 4 0 0 1 10 0Z','#CE1126'),
+   NED:h3('#AE1C28','#fff','#21468B'),
+   NGA:v3('#008751','#fff','#008751'),
+   PAN:R(0,0,15,10,'#fff')+R(15,0,15,10,'#DA121A')+R(0,10,15,10,'#072357')+R(15,10,15,10,'#fff')+star(7.5,5,2.4,'#072357')+star(22.5,15,2.4,'#DA121A'),
+   PAR:h3('#D52B1E','#fff','#0038A8')+'<circle cx="15" cy="10" r="2" fill="#fff" stroke="#0038A8" stroke-width=".5"/>',
+   PER:v3('#D91023','#fff','#D91023'),
+   POL:h('#fff','#DC143C'),
+   POR:R(0,0,30,20,'#FF0000')+R(0,0,12,20,'#006600')+C(12,10,3.4,'#FFE000')+'<path d="M10.4 8h3.2v3.2a1.6 1.6 0 0 1-3.2 0z" fill="#fff" stroke="#FF0000" stroke-width=".5"/>',
+   PRK:R(0,0,30,20,'#024FA2')+R(0,3.2,30,13.6,'#fff')+R(0,4,30,12,'#ED1C27')+C(10,10,4,'#fff')+star(10,10,3.6,'#ED1C27'),
+   QAT:R(0,0,30,20,'#8A1538')+P('M0 0H8L11 1.11L8 2.22L11 3.33L8 4.44L11 5.56L8 6.67L11 7.78L8 8.89L11 10L8 11.11L11 12.22L8 13.33L11 14.44L8 15.56L11 16.67L8 17.78L11 18.89L8 20H0Z','#fff'),
+   RSA:R(0,0,30,10,'#E03C31')+R(0,10,30,10,'#001489')+P('M0 0H4.5L13.5 7H30V13H13.5L4.5 20H0Z','#fff')+P('M0 1.5H3L12.6 8.6H30V11.4H12.6L3 18.5H0Z','#007749')+P('M0 3L9.5 10L0 17Z','#FFB81C')+P('M0 4.6L7.3 10L0 15.4Z','#000'),
+   RUS:h3('#fff','#0039A6','#D52B1E'),
+   SEN:v3('#00853F','#FDEF42','#E31B23')+star(15,10,2.6,'#00853F'),
+   SUI:R(0,0,30,20,'#DA291C')+R(13,4,4,12,'#fff')+R(9,8,12,4,'#fff'),
+   SWE:nord('#006AA7','#FECC02'),
+   TAN:R(0,0,30,20,'#00A3DD')+P('M0 0H30L0 20Z','#1EB53A')+P('M0 16L24 0H30V4L6 20H0Z','#FCD116')+P('M0 18L27 0H30V2L3 20H0Z','#000'),
+   TUR:R(0,0,30,20,'#E30A17')+C(11,10,5,'#fff')+C(12.3,10,4,'#E30A17')+star(17.2,10,2.2,'#fff'),
+   UAE:h3('#00732F','#fff','#000')+R(0,0,7.5,20,'#FF0000'),
+   UKR:h('#0057B7','#FFD700'),
+   URU:stripes(9,'#fff','#0038A8')+R(0,0,11.1,11.1,'#fff')+C(5.55,5.55,2.8,'#FCD116'),
+   USA:stripes(13,'#B22234','#fff')+R(0,0,12,10.77,'#3C3B6E')+Array.from({length:12},(_,i)=>C(1.6+(i%4)*2.9,1.8+Math.floor(i/4)*3.3,.55,'#fff')).join(''),
+   VEN:h3('#FCE300','#00247D','#CF142B')+Array.from({length:8},(_,i)=>{const a=Math.PI*(0.15+0.7*i/7);return C((15-5*Math.cos(a)).toFixed(2),(12.2-5*Math.sin(a)).toFixed(2),.45,'#fff');}).join(''),
+   WAL:h('#fff','#00B140')+P('M8 13l3-4 3 1 2-3 3 1 2-2 1 2-2 1 1 2 3 1-2 1-4-1-1 2-3 0-2 2-1-2z','#D30731'),
+   BEN:R(0,0,30,10,'#FCD116')+R(0,10,30,10,'#E8112D')+R(0,0,12,20,'#008751'),
+   ETH:h3('#078930','#FCDD09','#DA121A')+C(15,10,4,'#0F47AF')+star(15,10,2.8,'#FCDD09'),
+   IRN:h3('#239F40','#fff','#DA0000')+C(15,10,1.8,'#DA0000')+C(15,10,1.1,'#fff')+R(14.6,8.4,.8,3.2,'#DA0000'),
+   JOR:h3('#000','#fff','#007A3D')+P('M0 0L14 10L0 20Z','#CE1126')+star(5,10,1.6,'#fff'),
+   KUW:h3('#007A3D','#fff','#CE1126')+P('M0 0L7.5 6.67V13.33L0 20Z','#000'),
+   LBY:h('#E70013','#000','#000','#239E46')+C(14.4,10,2.6,'#fff')+C(15.2,10,2.1,'#000')+star(17.6,10,1.3,'#fff'),
+   MOZ:R(0,0,30,20,'#fff')+R(0,0,30,6,'#009739')+R(0,7,30,6,'#000')+R(0,14,30,6,'#FCE100')+P('M0 0L13 10L0 20Z','#D21034')+star(4.5,10,2.4,'#FCE100'),
+   OMA:h3('#fff','#DB161B','#008000')+R(0,0,9,20,'#DB161B'),
+   PLE:h3('#000','#fff','#009736')+P('M0 0L12 10L0 20Z','#EE2A35'),
+   SDN:h3('#D21034','#fff','#000')+P('M0 0L11 10L0 20Z','#007229'),
+   TCH:R(0,0,30,10,'#fff')+R(0,10,30,10,'#D7141A')+P('M0 0L15 10L0 20Z','#11457E'),
+   TJK:R(0,0,30,20,'#fff')+R(0,0,30,5.7,'#CC0000')+R(0,14.3,30,5.7,'#006600')+P('M12.5 11.5h5l-.4-2-1 .8-1.1-1.6-1.1 1.6-1-.8z','#F8C300'),
+   UZB:R(0,0,30,20,'#fff')+R(0,0,30,6.4,'#0099B5')+R(0,13.6,30,6.4,'#1EB53A')+R(0,6.4,30,.6,'#CE1126')+R(0,13,30,.6,'#CE1126')+C(4.6,3.2,2.2,'#fff')+C(5.5,3.2,2,'#0099B5')+Array.from({length:6},(_,i)=>C(8.5+(i%3)*1.6,1.7+Math.floor(i/3)*1.6,.45,'#fff')).join(''),
+   ZAM:R(0,0,30,20,'#198A00')+R(19.5,8,3.5,12,'#DE2010')+R(23,8,3.5,12,'#000')+R(26.5,8,3.5,12,'#EF7D00')+P('M20.5 4.5q2.5-1.5 4.5 0q2.5-1.5 4.5 0l-2 1.5h-5z','#EF7D00'),
+   ZIM:h('#319208','#FFD200','#DE2010','#000','#DE2010','#FFD200','#319208')+'<path d="M0 0L11 10L0 20Z" fill="#fff" stroke="#000" stroke-width=".6"/>'+star(3.8,10,2.2,'#DE2010'),
+  }; })();
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* our own crest: a plain shield in the club's colours with its short code. Never the club's badge artwork. */
+function crest(t){ const [a,b]=t.c||['#5D6A62','#fff'], light=(h=>{ const n=parseInt(h.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150; })(a);
+  return `<svg class="crest" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2h22v12c0 7-5 11-11 14C7 25 2 21 2 14z" fill="${a}" stroke="${b}" stroke-width="2"/><path d="M2 20c3 0 8-1 22-6v0c0 6-5 10-11 14C8 26 3 23 2 20z" fill="${b}" opacity=".35"/>
+    <text x="13" y="15" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="7" fill="${light?'#0E1712':'#fff'}">${esc(t.code)}</text></svg>`; }
+const icon = t => t.c ? crest(t) : (FLAG[t.code] ? `<svg class="flg" viewBox="0 0 30 20" aria-hidden="true">${FLAG[t.code]}</svg>` : '');
+const D=[{"no": 47, "id": "frg-wc-1990", "lvl": "M", "answer": {"n": "West Germany", "code": "FRG", "a": ["germany"]}, "comp": "World Cup", "year": "1990", "final": "1–0", "src": "Wikipedia: 1990 FIFA World Cup", "url": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Yugoslavia", "code": "YUG"}, "s": "4–1"}, {"t": {"n": "United Arab Emirates", "code": "UAE"}, "s": "5–1"}, {"t": {"n": "Colombia", "code": "COL"}, "s": "1–1"}]}, {"r": "Round of 16", "m": [{"t": {"n": "Netherlands", "code": "NED"}, "s": "2–1"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Czechoslovakia", "code": "TCH"}, "s": "1–0"}]}, {"r": "Semi-final", "m": [{"t": {"n": "England", "code": "ENG"}, "s": "1–1 · 4–3 pens"}]}, {"r": "Final", "m": [{"t": {"n": "Argentina", "code": "ARG"}}]}], "day": "Fri 1 Jan"}, {"no": 48, "id": "zam-afcon-2012", "lvl": "H", "answer": {"n": "Zambia", "code": "ZAM", "a": []}, "comp": "AFCON", "year": "2012", "final": "0–0 aet · 8–7 pens", "src": "RSSSF: African Nations Cup 2012", "url": "https://rsssf.org/tables/2012a.html", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Senegal", "code": "SEN"}, "s": "2–1"}, {"t": {"n": "Libya", "code": "LBY"}, "s": "2–2"}, {"t": {"n": "Equatorial Guinea", "code": "EQG"}, "s": "1–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Sudan", "code": "SDN"}, "s": "3–0"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Ghana", "code": "GHA"}, "s": "1–0"}]}, {"r": "Final", "m": [{"t": {"n": "Ivory Coast", "code": "CIV"}}]}], "day": "Sat 2 Jan"}, {"no": 49, "id": "esp-wc-2026", "lvl": "M", "answer": {"n": "Spain", "code": "ESP", "a": []}, "comp": "World Cup", "year": "2026", "final": "1–0 aet", "src": "RSSSF: World Cup 2026", "url": "https://rsssf.org/tables/2026f.html", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Cape Verde", "code": "CPV"}, "s": "0–0"}, {"t": {"n": "Saudi Arabia", "code": "KSA"}, "s": "4–0"}, {"t": {"n": "Uruguay", "code": "URU"}, "s": "1–0"}]}, {"r": "Round of 32", "m": [{"t": {"n": "Austria", "code": "AUT"}, "s": "3–0"}]}, {"r": "Round of 16", "m": [{"t": {"n": "Portugal", "code": "POR"}, "s": "1–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Belgium", "code": "BEL"}, "s": "2–1"}]}, {"r": "Semi-final", "m": [{"t": {"n": "France", "code": "FRA"}, "s": "2–0"}]}, {"r": "Final", "m": [{"t": {"n": "Argentina", "code": "ARG"}}]}], "day": "Sun 3 Jan"}, {"no": 50, "id": "nga-afcon-2013", "lvl": "M", "answer": {"n": "Nigeria", "code": "NGA", "a": ["super eagles"]}, "comp": "AFCON", "year": "2013", "final": "1–0", "src": "RSSSF: African Nations Cup 2013", "url": "https://rsssf.org/tables/2013a.html", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Burkina Faso", "code": "BFA"}, "s": "1–1"}, {"t": {"n": "Zambia", "code": "ZAM"}, "s": "1–1"}, {"t": {"n": "Ethiopia", "code": "ETH"}, "s": "2–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Ivory Coast", "code": "CIV"}, "s": "2–1"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Mali", "code": "MLI"}, "s": "4–1"}]}, {"r": "Final", "m": [{"t": {"n": "Burkina Faso", "code": "BFA"}}]}], "day": "Mon 4 Jan"}, {"no": 51, "id": "new-lc-2025", "lvl": "M", "answer": {"n": "Newcastle United", "code": "NEW", "c": ["#241F20", "#FFFFFF"], "a": ["newcastle", "toon"]}, "comp": "League Cup", "year": "2025", "final": "2–1", "src": "nufc-history.co.uk: Newcastle League Cup results", "url": "https://nufc-history.co.uk/nufc-League-Cup-results-all-time.html", "rounds": [{"r": "Second round", "m": [{"t": {"n": "Nottingham Forest", "code": "NFO", "c": ["#DD0000", "#FFFFFF"]}, "s": "1–1 · pens"}]}, {"r": "Third round", "m": [{"t": {"n": "AFC Wimbledon", "code": "WIM", "c": ["#1C3E8C", "#FFD700"]}, "s": "1–0"}]}, {"r": "Fourth round", "m": [{"t": {"n": "Chelsea", "code": "CHE", "c": ["#034694", "#FFFFFF"]}, "s": "2–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Brentford", "code": "BRE", "c": ["#E30613", "#FFFFFF"]}, "s": "3–1"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Arsenal", "code": "ARS", "c": ["#EF0107", "#FFFFFF"]}, "s": "2–0 · 2–0"}]}, {"r": "Final", "m": [{"t": {"n": "Liverpool", "code": "LIV", "c": ["#C8102E", "#FFFFFF"]}}]}], "day": "Tue 5 Jan"}, {"no": 52, "id": "aus-asian-2015", "lvl": "M", "answer": {"n": "Australia", "code": "AUS", "a": ["socceroos"]}, "comp": "Asian Cup", "year": "2015", "final": "2–1 aet", "src": "RSSSF: Asian Cup 2015", "url": "https://rsssf.org/tables/2015asch.html", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Kuwait", "code": "KUW"}, "s": "4–1"}, {"t": {"n": "Oman", "code": "OMA"}, "s": "4–0"}, {"t": {"n": "South Korea", "code": "KOR"}, "s": "0–1"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "China", "code": "CHN"}, "s": "2–0"}]}, {"r": "Semi-final", "m": [{"t": {"n": "United Arab Emirates", "code": "UAE"}, "s": "2–0"}]}, {"r": "Final", "m": [{"t": {"n": "South Korea", "code": "KOR"}}]}], "day": "Wed 6 Jan"}, {"no": 53, "id": "swa-lc-2013", "lvl": "M", "answer": {"n": "Swansea City", "code": "SWA", "c": ["#FFFFFF", "#000000"], "a": ["swans", "swansea"]}, "comp": "League Cup", "year": "2013", "final": "5–0", "src": "fchd.info: League Cup 2012–13", "url": "https://www.fchd.info/cups/leaguecup2012-13.htm", "rounds": [{"r": "Second round", "m": [{"t": {"n": "Barnsley", "code": "BAR", "c": ["#E2001A", "#FFFFFF"]}, "s": "3–1"}]}, {"r": "Third round", "m": [{"t": {"n": "Crawley Town", "code": "CRA", "c": ["#C8102E", "#FFFFFF"]}, "s": "3–2"}]}, {"r": "Fourth round", "m": [{"t": {"n": "Liverpool", "code": "LIV", "c": ["#C8102E", "#FFFFFF"]}, "s": "3–1"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Middlesbrough", "code": "MID", "c": ["#E21B23", "#FFFFFF"]}, "s": "1–0"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Chelsea", "code": "CHE", "c": ["#034694", "#FFFFFF"]}, "s": "2–0 · 0–0"}]}, {"r": "Final", "m": [{"t": {"n": "Bradford City", "code": "BFD", "c": ["#7D2135", "#F5A01A"]}}]}], "day": "Thu 7 Jan"}, {"no": 54, "id": "col-copa-2001", "lvl": "H", "answer": {"n": "Colombia", "code": "COL", "a": []}, "comp": "Copa América", "year": "2001", "final": "1–0", "src": "Wikipedia: Colombia at the Copa América", "url": "https://en.wikipedia.org/wiki/Colombia_at_the_Copa_Am%C3%A9rica", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Venezuela", "code": "VEN"}, "s": "2–0"}, {"t": {"n": "Ecuador", "code": "ECU"}, "s": "1–0"}, {"t": {"n": "Chile", "code": "CHI"}, "s": "2–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Peru", "code": "PER"}, "s": "3–0"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Honduras", "code": "HON"}, "s": "2–0"}]}, {"r": "Final", "m": [{"t": {"n": "Mexico", "code": "MEX"}}]}], "day": "Fri 8 Jan"}, {"no": 55, "id": "qat-asian-2023", "lvl": "H", "answer": {"n": "Qatar", "code": "QAT", "a": []}, "comp": "Asian Cup", "year": "2023", "final": "3–1", "src": "olympics.com: AFC Asian Cup Qatar 2023 results", "url": "https://olympics.com/en/news/afc-asian-cup-qatar-2023-football-scores-results-standings-points-table", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Lebanon", "code": "LBN"}, "s": "3–0"}, {"t": {"n": "Tajikistan", "code": "TJK"}, "s": "1–0"}, {"t": {"n": "China", "code": "CHN"}, "s": "1–0"}]}, {"r": "Round of 16", "m": [{"t": {"n": "Palestine", "code": "PLE"}, "s": "2–1"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Uzbekistan", "code": "UZB"}, "s": "1–1 · 3–2 pens"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Iran", "code": "IRN"}, "s": "3–2"}]}, {"r": "Final", "m": [{"t": {"n": "Jordan", "code": "JOR"}}]}], "day": "Sat 9 Jan"}, {"no": 56, "id": "egy-afcon-2010", "lvl": "H", "answer": {"n": "Egypt", "code": "EGY", "a": ["pharaohs"]}, "comp": "AFCON", "year": "2010", "final": "1–0", "src": "RSSSF: African Nations Cup 2010", "url": "https://rsssf.org/tables/2010a-det.html", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Nigeria", "code": "NGA"}, "s": "3–1"}, {"t": {"n": "Mozambique", "code": "MOZ"}, "s": "2–0"}, {"t": {"n": "Benin", "code": "BEN"}, "s": "2–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Cameroon", "code": "CMR"}, "s": "3–1 aet"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Algeria", "code": "ALG"}, "s": "4–0"}]}, {"r": "Final", "m": [{"t": {"n": "Ghana", "code": "GHA"}}]}], "day": "Sun 10 Jan"}, {"no": 57, "id": "bra-copa-2004", "lvl": "M", "answer": {"n": "Brazil", "code": "BRA", "a": []}, "comp": "Copa América", "year": "2004", "final": "2–2 · 4–2 pens", "src": "RSSSF: Copa América 2004", "url": "https://rsssf.org/tables/2004sa.html", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Chile", "code": "CHI"}, "s": "1–0"}, {"t": {"n": "Costa Rica", "code": "CRC"}, "s": "4–1"}, {"t": {"n": "Paraguay", "code": "PAR"}, "s": "1–2"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Mexico", "code": "MEX"}, "s": "4–0"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Uruguay", "code": "URU"}, "s": "1–1 · 5–3 pens"}]}, {"r": "Final", "m": [{"t": {"n": "Argentina", "code": "ARG"}}]}], "day": "Mon 11 Jan"}, {"no": 58, "id": "civ-afcon-2015", "lvl": "H", "answer": {"n": "Ivory Coast", "code": "CIV", "a": ["cote d'ivoire", "cote divoire"]}, "comp": "AFCON", "year": "2015", "final": "0–0 aet · 9–8 pens", "src": "RSSSF: African Nations Cup 2015", "url": "https://rsssf.org/tables/2015a-det.html", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Guinea", "code": "GUI"}, "s": "1–1"}, {"t": {"n": "Mali", "code": "MLI"}, "s": "1–1"}, {"t": {"n": "Cameroon", "code": "CMR"}, "s": "1–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Algeria", "code": "ALG"}, "s": "3–1"}]}, {"r": "Semi-final", "m": [{"t": {"n": "DR Congo", "code": "COD"}, "s": "3–1"}]}, {"r": "Final", "m": [{"t": {"n": "Ghana", "code": "GHA"}}]}], "day": "Tue 12 Jan"}, {"no": 59, "id": "lei-facup-2021", "lvl": "M", "answer": {"n": "Leicester City", "code": "LEI", "c": ["#003090", "#FDBE11"], "a": ["leicester", "foxes"]}, "comp": "FA Cup", "year": "2021", "final": "1–0", "src": "leicsfootball.co.uk: FA Cup 2020–21", "url": "https://leicsfootball.co.uk/fa-cup-2020-21/", "rounds": [{"r": "Third round", "m": [{"t": {"n": "Stoke City", "code": "STK", "c": ["#E03A3E", "#FFFFFF"]}, "s": "4–0"}]}, {"r": "Fourth round", "m": [{"t": {"n": "Brentford", "code": "BRE", "c": ["#E30613", "#FFFFFF"]}, "s": "3–1"}]}, {"r": "Fifth round", "m": [{"t": {"n": "Brighton & Hove Albion", "code": "BHA", "c": ["#0057B8", "#FFFFFF"]}, "s": "1–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Manchester United", "code": "MUN", "c": ["#DA291C", "#FFFFFF"]}, "s": "3–1"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Southampton", "code": "SOU", "c": ["#D71920", "#FFFFFF"]}, "s": "1–0"}]}, {"r": "Final", "m": [{"t": {"n": "Chelsea", "code": "CHE", "c": ["#034694", "#FFFFFF"]}}]}], "day": "Wed 13 Jan"}, {"no": 60, "id": "bra-copa-2007", "lvl": "M", "answer": {"n": "Brazil", "code": "BRA", "a": []}, "comp": "Copa América", "year": "2007", "final": "3–0", "src": "RSSSF: Copa América 2007", "url": "https://rsssf.org/tables/2007sa.html", "rounds": [{"r": "Group stage", "m": [{"t": {"n": "Mexico", "code": "MEX"}, "s": "0–2"}, {"t": {"n": "Chile", "code": "CHI"}, "s": "3–0"}, {"t": {"n": "Ecuador", "code": "ECU"}, "s": "1–0"}]}, {"r": "Quarter-final", "m": [{"t": {"n": "Chile", "code": "CHI"}, "s": "6–1"}]}, {"r": "Semi-final", "m": [{"t": {"n": "Uruguay", "code": "URU"}, "s": "2–2 · 5–4 pens"}]}, {"r": "Final", "m": [{"t": {"n": "Argentina", "code": "ARG"}}]}], "day": "Thu 14 Jan"}];
+const t=x=>`<span class="m">${icon(x.t)}<b>${esc(x.t.n)}</b>${x.s?`<i>${esc(x.s)}</i>`:'<i>final</i>'}</span>`;
+document.getElementById('list').innerHTML=D.map(c=>`<section><details><summary><h2>No. ${c.no} · ${c.day} · ${c.comp} ${c.year} · ${c.lvl==='H'?'Hard':'Medium'}</h2><div class="ans">${icon(c.answer)}<h3>${esc(c.answer.n)}</h3></div></summary>
+${c.rounds.map(r=>`<div class="r"><span>${esc(r.r)}</span><div>${r.m.map(t).join('')}</div></div>`).join('')}
+<p class="src">Final: ${esc(c.final)} · Source: <a href="${c.url}" target="_blank" rel="noopener">${esc(c.src)}</a></p></details></section>`).join('');
+</script></div></body></html>
