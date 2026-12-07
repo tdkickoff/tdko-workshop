@@ -1,0 +1,1000 @@
+[
+ {
+  "no": 47,
+  "start": {
+   "p": [
+    "Gerard Piqué",
+    "Defender",
+    "Spain",
+    [
+     "pique",
+     "gerard pique"
+    ]
+   ],
+   "clubs": "Barcelona"
+  },
+  "links": [
+   {
+    "p": [
+     "Carles Puyol",
+     "Defender",
+     "Spain",
+     [
+      "puyol"
+     ]
+    ],
+    "t": "club",
+    "x": "Barcelona teammates (2009 Champions League final)",
+    "src": "squad:bar09"
+   },
+   {
+    "p": [
+     "Iker Casillas",
+     "Goalkeeper",
+     "Spain",
+     [
+      "casillas"
+     ]
+    ],
+    "t": "intl",
+    "x": "Spain teammates (2010 World Cup final)",
+    "src": "squad:esp10"
+   },
+   {
+    "p": [
+     "Raphaël Varane",
+     "Defender",
+     "France",
+     [
+      "varane",
+      "raphael varane"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2014 Champions League final)",
+    "src": "squad:rma14"
+   },
+   {
+    "p": [
+     "André Onana",
+     "Goalkeeper",
+     "Cameroon",
+     [
+      "onana",
+      "andre onana"
+     ]
+    ],
+    "t": "club",
+    "x": "Manchester United teammates (2024 FA Cup final)",
+    "src": "squad:mun24"
+   }
+  ],
+  "d": "e"
+ },
+ {
+  "no": 48,
+  "start": {
+   "p": [
+    "Thomas Müller",
+    "Midfielder",
+    "Germany",
+    [
+     "muller",
+     "thomas muller"
+    ]
+   ],
+   "clubs": "Bayern Munich"
+  },
+  "links": [
+   {
+    "p": [
+     "Manuel Neuer",
+     "Goalkeeper",
+     "Germany",
+     [
+      "neuer"
+     ]
+    ],
+    "t": "intl",
+    "x": "Germany teammates (2014 World Cup final)",
+    "src": "squad:ger14"
+   },
+   {
+    "p": [
+     "David Alaba",
+     "Defender",
+     "Austria",
+     [
+      "alaba"
+     ]
+    ],
+    "t": "club",
+    "x": "Bayern Munich teammates (2013 Champions League final)",
+    "src": "squad:bay13"
+   },
+   {
+    "p": [
+     "Dani Carvajal",
+     "Defender",
+     "Spain",
+     [
+      "carvajal"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2022 Champions League final)",
+    "src": "squad:rma22"
+   },
+   {
+    "p": [
+     "Unai Simón",
+     "Goalkeeper",
+     "Spain",
+     [
+      "simon",
+      "unai simon"
+     ]
+    ],
+    "t": "intl",
+    "x": "Spain teammates (2024 European Championship final)",
+    "src": "squad:esp24"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 49,
+  "start": {
+   "p": [
+    "Thierry Henry",
+    "Forward",
+    "France",
+    [
+     "henry"
+    ]
+   ],
+   "clubs": "Arsenal, Barcelona"
+  },
+  "links": [
+   {
+    "p": [
+     "Cesc Fàbregas",
+     "Midfielder",
+     "Spain",
+     [
+      "fabregas",
+      "cesc fabregas"
+     ]
+    ],
+    "t": "club",
+    "x": "Arsenal teammates (2006 Champions League final)",
+    "src": "squad:ars06"
+   },
+   {
+    "p": [
+     "César Azpilicueta",
+     "Defender",
+     "Spain",
+     [
+      "azpilicueta",
+      "cesar azpilicueta"
+     ]
+    ],
+    "t": "club",
+    "x": "Chelsea teammates (2015 League Cup final)",
+    "src": "squad:che15"
+   },
+   {
+    "p": [
+     "Mason Mount",
+     "Midfielder",
+     "England",
+     [
+      "mount"
+     ]
+    ],
+    "t": "club",
+    "x": "Chelsea teammates (2021 Champions League final)",
+    "src": "squad:che21"
+   },
+   {
+    "p": [
+     "Jordan Pickford",
+     "Goalkeeper",
+     "England",
+     [
+      "pickford"
+     ]
+    ],
+    "t": "intl",
+    "x": "England teammates (2020 European Championship final)",
+    "src": "https://www.statshub.com/fixture/italy-vs-england-mpdfh3/177782"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 50,
+  "start": {
+   "p": [
+    "Cristiano Ronaldo",
+    "Forward",
+    "Portugal",
+    [
+     "ronaldo"
+    ]
+   ],
+   "clubs": "Manchester United, Real Madrid"
+  },
+  "links": [
+   {
+    "p": [
+     "Toni Kroos",
+     "Midfielder",
+     "Germany",
+     [
+      "kroos"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2016 Champions League final)",
+    "src": "squad:rma16"
+   },
+   {
+    "p": [
+     "Antonio Rüdiger",
+     "Defender",
+     "Germany",
+     [
+      "rudiger",
+      "antonio rudiger"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2024 Champions League final)",
+    "src": "squad:rma24"
+   },
+   {
+    "p": [
+     "Jorginho",
+     "Midfielder",
+     "Italy",
+     []
+    ],
+    "t": "club",
+    "x": "Chelsea teammates (2021 Champions League final)",
+    "src": "squad:che21"
+   },
+   {
+    "p": [
+     "Gianluigi Donnarumma",
+     "Goalkeeper",
+     "Italy",
+     [
+      "donnarumma"
+     ]
+    ],
+    "t": "intl",
+    "x": "Italy teammates (2020 European Championship final)",
+    "src": "squad:ita20"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 51,
+  "start": {
+   "p": [
+    "Sergio Busquets",
+    "Midfielder",
+    "Spain",
+    [
+     "busquets"
+    ]
+   ],
+   "clubs": "Barcelona"
+  },
+  "links": [
+   {
+    "p": [
+     "Andrés Iniesta",
+     "Midfielder",
+     "Spain",
+     [
+      "iniesta",
+      "andres iniesta"
+     ]
+    ],
+    "t": "club",
+    "x": "Barcelona teammates (2015 Champions League final)",
+    "src": "squad:bar15"
+   },
+   {
+    "p": [
+     "Iker Casillas",
+     "Goalkeeper",
+     "Spain",
+     [
+      "casillas"
+     ]
+    ],
+    "t": "intl",
+    "x": "Spain teammates (2008 European Championship final)",
+    "src": "squad:esp08"
+   },
+   {
+    "p": [
+     "Ángel Di María",
+     "Midfielder",
+     "Argentina",
+     [
+      "di maria",
+      "angel di maria"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2014 Champions League final)",
+    "src": "squad:rma14"
+   },
+   {
+    "p": [
+     "Emiliano Martínez",
+     "Goalkeeper",
+     "Argentina",
+     [
+      "emiliano martinez",
+      "emi martinez",
+      "dibu",
+      "martinez"
+     ]
+    ],
+    "t": "intl",
+    "x": "Argentina teammates (2022 World Cup final)",
+    "src": "squad:arg22"
+   }
+  ],
+  "d": "e"
+ },
+ {
+  "no": 52,
+  "start": {
+   "p": [
+    "Jérôme Boateng",
+    "Defender",
+    "Germany",
+    [
+     "boateng",
+     "jerome boateng"
+    ]
+   ],
+   "clubs": "Bayern Munich"
+  },
+  "links": [
+   {
+    "p": [
+     "Manuel Neuer",
+     "Goalkeeper",
+     "Germany",
+     [
+      "neuer"
+     ]
+    ],
+    "t": "intl",
+    "x": "Germany teammates (2014 World Cup final)",
+    "src": "squad:ger14"
+   },
+   {
+    "p": [
+     "Thiago",
+     "Midfielder",
+     "Spain",
+     [
+      "thiago alcantara",
+      "thiago alcântara"
+     ]
+    ],
+    "t": "club",
+    "x": "Bayern Munich teammates (2020 Champions League final)",
+    "src": "squad:bay20"
+   },
+   {
+    "p": [
+     "Virgil van Dijk",
+     "Defender",
+     "Netherlands",
+     [
+      "van dijk",
+      "virgil"
+     ]
+    ],
+    "t": "club",
+    "x": "Liverpool teammates (2022 Champions League final)",
+    "src": "https://www.statshub.com/fixture/liverpool-vs-real-madrid-mp9uxg/172492"
+   },
+   {
+    "p": [
+     "Andrew Robertson",
+     "Defender",
+     "Scotland",
+     [
+      "robertson"
+     ]
+    ],
+    "t": "club",
+    "x": "Liverpool teammates (2019 Champions League final)",
+    "src": "squad:liv19"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 53,
+  "start": {
+   "p": [
+    "Sol Campbell",
+    "Defender",
+    "England",
+    [
+     "campbell"
+    ]
+   ],
+   "clubs": "Arsenal, Portsmouth"
+  },
+  "links": [
+   {
+    "p": [
+     "Ashley Cole",
+     "Defender",
+     "England",
+     [
+      "cole"
+     ]
+    ],
+    "t": "club",
+    "x": "Arsenal teammates (2006 Champions League final)",
+    "src": "squad:ars06"
+   },
+   {
+    "p": [
+     "Petr Čech",
+     "Goalkeeper",
+     "Czech Republic",
+     [
+      "cech",
+      "petr cech"
+     ]
+    ],
+    "t": "club",
+    "x": "Chelsea teammates (2012 Champions League final)",
+    "src": "squad:che12"
+   },
+   {
+    "p": [
+     "Cesc Fàbregas",
+     "Midfielder",
+     "Spain",
+     [
+      "fabregas",
+      "cesc fabregas"
+     ]
+    ],
+    "t": "club",
+    "x": "Chelsea teammates (2015 League Cup final)",
+    "src": "squad:che15"
+   },
+   {
+    "p": [
+     "David Silva",
+     "Midfielder",
+     "Spain",
+     [
+      "silva"
+     ]
+    ],
+    "t": "intl",
+    "x": "Spain teammates (2012 European Championship final)",
+    "src": "squad:esp12"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 54,
+  "start": {
+   "p": [
+    "Luka Modrić",
+    "Midfielder",
+    "Croatia",
+    [
+     "modric",
+     "luka modric"
+    ]
+   ],
+   "clubs": "Real Madrid"
+  },
+  "links": [
+   {
+    "p": [
+     "Casemiro",
+     "Midfielder",
+     "Brazil",
+     []
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2022 Champions League final)",
+    "src": "squad:rma22"
+   },
+   {
+    "p": [
+     "Raphaël Varane",
+     "Defender",
+     "France",
+     [
+      "varane",
+      "raphael varane"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2017 Champions League final)",
+    "src": "squad:rma17"
+   },
+   {
+    "p": [
+     "Kobbie Mainoo",
+     "Midfielder",
+     "England",
+     [
+      "mainoo"
+     ]
+    ],
+    "t": "club",
+    "x": "Manchester United teammates (2024 FA Cup final)",
+    "src": "squad:mun24"
+   },
+   {
+    "p": [
+     "Jordan Pickford",
+     "Goalkeeper",
+     "England",
+     [
+      "pickford"
+     ]
+    ],
+    "t": "intl",
+    "x": "England teammates (2024 European Championship final)",
+    "src": "https://www.statshub.com/fixture/spain-vs-england-mbh8cw/5918"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 55,
+  "start": {
+   "p": [
+    "Lúcio",
+    "Defender",
+    "Brazil",
+    [
+     "lucio"
+    ]
+   ],
+   "clubs": "Inter Milan"
+  },
+  "links": [
+   {
+    "p": [
+     "Samuel Eto'o",
+     "Forward",
+     "Cameroon",
+     [
+      "eto'o",
+      "etoo",
+      "samuel etoo"
+     ]
+    ],
+    "t": "club",
+    "x": "Inter Milan teammates (2010 Champions League final)",
+    "src": "squad:int10"
+   },
+   {
+    "p": [
+     "Víctor Valdés",
+     "Goalkeeper",
+     "Spain",
+     [
+      "valdes",
+      "victor valdes"
+     ]
+    ],
+    "t": "club",
+    "x": "Barcelona teammates (2006 Champions League final)",
+    "src": "squad:bar06"
+   },
+   {
+    "p": [
+     "Thierry Henry",
+     "Forward",
+     "France",
+     [
+      "henry"
+     ]
+    ],
+    "t": "club",
+    "x": "Barcelona teammates (2009 Champions League final)",
+    "src": "squad:bar09"
+   },
+   {
+    "p": [
+     "Fabien Barthez",
+     "Goalkeeper",
+     "France",
+     [
+      "barthez"
+     ]
+    ],
+    "t": "intl",
+    "x": "France teammates (2000 European Championship final)",
+    "src": "squad:fra00"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 56,
+  "start": {
+   "p": [
+    "Lautaro Martínez",
+    "Forward",
+    "Argentina",
+    [
+     "lautaro",
+     "lautaro martinez"
+    ]
+   ],
+   "clubs": "Inter Milan"
+  },
+  "links": [
+   {
+    "p": [
+     "Nicolò Barella",
+     "Midfielder",
+     "Italy",
+     [
+      "barella",
+      "nicolo barella"
+     ]
+    ],
+    "t": "club",
+    "x": "Inter Milan teammates (2023 Champions League final)",
+    "src": "https://www.statshub.com/fixture/manchester-city-vs-inter-mp43hq/159845"
+   },
+   {
+    "p": [
+     "Gianluigi Donnarumma",
+     "Goalkeeper",
+     "Italy",
+     [
+      "donnarumma"
+     ]
+    ],
+    "t": "intl",
+    "x": "Italy teammates (2020 European Championship final)",
+    "src": "squad:ita20"
+   },
+   {
+    "p": [
+     "Fabián Ruiz",
+     "Midfielder",
+     "Spain",
+     [
+      "ruiz",
+      "fabian ruiz"
+     ]
+    ],
+    "t": "club",
+    "x": "Paris Saint-Germain teammates (2025 Champions League final)",
+    "src": "squad:psg25"
+   },
+   {
+    "p": [
+     "Unai Simón",
+     "Goalkeeper",
+     "Spain",
+     [
+      "simon",
+      "unai simon"
+     ]
+    ],
+    "t": "intl",
+    "x": "Spain teammates (2024 European Championship final)",
+    "src": "squad:esp24"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 57,
+  "start": {
+   "p": [
+    "David Villa",
+    "Forward",
+    "Spain",
+    [
+     "villa"
+    ]
+   ],
+   "clubs": "Barcelona"
+  },
+  "links": [
+   {
+    "p": [
+     "Pedro",
+     "Forward",
+     "Spain",
+     []
+    ],
+    "t": "intl",
+    "x": "Spain teammates (2010 World Cup final)",
+    "src": "squad:esp10"
+   },
+   {
+    "p": [
+     "Dani Alves",
+     "Defender",
+     "Brazil",
+     [
+      "alves"
+     ]
+    ],
+    "t": "club",
+    "x": "Barcelona teammates (2011 Champions League final)",
+    "src": "squad:bar11"
+   },
+   {
+    "p": [
+     "Lionel Messi",
+     "Forward",
+     "Argentina",
+     [
+      "messi"
+     ]
+    ],
+    "t": "club",
+    "x": "Barcelona teammates (2015 Champions League final)",
+    "src": "squad:bar15"
+   },
+   {
+    "p": [
+     "Emiliano Martínez",
+     "Goalkeeper",
+     "Argentina",
+     [
+      "emiliano martinez",
+      "emi martinez",
+      "dibu",
+      "martinez"
+     ]
+    ],
+    "t": "intl",
+    "x": "Argentina teammates (2022 World Cup final)",
+    "src": "squad:arg22"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 58,
+  "start": {
+   "p": [
+    "Karim Benzema",
+    "Forward",
+    "France",
+    [
+     "benzema"
+    ]
+   ],
+   "clubs": "Real Madrid"
+  },
+  "links": [
+   {
+    "p": [
+     "Vinícius Júnior",
+     "Forward",
+     "Brazil",
+     [
+      "vinicius",
+      "vini",
+      "vinicius junior",
+      "vini jr"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2022 Champions League final)",
+    "src": "squad:rma22"
+   },
+   {
+    "p": [
+     "Antonio Rüdiger",
+     "Defender",
+     "Germany",
+     [
+      "rudiger",
+      "antonio rudiger"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2024 Champions League final)",
+    "src": "squad:rma24"
+   },
+   {
+    "p": [
+     "N'Golo Kanté",
+     "Midfielder",
+     "France",
+     [
+      "kante",
+      "n'golo kante",
+      "ngolo kante"
+     ]
+    ],
+    "t": "club",
+    "x": "Chelsea teammates (2021 Champions League final)",
+    "src": "squad:che21"
+   },
+   {
+    "p": [
+     "Hugo Lloris",
+     "Goalkeeper",
+     "France",
+     [
+      "lloris"
+     ]
+    ],
+    "t": "intl",
+    "x": "France teammates (2018 World Cup final)",
+    "src": "squad:fra18"
+   }
+  ],
+  "d": "h"
+ },
+ {
+  "no": 59,
+  "start": {
+   "p": [
+    "Ivan Rakitić",
+    "Midfielder",
+    "Croatia",
+    [
+     "rakitic",
+     "ivan rakitic"
+    ]
+   ],
+   "clubs": "Barcelona"
+  },
+  "links": [
+   {
+    "p": [
+     "Javier Mascherano",
+     "Defender",
+     "Argentina",
+     [
+      "mascherano"
+     ]
+    ],
+    "t": "club",
+    "x": "Barcelona teammates (2015 Champions League final)",
+    "src": "squad:bar15"
+   },
+   {
+    "p": [
+     "Lionel Messi",
+     "Forward",
+     "Argentina",
+     [
+      "messi"
+     ]
+    ],
+    "t": "club",
+    "x": "Barcelona teammates (2011 Champions League final)",
+    "src": "squad:bar11"
+   },
+   {
+    "p": [
+     "Lautaro Martínez",
+     "Forward",
+     "Argentina",
+     [
+      "lautaro",
+      "lautaro martinez"
+     ]
+    ],
+    "t": "intl",
+    "x": "Argentina teammates (2021 Copa América final)",
+    "src": "squad:arg21"
+   },
+   {
+    "p": [
+     "Marcelo Brozović",
+     "Midfielder",
+     "Croatia",
+     [
+      "brozovic",
+      "marcelo brozovic"
+     ]
+    ],
+    "t": "club",
+    "x": "Inter Milan teammates (2023 Champions League final)",
+    "src": "https://www.statshub.com/fixture/manchester-city-vs-inter-mp43hq/159845"
+   }
+  ],
+  "d": "m"
+ },
+ {
+  "no": 60,
+  "start": {
+   "p": [
+    "Marcelo",
+    "Defender",
+    "Brazil",
+    []
+   ],
+   "clubs": "Real Madrid"
+  },
+  "links": [
+   {
+    "p": [
+     "Keylor Navas",
+     "Goalkeeper",
+     "Costa Rica",
+     [
+      "navas"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2016 Champions League final)",
+    "src": "squad:rma16"
+   },
+   {
+    "p": [
+     "Toni Kroos",
+     "Midfielder",
+     "Germany",
+     [
+      "kroos"
+     ]
+    ],
+    "t": "club",
+    "x": "Real Madrid teammates (2017 Champions League final)",
+    "src": "squad:rma17"
+   },
+   {
+    "p": [
+     "Manuel Neuer",
+     "Goalkeeper",
+     "Germany",
+     [
+      "neuer"
+     ]
+    ],
+    "t": "intl",
+    "x": "Germany teammates (2014 World Cup final)",
+    "src": "squad:ger14"
+   },
+   {
+    "p": [
+     "Mario Mandžukić",
+     "Forward",
+     "Croatia",
+     [
+      "mandzukic",
+      "mario mandzukic"
+     ]
+    ],
+    "t": "club",
+    "x": "Bayern Munich teammates (2013 Champions League final)",
+    "src": "squad:bay13"
+   }
+  ],
+  "d": "m"
+ }
+]

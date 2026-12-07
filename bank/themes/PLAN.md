@@ -277,5 +277,15 @@ per-player per-match: passes, passesCompleted, keyPasses, duelsWon, interception
 # Themed events are NOT the daily (owner, 7 Dec 2026)
 Themed days run as an event in the event section of the site (like 12 Days of Christmas): 12 themed puzzles, one game a day, across a 3–4 day event.
 The daily puzzles on those days stay ordinary. So a themed date needs BOTH its usual daily set and the event's puzzles.
-FA Cup third round event (owner, 7 Dec 2026): a themed version of ALL 12 games, spread across the days the round is played, expected Fri 8 – Mon 11 Jan 2027 (confirm when the FA fixes the ties).
+FA Cup third round event: SUPERSEDED by the 2027 Football Schedule below (9–10 Jan, 6 puzzles).
 League Cup: the final only is an event (28 Feb 2027); the semi-final days (11 and 25 Jan) are normal days. Reserved in the bank for it: squad:wim88 (Wimbledon 1988), squad:mci26fa (Man City 2026).
+
+# 2027 Cup Specials: the owner's 2027 Football Schedule (sent 7 Dec 2026). THIS REPLACES all earlier event plans above.
+Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup Specials calendar reads it).
+- 31 events from 9 Jan to 25 Jul 2027. Every set releases all at once on the event's first day.
+- 6-puzzle sets: Fast Break, Who's That Baller, Squad Goals, Ranked Highly, Shirt Swap (7-letter words), In The Mixer.
+- All 12 games: FA Cup Final (15 May), Champions League Final (5 Jun), International Break (7–15 Jun), Gold Cup Final (11 Jul), AFCON Final (17 Jul), Women's World Cup Final (25 Jul).
+- Now IN (reverses 19 Nov): Gold Cup final, Women's FA Cup final (16 May), Women's World Cup final.
+- FA Cup Third Round is now Sat 9 – Sun 10 Jan, 6 puzzles (was 8–11 Jan, all 12). League Cup Final 28 Feb: 6 puzzles. No League Cup semi-final events.
+- Theme colours per event are in EVENTS (colours).
+- Clash: Sat 20 Mar has the Manchester Derby (one day) AND the FA Cup Quarter-finals (20–21 Mar). The site's Cup Special bar shows one event at a time.
