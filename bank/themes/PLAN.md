@@ -289,3 +289,6 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 - FA Cup Third Round is now Sat 9 – Sun 10 Jan, 6 puzzles (was 8–11 Jan, all 12). League Cup Final 28 Feb: 6 puzzles. No League Cup semi-final events.
 - Theme colours per event are in EVENTS (colours).
 - Clash: Sat 20 Mar has the Manchester Derby (one day) AND the FA Cup Quarter-finals (20–21 Mar). The site's Cup Special bar shows one event at a time.
+
+# Puzzle ideas from the owner (7 Dec 2026)
+- Premier League clean sheets, goals and assists filtered by nationality: British only, non-British only, or one country (e.g. most PL goals by a French player, most PL clean sheets by a non-British keeper). Good for Top Four, Clean Sweep and Offside. Source per list, and flag live where active players are close.
