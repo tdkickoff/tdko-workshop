@@ -45,7 +45,10 @@
   var EVENTS = [
     {id:'xmas26', name:'12 Days of Christmas', start:'2026-12-25', end:'2027-01-05', xmas:true, streak:true, n:12},
     // 2027 themed days (owner's schedule, bank/themes/PLAN.md). Dates checked against thefa.com round dates on 3 Dec 2026; re-check ~2 weeks before.
-    {id:'facup-r3-27', name:'FA Cup Third Round', start:'2027-01-09', end:'2027-01-10', n:6}
+    // owner, 7 Dec 2026: a themed version of all 12 games, across the days the round is played (expected Fri 8 – Mon 11 Jan; confirm once the FA fixes the ties)
+    {id:'facup-r3-27', name:'FA Cup Third Round', start:'2027-01-08', end:'2027-01-11', n:12},
+    // League Cup: the final only (owner, 7 Dec 2026). Puzzle count to decide when it's built.
+    {id:'efl-final-27', name:'League Cup Final', start:'2027-02-28', end:'2027-02-28', n:6}
   ];
   var el=document.getElementById('cupsp'); if(!el) return;
   var q=window.TDKO_TEST?location.search:'', m=/[?&]csdate=(\d{4}-\d\d-\d\d)/.exec(q), demo=/[?&]csdemo=1/.test(q);

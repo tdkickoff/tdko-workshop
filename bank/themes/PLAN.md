@@ -277,4 +277,5 @@ per-player per-match: passes, passesCompleted, keyPasses, duelsWon, interception
 # Themed events are NOT the daily (owner, 7 Dec 2026)
 Themed days run as an event in the event section of the site (like 12 Days of Christmas): 12 themed puzzles, one game a day, across a 3–4 day event.
 The daily puzzles on those days stay ordinary. So a themed date needs BOTH its usual daily set and the event's puzzles.
-FA Cup third round event: 9–10 Jan 2027 (runs 3–4 days around it). Reserved in the bank for it: squad:wim88 (Wimbledon 1988), squad:mci26fa (Man City 2026).
+FA Cup third round event (owner, 7 Dec 2026): a themed version of ALL 12 games, spread across the days the round is played, expected Fri 8 – Mon 11 Jan 2027 (confirm when the FA fixes the ties).
+League Cup: the final only is an event (28 Feb 2027); the semi-final days (11 and 25 Jan) are normal days. Reserved in the bank for it: squad:wim88 (Wimbledon 1988), squad:mci26fa (Man City 2026).
