@@ -1,0 +1,2018 @@
+[
+ {
+  "r": [
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "club",
+    "Liverpool"
+   ],
+   [
+    "club",
+    "Arsenal"
+   ]
+  ],
+  "c": [
+   [
+    "nat",
+    "England"
+   ],
+   [
+    "club",
+    "Chelsea"
+   ],
+   [
+    "club",
+    "Manchester City"
+   ]
+  ],
+  "rl": [
+   "Manchester United",
+   "Liverpool",
+   "Arsenal"
+  ],
+  "cl": [
+   "England",
+   "Chelsea",
+   "Manchester City"
+  ],
+  "ex": [
+   "Mason Mount",
+   "Juan Mata",
+   "Peter Schmeichel",
+   "Steven Gerrard",
+   "Fernando Torres",
+   "Nicolas Anelka",
+   "Ashley Cole",
+   "Emmanuel Petit",
+   "Patrick Vieira"
+  ],
+  "n": [
+   26,
+   5,
+   4,
+   41,
+   5,
+   6,
+   7,
+   10,
+   5
+  ],
+  "date": "2026-12-14"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "club",
+    "Juventus"
+   ],
+   [
+    "club",
+    "Bayern Munich"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "W"
+   ],
+   [
+    "nat",
+    "France"
+   ],
+   [
+    "club",
+    "Inter"
+   ]
+  ],
+  "rl": [
+   "Manchester United",
+   "Juventus",
+   "Bayern Munich"
+  ],
+  "cl": [
+   "Won the World Cup",
+   "France",
+   "Inter"
+  ],
+  "ex": [
+   "Bobby Charlton",
+   "Eric Cantona",
+   "Alexis Sánchez",
+   "Zinedine Zidane",
+   "Thierry Henry",
+   "Patrick Vieira",
+   "Toni Kroos",
+   "Jean-Pierre Papin",
+   "Lukas Podolski"
+  ],
+  "n": [
+   5,
+   6,
+   5,
+   18,
+   10,
+   6,
+   24,
+   9,
+   4
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Manchester City"
+   ],
+   [
+    "club",
+    "Paris Saint-Germain"
+   ],
+   [
+    "club",
+    "Barcelona"
+   ]
+  ],
+  "c": [
+   [
+    "club",
+    "Chelsea"
+   ],
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "nat",
+    "Spain"
+   ]
+  ],
+  "rl": [
+   "Manchester City",
+   "Paris Saint-Germain",
+   "Barcelona"
+  ],
+  "cl": [
+   "Chelsea",
+   "AC Milan",
+   "Spain"
+  ],
+  "ex": [
+   "Nicolas Anelka",
+   "Patrick Vieira",
+   "David Silva",
+   "David Luiz",
+   "Thiago Silva",
+   "Mikel Arteta",
+   "Emmanuel Petit",
+   "Zlatan Ibrahimović",
+   "Cesc Fàbregas"
+  ],
+  "n": [
+   7,
+   4,
+   4,
+   5,
+   5,
+   5,
+   4,
+   8,
+   53
+  ],
+  "date": "2026-12-16"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Barcelona"
+   ],
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "nat",
+    "Italy"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "B"
+   ],
+   [
+    "club",
+    "Juventus"
+   ],
+   [
+    "club",
+    "Inter"
+   ]
+  ],
+  "rl": [
+   "Barcelona",
+   "AC Milan",
+   "Italy"
+  ],
+  "cl": [
+   "Won the Ballon d'Or",
+   "Juventus",
+   "Inter"
+  ],
+  "ex": [
+   "Lionel Messi",
+   "Thierry Henry",
+   "Alexis Sánchez",
+   "Ruud Gullit",
+   "Patrick Vieira",
+   "Hernán Crespo",
+   "Fabio Cannavaro",
+   "Alessandro Del Piero",
+   "Mario Balotelli"
+  ],
+  "n": [
+   6,
+   5,
+   9,
+   6,
+   9,
+   10,
+   5,
+   38,
+   26
+  ],
+  "date": "2026-12-17"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Paris Saint-Germain"
+   ],
+   [
+    "club",
+    "Arsenal"
+   ],
+   [
+    "club",
+    "Bayern Munich"
+   ]
+  ],
+  "c": [
+   [
+    "nat",
+    "Spain"
+   ],
+   [
+    "nat",
+    "Brazil"
+   ],
+   [
+    "nat",
+    "France"
+   ]
+  ],
+  "rl": [
+   "Paris Saint-Germain",
+   "Arsenal",
+   "Bayern Munich"
+  ],
+  "cl": [
+   "Spain",
+   "Brazil",
+   "France"
+  ],
+  "ex": [
+   "Mikel Arteta",
+   "David Luiz",
+   "Nicolas Anelka",
+   "Cesc Fàbregas",
+   "Gilberto Silva",
+   "Thierry Henry",
+   "Xabi Alonso",
+   "Philippe Coutinho",
+   "Jean-Pierre Papin"
+  ],
+  "n": [
+   5,
+   8,
+   13,
+   5,
+   3,
+   6,
+   5,
+   7,
+   9
+  ],
+  "date": "2026-12-18"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "club",
+    "Real Madrid"
+   ],
+   [
+    "club",
+    "Manchester United"
+   ]
+  ],
+  "c": [
+   [
+    "league",
+    "MLS"
+   ],
+   [
+    "nat",
+    "Netherlands"
+   ],
+   [
+    "hon",
+    "B"
+   ]
+  ],
+  "rl": [
+   "AC Milan",
+   "Real Madrid",
+   "Manchester United"
+  ],
+  "cl": [
+   "Played in MLS",
+   "Netherlands",
+   "Won the Ballon d'Or"
+  ],
+  "ex": [
+   "Olivier Giroud",
+   "Ruud Gullit",
+   "Andriy Shevchenko",
+   "David Beckham",
+   "Arjen Robben",
+   "Cristiano Ronaldo",
+   "Wayne Rooney",
+   "Robin van Persie",
+   "Bobby Charlton"
+  ],
+  "n": [
+   7,
+   8,
+   6,
+   4,
+   4,
+   8,
+   4,
+   5,
+   4
+  ],
+  "date": "2026-12-19"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Inter"
+   ],
+   [
+    "club",
+    "Real Madrid"
+   ],
+   [
+    "club",
+    "Ajax"
+   ]
+  ],
+  "c": [
+   [
+    "club",
+    "Barcelona"
+   ],
+   [
+    "nat",
+    "Netherlands"
+   ],
+   [
+    "club",
+    "Juventus"
+   ]
+  ],
+  "rl": [
+   "Inter",
+   "Real Madrid",
+   "Ajax"
+  ],
+  "cl": [
+   "Barcelona",
+   "Netherlands",
+   "Juventus"
+  ],
+  "ex": [
+   "Alexis Sánchez",
+   "Dennis Bergkamp",
+   "Patrick Vieira",
+   "Luís Figo",
+   "Arjen Robben",
+   "Nicolas Anelka",
+   "Luis Suárez",
+   "Marc Overmars",
+   "Edwin van der Sar"
+  ],
+  "n": [
+   9,
+   4,
+   6,
+   4,
+   4,
+   8,
+   7,
+   31,
+   4
+  ],
+  "date": "2026-12-20"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Paris Saint-Germain"
+   ],
+   [
+    "club",
+    "Chelsea"
+   ],
+   [
+    "club",
+    "Liverpool"
+   ]
+  ],
+  "c": [
+   [
+    "league",
+    "ITA"
+   ],
+   [
+    "club",
+    "Real Madrid"
+   ],
+   [
+    "hon",
+    "C"
+   ]
+  ],
+  "rl": [
+   "Paris Saint-Germain",
+   "Chelsea",
+   "Liverpool"
+  ],
+  "cl": [
+   "Played in Serie A",
+   "Real Madrid",
+   "Won the Champions League"
+  ],
+  "ex": [
+   "Thiago Silva",
+   "Claude Makélélé",
+   "Ousmane Dembélé",
+   "Ashley Cole",
+   "Eden Hazard",
+   "Kai Havertz",
+   "Fernando Torres",
+   "Nicolas Anelka",
+   "Mohamed Salah"
+  ],
+  "n": [
+   8,
+   6,
+   27,
+   20,
+   10,
+   46,
+   9,
+   4,
+   78
+  ],
+  "date": "2026-12-21"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Real Madrid"
+   ],
+   [
+    "club",
+    "Liverpool"
+   ],
+   [
+    "club",
+    "Manchester City"
+   ]
+  ],
+  "c": [
+   [
+    "league",
+    "ITA"
+   ],
+   [
+    "nat",
+    "England"
+   ],
+   [
+    "club",
+    "Chelsea"
+   ]
+  ],
+  "rl": [
+   "Real Madrid",
+   "Liverpool",
+   "Manchester City"
+  ],
+  "cl": [
+   "Played in Serie A",
+   "England",
+   "Chelsea"
+  ],
+  "ex": [
+   "Nicolas Anelka",
+   "Michael Owen",
+   "Eden Hazard",
+   "Mohamed Salah",
+   "Steven Gerrard",
+   "Fernando Torres",
+   "Patrick Vieira",
+   "Frank Lampard",
+   "Kevin De Bruyne"
+  ],
+  "n": [
+   20,
+   5,
+   10,
+   9,
+   41,
+   5,
+   9,
+   14,
+   7
+  ],
+  "date": "2026-12-22"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Inter"
+   ],
+   [
+    "club",
+    "Juventus"
+   ],
+   [
+    "club",
+    "Barcelona"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "W"
+   ],
+   [
+    "nat",
+    "Argentina"
+   ],
+   [
+    "club",
+    "Manchester United"
+   ]
+  ],
+  "rl": [
+   "Inter",
+   "Juventus",
+   "Barcelona"
+  ],
+  "cl": [
+   "Won the World Cup",
+   "Argentina",
+   "Manchester United"
+  ],
+  "ex": [
+   "Jürgen Klinsmann",
+   "Hernán Crespo",
+   "Romelu Lukaku",
+   "Zinedine Zidane",
+   "Carlos Tevez",
+   "Cristiano Ronaldo",
+   "Xavi",
+   "Javier Mascherano",
+   "Alexis Sánchez"
+  ],
+  "n": [
+   13,
+   9,
+   5,
+   18,
+   5,
+   7,
+   19,
+   6,
+   5
+  ],
+  "date": "2026-12-23"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Chelsea"
+   ],
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "club",
+    "Juventus"
+   ]
+  ],
+  "c": [
+   [
+    "league",
+    "MLS"
+   ],
+   [
+    "hon",
+    "W"
+   ],
+   [
+    "hon",
+    "C"
+   ]
+  ],
+  "rl": [
+   "Chelsea",
+   "Manchester United",
+   "Juventus"
+  ],
+  "cl": [
+   "Played in MLS",
+   "Won the World Cup",
+   "Won the Champions League"
+  ],
+  "ex": [
+   "Ashley Cole",
+   "Olivier Giroud",
+   "Kai Havertz",
+   "Wayne Rooney",
+   "Bobby Charlton",
+   "Cristiano Ronaldo",
+   "Thierry Henry",
+   "Zinedine Zidane",
+   "Alessandro Del Piero"
+  ],
+  "n": [
+   5,
+   6,
+   46,
+   4,
+   5,
+   54,
+   4,
+   18,
+   32
+  ],
+  "date": "2026-12-24"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "club",
+    "Bayern Munich"
+   ],
+   [
+    "club",
+    "Arsenal"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "W"
+   ],
+   [
+    "nat",
+    "France"
+   ],
+   [
+    "nat",
+    "Spain"
+   ]
+  ],
+  "rl": [
+   "AC Milan",
+   "Bayern Munich",
+   "Arsenal"
+  ],
+  "cl": [
+   "Won the World Cup",
+   "France",
+   "Spain"
+  ],
+  "ex": [
+   "Marcel Desailly",
+   "Patrick Vieira",
+   "Fernando Torres",
+   "Toni Kroos",
+   "Jean-Pierre Papin",
+   "Xabi Alonso",
+   "Emmanuel Petit",
+   "Thierry Henry",
+   "Cesc Fàbregas"
+  ],
+  "n": [
+   8,
+   5,
+   3,
+   24,
+   9,
+   5,
+   9,
+   6,
+   5
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Chelsea"
+   ],
+   [
+    "club",
+    "Arsenal"
+   ],
+   [
+    "club",
+    "Manchester City"
+   ]
+  ],
+  "c": [
+   [
+    "nat",
+    "Spain"
+   ],
+   [
+    "nat",
+    "France"
+   ],
+   [
+    "nat",
+    "England"
+   ]
+  ],
+  "rl": [
+   "Chelsea",
+   "Arsenal",
+   "Manchester City"
+  ],
+  "cl": [
+   "Spain",
+   "France",
+   "England"
+  ],
+  "ex": [
+   "Fernando Torres",
+   "Emmanuel Petit",
+   "Ashley Cole",
+   "Cesc Fàbregas",
+   "Thierry Henry",
+   "Sol Campbell",
+   "David Silva",
+   "Patrick Vieira",
+   "Frank Lampard"
+  ],
+  "n": [
+   9,
+   9,
+   17,
+   5,
+   6,
+   7,
+   4,
+   3,
+   14
+  ],
+  "date": "2026-12-26"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Paris Saint-Germain"
+   ],
+   [
+    "club",
+    "Bayern Munich"
+   ],
+   [
+    "club",
+    "Inter"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "C"
+   ],
+   [
+    "league",
+    "MLS"
+   ],
+   [
+    "nat",
+    "Brazil"
+   ]
+  ],
+  "rl": [
+   "Paris Saint-Germain",
+   "Bayern Munich",
+   "Inter"
+  ],
+  "cl": [
+   "Won the Champions League",
+   "Played in MLS",
+   "Brazil"
+  ],
+  "ex": [
+   "Ousmane Dembélé",
+   "David Beckham",
+   "David Luiz",
+   "Arjen Robben",
+   "Lothar Matthäus",
+   "Philippe Coutinho",
+   "Mario Balotelli",
+   "Zlatan Ibrahimović",
+   "Ronaldo"
+  ],
+  "n": [
+   27,
+   3,
+   8,
+   80,
+   3,
+   7,
+   38,
+   4,
+   7
+  ],
+  "date": "2026-12-27"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Barcelona"
+   ],
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "nat",
+    "Germany"
+   ]
+  ],
+  "c": [
+   [
+    "league",
+    "ITA"
+   ],
+   [
+    "hon",
+    "B"
+   ],
+   [
+    "club",
+    "Inter"
+   ]
+  ],
+  "rl": [
+   "Barcelona",
+   "Manchester United",
+   "Germany"
+  ],
+  "cl": [
+   "Played in Serie A",
+   "Won the Ballon d'Or",
+   "Inter"
+  ],
+  "ex": [
+   "Thierry Henry",
+   "Lionel Messi",
+   "Philippe Coutinho",
+   "Romelu Lukaku",
+   "Cristiano Ronaldo",
+   "Alexis Sánchez",
+   "Jürgen Klinsmann",
+   "Lothar Matthäus",
+   "Lukas Podolski"
+  ],
+  "n": [
+   20,
+   6,
+   9,
+   16,
+   4,
+   5,
+   6,
+   5,
+   4
+  ],
+  "date": "2026-12-28"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Ajax"
+   ],
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "club",
+    "Real Madrid"
+   ]
+  ],
+  "c": [
+   [
+    "nat",
+    "Netherlands"
+   ],
+   [
+    "club",
+    "Barcelona"
+   ],
+   [
+    "club",
+    "Inter"
+   ]
+  ],
+  "rl": [
+   "Ajax",
+   "AC Milan",
+   "Real Madrid"
+  ],
+  "cl": [
+   "Netherlands",
+   "Barcelona",
+   "Inter"
+  ],
+  "ex": [
+   "Dennis Bergkamp",
+   "Marc Overmars",
+   "Nwankwo Kanu",
+   "Ruud Gullit",
+   "Zlatan Ibrahimović",
+   "Patrick Vieira",
+   "Arjen Robben",
+   "Luís Figo",
+   "Ronaldo"
+  ],
+  "n": [
+   31,
+   7,
+   6,
+   8,
+   8,
+   10,
+   4,
+   4,
+   7
+  ],
+  "date": "2026-12-29"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Paris Saint-Germain"
+   ],
+   [
+    "club",
+    "Liverpool"
+   ],
+   [
+    "club",
+    "AC Milan"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "C"
+   ],
+   [
+    "nat",
+    "Brazil"
+   ],
+   [
+    "club",
+    "Real Madrid"
+   ]
+  ],
+  "rl": [
+   "Paris Saint-Germain",
+   "Liverpool",
+   "AC Milan"
+  ],
+  "cl": [
+   "Won the Champions League",
+   "Brazil",
+   "Real Madrid"
+  ],
+  "ex": [
+   "Ousmane Dembélé",
+   "David Luiz",
+   "Claude Makélélé",
+   "Mohamed Salah",
+   "Philippe Coutinho",
+   "Nicolas Anelka",
+   "Marcel Desailly",
+   "Thiago Silva",
+   "Álvaro Morata"
+  ],
+  "n": [
+   27,
+   8,
+   6,
+   78,
+   4,
+   4,
+   85,
+   12,
+   9
+  ],
+  "date": "2026-12-30"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Real Madrid"
+   ],
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "club",
+    "Paris Saint-Germain"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "W"
+   ],
+   [
+    "club",
+    "Juventus"
+   ],
+   [
+    "league",
+    "ITA"
+   ]
+  ],
+  "rl": [
+   "Real Madrid",
+   "Manchester United",
+   "Paris Saint-Germain"
+  ],
+  "cl": [
+   "Won the World Cup",
+   "Juventus",
+   "Played in Serie A"
+  ],
+  "ex": [
+   "Xabi Alonso",
+   "Álvaro Morata",
+   "David Beckham",
+   "Bobby Charlton",
+   "Cristiano Ronaldo",
+   "Alexis Sánchez",
+   "Kylian Mbappé",
+   "Nicolas Anelka",
+   "Thiago Silva"
+  ],
+  "n": [
+   11,
+   8,
+   20,
+   5,
+   7,
+   16,
+   8,
+   4,
+   8
+  ],
+  "date": "2026-12-31"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "club",
+    "Chelsea"
+   ]
+  ],
+  "c": [
+   [
+    "league",
+    "MLS"
+   ],
+   [
+    "nat",
+    "Netherlands"
+   ],
+   [
+    "nat",
+    "Argentina"
+   ]
+  ],
+  "rl": [
+   "Manchester United",
+   "AC Milan",
+   "Chelsea"
+  ],
+  "cl": [
+   "Played in MLS",
+   "Netherlands",
+   "Argentina"
+  ],
+  "ex": [
+   "Wayne Rooney",
+   "Robin van Persie",
+   "Carlos Tevez",
+   "Olivier Giroud",
+   "Ruud Gullit",
+   "Hernán Crespo",
+   "Ashley Cole",
+   "Arjen Robben",
+   "Juan Sebastián Verón"
+  ],
+  "n": [
+   4,
+   5,
+   4,
+   7,
+   8,
+   3,
+   5,
+   3,
+   4
+  ],
+  "date": "2027-01-01"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Liverpool"
+   ],
+   [
+    "club",
+    "Manchester City"
+   ],
+   [
+    "club",
+    "Arsenal"
+   ]
+  ],
+  "c": [
+   [
+    "nat",
+    "Spain"
+   ],
+   [
+    "league",
+    "ITA"
+   ],
+   [
+    "nat",
+    "England"
+   ]
+  ],
+  "rl": [
+   "Liverpool",
+   "Manchester City",
+   "Arsenal"
+  ],
+  "cl": [
+   "Spain",
+   "Played in Serie A",
+   "England"
+  ],
+  "ex": [
+   "Fernando Torres",
+   "Nicolas Anelka",
+   "Steven Gerrard",
+   "David Silva",
+   "Patrick Vieira",
+   "Frank Lampard",
+   "Cesc Fàbregas",
+   "Thierry Henry",
+   "Ashley Cole"
+  ],
+  "n": [
+   7,
+   9,
+   41,
+   4,
+   9,
+   14,
+   5,
+   10,
+   7
+  ],
+  "date": "2027-01-02"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Manchester City"
+   ],
+   [
+    "club",
+    "Chelsea"
+   ],
+   [
+    "club",
+    "Bayern Munich"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "W"
+   ],
+   [
+    "hon",
+    "C"
+   ],
+   [
+    "nat",
+    "France"
+   ]
+  ],
+  "rl": [
+   "Manchester City",
+   "Chelsea",
+   "Bayern Munich"
+  ],
+  "cl": [
+   "Won the World Cup",
+   "Won the Champions League",
+   "France"
+  ],
+  "ex": [
+   "Rodri",
+   "Kevin De Bruyne",
+   "Patrick Vieira",
+   "Olivier Giroud",
+   "Ashley Cole",
+   "Emmanuel Petit",
+   "Toni Kroos",
+   "Arjen Robben",
+   "Jean-Pierre Papin"
+  ],
+  "n": [
+   3,
+   23,
+   3,
+   6,
+   46,
+   9,
+   24,
+   80,
+   9
+  ],
+  "date": "2027-01-03"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Barcelona"
+   ],
+   [
+    "club",
+    "Bayern Munich"
+   ],
+   [
+    "club",
+    "Paris Saint-Germain"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "W"
+   ],
+   [
+    "nat",
+    "Spain"
+   ],
+   [
+    "nat",
+    "France"
+   ]
+  ],
+  "rl": [
+   "Barcelona",
+   "Bayern Munich",
+   "Paris Saint-Germain"
+  ],
+  "cl": [
+   "Won the World Cup",
+   "Spain",
+   "France"
+  ],
+  "ex": [
+   "Xavi",
+   "Cesc Fàbregas",
+   "Thierry Henry",
+   "Toni Kroos",
+   "Xabi Alonso",
+   "Jean-Pierre Papin",
+   "Kylian Mbappé",
+   "Mikel Arteta",
+   "Nicolas Anelka"
+  ],
+  "n": [
+   19,
+   53,
+   9,
+   24,
+   5,
+   9,
+   8,
+   5,
+   13
+  ],
+  "date": "2027-01-04"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Inter"
+   ],
+   [
+    "club",
+    "Juventus"
+   ],
+   [
+    "club",
+    "Chelsea"
+   ]
+  ],
+  "c": [
+   [
+    "league",
+    "MLS"
+   ],
+   [
+    "nat",
+    "Argentina"
+   ],
+   [
+    "club",
+    "Barcelona"
+   ]
+  ],
+  "rl": [
+   "Inter",
+   "Juventus",
+   "Chelsea"
+  ],
+  "cl": [
+   "Played in MLS",
+   "Argentina",
+   "Barcelona"
+  ],
+  "ex": [
+   "Robbie Keane",
+   "Juan Sebastián Verón",
+   "Alexis Sánchez",
+   "Thierry Henry",
+   "Carlos Tevez",
+   "Zlatan Ibrahimović",
+   "Ashley Cole",
+   "Hernán Crespo",
+   "Emmanuel Petit"
+  ],
+  "n": [
+   4,
+   9,
+   9,
+   4,
+   5,
+   5,
+   5,
+   4,
+   4
+  ],
+  "date": "2027-01-05"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Barcelona"
+   ],
+   [
+    "club",
+    "Juventus"
+   ],
+   [
+    "club",
+    "Real Madrid"
+   ]
+  ],
+  "c": [
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "hon",
+    "B"
+   ],
+   [
+    "club",
+    "Inter"
+   ]
+  ],
+  "rl": [
+   "Barcelona",
+   "Juventus",
+   "Real Madrid"
+  ],
+  "cl": [
+   "Manchester United",
+   "Won the Ballon d'Or",
+   "Inter"
+  ],
+  "ex": [
+   "Alexis Sánchez",
+   "Lionel Messi",
+   "Philippe Coutinho",
+   "Patrice Evra",
+   "Zinedine Zidane",
+   "Patrick Vieira",
+   "Michael Owen",
+   "Cristiano Ronaldo",
+   "Luís Figo"
+  ],
+  "n": [
+   5,
+   6,
+   9,
+   7,
+   6,
+   6,
+   6,
+   8,
+   7
+  ],
+  "date": "2027-01-06"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Chelsea"
+   ],
+   [
+    "club",
+    "Real Madrid"
+   ],
+   [
+    "nat",
+    "Brazil"
+   ]
+  ],
+  "c": [
+   [
+    "club",
+    "Liverpool"
+   ],
+   [
+    "club",
+    "Bayern Munich"
+   ],
+   [
+    "club",
+    "AC Milan"
+   ]
+  ],
+  "rl": [
+   "Chelsea",
+   "Real Madrid",
+   "Brazil"
+  ],
+  "cl": [
+   "Liverpool",
+   "Bayern Munich",
+   "AC Milan"
+  ],
+  "ex": [
+   "Fernando Torres",
+   "Michael Ballack",
+   "Olivier Giroud",
+   "Nicolas Anelka",
+   "Arjen Robben",
+   "Álvaro Morata",
+   "Alisson",
+   "Philippe Coutinho",
+   "Thiago Silva"
+  ],
+  "n": [
+   5,
+   4,
+   11,
+   4,
+   4,
+   9,
+   4,
+   7,
+   12
+  ],
+  "date": "2027-01-07"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Arsenal"
+   ],
+   [
+    "club",
+    "Real Madrid"
+   ],
+   [
+    "club",
+    "Inter"
+   ]
+  ],
+  "c": [
+   [
+    "nat",
+    "Brazil"
+   ],
+   [
+    "nat",
+    "Germany"
+   ],
+   [
+    "nat",
+    "Netherlands"
+   ]
+  ],
+  "rl": [
+   "Arsenal",
+   "Real Madrid",
+   "Inter"
+  ],
+  "cl": [
+   "Brazil",
+   "Germany",
+   "Netherlands"
+  ],
+  "ex": [
+   "Gilberto Silva",
+   "Per Mertesacker",
+   "Marc Overmars",
+   "Ronaldo",
+   "Mesut Özil",
+   "Arjen Robben",
+   "Philippe Coutinho",
+   "Lukas Podolski",
+   "Dennis Bergkamp"
+  ],
+  "n": [
+   3,
+   4,
+   3,
+   15,
+   6,
+   4,
+   7,
+   4,
+   4
+  ],
+  "date": "2027-01-08"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Paris Saint-Germain"
+   ],
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "club",
+    "Ajax"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "C"
+   ],
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "league",
+    "ITA"
+   ]
+  ],
+  "rl": [
+   "Paris Saint-Germain",
+   "Manchester United",
+   "Ajax"
+  ],
+  "cl": [
+   "Won the Champions League",
+   "AC Milan",
+   "Played in Serie A"
+  ],
+  "ex": [
+   "Ousmane Dembélé",
+   "Thiago Silva",
+   "Nicolas Anelka",
+   "Cristiano Ronaldo",
+   "David Beckham",
+   "Alexis Sánchez",
+   "Marc Overmars",
+   "Zlatan Ibrahimović",
+   "Dennis Bergkamp"
+  ],
+  "n": [
+   27,
+   5,
+   8,
+   54,
+   3,
+   16,
+   29,
+   8,
+   13
+  ],
+  "date": "2027-01-09"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Manchester City"
+   ],
+   [
+    "club",
+    "Liverpool"
+   ],
+   [
+    "club",
+    "Arsenal"
+   ]
+  ],
+  "c": [
+   [
+    "league",
+    "ITA"
+   ],
+   [
+    "nat",
+    "Spain"
+   ],
+   [
+    "club",
+    "Chelsea"
+   ]
+  ],
+  "rl": [
+   "Manchester City",
+   "Liverpool",
+   "Arsenal"
+  ],
+  "cl": [
+   "Played in Serie A",
+   "Spain",
+   "Chelsea"
+  ],
+  "ex": [
+   "Patrick Vieira",
+   "David Silva",
+   "Frank Lampard",
+   "Mohamed Salah",
+   "Fernando Torres",
+   "Nicolas Anelka",
+   "Thierry Henry",
+   "Cesc Fàbregas",
+   "Emmanuel Petit"
+  ],
+  "n": [
+   9,
+   4,
+   7,
+   9,
+   7,
+   5,
+   10,
+   5,
+   10
+  ],
+  "date": "2027-01-10"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Barcelona"
+   ],
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "club",
+    "Manchester City"
+   ]
+  ],
+  "c": [
+   [
+    "hon",
+    "C"
+   ],
+   [
+    "nat",
+    "Argentina"
+   ],
+   [
+    "league",
+    "ITA"
+   ]
+  ],
+  "rl": [
+   "Barcelona",
+   "Manchester United",
+   "Manchester City"
+  ],
+  "cl": [
+   "Won the Champions League",
+   "Argentina",
+   "Played in Serie A"
+  ],
+  "ex": [
+   "Thierry Henry",
+   "Javier Mascherano",
+   "Alexis Sánchez",
+   "Cristiano Ronaldo",
+   "Juan Sebastián Verón",
+   "Romelu Lukaku",
+   "Kevin De Bruyne",
+   "Sergio Agüero",
+   "Patrick Vieira"
+  ],
+  "n": [
+   83,
+   6,
+   20,
+   54,
+   4,
+   16,
+   23,
+   4,
+   9
+  ],
+  "date": "2027-01-11"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Juventus"
+   ],
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "nat",
+    "Italy"
+   ]
+  ],
+  "c": [
+   [
+    "club",
+    "Inter"
+   ],
+   [
+    "hon",
+    "B"
+   ],
+   [
+    "hon",
+    "W"
+   ]
+  ],
+  "rl": [
+   "Juventus",
+   "AC Milan",
+   "Italy"
+  ],
+  "cl": [
+   "Inter",
+   "Won the Ballon d'Or",
+   "Won the World Cup"
+  ],
+  "ex": [
+   "Patrick Vieira",
+   "Zinedine Zidane",
+   "Ángel Di María",
+   "Hernán Crespo",
+   "Ruud Gullit",
+   "Marcel Desailly",
+   "Mario Balotelli",
+   "Fabio Cannavaro",
+   "Alessandro Del Piero"
+  ],
+  "n": [
+   6,
+   6,
+   18,
+   10,
+   6,
+   8,
+   26,
+   5,
+   53
+  ],
+  "date": "2027-01-12"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Bayern Munich"
+   ],
+   [
+    "club",
+    "Paris Saint-Germain"
+   ],
+   [
+    "club",
+    "Barcelona"
+   ]
+  ],
+  "c": [
+   [
+    "club",
+    "AC Milan"
+   ],
+   [
+    "hon",
+    "W"
+   ],
+   [
+    "nat",
+    "France"
+   ]
+  ],
+  "rl": [
+   "Bayern Munich",
+   "Paris Saint-Germain",
+   "Barcelona"
+  ],
+  "cl": [
+   "AC Milan",
+   "Won the World Cup",
+   "France"
+  ],
+  "ex": [
+   "Mario Mandžukić",
+   "Toni Kroos",
+   "Jean-Pierre Papin",
+   "Thiago Silva",
+   "Kylian Mbappé",
+   "Nicolas Anelka",
+   "Zlatan Ibrahimović",
+   "Xavi",
+   "Thierry Henry"
+  ],
+  "n": [
+   6,
+   24,
+   9,
+   5,
+   8,
+   13,
+   8,
+   19,
+   9
+  ],
+  "date": "2027-01-13"
+ },
+ {
+  "r": [
+   [
+    "club",
+    "Real Madrid"
+   ],
+   [
+    "club",
+    "Manchester United"
+   ],
+   [
+    "club",
+    "Juventus"
+   ]
+  ],
+  "c": [
+   [
+    "nat",
+    "Argentina"
+   ],
+   [
+    "nat",
+    "France"
+   ],
+   [
+    "league",
+    "MLS"
+   ]
+  ],
+  "rl": [
+   "Real Madrid",
+   "Manchester United",
+   "Juventus"
+  ],
+  "cl": [
+   "Argentina",
+   "France",
+   "Played in MLS"
+  ],
+  "ex": [
+   "Ángel Di María",
+   "Nicolas Anelka",
+   "David Beckham",
+   "Juan Sebastián Verón",
+   "Eric Cantona",
+   "Wayne Rooney",
+   "Carlos Tevez",
+   "Patrick Vieira",
+   "Thierry Henry"
+  ],
+  "n": [
+   10,
+   12,
+   4,
+   4,
+   6,
+   4,
+   5,
+   10,
+   4
+  ],
+  "date": "2027-01-14"
+ }
+]
