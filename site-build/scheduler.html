@@ -50,8 +50,8 @@ table.vol{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;
 </style></head><body><div class="wrap">
 <div class="top"><h1>TDKO <i>scheduler</i></h1><a class="nav" href="stats.html">Stats</a></div>
 
-<section class="card">
-  <div class="top"><h2>Puzzle calendar</h2><span class="eyebrow" id="range"></span></div>
+<details class="card sec" id="sec-cal" open>
+  <summary><div class="top"><h2>Puzzle calendar</h2><span class="eyebrow" id="range"></span></div></summary>
   <div class="legend">
     <span><i class="sq s-done"></i>Played</span>
     <span><i class="sq s-today"></i>Today</span>
@@ -63,10 +63,10 @@ table.vol{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;
   </div>
   <div class="gscroll" id="gscroll"><table class="grid"><thead id="gh"></thead><tbody id="gb"><tr><td class="g">Loading…</td></tr></tbody></table></div>
   <div class="info" id="info" aria-live="polite">Tap a square for the details.</div>
-</section>
+</details>
 
-<section class="card">
-  <div class="top"><h2>Cup Specials calendar</h2><span class="eyebrow" id="erange"></span></div>
+<details class="card sec" id="sec-ecal" open>
+  <summary><div class="top"><h2>Cup Specials calendar</h2><span class="eyebrow" id="erange"></span></div></summary>
   <div class="legend">
     <span><i class="sq s-done"></i>Played</span>
     <span><i class="sq s-today"></i>Today</span>
@@ -78,13 +78,13 @@ table.vol{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;
   </div>
   <div class="gscroll" id="escroll"><table class="grid"><thead id="eh"></thead><tbody id="eb"><tr><td class="g">Loading…</td></tr></tbody></table></div>
   <div class="info" id="einfo" aria-live="polite">Tap a square for the details. Blank days are outside the event.</div>
-</section>
+</details>
 
-<section class="card" style="padding:14px 12px 4px"><h2>Question bank</h2>
+<details class="card sec" id="sec-bank" style="padding:14px 12px 4px" open><summary><h2>Question bank</h2></summary>
 <div class="tcard" style="border:0;margin:0 -12px"><table class="vol">
   <thead><tr><th>Game</th><th class="grp">Easy</th><th>Medium</th><th>Hard</th><th>Not graded</th><th class="grp">Approved</th><th>Never used</th><th class="grp">Awaiting approval</th><th class="grp">Set up to</th></tr></thead>
   <tbody id="vb"></tbody><tfoot id="vf"></tfoot></table></div>
-</section>
+</details>
 
 <p class="note"><b>Approved</b> = every question signed off and in the bank. <b>Never used</b> = approved but not yet scheduled on any day (the reserve the scheduler picks from). <b>Not graded</b>: one-puzzle-a-day games that don't use Easy / Medium / Hard. <b>Set up to</b> = the last day with puzzles in place. A day counts as set up only when it has all its puzzles (Fast Break 20, Shirt Swap 3, the rest 1). Today follows this device's date, like the games do.</p>
 <p class="note" id="built"></p>

@@ -76,31 +76,43 @@ td.na{color:var(--muted)}
 </div>
 
 <p class="note outage" id="outage" hidden></p>
+<details class="sec" id="sec-kpis" open><summary><h2>Headline numbers</h2></summary>
 <div class="kpi overall" tabindex="0" data-tip="Every site visit (new tab or session) since 10 Nov, tester week included. Ignores the filters."><span class="eyebrow">Overall visits</span><div class="two"><div><b id="ovis">–</b><small>All time</small></div></div></div>
 <div class="kpis" id="kpis"></div>
-<div class="chart" id="c1"><div class="head"><h2>Visits</h2></div>
+</details>
+<details class="sec" id="sec-visits" open><summary><h2>Visits</h2></summary>
+<div class="chart" id="c1">
   <div class="legend"><span><i></i>Total visits</span><span><i class="ln"></i>Unique visits</span></div>
   <div class="plot"></div><div class="tip"></div></div>
+</details>
 
-<div class="chart" id="c2"><div class="head"><h2>Finished</h2><div class="seg" id="mode"><button class="btn on" data-m="t" type="button">Total</button><button class="btn" data-m="u" type="button">Unique</button></div></div>
+<details class="sec" id="sec-finished" open><summary><h2>Finished</h2></summary>
+<div class="chart" id="c2"><div class="head"><div class="seg" id="mode"><button class="btn on" data-m="t" type="button">Total</button><button class="btn" data-m="u" type="button">Unique</button></div></div>
   <div class="legend"><span><i></i><span><span class="mlab">Total</span> finished</span></span><span><i class="ln"></i>Finished %</span></div>
   <div class="plot"></div><div class="tip"></div></div>
+</details>
 
+<details class="sec" id="sec-games" open><summary><h2>Games</h2></summary>
 <div class="tcard"><table>
   <thead><tr><th rowspan="2">Game</th><th colspan="2" class="grp">Visits</th><th colspan="2" class="grp">Started</th><th colspan="2" class="grp">Finished</th><th colspan="2" class="grp">Gave up</th><th colspan="2" class="grp">Finished %</th></tr>
   <tr><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th></tr></thead>
   <tbody id="rows"><tr><td colspan="11">Loading…</td></tr></tbody><tfoot id="tot"></tfoot></table></div>
+</details>
 
+<details class="sec" id="sec-mp" open><summary><h2>Multiplayer</h2></summary>
 <div class="tcard"><table>
   <thead><tr><th rowspan="2">Multiplayer</th><th colspan="2" class="grp">Started</th><th colspan="2" class="grp">Finished</th><th colspan="2" class="grp">Gave up</th><th colspan="2" class="grp">Finished %</th></tr>
   <tr><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th></tr></thead>
   <tbody id="mprows"><tr><td colspan="9">Loading…</td></tr></tbody></table></div>
 <p class="note" id="mppeak"></p>
 <p class="note" id="scans"></p>
+</details>
+<details class="sec" id="sec-about"><summary><h2>About these numbers</h2></summary>
 <p class="note"><b>Multiplayer</b> counts from launch on 30 Nov 2026; testers' quizzes are left out. <b>Quizzes</b>: a quiz starts at kick-off, finishes when every game is played, and is given up when the host ends it early (unique = host devices). <b>Players</b>: everyone in the room at kick-off, counted as finished if still there at the end (unique = devices).</p>
 <p class="note"><b>Total</b> counts every time it happened, replays included. <b>Unique</b> counts each device once in the period shown (once per day, week or month, and once for the whole range in the table).
 <b>Finished</b> = played to full time without giving up; <b>Gave up</b> is counted separately. <b>Finished %</b> = finished ÷ started.
 <b>Visits</b> for all games = visits to the site (a new tab or session); for a game = times its page was opened. Site visit totals start on 18 Nov and game page counts on 23 Nov; unique visits before then count the devices that played. Replays started and replays given up are counted from 23 Nov. Test puzzles are never counted.</p>
+</details>
 <p class="note" style="text-align:center;margin-top:8px"><a href="mailto:hello@tdko.app?subject=Problem%20on%20tdko.app%3A%20Stats" target="_blank" rel="noopener" style="color:inherit">Report a problem</a></p>
 </div>
 <script>

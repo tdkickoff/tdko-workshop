@@ -62,6 +62,18 @@ try{{if(!localStorage.getItem('tdko-stats-key'))location.replace('stats-login.ht
 .tabs button[aria-selected="true"]{{color:var(--ink);border-bottom-color:var(--accent)}}
 .panel{{display:flex;flex-direction:column;gap:14px}}.panel[hidden]{{display:none}}
 {sched_css}
+/* collapsible sections (owner, 7 Dec 2026): tap a heading to fold it; the page remembers which are folded */
+details.sec>summary{{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}}
+details.sec>summary::-webkit-details-marker{{display:none}}
+details.sec>summary>.top{{flex:1;min-width:0}}
+details.sec>summary h2{{margin:0}}
+details.sec>summary::after{{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .15s}}
+details.sec:not([open])>summary::after{{transform:rotate(-45deg);margin-bottom:0}}
+details.sec>summary:hover::after{{border-color:var(--ink)}}
+details.sec:not(.card){{border-bottom:1px solid var(--line);padding-bottom:12px}}
+details.sec>:not(summary){{margin-top:12px}}
+details.card.sec:not([open]){{padding-bottom:12px!important}}
+details.card.sec>summary~*{{margin-top:10px}}
 /* scoreboard strip: the site totals, moved here from the public pages (6 Dec 2026) */
 body{{margin-top:0}}
 .pbar{{position:relative;width:100vw;margin-inline:calc(50% - 50vw);box-sizing:border-box;background:#0D1712;color:#fff;min-height:32px;padding:6px 52px;display:flex;justify-content:center;align-items:center}}
@@ -106,6 +118,15 @@ body{{margin-top:0}}
     fetch('/api/hit',{{cache:'no-store'}}).then(function(r){{ return r.ok?r.json():null; }}).then(function(d){{ if(!d) return;
       document.getElementById('p-v').textContent=f(d.visits); document.getElementById('p-u').textContent=f(d.uniques); document.getElementById('p-d').textContent=f(d.completed); document.getElementById('p-m').textContent=f(d.mpDone); }}).catch(function(){{}});
     var c=document.getElementById('pcounts'); c.addEventListener('click',function(e){{ var k=e.target.closest('.c'); [].forEach.call(c.querySelectorAll('.tip'),function(x){{ if(x!==k) x.classList.remove('tip'); }}); if(k){{ k.classList.toggle('tip'); clearTimeout(k._t); k._t=setTimeout(function(){{k.classList.remove('tip')}},2500); }} }});
+  }})();
+  /* collapsible sections: remember folded ones; redraw what measures its width when it opens */
+  (function(){{ var K='tdko-perf-folded', f=[]; try{{ f=JSON.parse(localStorage.getItem(K)||'[]'); }}catch(e){{}}
+    [].forEach.call(document.querySelectorAll('details.sec'),function(d){{
+      if(f.indexOf(d.id)>=0) d.open=false;
+      d.addEventListener('toggle',function(){{ var i=f.indexOf(d.id); if(d.open&&i>=0) f.splice(i,1); if(!d.open&&i<0) f.push(d.id);
+        try{{ localStorage.setItem(K,JSON.stringify(f)); }}catch(e){{}}
+        if(d.open) dispatchEvent(new Event(d.closest('#sched')?'tdko-sched-shown':'tdko-stats-shown')); }});
+    }});
   }})();
   /* tabs: #scheduler opens the Scheduler tab; the choice is kept in the address so refresh and bookmarks land on it */
   window.tdkoTab=function(which,push){{
