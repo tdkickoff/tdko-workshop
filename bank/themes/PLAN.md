@@ -269,3 +269,7 @@ Goes live automatically each night (owner, 7 Dec 2026): a scheduled task builds 
 International breaks (no new gameweek): a mix of season-so-far stat grids and classic database grids (owner, 7 Dec 2026).
 Stats Hub per-match fields: goals, assists, xG, xA, shots, shotsOnTarget, tackles, saves, cards (getMatchDetails allPlayers);
 per-player per-match: passes, passesCompleted, keyPasses, duelsWon, interceptions, aerialsWon (getPlayerStats); season: getTopStatLeaders.
+
+# Squad Goals rules (owner, 7 Dec 2026)
+- Never use Greece's Euro 2004 final XI (too hard).
+- Favour FA Cup and League Cup finals, especially underdog winners.

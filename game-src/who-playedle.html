@@ -274,6 +274,17 @@ const FLAG_SVG = (()=>{
   const ujack=`<rect width="15" height="10" fill="#012169"/><path d="M0 0L15 10M15 0L0 10" stroke="#fff" stroke-width="2"/><path d="M0 0L15 10M15 0L0 10" stroke="#C8102E" stroke-width="0.8"/><path d="M7.5 0V10M0 5H15" stroke="#fff" stroke-width="3"/><path d="M7.5 0V10M0 5H15" stroke="#C8102E" stroke-width="1.6"/>`;
   return {
     BUL:h3('#fff','#00966E','#D62612'),
+    /* added 7 Dec 2026 for the January XIs (simplified designs) */
+    ALB:'<rect width="30" height="20" fill="#E41E20"/><polygon points="15,4 19,10 15,16 11,10" fill="#000"/>',
+    BRB:v3('#00267F','#FFC726','#00267F')+'<path d="M15 6v8M12.5 7.5v3h5v-3" stroke="#000" stroke-width="1" fill="none"/>',
+    CAN:v3('#D80621','#fff','#D80621')+'<polygon points="15,5 16.5,8.5 19,8 17.5,11 19,12.5 15,12.5 15,15 15,12.5 11,12.5 12.5,11 11,8 13.5,8.5" fill="#D80621"/>',
+    COL:'<rect width="30" height="20" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/>',
+    HON:h3('#0073CF','#fff','#0073CF')+star(15,10,1.4,'#0073CF')+star(11,8.5,1.1,'#0073CF')+star(19,8.5,1.1,'#0073CF')+star(11,11.5,1.1,'#0073CF')+star(19,11.5,1.1,'#0073CF'),
+    JPN:'<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#BC002D"/>',
+    NIR:'<rect width="30" height="20" fill="#fff"/><rect x="12.5" width="5" height="20" fill="#CE1124"/><rect y="7.5" width="30" height="5" fill="#CE1124"/><circle cx="15" cy="10" r="2.2" fill="#fff"/><circle cx="15" cy="10" r="1.3" fill="#CE1124"/>',
+    PAR:h3('#D52B1E','#fff','#0038A8'),
+    UZB:'<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.3" fill="#0099B5"/><rect y="13.7" width="30" height="6.3" fill="#1EB53A"/><rect y="6.3" width="30" height=".6" fill="#CE1126"/><rect y="13.1" width="30" height=".6" fill="#CE1126"/>',
+    YUG:h3('#0C4076','#fff','#C6363C')+star(15,10,3,'#C6363C'),
     MEX:v3('#006847','#fff','#CE1126')+'<circle cx="15" cy="10" r="2.4" fill="#8C5A2B"/>',
     UKR:'<rect width="30" height="10" fill="#0057B7"/><rect y="10" width="30" height="10" fill="#FFD700"/>',
     GEO:'<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#E8112D"/><rect y="8" width="30" height="4" fill="#E8112D"/>',
