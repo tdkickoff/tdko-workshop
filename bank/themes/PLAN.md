@@ -254,3 +254,18 @@ Suggested first: 1 and 3, for the FA Cup Third Round (9-10 Jan 2027).
 - No dates/period in the wording: players should notice the Christmas link themselves.
 - Badge the tiers Medium (1-10), Hard (11-20), Super hard (21-30).
 - To build: 30-question Fast Break mode for the Cup Special (Training Ground first).
+
+# Tiki-Taka-Toe: Stats Hub gameweek grids (agreed 7 Dec 2026, start Fri 15 Jan 2027)
+Classic grids (bank/jan/gen_tiki.py, player database) cover up to No. 60, Thu 14 Jan. From 15 Jan Tiki-Taka-Toe runs on Stats Hub, Day 12 format:
+three clubs down the side, three stats across the top; a square = that club's player(s) with the most of that stat (ties all count).
+Weekly rotation (only the period changes week to week):
+- Tue: attacking, Premier League, last completed gameweek: xG, goals + assists, shots on target (Stats Hub has no dribbles / sprints)
+- Wed: midfield, PL, last gameweek: key passes, xA, passes completed (no progressive / line-breaking passes or carries in Stats Hub)
+- Thu: defending, PL, last gameweek: tackles, duels won, interceptions (no clearances / blocks in Stats Hub)
+- Fri / Sat / Sun: attacking / midfield / defending across England, France, Germany, Netherlands, Italy, Spain (each league's last completed round)
+- Mon: one of the three sets, rotating, Premier League season so far
+Rules: only ever use a gameweek that is COMPLETE (usually Sunday evening, sometimes Monday night). Every figure from Stats Hub, never memory.
+Goes live automatically each night (owner, 7 Dec 2026): a scheduled task builds tomorrow's grid in the evening and pushes it live.
+International breaks (no new gameweek): a mix of season-so-far stat grids and classic database grids (owner, 7 Dec 2026).
+Stats Hub per-match fields: goals, assists, xG, xA, shots, shotsOnTarget, tackles, saves, cards (getMatchDetails allPlayers);
+per-player per-match: passes, passesCompleted, keyPasses, duelsWon, interceptions, aerialsWon (getPlayerStats); season: getTopStatLeaders.
