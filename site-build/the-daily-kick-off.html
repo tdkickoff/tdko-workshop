@@ -130,49 +130,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .progress .nx b{font-family:var(--f-mono);font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 
 .fixtures{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface)}
-/* Training Ground layout (8 Dec 2026): Fast Break first, the other games as tiles, and the full-time card */
-.fixtures.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;background:none}
-.tiles>li{min-width:0}
-.tiles>li.fbh,.tiles>li:last-child:nth-child(even){grid-column:1/-1}
-.fbh{background:var(--surface);box-shadow:inset 0 0 0 2px var(--accent);padding:22px 20px 20px;position:relative}
-.fbh.done{box-shadow:inset 0 0 0 2px var(--accent)}
-.fbh .eyebrow{color:var(--accent)}
-.fbh .logo{position:absolute;right:20px;top:20px;width:56px;height:56px}
-.fbh h2{margin:8px 0 6px;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:clamp(44px,13vw,60px);line-height:.9;text-transform:uppercase}
-.fbh h2 i{font-style:normal;color:var(--accent)}
-.fbh p{margin:0 0 14px;font-size:16px;color:var(--muted);max-width:28ch}
-.fbh .nums{display:flex;gap:24px;margin:0 0 16px}
-.fbh .nums div{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.fbh .nums b{display:block;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:30px;line-height:1.1;color:var(--ink);letter-spacing:0}
-.fbh .go{display:block;background:var(--accent);color:var(--accent-ink);text-align:center;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:24px;text-transform:uppercase;padding:14px;text-decoration:none}
-.fbh .go:focus-visible,.tile:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.tile{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;min-height:112px;height:100%;box-sizing:border-box;text-decoration:none;color:var(--ink)}
-.tile .tt{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.tile .logo{width:40px;height:40px}
-.tile h3{margin:auto 0 0;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px;line-height:.95;text-transform:uppercase}
-.tile h3 i{font-style:normal;color:var(--accent)}
-.tile .st{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right}
-.tile .st.new{color:var(--warn)}
-.tile .sc{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:28px;line-height:1}
-.tile.done{background:var(--accent);color:var(--accent-ink);box-shadow:none}
-.tile.open{background:var(--warn);color:#15110A;box-shadow:none}
-.tile.done h3 i,.tile.open h3 i{color:inherit;opacity:.72}
-.tile.done .st,.tile.open .st{color:inherit;opacity:.8}
-.tile.soon{opacity:.55;pointer-events:none}
-.ftc{background:var(--accent);color:var(--accent-ink);padding:22px 20px;margin:0 0 14px}
-.ftc .eyebrow{color:inherit;opacity:.8}
-.ftc h2{margin:6px 0 2px;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:clamp(48px,15vw,68px);line-height:.9;text-transform:uppercase}
-.ftc .tot{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:32px}
-.ftc .tot small{font-size:18px;opacity:.7}
-.ftc .bars{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;align-items:end;height:64px;margin:16px 0 6px}
-.ftc .bars span{background:var(--accent-ink);opacity:.85;min-height:3px}
-.ftc .lab{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;font-family:var(--f-mono);font-size:9px;text-align:center;opacity:.75}
-.ftc .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
-.ftc .eyebrow,.ftc .foot .eyebrow{color:var(--accent-ink)}
-.ftc .foot .eyebrow{opacity:1;font-weight:600}
-.ftc .btn,.ftc .btn:hover{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink);box-shadow:none}
-.ftc .sendto{margin-top:14px}
-.ftc .sendto .tgt{color:inherit}
 .fx{display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:center;padding:18px 18px 18px 20px;border-top:1px solid var(--line);position:relative}
 .fx:first-child{border-top:0}
 .fx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:transparent}
@@ -243,7 +200,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .linkbtn:hover{color:var(--ink)}
 .copybox{width:100%;box-sizing:border-box;min-height:120px;font:13px/1.4 var(--f-mono);padding:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
 .alltime{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:600}
-/* the Training Ground shows the full-time card too (it never sends counts) */
+.tdko-test #alldone{display:none}
 @media (max-width:420px){
   .fx{grid-template-columns:1fr;gap:12px}
   .fx .side{flex-direction:row;align-items:center;justify-content:space-between}
@@ -711,23 +668,6 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 /* streak line on each card, from this device's history */
 const stk = id => { const s=tdkoStreak(id); if(!s.best) return '';
   return `<span class="stk${s.cur?' on':''}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1C6 4 2 5.5 2 9a4 4 0 0 0 8 0c0-2-1-3-2-4 0 1.5-.8 2.5-1.6 2.5C7 5.5 7 3 6 1Z"/></svg>Streak ${s.cur} · Best ${s.best}</span>`; };
-/* Training Ground layout (8 Dec 2026): Fast Break first, the other games as tiles showing today's score */
-const TILES = !!window.TDKO_TEST;
-const ABBR = {'fast-break':'FB','whos-that-baller':'WB','clean-sweep':'CS','cup-run':'CR','squad-goals':'SG','link-up-play':'LU','in-the-mixer':'IM','offside':'OF','top-four':'T4','tiki-taka-toe':'TT','shirt-swap':'SS','ranked-highly':'RH'};
-function renderTiles(t, st, status){
-  const f=document.getElementById('fixtures'); f.classList.add('tiles');
-  const sc = id => st[id] && st[id].gaveUp ? 'Gave up' : (st[id] && st[id].score!=null ? st[id].score : '✓');
-  const fb=GAMES[0], fs=status(fb.id), k=tdkoStreak(fb.id);
-  const hero=`<li class="fbh ${fs}">${LOGO[fb.id]||''}<span class="eyebrow">Today's ${esc(fb.a)} ${esc(fb.b)} · Matchday ${t.no}</span>
-    <h2>${esc(fb.a)} <i>${esc(fb.b)}</i></h2><p>Twenty questions, twelve seconds each. Can you hit 100?</p>
-    <div class="nums"><div><b>${fs==='done'?esc(String(sc(fb.id))):'–'}</b>Today</div><div><b>${k.cur}</b>Streak</div><div><b>${k.best}</b>Best run</div></div>
-    <a class="go" href="${fb.file}">${CTA[fs]}</a></li>`;
-  const tile=g=>{ const s=status(g.id), top = s==='done' ? (st[g.id].gaveUp ? '<span class="st">Gave up</span>' : `<span class="sc">${esc(String(sc(g.id)))}</span>`) : s==='open' ? '<span class="st">Half time</span>' : isNew(g) ? '<span class="st new">New ›</span>' : '<span class="st">Kick off ›</span>';
-    return `<li><a class="tile ${s}" href="${g.file}" aria-label="${esc(g.a+' '+g.b)}: ${BADGE[s]}"><div class="tt">${LOGO[g.id]||''}${top}</div><h3>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h3></a></li>`; };
-  const soon=g=>`<li><span class="tile soon"><div class="tt">${LOGO[g.id]||''}<span class="st">${g.pauseFrom?'Back soon':'Coming soon'}</span></div><h3>${esc(g.a)} <i>${esc(g.b)}</i></h3></span></li>`;
-  f.innerHTML = hero + GAMES.slice(1).map(tile).join('') + SOON.map(soon).join('');
-  const box=document.getElementById('alldone'); if(box.nextElementSibling!==f && box.previousElementSibling===f) f.before(box);   // the full-time card sits on top
-}
 function render(){
   const t = today(); shownKey = t.key;
   let st = {}; try{ st = JSON.parse(localStorage.getItem('tdko:'+t.key+'#'+t.no)||'{}'); }catch(e){}
@@ -737,7 +677,6 @@ function render(){
   document.getElementById('bar').innerHTML = GAMES.map(g=>`<span class="${status(g.id)}"></span>`).join('');
   document.getElementById('count').innerHTML = `<b>${done} of ${GAMES.length}</b> at full time`;
   document.getElementById('hint').textContent = '';   // the count on the left already shows when all are done
-  if(TILES){ renderTiles(t, st, status); allDone(t, st, done); return; }
   document.getElementById('fixtures').innerHTML = GAMES.map(g=>{ const s=status(g.id), gave=s==='done'&&st[g.id].gaveUp;
     return `<li class="fx ${s}">
       <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${g.testOnly?'<span class="when">Training Ground only</span>':''}${stk(g.id)}</div>
@@ -769,8 +708,13 @@ function allDone(t, st, done){
   const line = took!=null ? `All ${NG} puzzles at full time in ${dur(took)}` : `All ${NG} puzzles at full time`;
   const text = `⚽ The Daily Kick Off · Matchday ${t.no}\n${line}${gave.length?` (${gave.length} gave up)`:''}\n${GAMES.map(g=>st[g.id].gaveUp?'🏳️':'✅').join('')}\n\nCan you complete them all? Twelve new football puzzles every day.\nPlay today's: ${SITE}`;
   const noUrl = text.replace(/\nPlay today's: .*$/,"\nPlay today's:");
-  const tot=GAMES.reduce((n,g)=>n+(st[g.id].gaveUp?0:(+st[g.id].score||0)),0);
-  const shareTo=`<div class="sendto" id="allTo" hidden>
+  box.innerHTML = `<section class="card sharecard"><div class="inner share">
+    <h3>All ${NW} at full time</h3>
+    ${took!=null?`<span class="alltime">First kick-off to final whistle: ${dur(took)}</span>`:''}
+    <img id="allimg" alt="Share card: all ${NW} Daily Kick Off puzzles completed${took!=null?' in '+dur(took):''}">
+    <p>Share your full set and see if your friends can match it.</p>
+    <button class="btn" type="button" id="allShare">Share now</button>
+    <div class="sendto" id="allTo" hidden>
       <span class="eyebrow">Send with</span>
       <div class="targets">
         <a class="tgt" id="a-wa" target="_blank" rel="noopener">WhatsApp</a>
@@ -779,20 +723,7 @@ function allDone(t, st, done){
         <a class="tgt" id="a-fb" target="_blank" rel="noopener">Facebook</a>
       </div>
       <button class="linkbtn" type="button" id="allCopy">Or copy the invite</button>
-    </div>`;
-  if(TILES) box.innerHTML = `<section class="ftc" style="--n:${NG}"><span class="eyebrow">Matchday ${t.no} · ${esc(dateLabel)}</span><h2>Full time</h2>
-    <div class="tot">${tot.toLocaleString('en-GB')} <small>/ ${(NG*100).toLocaleString('en-GB')}${took!=null?' · '+dur(took):''}</small></div>
-    <div class="bars" aria-hidden="true">${GAMES.map(g=>`<span style="height:${st[g.id].gaveUp?0:Math.min(100,+st[g.id].score||0)}%"></span>`).join('')}</div>
-    <div class="lab" aria-hidden="true">${GAMES.map(g=>`<span>${ABBR[g.id]||''}</span>`).join('')}</div>
-    <div class="foot"><span class="eyebrow">${gave.length?`${gave.length} gave up · `:''}All ${NW} at full time</span><button class="btn" type="button" id="allShare">Share</button></div>
-    <img id="allimg" alt="" hidden>${shareTo}</section>`;
-  else box.innerHTML = `<section class="card sharecard"><div class="inner share">
-    <h3>All ${NW} at full time</h3>
-    ${took!=null?`<span class="alltime">First kick-off to final whistle: ${dur(took)}</span>`:''}
-    <img id="allimg" alt="Share card: all ${NW} Daily Kick Off puzzles completed${took!=null?' in '+dur(took):''}">
-    <p>Share your full set and see if your friends can match it.</p>
-    <button class="btn" type="button" id="allShare">Share now</button>
-    ${shareTo}
+    </div>
   </div></section>`;
   const E=encodeURIComponent;
   document.getElementById('a-wa').href=`https://wa.me/?text=${E(text)}`;

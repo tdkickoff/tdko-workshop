@@ -369,7 +369,7 @@ function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && s.m
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
 function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}');
   const ms=Object.values(S.modes); const done=ms.some(x=>x.over), open=ms.some(x=>x.g.length||x.started);
-  all['shirt-swap']={status: done?'done':open?'open':'ready', gaveUp: done && ms.filter(x=>x.over).every(x=>x.gaveUp), zero: tdkoNewPts() && done && ms.filter(x=>x.over).every(x=>!x.gaveUp && score(x)===0), score: done ? Math.max(0,...ms.filter(x=>x.over).map(score)) : 0}; if(REPLAY){ tdkoReplayDone('shirt-swap',dayKey,all['shirt-swap']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'shirt-swap',all['shirt-swap']); }catch(e){} }
+  all['shirt-swap']={status: done?'done':open?'open':'ready', gaveUp: done && ms.filter(x=>x.over).every(x=>x.gaveUp), zero: tdkoNewPts() && done && ms.filter(x=>x.over).every(x=>!x.gaveUp && score(x)===0)}; if(REPLAY){ tdkoReplayDone('shirt-swap',dayKey,all['shirt-swap']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'shirt-swap',all['shirt-swap']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, mode:(challenge&&challenge.m)||'e', modes:{e:{g:[],over:false,won:false},m:{g:[],over:false,won:false},h:{g:[],over:false,won:false}}};
 const M = () => MODES.find(m=>m.k===S.mode), st = () => S.modes[S.mode];

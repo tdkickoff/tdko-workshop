@@ -408,7 +408,7 @@ const challenge = (mh && +mh[1]===dayNo && +mh[2]<=100) ? +mh[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.cells)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['tiki-taka-toe']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, score:S.over&&!S.gaveUp?score():0}; if(REPLAY){ tdkoReplayDone('tiki-taka-toe',dayKey,all['tiki-taka-toe']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'tiki-taka-toe',all['tiki-taka-toe']); }catch(e){} }
+function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['tiki-taka-toe']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp}; if(REPLAY){ tdkoReplayDone('tiki-taka-toe',dayKey,all['tiki-taka-toe']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'tiki-taka-toe',all['tiki-taka-toe']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, cells:Array(9).fill(null), tried:[], lost:0, over:false, gaveUp:false};
 const filled = () => S.cells.filter(Boolean).length;
