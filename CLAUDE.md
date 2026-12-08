@@ -61,6 +61,18 @@ Fast Break is the staple: the game we test people on and the one we want them to
 - **Clean Sweep:** one list of 10, 15 or 20 footballers (3 / 4 / 5 minutes); names go in the moment they're right, surname is enough, accents and small typos fine; wrong guesses free; points run down with the clock, name all to keep what's left, miss any and it's 0. Lists must be complete, with a clean cut-off and an "as of" date.
 - **Cup Run:** every team the winners beat on the way, round by round; start on 100; each wrong guess or showing the next round yourself costs 10 and uses a guess; four used or 0 points and it's over; hints (competition, year, final score) 20 each.
 
+## Multiplayer: the same puzzles, played competitively
+Multiplayer runs differently from the daily because it's head to head: everyone plays the same puzzle at the same time and it's points against your friends, not your own score out of 100. Don't carry daily scoring rules over to it, or the other way round.
+- **Room:** up to 6 phones; one host shares a four-letter code (up to 3 hosted quizzes a day per device, unlimited joining). Optional TV screen at tdko.app/tv showing questions, clock and leaderboard. Everyone for themselves, or 2 / 3 teams (team score = its players' points added). Quick chat with set messages and emoji only (no typing, nothing to moderate).
+- **Games and lengths (Short / Standard / Long):**
+  - Fast Break: 10 / 15 / 20 questions; same question and 10-second clock for all; right answer 100 plus up to 50 for speed.
+  - Who's That Baller: 1 / 3 / 5 players; a new clue every 10 seconds; 1,000 on the first clue, 100 less per clue; unlimited guesses.
+  - Clean Sweep: 1 / 3 / 5 lists; first to name a player takes it; each name 1,000 falling to 100 with the clock; once taken it's gone.
+  - Ranked Highly: 1 / 3 / 5 rounds; call within 10 seconds; up to 100 for speed; a wrong call puts you out of the round.
+- **Typed answers:** capitals, accents, spaces and symbols ignored; surname enough, first name alone never counts; Who's That Baller needs exact spelling; Clean Sweep allows one wrong letter (5–8 letters) or two (9+); a surname shared by two listed players gets both.
+- **Flow:** scores and what's next between rounds, everyone taps I'm ready, then a 5-second countdown (host can start straight away; host can pause, skip or end). Ties for first: tied players spin a wheel to pick a played game, then sudden death.
+- Plays from the **full bank** (`make_mp.py` builds the pool), so any approved puzzle can appear. Rules for players live in the Multiplayer FAQ and How to host pages: keep them in step with any change.
+
 ## The 12 daily games (source file → game)
 `one-touch.html` Fast Break · `whos-that-baller.html` Who's That Baller · `who-playedle.html` Squad Goals · `pass-and-connect.html` Link Up Play · `scramble-head.html` In The Mixer · `offside.html` Offside · `top-four.html` Top Four · `tiki-taka-toe.html` Tiki-Taka-Toe · `shirt-swap.html` Shirt Swap · `ranked-highly.html` Ranked Highly · `clean-sweep.html` Clean Sweep · `cup-run.html` Cup Run.
 Day numbering: No. 1 = Mon 16 Nov 2026 (No. 47 = Fri 1 Jan 2027).
