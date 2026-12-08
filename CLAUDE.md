@@ -118,6 +118,7 @@ git clone https://github.com/tdkickoff/tdko-site && cd tdko-site && git checkout
 Then run the full build and check `git status` in `tdko-site` shows no unexpected changes. Playwright and Chromium are pre-installed (don't reinstall).
 
 ## Scheduled tasks (account-level)
+Every scheduled task starts by reading this file (from the backup repo). Any new task must do the same, and must be added to this list. Active tasks as of 8 Dec 2026:
 - Daily live-stat check, 06:53: re-checks tomorrow's live puzzles (`functions/api/_live.js`).
 - Weekly Toughies, Sun 18:39: three cards added to the Social Kit.
 - Cup Special reminder, daily 08:34: emails/pushes a week before each event starts.
