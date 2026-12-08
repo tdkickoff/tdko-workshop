@@ -14,10 +14,12 @@ Last full review: 8 Dec 2026.
 - **Preview first. Push live ONLY when the owner says "go live".** Build → screenshot → send for approval.
 - **Every fact source-checked, never from memory.** Show the source on every sign-off page. Stats Hub (connector) may be used for proof. If a figure can change (active players), flag it as live so the daily live-stat check re-checks it the day before.
 - **Never expose** the personal email `amarchauhan87@googlemail.com`. Public addresses only: `hello@tdko.app`, `tdkickoff@gmail.com`.
+- **Training Ground is the test area / sandbox.** Most development happens there first, before going live on the main site. Unless something new is in development there, it should mirror the live site exactly.
 - **Training Ground codes are private**: never in page source, screenshots or messages. Never ask for the `BANK_ADMIN_KEY`.
 - **Talk in dates** (e.g. "Sat 9 Jan"), keep messages short, plain English.
-- Design: **no scrolling inside games**, collapsible sections, gender-inclusive wording, consistent sizes and heights on the main buttons.
-- **Multiplayer plays from the FULL bank.** Event work must never touch the daily puzzles or the existing bank.
+- **Design: consistency in design and appearance is 100% key.** Nothing should look odd or out of place: attention to detail, tidy, the same sizes, heights, spacing and type wherever the same kind of thing appears. The overall look and feel is simple, bold and within the theme palette (palettes may change across game modes, e.g. Cup Specials). No scrolling inside games, collapsible sections, gender-inclusive wording.
+- **Code quality:** always look to optimise and keep the code efficient and tidy. No messy back end: reuse what exists (e.g. the Cup Special builders reuse the 12 Days builders), remove dead code and stale files, keep one source of truth for each thing.
+- **Multiplayer plays from the FULL bank.** While an event is being built or is running, event work must not touch the daily puzzles. Once an event has finished, its puzzles can drop into the bank and be used again in the future.
 - Update the **Scheduler** whenever the bank changes. Keep the **Social Kit** artifact updated with weekly Toughies and promos.
 - Sign-off before anything new goes into the bank: publish a sign-off page (artifact), wait for approval, then load.
 
@@ -27,8 +29,30 @@ Last full review: 8 Dec 2026.
 - Themed days are **not** part of the daily: they run as Cup Specials. On an event day the daily stays ordinary.
 - Fill gaps in the bank (e.g. if 5 of the last 10 World Cup winners are in, add the other 5).
 - Spread similar puzzles out (e.g. Offside "who didn't start this final" never several days running). No answer reused across games on the same day where one game has a small answer pool.
-- Facts settled by the owner: Man City have won 8 FA Cups (after 2026). Senegal AFCON 2025 not used (awarded to Morocco on appeal). Wikipedia is an acceptable source.
+- Wikipedia is an acceptable source.
 - More detail (Fast Break variety, Clean Sweep clocks and levels, Tiki-Taka-Toe square rules, clash rule): `bank/themes/PLAN.md`.
+
+## Fast Break: the main game (our USP)
+Fast Break is the staple: the game we test people on and the one we want them to come back to every day. Protect its quality above everything else.
+- **Format:** 20 multiple-choice questions, 4 options each, 12 seconds per question, no pausing. Up to 5 points a question (faster answers score more), 100 in total. One go a day.
+- **Difficulty volume:** Q1–10 easy, Q11–19 medium, Q20 hard (10 / 9 / 1). Keep the gradual climb every day.
+- **Variety, every day:** no more than 2 questions on one club; no player twice in a day (as subject or answer); each question format at most once a week (e.g. "Which country hosted the X World Cup?"); mix topics (clubs, countries, grounds, managers, transfers, finals, records, awards, eras, different leagues and countries).
+- **No repeats across games:** no answer that appeared in any game the day before.
+- Wrong options must be plausible (same type and era as the answer). Every question sourced. The weekly check script flags anything that breaks these rules before sign-off.
+- Cup Special versions keep the same shape (badged Medium / Hard / Super hard; 12 Days used 30 questions, the FA Cup set 20).
+
+## How each game plays (from its How to play; keep puzzles within these rules)
+- **Who's That Baller:** one mystery footballer; start with position, nationality and 100 points; each extra clue costs 10; a wrong guess opens the next clue and costs the same; all 10 clues open leaves one last guess for 10. Needs youth club, first three clubs (apps · goals), caps and goals, career apps and goals, top honour, top award.
+- **Squad Goals:** a famous starting XI from a final; each player's position plus nationality (club sides) or club (national sides); start on 100; each wrong guess costs 10, hit 0 and the sheet is taken away; hints (team, competition, year, captain) cost points.
+- **Link Up Play:** five footballers, each linked to the next; clue is position, nationality and the link; 20 points per player; letters hint costs 5; skip scores 0; wrong guesses free. Each clue must point to one player only.
+- **In The Mixer:** a footballer's name as an anagram phrase (letters must match exactly); start on 100; two hints at 30 each; four wrong guesses at 10 each, the fourth is game over.
+- **Offside:** nine players, eight share a club, country or trophy, one doesn't; three flags: 100 / 60 / 30; at full time the link is shown.
+- **Top Four:** one question, four answers to put in order; unlimited tries, correct places lock green; 100 inside 10 seconds, then 10 fewer every 5 seconds, 0 at 55 seconds. No ties.
+- **Tiki-Taka-Toe:** 3×3 grid; rows are a club or country, columns a country, club, trophy or career fact; each player once; club × trophy means won it while at that club, nationality × achievement at any time; five lives; ~11 points a square. Aim for roughly 3–40 valid answers per square.
+- **Shirt Swap:** guess the surname on the back of the shirt in six tries; three shirts a day (5, 6, 7 letters); one-name players count as their surname; every guess must be a footballer's surname (answers must be in the guess list); 100 in one guess, 15 less per wrong guess, sixth wrong is 0; finishing any shirt completes the day.
+- **Ranked Highly:** higher or lower on one stat; five calls that get closer as you go; start on 100, each wrong call costs 20. Never two equal values next to each other.
+- **Clean Sweep:** one list of 10, 15 or 20 footballers (3 / 4 / 5 minutes); names go in the moment they're right, surname is enough, accents and small typos fine; wrong guesses free; points run down with the clock, name all to keep what's left, miss any and it's 0. Lists must be complete, with a clean cut-off and an "as of" date.
+- **Cup Run:** every team the winners beat on the way, round by round; start on 100; each wrong guess or showing the next round yourself costs 10 and uses a guess; four used or 0 points and it's over; hints (competition, year, final score) 20 each.
 
 ## The 12 daily games (source file → game)
 `one-touch.html` Fast Break · `whos-that-baller.html` Who's That Baller · `who-playedle.html` Squad Goals · `pass-and-connect.html` Link Up Play · `scramble-head.html` In The Mixer · `offside.html` Offside · `top-four.html` Top Four · `tiki-taka-toe.html` Tiki-Taka-Toe · `shirt-swap.html` Shirt Swap · `ranked-highly.html` Ranked Highly · `clean-sweep.html` Clean Sweep · `cup-run.html` Cup Run.
