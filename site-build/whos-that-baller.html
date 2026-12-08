@@ -395,7 +395,7 @@ const challenge = (m && +m[1]===dayNo && +m[2]<=100) ? +m[2] : null;
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.marks)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['whos-that-baller']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('whos-that-baller',dayKey,all['whos-that-baller']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'whos-that-baller',all['whos-that-baller']); }catch(e){} }
+function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['whos-that-baller']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, score:S.over&&!S.gaveUp?score():0, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('whos-that-baller',dayKey,all['whos-that-baller']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'whos-that-baller',all['whos-that-baller']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, marks:[], tried:[], over:false, won:false};
 // marks[i]: 'f' clue 1, given free at the start; 'o' opened by choice; 'x' opened by a wrong guess

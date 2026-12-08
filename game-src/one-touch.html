@@ -272,7 +272,7 @@ function setup(){
 }
 function load(){ try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null} }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['fast-break']={status: state.done?'done':(state.results.length||state.seen>=0)?'open':'ready', gaveUp:!!state.gaveUp}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['fast-break']={status: state.done?'done':(state.results.length||state.seen>=0)?'open':'ready', gaveUp:!!state.gaveUp, score:state.done&&!state.gaveUp?total():0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} report(); }
 function total(){return state.gaveUp ? 0 : state.results.reduce((a,r)=>a+r.pts,0)}
 function stopAll(){ cancelAnimationFrame(raf); clearInterval(cdTimer); clearTimeout(advanceTimer); if(keyHandler){removeEventListener('keydown',keyHandler); keyHandler=null;} }

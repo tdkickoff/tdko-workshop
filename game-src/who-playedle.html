@@ -220,7 +220,7 @@ const formation = X.rows.slice(0,-1).map(r=>r.length).reverse().join('-');
 
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Array.isArray(s.found)) return s; }catch(e){} return null; }
 /* Shared daily status read by The Daily Kick Off menu: tdko:<date> → {gameId: {status, gaveUp}} */
-function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['squad-goals']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
+function report(){ if(REPLAY) return; try{ const k='tdko:'+dayKey+'#'+dayNo, all=JSON.parse(localStorage.getItem(k)||'{}'); all['squad-goals']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, score:S.over&&!S.gaveUp?score():0, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; localStorage.setItem(k, JSON.stringify(all)); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, found:[], hints:[], tried:[], over:false};
 
