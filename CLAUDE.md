@@ -29,8 +29,15 @@ Last full review: 8 Dec 2026.
 - Themed days are **not** part of the daily: they run as Cup Specials. On an event day the daily stays ordinary.
 - Fill gaps in the bank (e.g. if 5 of the last 10 World Cup winners are in, add the other 5).
 - Spread similar puzzles out (e.g. Offside "who didn't start this final" never several days running). No answer reused across games on the same day where one game has a small answer pool.
-- Wikipedia is an acceptable source.
+- Sources: see "Data sources" below.
 - More detail (Fast Break variety, Clean Sweep clocks and levels, Tiki-Taka-Toe square rules, clash rule): `bank/themes/PLAN.md`.
+
+## Data sources (which to use when)
+- **Stats Hub (connector): first choice for recent facts and figures.** Quick, structured and checkable: fixtures, results, line-ups, player and team stats, gameweek data. Best from about 2016 (FA Cup and League Cup from about 2021; some older finals have no line-ups). For a past match, `getFixturesByDate(date, competitionId)` for the id, then `getLineups(matchId, teamId, startingLineup)`. It sometimes fails for a moment: retry once. Link the Stats Hub page as the source.
+  Competition ids: FA Cup `fa-cup.0yk15qy` · League Cup `efl-cup.1qhwu7b` · Champions League `uefa-champions-league-europe.1xa8iez` · Euro `euro-europe.1ni8uu8` · World Cup `fifa-world-cup-world.0zqbmfa`.
+- **Wikipedia: best for all-time records, history and lists.** Bigger jobs take longer (one page at a time, and the fetcher only opens a page that a web search has returned first). Its line-up and score templates often don't come through: use the infobox, or the mirror `en.wikipedia-on-ipfs.org` when the main page fails.
+- **Other good sources:** RSSSF (plain-text tournament results and national-team records, excellent for Cup Runs), the FA / UEFA / club official sites, fchd.info and club history sites for English cups, Goal / ESPN / The Analyst for recent all-time lists (check the article date).
+- Pick the quickest reliable source for the job: Stats Hub for anything recent, Wikipedia/RSSSF for all-time. Where two sources disagree, say so on the sign-off page and pick the one with the clearer method.
 
 ## Fast Break: the main game (our USP)
 Fast Break is the staple: the game we test people on and the one we want them to come back to every day. Protect its quality above everything else.
