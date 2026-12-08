@@ -51,6 +51,11 @@
 "top_ga": "have the most goals + assists for {club}",
 "top_sot": "have the most shots on target for {club}"
 },
+"cd": {
+"top_xg": "Expected goals: the quality of his chances. Top for his club in that game",
+"top_ga": "Goals plus assists. Top for his club in that game",
+"top_sot": "Shots on target. Top for his club in that game"
+},
 "ex": [
 "Brian Madjo",
 "Ibrahim Mbaye",
@@ -8502,6 +8507,6 @@
 "Sorba Thomas"
 ]
 ],
-"status": "draft",
+"status": "approved",
 "built": "2026-12-08"
 }

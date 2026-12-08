@@ -27,7 +27,7 @@ for i in sorted(range(9),key=lambda i:len(cells[i])):
     ex[i]=next((n for n in cells[i] if n not in used), cells[i][0]); used.add(ex[i])
 # the base game plays stats grids itself (kind 'stat', its own player list P, sw = what a miss "didn't" do)
 SW={'ga':'score or assist','top_xg':'have the highest xG for {club}','top_tk':'make the most tackles for {club}'}
-G={"kind":"stat","label":GW['label'],"dates":GW['dates'],"r":GW['rows'],"c":[c[:3] for c in GW['cols']],"rl":[r[1] for r in GW['rows']],"cl":[c[3] for c in GW['cols']],"sw":SW,"ex":ex,"P":PL}
+G={"kind":"stat","label":GW['label'],"dates":GW['dates'],"r":GW['rows'],"c":[c[:3] for c in GW['cols']],"rl":[r[1] for r in GW['rows']],"cl":[c[3] for c in GW['cols']],"sw":SW,"cd":{'ga':'Scored or set up at least one goal in that game','top_xg':'Expected goals: the quality of his chances. Top for his club in that game','top_tk':'Tackles made. Top for his club in that game'},"ex":ex,"P":PL}
 print('Day 12 squares:',[len(c) for c in cells], GW['label'])
 t=open(R+'tiki-taka-toe.html').read()
 def r12(a,b,n=1):

@@ -41,7 +41,7 @@ def tiki_stat_grids(test=None):
     return '/* Tiki-Taka-Toe stats grids: bank/stats/make_grid.py */\nwindow.TDKO_STATGRIDS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
 def trim_stat_grid(g):
     keys = {c[1] for c in g['c']}
-    return {**{k: g[k] for k in ('kind', 'label', 'dates', 'r', 'c', 'rl', 'cl', 'sw', 'ex')},
+    return {**{k: g[k] for k in ('kind', 'label', 'dates', 'r', 'c', 'rl', 'cl', 'sw', 'cd', 'ex')},
             'P': [{'name': p['name'], 'clubs': p['clubs'], 'st': {k: v for k, v in p['st'].items() if k in keys and v}} for p in g['P']]}
 
 for src, gid in GAMES.items():

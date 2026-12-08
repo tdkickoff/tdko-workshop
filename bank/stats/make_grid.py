@@ -25,6 +25,15 @@ COLS = {
   'full90':  ('Played 90',       'play the full 90 minutes', 'min'),
 }
 # sets: Tue attacking (PLAN.md). Fri during the Tue/Fri blend before 15 Jan: an all-round set from the same match data.
+# very short definitions, shown when a player taps a stat column
+DEFS = {'top_ga': 'Goals plus assists. Top for his club in that game',
+  'top_xg': 'Expected goals: the quality of his chances. Top for his club in that game',
+  'top_sot': 'Shots on target. Top for his club in that game',
+  'top_sh': 'All shots, on or off target. Top for his club in that game',
+  'top_xa': 'Expected assists: the quality of chances he set up. Top for his club in that game',
+  'top_tk': 'Tackles made. Top for his club in that game',
+  'scored': 'Scored at least one goal in that game',
+  'full90': 'On the pitch for the full 90 minutes'}
 SETS = {'attacking': ['top_xg', 'top_ga', 'top_sot'], 'allround': ['scored', 'top_tk', 'full90']}
 
 def players(raw):
@@ -80,7 +89,7 @@ def build(raw, no, setname, rows=None):
     else: raise SystemExit('no valid grid for those clubs')
     G = dict(kind='stat', no=no, set=setname, comp=raw['competition'], label=f"{raw['competition']} round {raw['round']}", dates=raw['dates'],
              r=[['club', c] for c in o], c=[['stat', k, 1] for k in cols], rl=list(o), cl=[COLS[k][0] for k in cols],
-             sw={k: COLS[k][1] for k in cols}, ex=ex, P=P,
+             sw={k: COLS[k][1] for k in cols}, cd={k: DEFS[k] for k in cols}, ex=ex, P=P,
              src=[dict(title=f"{m['data']['homeTeam']['name']} {m['score']['final']} {m['data']['awayTeam']['name']}", url=m.get('url')) for m in raw['matches']],
              squares=[len(c) for c in cs], answers=cs)
     return G
