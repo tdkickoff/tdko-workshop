@@ -1,0 +1,8507 @@
+{
+"kind": "stat",
+"no": 26,
+"set": "attacking",
+"comp": "Premier League",
+"label": "Premier League round 14",
+"dates": "Sat 5 – Sun 6 Dec 2026",
+"r": [
+[
+"club",
+"Aston Villa"
+],
+[
+"club",
+"Fulham"
+],
+[
+"club",
+"Hull City"
+]
+],
+"c": [
+[
+"stat",
+"top_xg",
+1
+],
+[
+"stat",
+"top_ga",
+1
+],
+[
+"stat",
+"top_sot",
+1
+]
+],
+"rl": [
+"Aston Villa",
+"Fulham",
+"Hull City"
+],
+"cl": [
+"Highest xG",
+"Most G/A",
+"Most on target"
+],
+"sw": {
+"top_xg": "have the highest xG for {club}",
+"top_ga": "have the most goals + assists for {club}",
+"top_sot": "have the most shots on target for {club}"
+},
+"ex": [
+"Brian Madjo",
+"Ibrahim Mbaye",
+"Alysson",
+"Hugo Larsson",
+"Shea Charles",
+"Kenny Tete",
+"Mohamed Belloumi",
+"Lucas Gourna-Douath",
+"Semi Ajayi"
+],
+"P": [
+{
+"name": "Ibrahim Mbaye",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 2,
+"scored": 1,
+"xg": 0.1,
+"sot": 1,
+"sh": 3,
+"xa": 0.31,
+"tk": 2,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Alysson",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.17,
+"sot": 1,
+"sh": 3,
+"xa": 0.07,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Brian Madjo",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.41,
+"sot": 1,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Taylor Harwood-Bellis",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.01,
+"sot": 0,
+"sh": 1,
+"xa": 0.11,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "John McGinn",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.16,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ross Barkley",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Johan Manzambi",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Leon Goretzka",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.19,
+"sot": 1,
+"sh": 2,
+"xa": 0.02,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Matty Cash",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.44,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Nicolas Jackson",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.17,
+"sot": 0,
+"sh": 3,
+"xa": 0.03,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Victor Lindelöf",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.13,
+"sot": 1,
+"sh": 1,
+"xa": 0.04,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Emiliano Buendía",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.17,
+"sot": 0,
+"sh": 3,
+"xa": 0.06,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Pau Torres",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.39,
+"sot": 1,
+"sh": 1,
+"xa": 0.05,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "João Gomes",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.11,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ian Maatsen",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 1,
+"sh": 1,
+"xa": 0.04,
+"tk": 4,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Zion Suzuki",
+"clubs": [
+"Aston Villa"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jean-Philippe Mateta",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 2,
+"scored": 2,
+"xg": 0.52,
+"sot": 3,
+"sh": 3,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Yéremy Pino",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 2,
+"scored": 1,
+"xg": 0.04,
+"sot": 1,
+"sh": 1,
+"xa": 0.14,
+"tk": 2,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Darío Osorio",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0.06,
+"sot": 0,
+"sh": 1,
+"xa": 0.03,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Dwight McNeil",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.16,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Ben Chilwell",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Daichi Kamada",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jørgen Strand Larsen",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Axel Disasi",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Óscar Mingueza",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 5,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Jefferson Lerma",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Adam Wharton",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 4,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Dean Henderson",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Chris Richards",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jaydee Canvot",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Quinten Timber",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Anan Khalaili",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Nico Elvedi",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.18,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Dominic Calvert-Lewin",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 2,
+"scored": 2,
+"xg": 0.89,
+"sot": 2,
+"sh": 4,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Tarik Muharemović",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.04,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ethan Ampadu",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.05,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jayden Bogle",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.06,
+"tk": 4,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Gabriel Gudmundsson",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ao Tanaka",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 4,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Lukas Nmecha",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.12,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Sean Longstaff",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "James Justin",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Brenden Aaronson",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.08,
+"sot": 1,
+"sh": 2,
+"xa": 0,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Anton Stach",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Harry Wilson",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.08,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Noah Okafor",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "James Trafford",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jaka Bijol",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Florentino Luís",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.23,
+"sot": 1,
+"sh": 1,
+"xa": 0.01,
+"tk": 4,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Dara O'Shea",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.1,
+"sot": 0,
+"sh": 1,
+"xa": 0.07,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jack Clarke",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.04,
+"tk": 0,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jacob Greaves",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Zian Flemming",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Saša Lukić",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.02,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Abdoul Ouattara",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Issa Diop",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Leif Davis",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.13,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Azor Matusiwa",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Abdul Fatawu Issahaku",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Daizen Maeda",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 0,
+"sh": 1,
+"xa": 0.03,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Julio Enciso",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Emersonn",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Christian Walton",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Cédric Kipré",
+"clubs": [
+"Ipswich Town"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "António Silva",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.34,
+"sot": 1,
+"sh": 3,
+"xa": 0.12,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Evanilson",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.24,
+"sot": 2,
+"sh": 2,
+"xa": 0.11,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Đorđe Petrović",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "David Brooks",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.04,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Alex Scott",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.11,
+"sot": 0,
+"sh": 2,
+"xa": 0.02,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ryan Christie",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Lewis Cook",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.04,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Tyler Adams",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.02,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Marcus Tavernier",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.18,
+"sot": 2,
+"sh": 5,
+"xa": 0.13,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Justin Kluivert",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.14,
+"sot": 1,
+"sh": 4,
+"xa": 0.05,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Amine Adli",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.08,
+"sot": 0,
+"sh": 1,
+"xa": 0.03,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Adrien Truffert",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.18,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Rayan",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.07,
+"sot": 1,
+"sh": 2,
+"xa": 0.16,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Eli Junior Kroupi",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.26,
+"sot": 0,
+"sh": 3,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Adam Smith",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "James Hill",
+"clubs": [
+"Bournemouth"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 1,
+"sh": 2,
+"xa": 0.06,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Konstantinos Tzolakis",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Mohamed Belloumi",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.4,
+"sot": 1,
+"sh": 1,
+"xa": 0.01,
+"tk": 2,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Lucas Gourna-Douath",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.06,
+"sot": 1,
+"sh": 1,
+"xa": 0.02,
+"tk": 3,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Semi Ajayi",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.21,
+"sot": 1,
+"sh": 2,
+"xa": 0,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Regan Slater",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.04,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ryan Giles",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.17,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Nobel Mendy",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "John Egan",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Matt Crooks",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 4,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Sorba Thomas",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.06,
+"sot": 1,
+"sh": 1,
+"xa": 0.02,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Brooke Norton-Cuffy",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Lewie Coyle",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Paddy McNair",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jens Hjertø-Dahl",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Mohamed Ali Cho",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.09,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ilyas Ansah",
+"clubs": [
+"Hull City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Moisés Caicedo",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 2,
+"scored": 1,
+"xg": 0.09,
+"sot": 1,
+"sh": 1,
+"xa": 0.2,
+"tk": 4,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Estêvão",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.09,
+"sot": 1,
+"sh": 1,
+"xa": 0.02,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Pedro Neto",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0.06,
+"sot": 0,
+"sh": 1,
+"xa": 0.31,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Pep Chavarría",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.06,
+"sot": 0,
+"sh": 2,
+"xa": 0.15,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Roméo Lavia",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Josh Acheampong",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.05,
+"sot": 0,
+"sh": 2,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Marco Palestra",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.12,
+"sot": 1,
+"sh": 3,
+"xa": 0.01,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Malo Gusto",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.09,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Emiliano Martínez",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Levi Colwill",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Morgan Rogers",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.25,
+"sot": 3,
+"sh": 4,
+"xa": 0.25,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Cole Palmer",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.52,
+"sot": 1,
+"sh": 5,
+"xa": 0.09,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Emmanuel Emegha",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 1.59,
+"sot": 2,
+"sh": 3,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Danny Welbeck",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.08,
+"sot": 1,
+"sh": 1,
+"xa": 0.06,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Valentín Barco",
+"clubs": [
+"Chelsea"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Alisson",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Alexander Isak",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.1,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Florian Wirtz",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.1,
+"sot": 1,
+"sh": 1,
+"xa": 0.04,
+"tk": 5,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Ronald Araújo",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.06,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Virgil van Dijk",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Alexis Mac Allister",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Víctor Muñoz",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.1,
+"sot": 0,
+"sh": 1,
+"xa": 0.07,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Lewis Koumas",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Trey Nyoni",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Dominik Szoboszlai",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.3,
+"sot": 1,
+"sh": 4,
+"xa": 0.04,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Rio Ngumoha",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jérémy Jacquet",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Miloš Kerkez",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.05,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Joe Gomez",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.1,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Bradley Barcola",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "James McConnell",
+"clubs": [
+"Liverpool"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Bruno Fernandes",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 3,
+"scored": 1,
+"xg": 0.32,
+"sot": 3,
+"sh": 5,
+"xa": 0.75,
+"tk": 1,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Andrey Santos",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.05,
+"sot": 1,
+"sh": 2,
+"xa": 0.05,
+"tk": 5,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Senne Lammens",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Matheus Cunha",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 2,
+"scored": 2,
+"xg": 0.72,
+"sot": 2,
+"sh": 3,
+"xa": 0.07,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Diogo Dalot",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0.09,
+"sot": 0,
+"sh": 2,
+"xa": 0.28,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Harry Maguire",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.06,
+"sot": 1,
+"sh": 1,
+"xa": 0.06,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Youri Tielemans",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 5,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Luke Shaw",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.13,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Patrick Dorgu",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.11,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Bryan Mbeumo",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.31,
+"sot": 2,
+"sh": 3,
+"xa": 0.06,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Matthijs de Ligt",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.09,
+"sot": 0,
+"sh": 1,
+"xa": 0.05,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Noussair Mazraoui",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ayden Heaven",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Joshua Zirkzee",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.2,
+"sot": 1,
+"sh": 3,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Mason Mount",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.38,
+"sot": 0,
+"sh": 4,
+"xa": 0.04,
+"tk": 5,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Leny Yoro",
+"clubs": [
+"Manchester United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Tatsuhiro Sakamoto",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.31,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Jack Rudoni",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.89,
+"sot": 2,
+"sh": 2,
+"xa": 0.02,
+"tk": 1,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Carl Rushworth",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Victor Torp",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 1,
+"sh": 2,
+"xa": 0.05,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Matt Grimes",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Stephen Mfuni",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jay DaSilva",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Gustavo Hamer",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Bobby Thomas",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 1,
+"sh": 1,
+"xa": 0.01,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Ethan Pinnock",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Yann Gboho",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.02,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Sidiki Cherif",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Brandon Thomas-Asante",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.16,
+"sot": 2,
+"sh": 2,
+"xa": 0.04,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ephron Mason-Clark",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Milan van Ewijk",
+"clubs": [
+"Coventry City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Caoimhin Kelleher",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Kristoffer Ajer",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.13,
+"sot": 0,
+"sh": 2,
+"xa": 0.11,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Sepp van den Berg",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.06,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "El Hadji Malick Diouf",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.13,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Vitaly Janelt",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.06,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Keane Lewis-Potter",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.2,
+"sot": 1,
+"sh": 3,
+"xa": 0.27,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 1,
+"top_tk": 1
+}
+},
+{
+"name": "Mathias Jensen",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Mikkel Damsgaard",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.15,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Mamadou Sangare",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.06,
+"sot": 0,
+"sh": 1,
+"xa": 0.05,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Igor Thiago",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 1.27,
+"sot": 1,
+"sh": 3,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Dango Ouattara",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.11,
+"sot": 0,
+"sh": 1,
+"xa": 0.09,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Fabio Carvalho",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jaidon Anthony",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.37,
+"sot": 2,
+"sh": 2,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Kevin Schade",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Yehor Yarmoliuk",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Michael Kayode",
+"clubs": [
+"Brentford"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Rúben Dias",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Gianluigi Donnarumma",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Antoine Semenyo",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.41,
+"sot": 3,
+"sh": 5,
+"xa": 0.06,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Mateo Kovačić",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.24,
+"sot": 1,
+"sh": 2,
+"xa": 0.02,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Erling Haaland",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.79,
+"sot": 1,
+"sh": 1,
+"xa": 0.05,
+"tk": 1,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Elliot Anderson",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.04,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Matheus Nunes",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.02,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Nico O'Reilly",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 0,
+"sh": 1,
+"xa": 0.02,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Enzo Fernández",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.54,
+"sot": 0,
+"sh": 3,
+"xa": 0.02,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Iliman Ndiaye",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.16,
+"sot": 1,
+"sh": 2,
+"xa": 0.19,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 1
+}
+},
+{
+"name": "Jérémy Doku",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Rayan Cherki",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.07,
+"sot": 1,
+"sh": 1,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Phil Foden",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.14,
+"sot": 0,
+"sh": 2,
+"xa": 0.02,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Marc Guéhi",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ayyoub Bouaddi",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Joško Gvardiol",
+"clubs": [
+"Manchester City"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ousmane Diomande",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Murillo",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 4,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Morgan Gibbs-White",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.54,
+"sot": 1,
+"sh": 3,
+"xa": 0.22,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Ibrahim Sangaré",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Xaver Schlager",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Daniel Muñoz",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.14,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ryan Yates",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.27,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Callum Hudson Odoi",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.09,
+"sot": 0,
+"sh": 2,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jair",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Dan Ndoye",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.32,
+"sot": 1,
+"sh": 2,
+"xa": 0.02,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Chris Wood",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.26,
+"sot": 0,
+"sh": 2,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Luca Netz",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Neco Williams",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.16,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Matz Sels",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Igor Jesus",
+"clubs": [
+"Nottingham Forest"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.19,
+"sot": 0,
+"sh": 2,
+"xa": 0.02,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Luka Vušković",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.07,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Bart Verbruggen",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Pascal Struijk",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.33,
+"sot": 0,
+"sh": 1,
+"xa": 0.02,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Costinha",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Chema Andrés",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.06,
+"sot": 0,
+"sh": 1,
+"xa": 0.02,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ferdi Kadıoğlu",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.06,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jaouen Hadjam",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Yasin Ayari",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.14,
+"sot": 1,
+"sh": 4,
+"xa": 0.15,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Pascal Groß",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.08,
+"sot": 0,
+"sh": 2,
+"xa": 0.41,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Diego Gómez",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.2,
+"sot": 0,
+"sh": 2,
+"xa": 0.07,
+"tk": 4,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Jack Hinshelwood",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Maxim De Cuyper",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.62,
+"sot": 0,
+"sh": 3,
+"xa": 0.07,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Yankuba Minteh",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.08,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Charalampos Kostoulas",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Georginio Rutter",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.02,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Kiernan Dewsbury-Hall",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 1,
+"sot": 4,
+"sh": 4,
+"xa": 0.22,
+"tk": 1,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "James Garner",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.16,
+"sot": 0,
+"sh": 4,
+"xa": 0.3,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 1,
+"top_tk": 1
+}
+},
+{
+"name": "Jack Grealish",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.11,
+"sot": 0,
+"sh": 1,
+"xa": 0.14,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jarrad Branthwaite",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.21,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Hayden Hackney",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.21,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Thierno Barry",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.81,
+"sot": 1,
+"sh": 4,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Tyler Dibling",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.12,
+"sot": 1,
+"sh": 2,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Harrison Armstrong",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jordan Pickford",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Merlin Röhl",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.05,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Tyrique George",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Michael Keane",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.17,
+"sot": 0,
+"sh": 2,
+"xa": 0,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Vitaliy Mykolenko",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Hugo Larsson",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.41,
+"sot": 1,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Kenny Tete",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.26,
+"sot": 2,
+"sh": 2,
+"xa": 0.09,
+"tk": 0,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Shea Charles",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0.07,
+"sot": 0,
+"sh": 1,
+"xa": 0.34,
+"tk": 0,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Calvin Bassey",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Sander Berge",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.16,
+"sot": 0,
+"sh": 2,
+"xa": 0.02,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Kevin",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.08,
+"sot": 1,
+"sh": 2,
+"xa": 0.31,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Alex Iwobi",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.18,
+"sot": 0,
+"sh": 1,
+"xa": 0.17,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Bernd Leno",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "David Affengruber",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.15,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Timothy Castagne",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "César Palacios",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 0,
+"sh": 1,
+"xa": 0.07,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Tom Cairney",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.03,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ryan Sessegnon",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 1,
+"sh": 1,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Josh King",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Rodrigo Muniz",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0.37,
+"sot": 1,
+"sh": 3,
+"xa": 0.19,
+"tk": 0,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Antonee Robinson",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.02,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Harvey Barnes",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.18,
+"sot": 1,
+"sh": 4,
+"xa": 0.27,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Lewis Miley",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.22,
+"sot": 0,
+"sh": 3,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Joe Willock",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.11,
+"sot": 1,
+"sh": 2,
+"xa": 0.03,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Jacob Ramsey",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.08,
+"sot": 0,
+"sh": 2,
+"xa": 0.05,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Anthony Elanga",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.25,
+"sot": 1,
+"sh": 2,
+"xa": 0.3,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 1
+}
+},
+{
+"name": "Joelinton",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.02,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Tino Livramento",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Malick Thiaw",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.2,
+"sot": 0,
+"sh": 2,
+"xa": 0.04,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Lewis Hall",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.15,
+"sot": 1,
+"sh": 2,
+"xa": 0.08,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "William Osula",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Matías Fernández-Pardo",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jacob Murphy",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.05,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Dan Burn",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 0,
+"sh": 1,
+"xa": 0.06,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Nico González",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Lukáš Horníček",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Amar Dedić",
+"clubs": [
+"Newcastle United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Robin Roefs",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Trai Hume",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.79,
+"sot": 1,
+"sh": 1,
+"xa": 0.01,
+"tk": 3,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Luke O'Nien",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Reinildo Mandava",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Kevin Danso",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Nordi Mukiele",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.1,
+"sot": 2,
+"sh": 2,
+"xa": 0,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Noah Sadiki",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.05,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Chris Rigg",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Chemsdine Talbi",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.11,
+"sot": 0,
+"sh": 1,
+"xa": 0.02,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jules Ahoka",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Timur Tuterov",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Nilson Angulo",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Wilson Isidor",
+"clubs": [
+"Sunderland"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.14,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "Andy Robertson",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.33,
+"tk": 4,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 1
+}
+},
+{
+"name": "Micky van de Ven",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.05,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Mohammed Kudus",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.16,
+"sot": 1,
+"sh": 1,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Rodrigo Bentancur",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.04,
+"sot": 0,
+"sh": 1,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Antonín Kinský",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jan Paul van Hecke",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Sandro Tonali",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.22,
+"sot": 1,
+"sh": 1,
+"xa": 0.02,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "James Maddison",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.45,
+"sot": 2,
+"sh": 2,
+"xa": 0.13,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 1,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Lucas Bergvall",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Luca Williams-Barnett",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.29,
+"sot": 0,
+"sh": 2,
+"xa": 0.06,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Dominic Solanke",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.03,
+"sot": 0,
+"sh": 1,
+"xa": 0.05,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Pedro Porro",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.28,
+"sot": 0,
+"sh": 4,
+"xa": 0.01,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Omar Marmoush",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Dejan Kulusevski",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Archie Gray",
+"clubs": [
+"Tottenham Hotspur"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Gabriel Magalhães",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 1,
+"xg": 0.06,
+"sot": 2,
+"sh": 2,
+"xa": 0.06,
+"tk": 1,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 1,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Declan Rice",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 1,
+"scored": 0,
+"xg": 0.02,
+"sot": 0,
+"sh": 1,
+"xa": 0.19,
+"tk": 1,
+"full90": 1,
+"top_ga": 1,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Eberechi Eze",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.05,
+"sot": 0,
+"sh": 1,
+"xa": 0.2,
+"tk": 1,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 1,
+"top_tk": 0
+}
+},
+{
+"name": "David Raya",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 0,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Ezri Konsa",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 3,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Bruno Guimarães",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.29,
+"sot": 0,
+"sh": 1,
+"xa": 0.09,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 1,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Jurriën Timber",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.11,
+"sot": 0,
+"sh": 1,
+"xa": 0.11,
+"tk": 2,
+"full90": 1,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Piero Hincapié",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Mikel Merino",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 3,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 1
+}
+},
+{
+"name": "Myles Lewis-Skelly",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 1,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Viktor Gyökeres",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.24,
+"sot": 1,
+"sh": 1,
+"xa": 0,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Riccardo Calafiori",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.03,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Martin Ødegaard",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.09,
+"sot": 1,
+"sh": 2,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 1,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Kai Havertz",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Max Dowman",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0,
+"sot": 0,
+"sh": 0,
+"xa": 0.01,
+"tk": 0,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+},
+{
+"name": "Noni Madueke",
+"clubs": [
+"Arsenal"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"ga": 0,
+"scored": 0,
+"xg": 0.06,
+"sot": 0,
+"sh": 1,
+"xa": 0.05,
+"tk": 2,
+"full90": 0,
+"top_ga": 0,
+"top_xg": 0,
+"top_sot": 0,
+"top_sh": 0,
+"top_xa": 0,
+"top_tk": 0
+}
+}
+],
+"src": [
+{
+"title": "Aston Villa 3-3 Crystal Palace",
+"url": "https://www.statshub.com/fixture/aston-villa-vs-crystal-palace-mvxrr1/582726"
+},
+{
+"title": "Leeds United 2-1 Ipswich Town",
+"url": "https://www.statshub.com/fixture/leeds-united-vs-ipswich-town-mvxrr4/582730"
+},
+{
+"title": "Bournemouth 0-2 Hull City",
+"url": "https://www.statshub.com/fixture/bournemouth-vs-hull-city-mvxrr2/582727"
+},
+{
+"title": "Chelsea 3-0 Liverpool",
+"url": "https://www.statshub.com/fixture/chelsea-vs-liverpool-mvxrr0/582723"
+},
+{
+"title": "Manchester United 3-1 Coventry City",
+"url": "https://www.statshub.com/fixture/manchester-united-vs-coventry-city-mvxrr2/582728"
+},
+{
+"title": "Brentford 1-1 Manchester City",
+"url": "https://www.statshub.com/fixture/brentford-vs-manchester-city-mvxrr4/582731"
+},
+{
+"title": "Nottingham Forest 0-0 Brighton & Hove Albion",
+"url": "https://www.statshub.com/fixture/nottingham-forest-vs-brighton-and-hove-albion-mvxrr4/582729"
+},
+{
+"title": "Everton 2-2 Fulham",
+"url": "https://www.statshub.com/fixture/everton-vs-fulham-mvxrr7/582734"
+},
+{
+"title": "Newcastle United 0-1 Sunderland",
+"url": "https://www.statshub.com/fixture/newcastle-united-vs-sunderland-mvxrr6/582732"
+},
+{
+"title": "Tottenham Hotspur 1-1 Arsenal",
+"url": "https://www.statshub.com/fixture/tottenham-hotspur-vs-arsenal-mvxrr6/582733"
+}
+],
+"squares": [
+1,
+1,
+7,
+1,
+4,
+1,
+1,
+2,
+4
+],
+"answers": [
+[
+"Brian Madjo"
+],
+[
+"Ibrahim Mbaye"
+],
+[
+"Ibrahim Mbaye",
+"Alysson",
+"Brian Madjo",
+"Leon Goretzka",
+"Victor Lindelöf",
+"Pau Torres",
+"Ian Maatsen"
+],
+[
+"Hugo Larsson"
+],
+[
+"Hugo Larsson",
+"Kenny Tete",
+"Shea Charles",
+"Rodrigo Muniz"
+],
+[
+"Kenny Tete"
+],
+[
+"Mohamed Belloumi"
+],
+[
+"Mohamed Belloumi",
+"Lucas Gourna-Douath"
+],
+[
+"Mohamed Belloumi",
+"Lucas Gourna-Douath",
+"Semi Ajayi",
+"Sorba Thomas"
+]
+],
+"status": "draft",
+"built": "2026-12-08"
+}

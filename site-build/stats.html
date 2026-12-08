@@ -97,6 +97,15 @@ td.na{color:var(--muted)}
   <tbody id="rows"><tr><td colspan="11">Loading…</td></tr></tbody><tfoot id="tot"></tfoot></table></div>
 </details>
 
+<script src="data/tiki-stat-days.js"></script>
+<details class="sec" id="sec-tiki" open><summary><h2>Tiki-Taka-Toe: stats v classic</h2></summary>
+<div class="tcard"><table>
+  <thead><tr><th rowspan="2">Grid</th><th rowspan="2" class="grp">Days</th><th colspan="2" class="grp">Started a day</th><th colspan="2" class="grp">Finished a day</th><th colspan="2" class="grp">Finished %</th></tr>
+  <tr><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th><th class="grp">Total</th><th>Unique</th></tr></thead>
+  <tbody id="tikirows"><tr><td colspan="8">Loading…</td></tr></tbody></table></div>
+<p class="note">Average per day over the dates picked above. Stats grids are built from Stats Hub match data (Tue and Fri until 14 Jan, then every day); classic grids come from the player database.</p>
+</details>
+
 <details class="sec" id="sec-mp" open><summary><h2>Multiplayer</h2></summary>
 <div class="tcard"><table>
   <thead><tr><th rowspan="2">Multiplayer</th><th colspan="2" class="grp">Started</th><th colspan="2" class="grp">Finished</th><th colspan="2" class="grp">Gave up</th><th colspan="2" class="grp">Finished %</th></tr>
@@ -151,8 +160,19 @@ function setup(){
 let seq=0;
 function load(){ const my=++seq;
   let k=''; try{ k=localStorage.getItem('tdko-stats-key')||''; }catch(e){}
+  loadTiki(k);
   fetch(`/api/stats?from=${S.from}&to=${S.to}&grain=${S.grain}&game=${S.game}`,{headers:{'x-tdko-stats':k}}).then(r=>{ if(r.status===401){ try{ localStorage.removeItem('tdko-stats-key'); }catch(e){} location.replace('stats-login.html'); throw 0; } return r.json(); }).then(j=>{ if(my!==seq) return; if(j.error) throw j; S.data=j; draw(); })
   .catch(()=>{ $('rows').innerHTML='<tr><td colspan="11">Stats not available right now.</td></tr>'; }); }
+
+/* Tiki-Taka-Toe stats v classic: the day-by-day Tiki numbers for the picked dates, split by grid type. TIKI_STAT_DAYS is filled in by make_perf.py. */
+const TIKI_STAT_DAYS=window.TIKI_STAT_DAYS||[];   // data/tiki-stat-days.js, written by build.py
+function loadTiki(k){ fetch(`/api/stats?from=${S.from}&to=${S.to}&grain=day&game=tiki-taka-toe`,{headers:{'x-tdko-stats':k}}).then(r=>r.json()).then(j=>{
+  const g={stat:{d:0,st:0,su:0,ft:0,fu:0},classic:{d:0,st:0,su:0,ft:0,fu:0}};
+  (j.series||[]).forEach(r=>{ if(!r.st) return; const x=g[TIKI_STAT_DAYS.includes(r.k)?'stat':'classic']; x.d++; ['st','su','ft','fu'].forEach(f=>x[f]+=r[f]||0); });
+  const av=(x,f)=>x.d?fmt(Math.round(x[f]/x.d)):'–', pc=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+  const row=(lab,x)=>`<tr><td>${lab}</td><td>${x.d}</td><td>${av(x,'st')}</td><td>${av(x,'su')}</td><td>${av(x,'ft')}</td><td>${av(x,'fu')}</td><td>${pc(x.ft,x.st)}</td><td>${pc(x.fu,x.su)}</td></tr>`;
+  $('tikirows').innerHTML=row('Stats grids',g.stat)+row('Classic grids',g.classic);
+}).catch(()=>{ $('tikirows').innerHTML='<tr><td colspan="8">Not available right now.</td></tr>'; }); }
 
 function draw(){ const j=S.data; if(!j) return;
   { const m=j.mp||{}, g=(e,k)=>((m[e]||{})[k]||0), pc=(a,b)=>b?Math.round(a/b*100)+'%':'–';

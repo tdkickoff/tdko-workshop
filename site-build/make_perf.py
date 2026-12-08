@@ -4,7 +4,9 @@ stats.html / scheduler.html on the site into redirects to the right tab.
 Light/dark follows the site's own setting (localStorage 'tdko-theme', light unless set to dark)."""
 import re
 R = '/home/claude/site-build/'
-st = open(R + 'stats.html').read(); sc = open(R + 'scheduler.html').read()
+import json
+st = open(R + 'stats.html').read()
+sc = open(R + 'scheduler.html').read()
 
 def css(s): return s.split('<style>', 1)[1].split('</style>', 1)[0]
 def body(s): return s.split('<div class="wrap">', 1)[1].rsplit('</div>\n<script>', 1)[0]

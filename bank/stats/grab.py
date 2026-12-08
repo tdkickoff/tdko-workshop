@@ -12,7 +12,7 @@ out, comp, rnd, dates = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
 found = {}
 def take(s, sib):
     j, end = json.JSONDecoder().raw_decode(s)
-    if j.get('competition', {}).get('name') != comp or j['data']['matches'].get('round') != rnd: return
+    if j['data'].get('competition', {}).get('name') != comp or j['data']['matches'].get('round') != rnd: return
     u = re.search(r'https://www\.statshub\.com/fixture/\S+', s[end:] + ' ' + ' '.join(sib))
     j['url'] = u.group(0) if u else None
     found[j['data']['matches']['id']] = j

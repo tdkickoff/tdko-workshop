@@ -167,10 +167,8 @@ const LIVES = 5;
 const SHORT = {'Manchester City':'Man City','Manchester United':'Man Utd','Tottenham':'Spurs','Paris Saint-Germain':'PSG','Bayern Munich':'Bayern',
   'Won the Champions League':'UCL winner','Won the World Cup':'World Cup winner',"Won the Ballon d'Or":"Ballon d'Or winner",
   'Premier League Golden Boot':'PL Golden Boot','Played in Serie A':'Played in Serie\u00a0A','Played in MLS':'Played in MLS'};
-const short = t => SHORT[t] || t;
+const short = t => (G.short||{})[t] || SHORT[t] || t;
 const GRIDS = TDKO_DATA.GRIDS;
-/* Player database (bank/tiki/build_players.py) loads from data/tiki-players.js as TDKO_PLAYERS. Honours (C W B G) list the club he was at when he won it; partial=1: club history not complete */
-const PLAYERS = TDKO_PLAYERS;
 /* Squares are judged against PLAYERS: clubs, nation, and honours (true / false / null = not confirmed).
    A known player who doesn't fit costs a life; a name we don't have, or an unconfirmed honour, never does. */
 const LEAGUES = {MLS:['New York Red Bulls','LA Galaxy','Inter Miami','New York City','LAFC','Orlando City','Chicago Fire','Toronto FC','DC United','Vancouver Whitecaps','Montreal Impact','New York MetroStars'],
@@ -181,11 +179,17 @@ const HON = {W:'won the World Cup', B:"won the Ballon d'Or", C:'won the Champion
 const now = new Date();
 const dayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 const dayNo = LAUNCH==null ? 1 : Math.max(1, Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) - LAUNCH)/864e5) + 1);
-if(!window.TDKO_TEST && dayNo > GRIDS.length){   /* paused: no new grid for today (never repeat old ones) */
+/* Stats grids (bank/stats/make_grid.py) load from data/tiki-stats.js as TDKO_STATGRIDS {day no: grid}; on those days they replace the classic grid,
+   which stays as the fallback if no stats grid was built. A stats grid carries its own player list (everyone who played that round). */
+const STATG = window.TDKO_STATGRIDS || {};
+if(!window.TDKO_TEST && dayNo > GRIDS.length && !STATG[dayNo]){   /* paused: no new grid for today (never repeat old ones) */
   document.getElementById('app').innerHTML='<section class="card" style="text-align:center;padding:28px 18px"><h2 style="margin:0 0 8px">Back soon</h2><p style="margin:0 0 14px">Tiki-Taka-Toe is taking a short break while we build new grids.</p><a class="btn" href="./">Play today\'s other puzzles</a></section>';
   throw new Error('tiki paused');
 }
-const G = GRIDS[(dayNo-1) % GRIDS.length];
+const G0 = GRIDS[(dayNo-1) % GRIDS.length];
+const G = (!window.TDKO_TEST && STATG[dayNo]) || G0, STAT = G.kind==='stat';
+/* Player database (bank/tiki/build_players.py) loads from data/tiki-players.js as TDKO_PLAYERS. Honours (C W B G) list the club he was at when he won it; partial=1: club history not complete */
+const PLAYERS = G.P || TDKO_PLAYERS;
 const dateLabel = now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const REPLAY = tdkoIsReplay('tiki-taka-toe', dayKey, dayNo), KEY = 'tikitaka:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');
 if(REPLAY){ tdkoReplayKey = KEY; document.documentElement.classList.add('replaying'); }
@@ -217,6 +221,7 @@ function test(p, c){ // true / false / null (not confirmed)
   if(k==='nat') return p.nat.includes(v) ? true : p.nat.length ? false : null;
   if(k==='hon') return p[v].length>0;
   if(k==='league') return p.clubs.some(x=>LEAGUES[v].includes(x)) ? true : p.partial ? null : false;
+  if(k==='stat') return (p.st[v]||0) >= c[2];
 }
 /* A club square crossed with a trophy needs the trophy won WHILE at that club (e.g. Ballon d'Or while at Chelsea).
    Country or league squares crossed with a trophy only need the trophy at some point. */
@@ -236,7 +241,8 @@ function judge(p, a, b){ // {ok:true|false|null, why}
 }
 function why(p, c){
   const [k,v]=c;
-  if(k==='club') return `${p.name} never played for ${v}`;
+  if(k==='club') return STAT ? `${p.name} played for ${p.clubs[0]} that round, not ${v}` : `${p.name} never played for ${v}`;
+  if(k==='stat') return `${p.name} didn't ${G.sw[v].replace('{club}',p.clubs[0])} that round`;
   if(k==='nat') return `${p.name} played for ${p.nat.join(' and ')}, not ${v}`;
   if(k==='hon') return `${p.name} never ${HON[v]}`;
   if(k==='league') return `${p.name} never played in ${({MLS:'MLS',SAU:'the Saudi Pro League',ITA:'Serie A'})[v]}`;
@@ -276,12 +282,12 @@ function intro(){
   app.innerHTML = `
   <section class="card enter"><div class="hero">
     <h1>Tiki-Taka<br><i>-Toe</i></h1>
-    <p class="lede">Fill the grid. Every square needs a footballer who fits both its row and its column.</p>
+    <p class="lede">${STAT?`Fill the grid from one round of games: ${esc(G.label)}, ${esc(G.dates)}. Every square needs a player who fits both his club and the stat.`:'Fill the grid. Every square needs a footballer who fits both its row and its column.'}</p>
     ${challenge!==null?`<div class="challenge"><span>A friend scored this on today's grid. Can you beat them?</span><b>${challenge}</b></div>`:''}
     <ul class="rules">
-      <li><span>Rows</span>A club or a country the player represented</li>
-      <li><span>Columns</span>A country, club, trophy or other fact about his career</li>
-      <li><span>Rules</span>Any player who fits counts, but each player only once. Where a club meets a trophy, he must have won it while at that club</li>
+      <li><span>Rows</span>${STAT?'A club that played that round':'A club or a country the player represented'}</li>
+      <li><span>Columns</span>${STAT?'Something he did in that game. "Most" and "Highest" mean the top player for his club, and ties all count':'A country, club, trophy or other fact about his career'}</li>
+      <li><span>Rules</span>${STAT?'Any player who played for that club that round and fits the stat counts, each player only once':'Any player who fits counts, but each player only once. Where a club meets a trophy, he must have won it while at that club'}</li>
       <li><span>Lives</span>Five. A player who doesn't fit costs one</li>
       <li><span>Score</span>About 11 points a square, 100 for a full grid</li>
     </ul>
@@ -319,7 +325,7 @@ function game(finalBoard){
     ${gridHTML(false)}
   </section>
   <form class="ask" id="ask" autocomplete="off">
-    <div class="for">${sel<0?'Pick a square, then name a player who fits it.':(clubHon(G.r[r],G.c[c]) ? `Who ${esc(HON[clubHon(G.r[r],G.c[c])[1][1]])} while at <b>${esc(clubHon(G.r[r],G.c[c])[0][1])}</b>?` : `Who played for <b>${esc(G.rl[r])}</b> and fits <b>${esc(G.cl[c])}</b>?`)}</div>
+    <div class="for">${sel<0?'Pick a square, then name a player who fits it.':(clubHon(G.r[r],G.c[c]) ? `Who ${esc(HON[clubHon(G.r[r],G.c[c])[1][1]])} while at <b>${esc(clubHon(G.r[r],G.c[c])[0][1])}</b>?` : `Who played for <b>${esc(G.rl[r])}</b>${STAT?' that round':''} and fits <b>${esc(G.cl[c])}</b>?`)}</div>
     <div class="grow">
       <input id="gin" type="text" autocapitalize="words" spellcheck="false" placeholder="${sel<0?'Pick a square first':'Type a player'}" aria-label="Player name" ${sel<0?'disabled':''}>
       <button class="btn" type="submit" id="gbtn" ${sel<0?'disabled':''}>Play</button>
@@ -342,7 +348,7 @@ function play(){
   if(sel<0||S.over) return;
   const inp=document.getElementById('gin'), raw=inp.value.trim(); if(!raw) return;
   const hits=find(raw);
-  if(!hits.length){ say(`We don't have ${raw} on our books yet. No life lost, try another.`,'warn'); inp.select(); return; }
+  if(!hits.length){ say(STAT?`${raw} didn't play in that round. No life lost, try another.`:`We don't have ${raw} on our books yet. No life lost, try another.`,'warn'); inp.select(); return; }
   if(hits.length>1){ say('More than one player fits that name. Use his full name.','warn'); inp.select(); return; }
   const p=hits[0];
   if(S.cells.includes(p.name)){ say(`${p.name} is already on the grid. Each player can only be used once.`,'warn'); inp.select(); return; }

@@ -27,6 +27,23 @@ BACK_CSS = ('.back{align-self:flex-start;font-family:var(--f-mono);font-size:12p
             'color:var(--muted);text-decoration:none;padding:4px 0;margin-bottom:-8px}'
             '.back:hover{color:var(--ink)}.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n')
 
+def tiki_stat_grids(test=None):
+    import glob, datetime as _dt
+    no_today = (_dt.date.today() - _dt.date(2026, 11, 16)).days + 1
+    out = {}
+    for f in sorted(glob.glob('/home/claude/bank/stats/grids/*.json')):
+        g = json.load(open(f))
+        if (g['status'] == 'approved' and g['no'] >= no_today - 1) or g['no'] == test: out[g['no']] = trim_stat_grid(g)
+    # dates that played (or will play) an approved stats grid: the Performance page's stats v classic table reads these
+    days = sorted((_dt.date(2026, 11, 16) + _dt.timedelta(days=json.load(open(f))['no'] - 1)).isoformat()
+                  for f in glob.glob('/home/claude/bank/stats/grids/*.json') if json.load(open(f))['status'] == 'approved')
+    open(f'{ROOT}/data/tiki-stat-days.js', 'w').write('window.TIKI_STAT_DAYS = ' + json.dumps(days) + ';\n')
+    return '/* Tiki-Taka-Toe stats grids: bank/stats/make_grid.py */\nwindow.TDKO_STATGRIDS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
+def trim_stat_grid(g):
+    keys = {c[1] for c in g['c']}
+    return {**{k: g[k] for k in ('kind', 'label', 'dates', 'r', 'c', 'rl', 'cl', 'sw', 'ex')},
+            'P': [{'name': p['name'], 'clubs': p['clubs'], 'st': {k: v for k, v in p['st'].items() if k in keys and v}} for p in g['P']]}
+
 for src, gid in GAMES.items():
     base = open(src).read()
     for mode, url, out in (('live', LIVE_URL, ROOT),):
@@ -46,6 +63,11 @@ for src, gid in GAMES.items():
         s = s.replace("dayNo = LAUNCH==null ? 1 :", "dayNo = window.TDKO_TEST ? TDKO_TEST_NO : LAUNCH==null ? 1 :", 1)
         # test day content: its own puzzle for each game, used instead of the daily one when TDKO_TEST is on
         TD = json.load(open(ROOT+'/test-day.json'))[gid]
+        if gid == 'tiki-taka-toe':   # a stats grid awaiting sign-off shows in the Training Ground (newest first)
+            import glob as _g
+            _dr = [json.load(open(f)) for f in _g.glob('/home/claude/bank/stats/grids/*.json')]
+            _dr = sorted([g for g in _dr if g['status'] == 'draft'], key=lambda g: g['no'])
+            if _dr: TD = trim_stat_grid(_dr[-1])
         s = s.replace('<script>', '<script>var TDKO_T=' + json.dumps(TD, ensure_ascii=False) + ';</script>\n<script>', 1)
         if gid == 'fast-break':
             a = "const d = (dayNo-1) % DAYS.length;"
@@ -86,6 +108,10 @@ for src, gid in GAMES.items():
             _pl = '/* Tiki-Taka-Toe players: bank/tiki/build_players.py */\nwindow.TDKO_PLAYERS = ' + json.dumps(json.load(open('/home/claude/bank/tiki/players.json')), ensure_ascii=False, separators=(',',':')) + ';\n'
             open(f'{ROOT}/data/tiki-players.js','w').write(_pl)
             s = f'<script src="data/tiki-players.js?v={_hl.md5(_pl.encode()).hexdigest()[:8]}"></script>\n' + s
+            # stats grids (bank/stats/make_grid.py): approved ones from yesterday on, trimmed to what the game reads; they replace that day's classic grid
+            _sg = tiki_stat_grids()
+            open(f'{ROOT}/data/tiki-stats.js','w').write(_sg)
+            s = '<script src="data/tiki-stats.js"></script>\n' + s   # no ?v=: the nightly grid job updates only the data files (bank/stats/publish.sh)
         # "Report a problem": opens an email to hello@tdko.app with the game, puzzle number and date filled in
         NAMES = {'fast-break':'Fast Break','whos-that-baller':"Who's That Baller",'in-the-mixer':'In The Mixer','link-up-play':'Link Up Play','squad-goals':'Squad Goals',
                  'shirt-swap':'Shirt Swap','tiki-taka-toe':'Tiki-Taka-Toe','offside':'Offside','top-four':'Top Four','ranked-highly':'Ranked Highly','clean-sweep':'Clean Sweep','cup-run':'Cup Run'}
