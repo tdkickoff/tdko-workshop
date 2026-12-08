@@ -383,8 +383,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
     else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+' · '+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start).replace(' ','<br>')+'</span></a>'; }
   }
   el.innerHTML=html;
-  /* lock the Cup Special buttons to the Daily Puzzles button's height (owner, 8 Dec 2026) */
-  var fit=function(){ var d=document.querySelector('.modes a.dpmode'); if(!d) return; var h=d.getBoundingClientRect().height; if(h) [].forEach.call(el.querySelectorAll('a'),function(a){ a.style.height=h+'px'; }); };
+  /* lock the Cup Special, TDKO Pro and Support us buttons to the Daily Puzzles button's height (owner, 8 Dec 2026) */
+  var fit=function(){ var d=document.querySelector('.modes a.dpmode'); if(!d) return; var h=d.getBoundingClientRect().height; if(h) [].forEach.call(document.querySelectorAll('#cupsp a, .procard .phd, .support summary'),function(a){ a.style.boxSizing='border-box'; a.style.minHeight='0'; a.style.height=h+'px'; if(!a.closest('#cupsp')){ a.style.paddingTop='10px'; a.style.paddingBottom='12px'; } }); };   /* and TDKO Pro and Support us (owner, 8 Dec 2026) */
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fit); else fit();
   addEventListener('load',fit); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   var GN={'fast-break':'Fast Break','whos-that-baller':'Who’s That Baller','squad-goals':'Squad Goals','ranked-highly':'Ranked Highly','shirt-swap':'Shirt Swap','in-the-mixer':'In The Mixer'};
