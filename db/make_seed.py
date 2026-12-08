@@ -57,7 +57,8 @@ EVENT_SET={}
 # 12 Days of Christmas: one puzzle a day, day k = twelve-days-k.html. Day 12 is the gameweek Tiki-Taka-Toe, rebuilt for real on 4 Jan,
 # so it counts as awaiting approval until then.
 x=datetime.date(2026,12,25)
-EVENT_SET['xmas26']={(x+datetime.timedelta(days=k-1)).isoformat():[1,1 if k==12 else 0]
+D12_REAL=os.path.exists('/home/claude/bank/xmas/day12_gw19.py')   # written by the 4 Jan build; until then Day 12 is the gameweek-13 test grid
+EVENT_SET['xmas26']={(x+datetime.timedelta(days=k-1)).isoformat():[1,0 if (k<12 or D12_REAL) else 1]
     for k in range(1,13) if os.path.exists(f'/home/claude/site-build/twelve-days-{k}.html')}
 # EVENT_TOTAL: puzzles built for a release-all event, {id: [set, awaiting approval]}; fills in as each event is built.
 EVENT_TOTAL={}
