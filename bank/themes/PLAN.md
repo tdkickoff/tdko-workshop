@@ -297,3 +297,9 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 - Puzzles approved 8 Dec (bank/events/facup_r3_27.py). Built by site-build/make_facup.py (reuses the 12 Days builders) + fa-cup-hub.tpl → fa-cup.html, fa-cup-1..6.html. Training Ground only.
 - Main page: FA Cup button sits under 12 Days of Christmas (cup-special.html), dark blue / red / silver / light blue, trophy icon; prompt lists the six games.
 - Still to do before 9 Jan: open it to players (like 12 Days, this needs the live button to link to fa-cup.html for everyone).
+
+# Tiki-Taka-Toe stats grids: built 8 Dec 2026
+- Code: bank/stats/make_grid.py (sets: attacking = Highest xG / Most G/A / Most on target; allround = Scored / Most tackles / Played 90), grab.py, publish.sh. Base game supports kind 'stat' grids; Day 12 refactored to reuse it.
+- First grid: No. 26 Fri 11 Dec, PL round 14, Aston Villa / Fulham / Hull City x attacking. Sign-off artifact H6MxS4kaJrzjYSKEexQsM8. On approval: touch bank/stats/APPROVED, set grids/26.json status approved, build, publish.sh (game code must be live first: needs a go-live).
+- Scheduled task trig_016NVuCnX3Kuds6mSETWiNJY, Mon/Thu 22:41.
+- Still to do for full-time from 15 Jan: midfield/defending sets (getPlayerStats per player), six-league weekends, season-so-far Mondays.

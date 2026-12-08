@@ -118,13 +118,14 @@ git clone https://github.com/tdkickoff/tdko-site && cd tdko-site && git checkout
 Then run the full build and check `git status` in `tdko-site` shows no unexpected changes. Playwright and Chromium are pre-installed (don't reinstall).
 
 ## Scheduled tasks (account-level)
-Every scheduled task starts by reading this file (from the backup repo). Any new task must do the same, and must be added to this list. Active tasks as of 8 Dec 2026:
+Every scheduled task starts by reading this file (from the backup repo). Any new task must do the same, and must be added to this list. Active tasks as of 8 Dec 2026 (five):
 - Daily live-stat check, 06:53: re-checks tomorrow's live puzzles (`functions/api/_live.js`).
 - Weekly Toughies, Sun 18:39: three cards added to the Social Kit.
 - Cup Special reminder, daily 08:34: emails/pushes a week before each event starts.
 - Mon 4 Jan 08:00: builds 12 Days Day 12 from Premier League gameweek 19 and goes live (pre-approved).
+- Tiki-Taka-Toe stats grid, Mon and Thu 22:41: builds tomorrow's (Tue / Fri) stats grid from the last complete Premier League round. Draft to Training Ground until `bank/stats/APPROVED` exists, then live via `bank/stats/publish.sh` (grid data files only, never other preview work).
 
 ## Coming up
-- Tiki-Taka-Toe from 15 Jan: grids from Stats Hub gameweek stats (Tue–Mon rotation; completed gameweeks only; international breaks mix season and classic grids) — game support, nightly builder, scheduled task.
+- Tiki-Taka-Toe stats grids (built 8 Dec): `bank/stats/` (grab.py saves Stats Hub match results from the session, make_grid.py builds `grids/<no>.json`, publish.sh). The game plays `kind:'stat'` grids from `data/tiki-stats.js` over that day's classic grid (classic stays as the fallback); 12 Days Day 12 reuses the same support. Draft grids show in the Training Ground. Performance has a stats v classic table. Tue (attacking) and Fri (all-round) until the full daily rotation from 15 Jan is built (midfield/defending need per-player Stats Hub calls; six leagues). Classic grids end No. 60 (Thu 14 Jan).
 - League Cup Final Cup Special (28 Feb). The rest of the 2027 schedule in `cup-special.html`.
 - Puzzle idea queue: Premier League clean sheets / goals / assists by nationality (British only, non-British, one country).

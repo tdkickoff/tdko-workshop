@@ -1,0 +1,57 @@
+<title>Tiki Stats Grid Sign-off</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a sign-off sheet for the owner
+   IDEA the actual 3x3 board as it will play, every valid answer printed in its square
+   PICTURE the grid itself, rows = clubs, columns = stats
+   COLOUR TDKO pitch: deep green #0E1712, pitch green #2FD07F, white
+   TYPE Inter Tight 800 + Inter
+   LAYOUT title + ask, grid full width, then rules, plan, sources in two columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0E1712);--ink:light-dark(#0E1712,#EEF2EE);--mut:light-dark(#4d5a52,#a9b5ad);--line:light-dark(#d6ddd8,#2a3630);--sq:light-dark(#f1f6f2,#15211b);--acc:#1f9d5c;--pitch:#0E1712}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--pitch);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
+h1{font:800 clamp(32px,5vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.top p{margin:0;max-width:62ch;color:#cfe0d5}
+.ask{margin-top:16px;display:inline-block;background:#2FD07F;color:#0E1712;font-weight:600;padding:8px 14px}
+.grid{display:grid;grid-template-columns:minmax(90px,.8fr) repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.ch,.rh{font:700 15px/1.2 "Inter Tight",sans-serif;display:flex;align-items:flex-end;padding:6px 4px;border-bottom:3px solid var(--acc)}
+.rh{align-items:center;border-bottom:0;border-right:3px solid var(--acc)}
+.sq{background:var(--sq);padding:10px;border:1px solid var(--line)}
+.sq em{font-style:normal;font-size:13px;color:var(--mut)}
+.sq ul{list-style:none;margin:4px 0 0;padding:0}
+.sq li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:14px;line-height:1.35;padding:2px 0}
+.sq li span{color:var(--mut);white-space:nowrap}
+h2{font:700 22px/1.2 "Inter Tight",sans-serif;margin:0 0 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+ul.pl{padding-left:18px;margin:0} ul.pl li{margin:4px 0}
+a{color:var(--acc)}
+.note{color:var(--mut);font-size:14px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.corner{display:none}.rh{grid-column:1/-1;border-right:0;border-bottom:2px solid var(--acc);padding-top:12px}.ch{font-size:13px}.sq{padding:7px}.sq li{font-size:13px}}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Tiki-Taka-Toe stats grid: first one to sign off</h1>
+<p>Built from Stats Hub data for Premier League round 14 (Sat 5 – Sun 6 Dec 2026). It would play on <b>Fri 11 Dec (No. 26)</b>, in place of that day's classic grid. It's in the Training Ground now.</p>
+<span class="ask">Reply "approved" to turn on the Tue and Fri stats grids</span>
+</div></header>
+<section class="band"><div class="wrap">
+<h2>The grid and every right answer</h2>
+<p class="note">A square takes the club's top player for that stat in that game, and tied players all count. The figure next to each name is his number from Stats Hub.</p>
+<div class="grid"><div class="corner"></div><div class="ch">Highest xG</div><div class="ch">Most G/A</div><div class="ch">Most on target</div><div class="rh">Aston Villa</div><div class="sq"><em>1 answer</em><ul><li><b>Brian Madjo</b><span>xG 0.41</span></li></ul></div><div class="sq"><em>1 answer</em><ul><li><b>Ibrahim Mbaye</b><span>G+A 2</span></li></ul></div><div class="sq"><em>7 answers</em><ul><li><b>Ibrahim Mbaye</b><span>on target 1</span></li><li><b>Alysson</b><span>on target 1</span></li><li><b>Brian Madjo</b><span>on target 1</span></li><li><b>Leon Goretzka</b><span>on target 1</span></li><li><b>Victor Lindelöf</b><span>on target 1</span></li><li><b>Pau Torres</b><span>on target 1</span></li><li><b>Ian Maatsen</b><span>on target 1</span></li></ul></div><div class="rh">Fulham</div><div class="sq"><em>1 answer</em><ul><li><b>Hugo Larsson</b><span>xG 0.41</span></li></ul></div><div class="sq"><em>4 answers</em><ul><li><b>Hugo Larsson</b><span>G+A 1</span></li><li><b>Kenny Tete</b><span>G+A 1</span></li><li><b>Shea Charles</b><span>G+A 1</span></li><li><b>Rodrigo Muniz</b><span>G+A 1</span></li></ul></div><div class="sq"><em>1 answer</em><ul><li><b>Kenny Tete</b><span>on target 2</span></li></ul></div><div class="rh">Hull City</div><div class="sq"><em>1 answer</em><ul><li><b>Mohamed Belloumi</b><span>xG 0.4</span></li></ul></div><div class="sq"><em>2 answers</em><ul><li><b>Mohamed Belloumi</b><span>G+A 1</span></li><li><b>Lucas Gourna-Douath</b><span>G+A 1</span></li></ul></div><div class="sq"><em>4 answers</em><ul><li><b>Mohamed Belloumi</b><span>on target 1</span></li><li><b>Lucas Gourna-Douath</b><span>on target 1</span></li><li><b>Semi Ajayi</b><span>on target 1</span></li><li><b>Sorba Thomas</b><span>on target 1</span></li></ul></div></div>
+<p class="note">Guess list: all 309 players who played in round 14. A real player who doesn't fit costs a life. A name that didn't play that round costs nothing.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div><h2>How it runs until Thu 14 Jan</h2><ul class="pl">
+<li><b>Tue:</b> attacking set (Highest xG, Most G/A, Most on target) from the last completed Premier League round.</li>
+<li><b>Fri:</b> all-round set (Scored, Most tackles, Played 90) from the same data.</li>
+<li>A scheduled task builds the grid at 22:41 on Mon and Thu and puts it live. It uses only a round where every game has finished. If anything fails, the classic grid plays as normal.</li>
+<li>Only the grid data goes live. Nothing else waiting in preview is pushed.</li>
+<li>Performance has a new <b>Tiki-Taka-Toe: stats v classic</b> table. It compares average starts and finishes per day for each grid type.</li>
+<li>Every day still has a classic grid as its backup. A classic grid that doesn't get played stays unused in the bank, ready for later.</li>
+</ul></div>
+<div><h2>Sources</h2><p class="note">Stats Hub, getMatchDetails with every player, read Tue 8 Dec 2026. All 10 matches of round 14:</p><ul class="pl"><li><a href="https://www.statshub.com/fixture/aston-villa-vs-crystal-palace-mvxrr1/582726">Aston Villa 3-3 Crystal Palace</a></li><li><a href="https://www.statshub.com/fixture/leeds-united-vs-ipswich-town-mvxrr4/582730">Leeds United 2-1 Ipswich Town</a></li><li><a href="https://www.statshub.com/fixture/bournemouth-vs-hull-city-mvxrr2/582727">Bournemouth 0-2 Hull City</a></li><li><a href="https://www.statshub.com/fixture/chelsea-vs-liverpool-mvxrr0/582723">Chelsea 3-0 Liverpool</a></li><li><a href="https://www.statshub.com/fixture/manchester-united-vs-coventry-city-mvxrr2/582728">Manchester United 3-1 Coventry City</a></li><li><a href="https://www.statshub.com/fixture/brentford-vs-manchester-city-mvxrr4/582731">Brentford 1-1 Manchester City</a></li><li><a href="https://www.statshub.com/fixture/nottingham-forest-vs-brighton-and-hove-albion-mvxrr4/582729">Nottingham Forest 0-0 Brighton &amp; Hove Albion</a></li><li><a href="https://www.statshub.com/fixture/everton-vs-fulham-mvxrr7/582734">Everton 2-2 Fulham</a></li><li><a href="https://www.statshub.com/fixture/newcastle-united-vs-sunderland-mvxrr6/582732">Newcastle United 0-1 Sunderland</a></li><li><a href="https://www.statshub.com/fixture/tottenham-hotspur-vs-arsenal-mvxrr6/582733">Tottenham Hotspur 1-1 Arsenal</a></li></ul></div>
+</div></section>
