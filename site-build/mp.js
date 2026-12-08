@@ -101,6 +101,9 @@
   // Training Ground: "Test as paid" switch (until sign-in and payments exist)
   // TDKO Pro options are shown to everyone, locked and badged coming soon (3 Dec 2026); only Training Ground testers can switch them on
   const PRO_UI = () => true;   // from 3 Dec 2026 everyone sees the locked Pro options, badged coming soon
+  // The host pass only goes with the request while this device is in the Training Ground: those quizzes are left out of the
+  // Performance numbers. Out of the Training Ground every quiz counts, whoever hosts it.
+  const TGPASS = () => store.get('tdko-tester') ? store.get('tdko-mp-pass') : null;
   const PAID = () => store.get('tdko-tester') && store.get('tdko-paid-test') === '1';
   const LOCK = '<svg class="lk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   const PERKS = { host20: ['Host bigger quizzes', 'Run a quiz for up to 20 players, and choose whether you play or just host. Perfect for pub quiz nights.'],
@@ -189,7 +192,7 @@
       if (r.code) { clearTimeout(waitT); go(r.code); }
       else if (r.busy) { if (!retry || $('#busys') || $('.busy')) holding(pass); }
       else if (r.needPass) { store.del('tdko-mp-pass'); askPass(r.error); } else home(r.error); };
-    $('#host').onclick = async () => { const pass = store.get('tdko-mp-pass'); if (!pass && Date.now() < LAUNCH) return askPass(); tryHost(pass); };
+    $('#host').onclick = async () => { const pass = TGPASS(); if (!pass && Date.now() < LAUNCH) return askPass(); tryHost(pass); };
     $('#joinbtn').onclick = () => { const f = $('#jf'), open = f.hidden; f.hidden = !open; $('#joinbtn').setAttribute('aria-expanded', String(open)); if (open) $('#jc').focus(); };
     $('#jf').onsubmit = async e => { e.preventDefault(); const c = $('#jc').value.trim().toUpperCase(); if (!/^[A-Z]{4}$/.test(c)) return home('That code needs 4 letters.', true); join(c); };
     // the home page's Multiplayer menu links here with #host (start hosting straight away) or #join (code box open)
@@ -198,7 +201,7 @@
     const sp = new URLSearchParams(location.search), wantHost = sp.get('host') === '1' || location.hash === '#host', wantJoin = sp.get('join') === '1' || location.hash === '#join';
     if (wantHost || wantJoin) history.replaceState(null, '', location.pathname);
     if (wantHost) { app.classList.add('autohost'); $('#hostcard').innerHTML = `<div class="busy"><span class="eb">Host a quiz</span><h2>Setting up your room…</h2><p>Your room code will be ready in a moment.</p></div><button class="btn big" id="host" hidden>Host a quiz</button>`;
-      $('#host').onclick = async () => { const pass = store.get('tdko-mp-pass'); if (!pass && Date.now() < LAUNCH) { app.classList.remove('autohost'); return askPass(); } tryHost(pass); };
+      $('#host').onclick = async () => { const pass = TGPASS(); if (!pass && Date.now() < LAUNCH) { app.classList.remove('autohost'); return askPass(); } tryHost(pass); };
       $('#host').click(); }
     else if (wantJoin && $('#jf').hidden) $('#joinbtn').click();
   }
