@@ -1,0 +1,4 @@
+/* Borders (owner preview, 8 Dec 2026): every main button gets the same outline, black in light mode and white in dark mode */
+:root{--mbd:#0E1712}
+:root[data-tdko="dark"]{--mbd:#FFFFFF}
+.modes a.dpmode,.modes a.mpmode,.cupsp .xmas,.cupsp .fac,.cupsp .live,.cupsp .slim,.procard,.support summary{border:2px solid var(--mbd) !important}
