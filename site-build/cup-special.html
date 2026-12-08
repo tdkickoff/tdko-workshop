@@ -47,6 +47,18 @@
 .cupsp .fac.slim{padding:10px 12px 13px}
 .facsheet .box{border-top:4px solid #D7192D}
 .cupsp svg{flex:none}
+/* same shape as the Daily and Multiplayer buttons (owner, 8 Dec 2026): small line + title on one line, same padding, so the same height */
+.cupsp a.slim,.cupsp a.live{padding:12px 14px !important;min-height:0 !important}
+.cupsp b{white-space:nowrap}
+.cupsp .tx{gap:4px}
+.cupsp .k{display:flex;align-items:center;gap:6px;line-height:1.1}
+.cupsp .when{line-height:1.25!important}
+.cupsp .when{font-family:var(--f-mono);font-size:var(--btn-sub);line-height:1.35;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;text-align:right}
+.cupsp .go{font-size:calc(var(--btn-title)*.8)}
+.cupsp .xmas .go,.cupsp .fac .go{padding:5px 8px}
+.cupsp .baubles i{width:8px;height:8px}
+.cupsp .baubles{gap:3px}
+.cupsp .baubles{margin:0}
 .cupsp{margin-bottom:-10px}   /* menu column gap is 18px: sit 8px above the mode buttons */
 </style>
 <div class="cupsp" id="cupsp"></div>
@@ -105,21 +117,24 @@
   var xm=EVENTS.filter(function(e){ return e.xmas && (isLive(e)||isNext(e)); })[0];
   var other=EVENTS.filter(function(e){ return !e.xmas && isLive(e); })[0] || EVENTS.filter(function(e){ return !e.xmas && isNext(e); }).sort(byStart)[0] || EVENTS.filter(function(e){ return e.tbc; })[0];
   var FAC=function(e){ return e && e.group==='FA Cup'; };
-  var CUP='<svg viewBox="0 0 32 40" width="24" height="30" aria-hidden="true"><g fill="#D5DCE6"><circle cx="16" cy="2.6" r="1.6"/><path d="M11.5 7.2Q16 2.8 20.5 7.2z"/><path d="M9 7.6h14l-.9 6.2Q21.3 19.2 16 20.2Q10.7 19.2 9.9 13.8z"/><rect x="14.6" y="20" width="2.8" height="4.6"/><rect x="12" y="24.4" width="8" height="2"/><path d="M10.4 27h11.2l1.4 5.6H9z"/><rect x="7" y="32.6" width="18" height="3.4" rx=".5"/></g><g fill="none" stroke="#D5DCE6" stroke-width="2.2" stroke-linecap="round"><path d="M9.6 8.6C2.6 6.4 1.4 15.6 10.6 15.4"/><path d="M22.4 8.6C29.4 6.4 30.6 15.6 21.4 15.4"/></g></svg>';
+  var CUP='<svg viewBox="0 0 32 40" width="20" height="25" aria-hidden="true"><g fill="#D5DCE6"><circle cx="16" cy="2.6" r="1.6"/><path d="M11.5 7.2Q16 2.8 20.5 7.2z"/><path d="M9 7.6h14l-.9 6.2Q21.3 19.2 16 20.2Q10.7 19.2 9.9 13.8z"/><rect x="14.6" y="20" width="2.8" height="4.6"/><rect x="12" y="24.4" width="8" height="2"/><path d="M10.4 27h11.2l1.4 5.6H9z"/><rect x="7" y="32.6" width="18" height="3.4" rx=".5"/></g><g fill="none" stroke="#D5DCE6" stroke-width="2.2" stroke-linecap="round"><path d="M9.6 8.6C2.6 6.4 1.4 15.6 10.6 15.4"/><path d="M22.4 8.6C29.4 6.4 30.6 15.6 21.4 15.4"/></g></svg>';
   var html='';
   if(xm && isLive(xm)){ var day=dayDiff(xm.start,today)+1;
-    html+='<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'"><span class="tx"><span class="k">Cup Special · Day '+day+' of 12</span><b>12 Days of <i>Christmas</i></b>'
-      +'<span class="baubles" aria-label="Day '+day+' of 12">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span></span>'
-      +'<span class="go">Play today’s</span></a>';
+    html+='<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k"><span class="baubles" aria-hidden="true">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span>Day '+day+' of 12</span><b>12 Days of <i>Christmas</i></b></span>'
+      +'<span class="go">Play ›</span></a>';
   } else if(xm){ var n=dayDiff(today,xm.start);
-    html+='<a class="slim xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Next Cup Special</span><b>12 Days of <i>Christmas</i></b></span><span class="when">Starts '+nice(xm.start)+'<br>'+n+' day'+(n===1?'':'s')+' to go</span></a>';
+    html+='<a class="slim xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Next Cup Special · '+n+' day'+(n===1?'':'s')+' to go</span><b>12 Days of <i>Christmas</i></b></span><span class="when">'+nice(xm.start).replace(' ','<br>')+'</span></a>';
   }
   if(other){ var cl=FAC(other)?' fac':'', ic=FAC(other)?CUP:'', nm=FAC(other)?other.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':other.name;
     if(isLive(other)) html+='<a class="live'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">Cup Special · '+other.n+' puzzles</span><b>'+nm+'</b></span><span class="go">Play ›</span></a>';
-    else if(other.tbc) html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+'</span><b>'+nm+'</b></span><span class="when">Coming soon</span></a>';
-    else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+'</span><b>'+nm+'</b></span><span class="when">Starts '+nice(other.start)+'<br>'+n2+' day'+(n2===1?'':'s')+' to go</span></a>'; }
+    else if(other.tbc) html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+'</span><b>'+nm+'</b></span><span class="when">Coming<br>soon</span></a>';
+    else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+' · '+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start).replace(' ','<br>')+'</span></a>'; }
   }
   el.innerHTML=html;
+  /* lock the Cup Special buttons to the Daily Puzzles button's height (owner, 8 Dec 2026) */
+  var fit=function(){ var d=document.querySelector('.modes a.dpmode'); if(!d) return; var h=d.getBoundingClientRect().height; if(h) [].forEach.call(el.querySelectorAll('a'),function(a){ a.style.height=h+'px'; }); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fit); else fit();
+  addEventListener('load',fit); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   var GN={'fast-break':'Fast Break','whos-that-baller':'Who’s That Baller','squad-goals':'Squad Goals','ranked-highly':'Ranked Highly','shirt-swap':'Shirt Swap','in-the-mixer':'In The Mixer'};
   var list=function(g){ var a=g.map(function(k){ return GN[k]||k; }); return a.slice(0,-1).join(', ')+' and '+a[a.length-1]; };
   el.addEventListener('click',function(e){ var a=e.target.closest('a'); if(!a) return; e.preventDefault();
