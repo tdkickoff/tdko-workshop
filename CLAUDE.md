@@ -84,7 +84,7 @@ Day numbering: No. 1 = Mon 16 Nov 2026 (No. 47 = Fri 1 Jan 2027).
 - `db/make_seed.py` → `functions/api/_schedule.js` (the Scheduler on the Performance page; daily calendar to `last='2027-01-31'`, plus the Cup Specials calendar).
 - `bank/final/inject.py` writes the daily `data/<game>.js` files.
 - `site-build/`: page sources and build scripts. `cup-special.html` holds **EVENTS**, the Cup Special calendar (the owner's 2027 Football Schedule) that the site and Scheduler both read.
-- Cup Specials: 12 Days of Christmas (`make_xmas*.py`, `twelve-days-hub.tpl`); FA Cup Third Round 9–10 Jan (`make_facup.py`, `fa-cup-hub.tpl`, puzzles in `bank/events/facup_r3_27.py`). Both Training Ground only until the owner says to open them to players.
+- Cup Specials: 12 Days of Christmas (`make_xmas*.py`, `twelve-days-hub.tpl`); FA Cup Third Round 9–10 Jan (`make_facup.py`, `fa-cup-hub.tpl`, puzzles in `bank/events/facup_r3_27.py`). They open to players on their own dates (12 Days from Fri 25 Dec, catch-up stays open; FA Cup Sat 9 – Sun 10 Jan, then closed); Training Ground can open them any time. While an event is on, its main-page button opens the event page (`page` in EVENTS).
 - Plans and sign-off pages for each batch: `bank/jan/`, `bank/events/`, `bank/themes/PLAN.md`.
 - Social Kit artifact: https://claude.ai/artifact/HzU6RA6uUm4pv8KWvnQJC9 (toughies.json + img/ + v/).
 
@@ -126,5 +126,5 @@ Every scheduled task starts by reading this file (from the backup repo). Any new
 
 ## Coming up
 - Tiki-Taka-Toe from 15 Jan: grids from Stats Hub gameweek stats (Tue–Mon rotation; completed gameweeks only; international breaks mix season and classic grids) — game support, nightly builder, scheduled task.
-- Open the FA Cup Third Round to players before Sat 9 Jan. League Cup Final Cup Special (28 Feb). The rest of the 2027 schedule in `cup-special.html`.
+- League Cup Final Cup Special (28 Feb). The rest of the 2027 schedule in `cup-special.html`.
 - Puzzle idea queue: Premier League clean sheets / goals / assists by nationality (British only, non-British, one country).

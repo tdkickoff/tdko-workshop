@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>12 Days of Christmas</title>
-<script>/* 12 Days of Christmas hub. Training Ground only for now. Day N opens at midnight on 25 Dec + (N-1). Every opened day stays playable, so a newcomer on Day 12 can play all 12. One go each. */
-var TEST=false;try{TEST=localStorage.getItem('tdko-tester')==='4'}catch(e){} if(!TEST)location.replace('./');</script>
+<script>/* 12 Days of Christmas hub. Players from Fri 25 Dec 2026; Training Ground any time. Day N opens at midnight on 25 Dec + (N-1). Every opened day stays playable, so a newcomer on Day 12 can play all 12. One go each. */
+var TEST=false;try{TEST=localStorage.getItem('tdko-tester')==='4'}catch(e){} if(!TEST&&Date.now()<new Date(2026,11,25).getTime())location.replace('./');   /* players from Fri 25 Dec 2026 (owner, 8 Dec 2026) */</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
@@ -81,7 +81,7 @@ body{background:radial-gradient(120% 60% at 50% 0%,#17623C 0%,#0F4D2E 40%,#0A352
 </head><body>
 <div class="wrap">
   <a class="back" href="./">← The Daily Kick Off</a>
-  <span class="tg" id="tg">Training Ground preview</span>
+  <span class="tg" id="tg" hidden>Training Ground preview</span><script>if(TEST)document.getElementById("tg").hidden=false;</script>
   <div><span class="k">A Cup Special</span><h1>12 Days of<b>Christmas</b></h1></div>
   <p class="lede">A new football puzzle every day from Christmas Day to 5 January. Play them in order: finish a day to unlock the next. Missed some? Opened days stay open, so you can catch up any time. One go at each.</p>
   <section class="fin" id="fin" hidden>

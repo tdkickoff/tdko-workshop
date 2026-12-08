@@ -89,6 +89,8 @@ exec(open(R+'make_xmas_d12.py').read())
 exec(open(R+'xmas_cracker.py').read())
 for _n in BUILT:   # a Christmas cracker before every day's game
     _f=R+BUILT[_n]; _t=open(_f).read(); assert _t.count('</body>')==1; _t=_t.replace('</body>',CRACKER(_n)+'</body>')
+    # open to players from Christmas Day (owner, 8 Dec 2026); Training Ground any time. GUARD(n) still holds each day back until its own date.
+    assert _t.count('if(!window.TDKO_TEST)location.replace("./");')==1, _f; _t=_t.replace('if(!window.TDKO_TEST)location.replace("./");','if(!window.TDKO_TEST&&Date.now()<new Date(2026,11,25).getTime())location.replace("./");')
     # the festive colours also go in the head, so a returning player never sees the plain page flash up before them;
     # the copy at the end of the body still wins any rule the page itself sets later
     assert _t.count('</head>')==1; _t=_t.replace('</head>',FESTIVE.replace('id="xmas"','id="xmas-early"')+'</head>')

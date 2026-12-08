@@ -66,11 +66,11 @@
 (function(){
   /* the calendar of Cup Specials (dates are the player's own calendar days, inclusive) */
   var EVENTS = [
-    {id:'xmas26', name:'12 Days of Christmas', group:"12 Days of Christmas", start:'2026-12-25', end:'2027-01-05', xmas:true, streak:true, n:12},
+    {id:'xmas26', name:'12 Days of Christmas', group:"12 Days of Christmas", page:'twelve-days.html', start:'2026-12-25', end:'2027-01-05', xmas:true, streak:true, n:12},
     // 2027 themed days: the owner's 2027 Football Schedule (sent 7 Dec 2026), which replaces earlier plans. Every set releases all at once on its first day.
     // group: the row it sits on in the Scheduler's Cup Specials calendar (the full name shows on tap).
     // games: which daily games get a themed version (all 12 when n is 12); Shirt Swap uses 7-letter words. colours: the theme colours to design with.
-    {id:'facup-r3-27', name:"FA Cup Third Round", group:"FA Cup", start:'2027-01-09', end:'2027-01-10', n:6, release:'all', games:['fast-break', 'whos-that-baller', 'squad-goals', 'ranked-highly', 'shirt-swap', 'in-the-mixer'], shirtLetters:7, colours:'Dark Blue, Red, Silver, White, Light Blue'},
+    {id:'facup-r3-27', name:"FA Cup Third Round", group:"FA Cup", page:'fa-cup.html', start:'2027-01-09', end:'2027-01-10', n:6, release:'all', games:['fast-break', 'whos-that-baller', 'squad-goals', 'ranked-highly', 'shirt-swap', 'in-the-mixer'], shirtLetters:7, colours:'Dark Blue, Red, Silver, White, Light Blue'},
     {id:'ucl-md7-27', name:"Champions League Matchday 7", group:"Champions League", start:'2027-01-20', end:'2027-01-21', n:6, release:'all', games:['fast-break', 'whos-that-baller', 'squad-goals', 'ranked-highly', 'shirt-swap', 'in-the-mixer'], shirtLetters:7, colours:'Navy, Midnight Blue, Silver, White'},
     {id:'ucl-md8-27', name:"Champions League Matchday 8", group:"Champions League", start:'2027-01-27', end:'2027-01-27', n:6, release:'all', games:['fast-break', 'whos-that-baller', 'squad-goals', 'ranked-highly', 'shirt-swap', 'in-the-mixer'], shirtLetters:7, colours:'Navy, Midnight Blue, Silver, White'},
     {id:'facup-r4-27', name:"FA Cup Fourth Round", group:"FA Cup", start:'2027-01-30', end:'2027-01-31', n:6, release:'all', games:['fast-break', 'whos-that-baller', 'squad-goals', 'ranked-highly', 'shirt-swap', 'in-the-mixer'], shirtLetters:7, colours:'Dark Blue, Red, Silver, White, Light Blue'},
@@ -139,6 +139,7 @@
   var list=function(g){ var a=g.map(function(k){ return GN[k]||k; }); return a.slice(0,-1).join(', ')+' and '+a[a.length-1]; };
   el.addEventListener('click',function(e){ var a=e.target.closest('a'); if(!a) return; e.preventDefault();
     var ev=EVENTS.filter(function(x){ return x.id===a.getAttribute('data-cs'); })[0]; if(!ev) return;
+    if(isLive(ev) && ev.page){ location.href=ev.page; return; }   /* while it's on, the button opens the event (owner, 8 Dec 2026) */
     var on=isLive(ev), title=ev.xmas?'12 Days of Christmas':ev.name, body, tg='';
     if(ev.xmas){ body=(on?'':'Starts '+nice(ev.start)+'. ')+(on?'A Christmas puzzle every day from Christmas Day to 5 January.':'One Christmas puzzle a day from Christmas Day to 5 January.')+' Missed one? Catch up any time and complete all 12.';
       if(window.TDKO_TEST) tg='<a href="twelve-days.html" style="display:block;text-align:center;margin:0 0 10px;padding:12px;border-radius:12px;background:#0F4D2E;color:#fff;font-weight:700;text-decoration:none">Training Ground: open 12 Days of Christmas</a>'; }

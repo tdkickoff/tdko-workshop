@@ -45,9 +45,10 @@ TROPHY=('<svg viewBox="0 0 32 40" aria-hidden="true"><g fill="currentColor"><cir
 def TROPHIES(n):
     return ('<div class="ftr" aria-label="Puzzle %d of 6">'%n+''.join('<a href="%s" class="%s" data-ft="%d" aria-label="%s">%s</a>'%(PAGE[i],'now' if i==n else '',i,GAMES[i],TROPHY) for i in GAMES)
             +'</div><script>(function(){try{[].forEach.call(document.querySelectorAll(".ftr [data-ft]"),function(a){if(localStorage.getItem("fa27r3:done:g"+a.getAttribute("data-ft")))a.classList.add("on")})}catch(e){}})();</script>')
-def FGUARD(n):   # players only from 9 Jan 2027 (all six open together); Training Ground any time. No scores leave the device.
-    return ('<script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4";if(!t&&new Date()<new Date(2027,0,9))location.replace("fa-cup.html");}catch(e){}})();'
-            'window.tdkoFaSend=function(){};</script>')
+def FGUARD(n):   # players Sat 9 – Sun 10 Jan 2027 only (owner, 8 Dec 2026); Training Ground any time; a puzzle already played stays viewable. No scores leave the device.
+    return ('<script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",now=Date.now();'
+            'if(!t&&(now<new Date(2027,0,9).getTime()||(now>=new Date(2027,0,11).getTime()&&!localStorage.getItem("fa27r3:done:g%d"))))location.replace(now<new Date(2027,0,9).getTime()?"./":"fa-cup.html");}catch(e){}})();'
+            'window.tdkoFaSend=function(){};</script>')%n
 
 def adapt(src, d, g):
     """turn a 12 Days builder (day d) into an FA Cup one (puzzle g)"""
@@ -145,6 +146,7 @@ run(src)
 
 for n in GAMES:   # theme colours in the head as well, so the plain page never flashes up first
     f=R+PAGE[n]; t=open(f).read(); assert t.count('</head>')==1 and 'xmas12' not in t and 'twelve-days' not in t, (f, 'xmas12' in t)
+    assert t.count('if(!window.TDKO_TEST)location.replace("./");')==1, f; t=t.replace('if(!window.TDKO_TEST)location.replace("./");','')   # FGUARD decides who can open it
     t=t.replace("Open today's file",'Open the file').replace("OPEN TODAY'S FILE",'OPEN THE FILE')
     open(f,'w').write(t.replace('</head>',FACUP.replace('id="facup"','id="facup-early"')+'</head>'))
 HUB=open(R+'fa-cup-hub.tpl').read().replace('/*FACUP*/',FACUP).replace('/*FLOOD*/',FLOOD).replace('/*GAMES*/',json.dumps(GAMES,ensure_ascii=False)).replace('/*PAGE*/',json.dumps(PAGE)).replace('/*TROPHY*/',json.dumps(TROPHY))

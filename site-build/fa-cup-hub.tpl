@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FA Cup Third Round</title>
-<script>/* Cup Special: FA Cup Third Round hub (built by make_facup.py). Training Ground only for now. All six puzzles open together on Sat 9 Jan 2027, any order, one go each. */
-var TEST=false;try{TEST=localStorage.getItem('tdko-tester')==='4'}catch(e){} if(!TEST)location.replace('./');</script>
+<script>/* Cup Special: FA Cup Third Round hub (built by make_facup.py). Players from Sat 9 Jan 2027, closes after Sun 10 Jan; Training Ground any time. All six puzzles open together on Sat 9 Jan 2027, any order, one go each. */
+var TEST=false;try{TEST=localStorage.getItem('tdko-tester')==='4'}catch(e){} if(!TEST&&Date.now()<new Date(2027,0,9).getTime())location.replace('./');   /* players from Sat 9 Jan 2027 (owner, 8 Dec 2026) */</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
@@ -49,7 +49,7 @@ h1 b{display:block;color:var(--gold)}
 </head><body>
 <div class="wrap">
   <a class="back" href="./">← The Daily Kick Off</a>
-  <span class="tg">Training Ground preview</span>
+  <span class="tg" id="tg" hidden>Training Ground preview</span><script>if(TEST)document.getElementById("tg").hidden=false;</script>
   <div><span class="k">A Cup Special</span><h1>FA Cup<b>Third Round</b></h1></div>
   <p class="lede">Six FA Cup puzzles for third-round weekend. All six are out on Saturday 9 January and stay open until Sunday 10 January. Play them in any order. One go at each.</p>
   <section class="fin" id="fin" hidden>
@@ -73,13 +73,14 @@ h1 b{display:block;color:var(--gold)}
 /*FLOOD*/
 <script>
 (function(){
-  var GAMES=/*GAMES*/, PAGE=/*PAGE*/, TROPHY=/*TROPHY*/, OPEN=new Date(2027,0,9);
-  var m=TEST&&/[?&]csdate=(\d{4})-(\d\d)-(\d\d)/.exec(location.search), now=m?new Date(+m[1],m[2]-1,+m[3],12):new Date(), opened=TEST||now>=OPEN;
+  var GAMES=/*GAMES*/, PAGE=/*PAGE*/, TROPHY=/*TROPHY*/, OPEN=new Date(2027,0,9), CLOSE=new Date(2027,0,11);
+  var m=TEST&&/[?&]csdate=(\d{4})-(\d\d)-(\d\d)/.exec(location.search), now=m?new Date(+m[1],m[2]-1,+m[3],12):new Date(), opened=TEST||now>=OPEN, closed=!TEST&&now>=CLOSE;
   function score(n){ try{ var v=JSON.parse(localStorage.getItem('fa27r3:done:g'+n)); if(v&&typeof v.score==='number') return v.score; }catch(e){} return null; }
   var html='', sc=[];
   for(var n=1;n<=6;n++){ var s=score(n), cls='', w, link=false;
     if(s!==null){ sc.push(s); cls='done'; w=s+' / 100'; link=true; }
     else if(!opened) w='Opens Sat 9 Jan';
+    else if(closed) w='Closed';
     else { cls='open'; w='Play now'; link=true; }
     html+=(link?'<a href="'+PAGE[n]+'"':'<div')+' class="pz '+cls+'"><span class="tr">'+TROPHY+'</span><span class="g">'+GAMES[n]+'</span><span class="w">'+w+'</span>'+(link?'</a>':'</div>'); }
   document.getElementById('grid').innerHTML=html;
