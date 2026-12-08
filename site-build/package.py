@@ -7,10 +7,10 @@ HEAD=('<!doctype html><html lang="en"><head><meta charset="utf-8">'
       '<meta name="description" content="Twelve football puzzles every day, new at midnight. Play solo, or take on your mates live in Multiplayer.">'
       '<meta property="og:title" content="The Daily Kick Off"><meta property="og:description" content="Twelve football puzzles every day, new at midnight. Play solo, or take on your mates live in Multiplayer.">'
       '<meta property="og:image" content="https://tdko.app/og-image-v2.png"><meta property="og:url" content="https://tdko.app/"><meta name="twitter:card" content="summary_large_image">')
-import subprocess; subprocess.run(['python3',R+'make_xmas.py'],check=True)
+import subprocess; subprocess.run(['python3',R+'make_xmas.py'],check=True); subprocess.run(['python3',R+'make_facup.py'],check=True)
 h=open(R+'the-daily-kick-off.html').read()
 open(OUT+'index.html','w').write(HEAD+'</head><body>'+h+'</body></html>')
-for f in ['fast-break','whos-that-baller','in-the-mixer','link-up-play','squad-goals','shirt-swap','tiki-taka-toe','offside','top-four','ranked-highly','clean-sweep','cup-run','twelve-days','twelve-days-1','twelve-days-2','twelve-days-3','twelve-days-4','twelve-days-5','twelve-days-6','twelve-days-7','twelve-days-8','twelve-days-9','twelve-days-10','twelve-days-11','twelve-days-12','contact','privacy','performance','tester','training-ground','stats-login','terms','multiplayer','tv','how-to-host','multiplayer-faq','faq']:
+for f in ['fast-break','whos-that-baller','in-the-mixer','link-up-play','squad-goals','shirt-swap','tiki-taka-toe','offside','top-four','ranked-highly','clean-sweep','cup-run','twelve-days','twelve-days-1','twelve-days-2','twelve-days-3','twelve-days-4','twelve-days-5','twelve-days-6','twelve-days-7','twelve-days-8','twelve-days-9','twelve-days-10','twelve-days-11','twelve-days-12','fa-cup','fa-cup-1','fa-cup-2','fa-cup-3','fa-cup-4','fa-cup-5','fa-cup-6','contact','privacy','performance','tester','training-ground','stats-login','terms','multiplayer','tv','how-to-host','multiplayer-faq','faq']:
     s=open(R+f+'.html').read(); assert s.startswith('<!doctype html>'), f
     open(OUT+f+'.html','w').write(s.replace('<meta charset="utf-8">','<meta charset="utf-8">'+ICONS,1))
 shutil.copy(R+'mp.js', OUT+'mp.js')

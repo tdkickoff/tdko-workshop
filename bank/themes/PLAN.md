@@ -292,3 +292,8 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 
 # Puzzle ideas from the owner (7 Dec 2026)
 - Premier League clean sheets, goals and assists filtered by nationality: British only, non-British only, or one country (e.g. most PL goals by a French player, most PL clean sheets by a non-British keeper). Good for Top Four, Clean Sweep and Offside. Source per list, and flag live where active players are close.
+
+# FA Cup Third Round Cup Special (8 Dec 2026)
+- Puzzles approved 8 Dec (bank/events/facup_r3_27.py). Built by site-build/make_facup.py (reuses the 12 Days builders) + fa-cup-hub.tpl → fa-cup.html, fa-cup-1..6.html. Training Ground only.
+- Main page: FA Cup button sits under 12 Days of Christmas (cup-special.html), dark blue / red / silver / light blue, trophy icon; prompt lists the six games.
+- Still to do before 9 Jan: open it to players (like 12 Days, this needs the live button to link to fa-cup.html for everyone).
