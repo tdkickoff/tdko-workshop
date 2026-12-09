@@ -1,7 +1,7 @@
 # The Daily Kick Off (TDKO) · project guide
 
 Read this first in every session, including scheduled runs. The detailed decision log is `bank/themes/PLAN.md`; this file is the summary that must never be lost.
-Last full review: 8 Dec 2026.
+Last full review: 9 Dec 2026.
 
 ## What we're building
 **The ultimate daily football quiz.** tdko.app: 12 free daily football puzzles, a new set every midnight, with streaks, stats and share cards.
@@ -22,6 +22,7 @@ Last full review: 8 Dec 2026.
 - **Multiplayer plays from the FULL bank.** While an event is being built or is running, event work must not touch the daily puzzles. Once an event has finished, its puzzles can drop into the bank and be used again in the future.
 - Update the **Scheduler** whenever the bank changes. Keep the **Social Kit** artifact updated with weekly Toughies and promos.
 - Sign-off before anything new goes into the bank: publish a sign-off page (artifact), wait for approval, then load.
+- **Keep the documentation up to date after every major update** (a new game or feature, a rule or scoring change, a new Cup Special, a data or privacy change, a new scheduled task, anything that goes live): update this file and the **TDKO Internal Record** (Claude Docs: https://claude.ai/artifact/HJpqenRNnQSEFWVjj2PYsj), including a dated line in its Decisions log and its as-of date. The Record is the owner's private account of how the site works and why (for the owner, any helper and a solicitor's review); this file is Claude's working guide.
 
 ## Puzzle rules (decided by the owner)
 - Squad Goals: **never Greece Euro 2004**. Favour FA Cup and League Cup finals, especially underdog winners.
@@ -86,6 +87,7 @@ Day numbering: No. 1 = Mon 16 Nov 2026 (No. 47 = Fri 1 Jan 2027).
 - `site-build/`: page sources and build scripts. `cup-special.html` holds **EVENTS**, the Cup Special calendar (the owner's 2027 Football Schedule) that the site and Scheduler both read.
 - Cup Specials: 12 Days of Christmas (`make_xmas*.py`, `twelve-days-hub.tpl`); FA Cup Third Round 9–10 Jan (`make_facup.py`, `fa-cup-hub.tpl`, puzzles in `bank/events/facup_r3_27.py`). They open to players on their own dates (12 Days from Fri 25 Dec, catch-up stays open; FA Cup Sat 9 – Sun 10 Jan, then closed); Training Ground can open them any time. While an event is on, its main-page button opens the event page (`page` in EVENTS).
 - Plans and sign-off pages for each batch: `bank/jan/`, `bank/events/`, `bank/themes/PLAN.md`.
+- TDKO Internal Record (Claude Docs): https://claude.ai/artifact/HJpqenRNnQSEFWVjj2PYsj — the owner's record of rules, data, privacy and decisions.
 - Social Kit artifact: https://claude.ai/artifact/HzU6RA6uUm4pv8KWvnQJC9 (toughies.json + img/ + v/).
 
 ## Commands
