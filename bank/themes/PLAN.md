@@ -303,3 +303,8 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 - First grid: No. 26 Fri 11 Dec, PL round 14, Aston Villa / Fulham / Hull City x attacking. Sign-off artifact H6MxS4kaJrzjYSKEexQsM8. On approval: touch bank/stats/APPROVED, set grids/26.json status approved, build, publish.sh (game code must be live first: needs a go-live).
 - Scheduled task trig_016NVuCnX3Kuds6mSETWiNJY, Mon/Thu 22:41.
 - Still to do for full-time from 15 Jan: midfield/defending sets (getPlayerStats per player), six-league weekends, season-so-far Mondays.
+
+# Idea queue: shirt numbers (owner, 9 Dec 2026)
+- Offside: 8 well-known players who wore one club's (or country's) No. 7 / 8 / 9 / 10 / 11 + 1 who played there in another number. Famous names only. English clubs: fixed squad numbers from 1993-94 (before that 1-11 changed match to match), so lists use that era; foreign clubs and national teams need a stated cut-off too. 2000 or earlier players in the list => Hard. Spread them out (never two number Offsides in a week). The odd one out must be checked to have NEVER worn that number at the club.
+- Fast Break: "Which number did X wear at Y?" / "Who wore No. N at Y?" Counts as one format: max once a week. Options = plausible numbers or same-era players.
+- Sources: club official squad histories, Wikipedia club player/season squad lists, Stats Hub line-ups (shirt numbers) for recent seasons.
