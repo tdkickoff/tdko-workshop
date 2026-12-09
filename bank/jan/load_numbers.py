@@ -20,7 +20,7 @@ for o in N.OFFSIDE:
     ids[('offside', o['no'])] = qid
 for i, f in enumerate(N.FAST):
     t, u = f['src'][0]
-    qid, new = bank.q(f"fast-break:numbers-{i}", 'fast-break', f['q'], f['a'], dict(q=f['q'], options=[f['a']] + f['wrong'], d=f['d']),
+    qid, new = bank.q(f"fast-break:{2143 + i}", 'fast-break', f['q'], f['a'], dict(q=f['q'], options=[f['a']] + f['wrong'], d=f['d']),
                       diff=f['d'], src=bank.source(t, u))
     ids[('fast-break', i)] = qid
 
