@@ -29,3 +29,5 @@ for f in os.listdir(OUT):
         x=open(OUT+f).read()
         if _old in x: open(OUT+f,'w').write(x.replace(_old,_new))
 print('packaged into', OUT)
+# Full Time game concept (Training Ground only): built from the packaged Cup Run page's head
+subprocess.run(['python3',R+'make_fulltime.py'],check=True)
