@@ -133,22 +133,30 @@ let toastT=0; const toast = m => { const t=document.getElementById('toast'); t.t
 const LABEL = {goal:'Goal', pengoal:'Penalty scored', pensave:'Penalty saved', miss:'Penalty missed', yellow:'Yellow card', red:'Red card'};
 const SPEED = 1000;   // ms per match minute (about 90 seconds for 90 minutes)
 
-let pickI = 0, F, S;
+let pickI = 0, mode = 'medium', F, S;
+/* Modes (owner, 10 Dec 2026): Easy shows every name; Medium shows the names on bookings and missed or saved penalties but not
+   on goals; Hard shows none. Sides stay hidden until both teams are named, in every mode. */
+const MODES = {easy:'Easy', medium:'Medium', hard:'Hard'};
+const MODE_NOTE = {easy:'Every name shown', medium:'Names on cards and missed penalties', hard:'No names'};
+const byMode = e => mode==='easy' || (mode==='medium' && (e.t==='yellow' || e.t==='red' || e.t==='pensave' || e.t==='miss' || (e.t==='kick' && e.r!=='score')));
 function intro(){
   app.innerHTML = `<section class="card hero">
     <span class="eyebrow">New game concept · not live</span>
     <h1>Full<br><i>Time</i></h1>
-    <p class="lede">A famous final plays out in highlights, with no names and no teams. Name the match as early as you can.</p>
+    <p class="lede">A famous final plays out in highlights, with the teams hidden. Name the match as early as you can.</p>
     <ul class="rules">
       <li><span>Feed</span>About 90 seconds for 90 minutes: goals, penalties, cards, extra time and shoot-outs.</li>
       <li><span>Call it</span>Tap Call it to pause, then name the competition, both teams and the year. Each right answer locks in.</li>
       <li><span>Clues</span>Once you've named the teams, the score and sides appear.</li>
-      <li><span>Points</span>100 at kick-off, sliding to 50 by 90 minutes. Each wrong answer costs 10. After full time, a name costs 20.</li>
+      <li><span>Modes</span>Easy shows every player's name, Medium shows names on cards and missed penalties, Hard shows none.</li>
+      <li><span>Points</span>100 at kick-off, sliding to 50 by 90 minutes. Each wrong answer costs 10. After full time, a hidden name costs 20.</li>
     </ul>
+    <div class="pick" role="group" aria-label="Mode">${Object.keys(MODES).map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===mode}">${MODES[k]}</button>`).join('')}</div>
+    <p class="eyebrow" style="margin:-6px 0 0">${MODE_NOTE[mode]}</p>
     <div class="pick" role="group" aria-label="Test final">${D.finals.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===pickI}">Final ${'ABC'[i]}</button>`).join('')}</div>
     <button class="btn go" id="go" type="button">Kick off</button>
   </section>`;
-  app.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{ pickI=+b.dataset.i; intro(); });
+  app.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{ if(b.dataset.m) mode=b.dataset.m; else pickI=+b.dataset.i; intro(); });
   document.getElementById('go').onclick = start;
 }
 
@@ -192,15 +200,15 @@ function tick(){
 }
 function score(){ let a=0,b=0; S.T.slice(0,S.shown).forEach(e=>{ if(e.t==='goal'||e.t==='pengoal'){ e.s===0?a++:b++; } }); return [a,b]; }
 function sideName(s){ return F.teams[s].short; }
-function nameShown(e, i){ return S.over || i < S.revealed; }
+const hidden = () => S.T.filter(e=>e.who && !byMode(e));          // names the mode keeps back, revealed in order by hints
+function nameShown(e){ return S.over || byMode(e) || hidden().indexOf(e) < S.revealed; }
 function mk(e){ const t = e.t==='kick' ? (e.r==='score'?'pengoal':e.r==='saved'?'pensave':'miss') : e.t; return `<i class="mk ${t}" aria-hidden="true"></i>`; }
 function evText(e){ if(e.t==='kick') return e.r==='score'?'Shoot-out: scored':e.r==='saved'?'Shoot-out: saved':'Shoot-out: missed'; return LABEL[e.t] + (e.note && e.t!=='pensave' ? '' : ''); }
 function feedRows(list, all){
   const rows=[]; let named=0;
   list.forEach(e=>{
     if(e.t==='ph'){ rows.push(`<li><span class="ph">${esc(e.txt)}</span></li>`); return; }
-    const idx = S.T.filter(x=>x.who).indexOf(e);
-    const who = (all || nameShown(e, idx)) && e.who ? ` <span class="who">· ${esc(e.who)}</span>` : '';
+    const who = (all || nameShown(e)) && e.who ? ` <span class="who">· ${esc(e.who)}</span>` : '';
     rows.push(`<li><span class="mn">${e.t==='kick'?'Pens':evMin(e)}</span><span class="ic">${mk(e)}</span><span>${esc(evText(e))}${who}</span><span class="sd">${teamsKnown()||all?esc(sideName(e.s)):''}</span></li>`);
   });
   return rows.join('');
@@ -228,7 +236,7 @@ function actHTML(){
     const after = S.t>=S.end;
     return `<div class="act">${after?'':`<button class="btn go" id="call" type="button">Call it</button>`}
       ${after?`<button class="btn" id="call" type="button">Name the match</button>`:''}
-      ${after?`<button class="btn ghost" id="hint" type="button"${S.revealed>=S.T.filter(e=>e.who).length?' aria-disabled="true"':''}>Show a name · −20</button>`:''}</div>`;
+      ${after && S.revealed<hidden().length?`<button class="btn ghost" id="hint" type="button">Show a name · −20</button>`:''}</div>`;
   }
   if(S.lvl===0) return `<div class="act"><span class="eyebrow">Which competition?</span><div class="opts">${D.comps.map(c=>`<button class="opt${S.noComp.includes(c)?' no':''}" data-c="${esc(c)}" type="button">${esc(c)}</button>`).join('')}</div>${resumeBtn()}</div>`;
   if(S.lvl===1) return `<div class="act"><span class="eyebrow">${S.teams.length?'And the other team?':'Name one of the teams'}</span>
@@ -252,7 +260,7 @@ function wire(){
   const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
   on('call', ()=>{ S.calling=true; S.running=false; if(S.calledAt==null) S.calledAt=S.t; game(); });
   on('res', ()=>{ S.calling=false; S.running=true; game(); tick(); });
-  on('hint', ()=>{ if(S.revealed>=S.T.filter(e=>e.who).length) return; S.hints++; S.revealed++; if(points()<=0) return finish(false); game(); });
+  on('hint', ()=>{ if(S.revealed>=hidden().length) return; S.hints++; S.revealed++; if(points()<=0) return finish(false); game(); });
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ if(b.dataset.c===F.comp){ S.comp=F.comp; S.lvl=1; toast('Right competition'); } else { S.wrong++; S.noComp.push(b.dataset.c); toast('Not that one · −10'); } check(); });
   app.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{ const y=+b.dataset.y; if(y===F.year){ S.year=y; toast('Right year'); } else { S.wrong++; S.noYear.push(y); toast('Not that year · −10'); } check(); });
   const tf=document.getElementById('tf');
@@ -270,7 +278,7 @@ function check(){ if(points()<=0) return finish(false); if(S.comp && S.teams.len
 function finish(won){
   S.over=true; S.won=won; S.final = won ? points() : 0; cancelAnimationFrame(timer);
   const at = S.calledAt==null ? null : (S.calledAt>=S.end ? 'after full time' : S.calledAt>120.9 ? 'in the shoot-out' : `at ${Math.max(1,Math.floor(S.calledAt))}'`);
-  const share = won ? `Full Time · called it ${at} · ${S.final}/100` : 'Full Time · the final got away';
+  const share = won ? `Full Time (${MODES[mode]}) · called it ${at} · ${S.final}/100` : `Full Time (${MODES[mode]}) · the final got away`;
   app.innerHTML = `<section class="card"><div class="inner res">
     <span class="eyebrow">Full time · Training Ground</span>
     ${won?'':'<span class="eyebrow" style="color:var(--bad)">Out of points</span>'}
