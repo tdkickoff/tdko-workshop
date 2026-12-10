@@ -21,6 +21,13 @@ assert len({p['name'] for p in PL})==len(PL)
 def fits(p,r,c): return r[1] in p['clubs'] and p['st'][c[1]]>=c[2]
 cells=[[p['name'] for p in PL if fits(p,r,c)] for r in GW['rows'] for c in GW['cols']]
 assert all(cells), [ (i,c) for i,c in enumerate(cells) if not c]
+# no right answer may leave the grid impossible (owner, 10 Dec 2026). The 4 Jan build must pick clubs that pass; the gameweek-13
+# test grid only warns, since it is replaced then.
+import sys as _sys; _sys.path.insert(0,'/home/claude/bank/stats'); from make_grid import finishable
+_dead=[(i,n) for i in range(9) for n in cells[i] if not finishable(cells,n,i)]
+if _dead:
+    assert 'gw13_test' in D12, f'Day 12 grid can dead-end, pick other clubs: {_dead}'
+    print('WARNING Day 12 test grid can dead-end:', _dead)
 # examples shown for missed squares: pick distinct players (most-constrained square first)
 ex=[None]*9; used=set()
 for i in sorted(range(9),key=lambda i:len(cells[i])):

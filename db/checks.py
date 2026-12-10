@@ -40,4 +40,14 @@ def no_scheduled_drafts():
     n = c.execute("SELECT COUNT(*) FROM fact_schedule s JOIN fact_question q USING(question_id) WHERE q.status<>'approved'").fetchone()[0]
     print('Unapproved puzzles on the calendar:', n or 'none'); return n == 0
 if not no_scheduled_drafts(): bad += 1
+# Tiki-Taka-Toe: no right answer may ever leave the grid impossible to finish (bank/tiki/check_complete.py; reads the last
+# injected grids, so run inject.py and this again after changing the Tiki schedule)
+def tiki_always_finishable():
+    import subprocess
+    r = subprocess.run(['python3', '/home/claude/bank/tiki/check_complete.py'], capture_output=True, text=True)
+    last = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[-200:]
+    print('Tiki-Taka-Toe grids that can dead-end or have a thin square:', last.split(':')[-1].strip())
+    if not last.startswith('grids with problems: 0'): print(r.stdout); return False
+    return True
+if not tiki_always_finishable(): bad += 1
 print('OK' if not bad else f'{bad} problem(s)'); sys.exit(1 if bad else 0)

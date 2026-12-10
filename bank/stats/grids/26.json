@@ -8,15 +8,15 @@
 "r": [
 [
 "club",
-"Aston Villa"
+"Brighton & Hove Albion"
 ],
 [
 "club",
-"Fulham"
+"Chelsea"
 ],
 [
 "club",
-"Hull City"
+"Crystal Palace"
 ]
 ],
 "c": [
@@ -27,45 +27,45 @@
 ],
 [
 "stat",
-"top_ga",
+"top_tk",
 1
 ],
 [
 "stat",
-"top_sot",
+"top_sv",
 1
 ]
 ],
 "rl": [
-"Aston Villa",
-"Fulham",
-"Hull City"
+"Brighton & Hove Albion",
+"Chelsea",
+"Crystal Palace"
 ],
 "cl": [
 "Highest xG",
-"Most G/A",
-"Most on target"
+"Most tackles",
+"Most saves"
 ],
 "sw": {
 "top_xg": "have the highest xG for {club}",
-"top_ga": "have the most goals + assists for {club}",
-"top_sot": "have the most shots on target for {club}"
+"top_tk": "make the most tackles for {club}",
+"top_sv": "make the most saves for {club}"
 },
 "cd": {
 "top_xg": "Expected goals: the quality of his chances. Top for his club in that game",
-"top_ga": "Goals plus assists. Top for his club in that game",
-"top_sot": "Shots on target. Top for his club in that game"
+"top_tk": "Tackles made. Top for his club in that game",
+"top_sv": "Saves made. Top for his club in that game (usually the keeper)"
 },
 "ex": [
-"Brian Madjo",
-"Ibrahim Mbaye",
-"Alysson",
-"Hugo Larsson",
-"Shea Charles",
-"Kenny Tete",
-"Mohamed Belloumi",
-"Lucas Gourna-Douath",
-"Semi Ajayi"
+"Maxim De Cuyper",
+"Diego Gómez",
+"Bart Verbruggen",
+"Emmanuel Emegha",
+"Moisés Caicedo",
+"Emiliano Martínez",
+"Jean-Philippe Mateta",
+"Óscar Mingueza",
+"Dean Henderson"
 ],
 "P": [
 {
@@ -86,13 +86,17 @@
 "sh": 3,
 "xa": 0.31,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -113,13 +117,17 @@
 "sh": 3,
 "xa": 0.07,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -140,13 +148,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -167,13 +179,17 @@
 "sh": 1,
 "xa": 0.11,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -194,13 +210,17 @@
 "sh": 1,
 "xa": 0.16,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -221,13 +241,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -248,13 +272,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -275,13 +303,17 @@
 "sh": 2,
 "xa": 0.02,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -302,13 +334,17 @@
 "sh": 0,
 "xa": 0.44,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -329,13 +365,17 @@
 "sh": 3,
 "xa": 0.03,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -356,13 +396,17 @@
 "sh": 1,
 "xa": 0.04,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -383,13 +427,17 @@
 "sh": 3,
 "xa": 0.06,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -410,13 +458,17 @@
 "sh": 1,
 "xa": 0.05,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -437,13 +489,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -464,13 +520,17 @@
 "sh": 1,
 "xa": 0.04,
 "tk": 4,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -491,13 +551,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 1,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -518,13 +582,17 @@
 "sh": 3,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -545,13 +613,17 @@
 "sh": 1,
 "xa": 0.14,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 1,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -572,13 +644,17 @@
 "sh": 1,
 "xa": 0.03,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -599,13 +675,17 @@
 "sh": 0,
 "xa": 0.16,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -626,13 +706,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -653,13 +737,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -680,13 +768,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -707,13 +799,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -734,13 +830,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 5,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -761,13 +861,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -788,13 +892,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 4,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -815,13 +923,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 4,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -842,13 +954,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -869,13 +985,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -896,13 +1016,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -923,13 +1047,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -950,13 +1078,17 @@
 "sh": 0,
 "xa": 0.18,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -977,13 +1109,17 @@
 "sh": 4,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1004,13 +1140,17 @@
 "sh": 0,
 "xa": 0.04,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1031,13 +1171,17 @@
 "sh": 0,
 "xa": 0.05,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1058,13 +1202,17 @@
 "sh": 1,
 "xa": 0.06,
 "tk": 4,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -1085,13 +1233,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1112,13 +1264,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 4,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -1139,13 +1295,17 @@
 "sh": 0,
 "xa": 0.12,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1166,13 +1326,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1193,13 +1357,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1220,13 +1388,17 @@
 "sh": 2,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1247,13 +1419,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1274,13 +1450,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1301,13 +1481,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1328,13 +1512,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1355,13 +1543,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1382,13 +1574,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 4,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -1409,13 +1605,17 @@
 "sh": 1,
 "xa": 0.07,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1436,13 +1636,17 @@
 "sh": 0,
 "xa": 0.04,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1463,13 +1667,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1490,13 +1698,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1517,13 +1729,17 @@
 "sh": 0,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1544,13 +1760,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1571,13 +1791,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1598,13 +1822,17 @@
 "sh": 1,
 "xa": 0.13,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1625,13 +1853,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1652,13 +1884,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1679,13 +1915,17 @@
 "sh": 1,
 "xa": 0.03,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1706,13 +1946,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1733,13 +1977,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1760,13 +2008,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 1,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -1787,13 +2039,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1814,13 +2070,17 @@
 "sh": 3,
 "xa": 0.12,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -1841,13 +2101,17 @@
 "sh": 2,
 "xa": 0.11,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1868,13 +2132,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 2,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -1895,13 +2163,17 @@
 "sh": 0,
 "xa": 0.04,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1922,13 +2194,17 @@
 "sh": 2,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1949,13 +2225,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -1976,13 +2256,17 @@
 "sh": 0,
 "xa": 0.04,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2003,13 +2287,17 @@
 "sh": 0,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2030,13 +2318,17 @@
 "sh": 5,
 "xa": 0.13,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2057,13 +2349,17 @@
 "sh": 4,
 "xa": 0.05,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2084,13 +2380,17 @@
 "sh": 1,
 "xa": 0.03,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2111,13 +2411,17 @@
 "sh": 0,
 "xa": 0.18,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2138,13 +2442,17 @@
 "sh": 2,
 "xa": 0.16,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2165,13 +2473,17 @@
 "sh": 3,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2192,13 +2504,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2219,13 +2535,17 @@
 "sh": 2,
 "xa": 0.06,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2246,13 +2566,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 8,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -2273,13 +2597,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2300,13 +2628,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 1,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2327,13 +2659,17 @@
 "sh": 2,
 "xa": 0,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2354,13 +2690,17 @@
 "sh": 0,
 "xa": 0.04,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2381,13 +2721,17 @@
 "sh": 0,
 "xa": 0.17,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2408,13 +2752,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2435,13 +2783,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2462,13 +2814,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 4,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -2489,13 +2845,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2516,13 +2876,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2543,13 +2907,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2570,13 +2938,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2597,13 +2969,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2624,13 +3000,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2651,13 +3031,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2678,13 +3062,17 @@
 "sh": 1,
 "xa": 0.2,
 "tk": 4,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -2705,13 +3093,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2732,13 +3124,17 @@
 "sh": 1,
 "xa": 0.31,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2759,13 +3155,17 @@
 "sh": 2,
 "xa": 0.15,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2786,13 +3186,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2813,13 +3217,17 @@
 "sh": 2,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2840,13 +3248,17 @@
 "sh": 3,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2867,13 +3279,17 @@
 "sh": 0,
 "xa": 0.09,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2894,13 +3310,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 2,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -2921,13 +3341,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2948,13 +3372,17 @@
 "sh": 4,
 "xa": 0.25,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -2975,13 +3403,17 @@
 "sh": 5,
 "xa": 0.09,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3002,13 +3434,17 @@
 "sh": 3,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3029,13 +3465,17 @@
 "sh": 1,
 "xa": 0.06,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3056,13 +3496,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3083,13 +3527,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 7,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -3110,13 +3558,17 @@
 "sh": 1,
 "xa": 0.1,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3137,13 +3589,17 @@
 "sh": 1,
 "xa": 0.04,
 "tk": 5,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -3164,13 +3620,17 @@
 "sh": 0,
 "xa": 0.06,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3191,13 +3651,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3218,13 +3682,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3245,13 +3713,17 @@
 "sh": 1,
 "xa": 0.07,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3272,13 +3744,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3299,13 +3775,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3326,13 +3806,17 @@
 "sh": 4,
 "xa": 0.04,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3353,13 +3837,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3380,13 +3868,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3407,13 +3899,17 @@
 "sh": 0,
 "xa": 0.05,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3434,13 +3930,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3461,13 +3961,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3488,13 +3992,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3515,13 +4023,17 @@
 "sh": 5,
 "xa": 0.75,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3542,13 +4054,17 @@
 "sh": 2,
 "xa": 0.05,
 "tk": 5,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -3569,13 +4085,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 6,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -3596,13 +4116,17 @@
 "sh": 3,
 "xa": 0.07,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3623,13 +4147,17 @@
 "sh": 2,
 "xa": 0.28,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3650,13 +4178,17 @@
 "sh": 1,
 "xa": 0.06,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3677,13 +4209,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 5,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -3704,13 +4240,17 @@
 "sh": 0,
 "xa": 0.13,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3731,13 +4271,17 @@
 "sh": 0,
 "xa": 0.11,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3758,13 +4302,17 @@
 "sh": 3,
 "xa": 0.06,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3785,13 +4333,17 @@
 "sh": 1,
 "xa": 0.05,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3812,13 +4364,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3839,13 +4395,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3866,13 +4426,17 @@
 "sh": 3,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3893,13 +4457,17 @@
 "sh": 4,
 "xa": 0.04,
 "tk": 5,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -3920,13 +4488,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3947,13 +4519,17 @@
 "sh": 1,
 "xa": 0.31,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -3974,13 +4550,17 @@
 "sh": 2,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4001,13 +4581,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 8,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -4028,13 +4612,17 @@
 "sh": 2,
 "xa": 0.05,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4055,13 +4643,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4082,13 +4674,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4109,13 +4705,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4136,13 +4736,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4163,13 +4767,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4190,13 +4798,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4217,13 +4829,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4244,13 +4860,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4271,13 +4891,17 @@
 "sh": 2,
 "xa": 0.04,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4298,13 +4922,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4325,13 +4953,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4352,13 +4984,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 6,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -4379,13 +5015,17 @@
 "sh": 2,
 "xa": 0.11,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4406,13 +5046,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4433,13 +5077,17 @@
 "sh": 0,
 "xa": 0.13,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4460,13 +5108,17 @@
 "sh": 0,
 "xa": 0.06,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4487,13 +5139,17 @@
 "sh": 3,
 "xa": 0.27,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 1,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4514,13 +5170,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4541,13 +5201,17 @@
 "sh": 1,
 "xa": 0.15,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4568,13 +5232,17 @@
 "sh": 1,
 "xa": 0.05,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4595,13 +5263,17 @@
 "sh": 3,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4622,13 +5294,17 @@
 "sh": 1,
 "xa": 0.09,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4649,13 +5325,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4676,13 +5356,17 @@
 "sh": 2,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4703,13 +5387,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4730,13 +5418,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4757,13 +5449,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4784,13 +5480,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4811,13 +5511,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 3,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -4838,13 +5542,17 @@
 "sh": 5,
 "xa": 0.06,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4865,13 +5573,17 @@
 "sh": 2,
 "xa": 0.02,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4892,13 +5604,17 @@
 "sh": 1,
 "xa": 0.05,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4919,13 +5635,17 @@
 "sh": 0,
 "xa": 0.04,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -4946,13 +5666,17 @@
 "sh": 0,
 "xa": 0.02,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -4973,13 +5697,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5000,13 +5728,17 @@
 "sh": 3,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5027,13 +5759,17 @@
 "sh": 2,
 "xa": 0.19,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -5054,13 +5790,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5081,13 +5821,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5108,13 +5852,17 @@
 "sh": 2,
 "xa": 0.02,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5135,13 +5883,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5162,13 +5914,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5189,13 +5945,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5216,13 +5976,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5243,13 +6007,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 4,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -5270,13 +6038,17 @@
 "sh": 3,
 "xa": 0.22,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5297,13 +6069,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5324,13 +6100,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5351,13 +6131,17 @@
 "sh": 0,
 "xa": 0.14,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5378,13 +6162,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5405,13 +6193,17 @@
 "sh": 2,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5432,13 +6224,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5459,13 +6255,17 @@
 "sh": 2,
 "xa": 0.02,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5486,13 +6286,17 @@
 "sh": 2,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5513,13 +6317,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5540,13 +6348,17 @@
 "sh": 1,
 "xa": 0.16,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5567,13 +6379,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 1,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -5594,13 +6410,17 @@
 "sh": 2,
 "xa": 0.02,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5621,13 +6441,17 @@
 "sh": 0,
 "xa": 0.07,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5648,13 +6472,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 2,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -5675,13 +6503,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5702,13 +6534,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5729,13 +6565,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5756,13 +6596,17 @@
 "sh": 1,
 "xa": 0.06,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5783,13 +6627,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5810,13 +6658,17 @@
 "sh": 4,
 "xa": 0.15,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5837,13 +6689,17 @@
 "sh": 2,
 "xa": 0.41,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5864,13 +6720,17 @@
 "sh": 2,
 "xa": 0.07,
 "tk": 4,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -5891,13 +6751,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5918,13 +6782,17 @@
 "sh": 3,
 "xa": 0.07,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5945,13 +6813,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5972,13 +6844,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -5999,13 +6875,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6026,13 +6906,17 @@
 "sh": 4,
 "xa": 0.22,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6053,13 +6937,17 @@
 "sh": 4,
 "xa": 0.3,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 1,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -6080,13 +6968,17 @@
 "sh": 1,
 "xa": 0.14,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6107,13 +6999,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6134,13 +7030,17 @@
 "sh": 1,
 "xa": 0.21,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -6161,13 +7061,17 @@
 "sh": 4,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6188,13 +7092,17 @@
 "sh": 2,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6215,13 +7123,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6242,13 +7154,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 4,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -6269,13 +7185,17 @@
 "sh": 0,
 "xa": 0.05,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6296,13 +7216,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6323,13 +7247,17 @@
 "sh": 2,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6350,13 +7278,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6377,13 +7309,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6404,13 +7340,17 @@
 "sh": 2,
 "xa": 0.09,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6431,13 +7371,17 @@
 "sh": 1,
 "xa": 0.34,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6458,13 +7402,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6485,13 +7433,17 @@
 "sh": 2,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6512,13 +7464,17 @@
 "sh": 2,
 "xa": 0.31,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6539,13 +7495,17 @@
 "sh": 1,
 "xa": 0.17,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6566,13 +7526,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 4,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -6593,13 +7557,17 @@
 "sh": 0,
 "xa": 0.15,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6620,13 +7588,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6647,13 +7619,17 @@
 "sh": 1,
 "xa": 0.07,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -6674,13 +7650,17 @@
 "sh": 1,
 "xa": 0.03,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6701,13 +7681,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6728,13 +7712,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6755,13 +7743,17 @@
 "sh": 3,
 "xa": 0.19,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 1,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6782,13 +7774,17 @@
 "sh": 0,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6809,13 +7805,17 @@
 "sh": 4,
 "xa": 0.27,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6836,13 +7836,17 @@
 "sh": 3,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6863,13 +7867,17 @@
 "sh": 2,
 "xa": 0.03,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -6890,13 +7898,17 @@
 "sh": 2,
 "xa": 0.05,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6917,13 +7929,17 @@
 "sh": 2,
 "xa": 0.3,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -6944,13 +7960,17 @@
 "sh": 0,
 "xa": 0.02,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6971,13 +7991,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -6998,13 +8022,17 @@
 "sh": 2,
 "xa": 0.04,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7025,13 +8053,17 @@
 "sh": 2,
 "xa": 0.08,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7052,13 +8084,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7079,13 +8115,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7106,13 +8146,17 @@
 "sh": 0,
 "xa": 0.05,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7133,13 +8177,17 @@
 "sh": 1,
 "xa": 0.06,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7160,13 +8208,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7187,13 +8239,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 2,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -7214,13 +8270,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7241,13 +8301,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 4,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -7268,13 +8332,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 1,
 "top_ga": 1,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -7295,13 +8363,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7322,13 +8394,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7349,13 +8425,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7376,13 +8456,17 @@
 "sh": 2,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7403,13 +8487,17 @@
 "sh": 0,
 "xa": 0.05,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7430,13 +8518,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7457,13 +8549,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7484,13 +8580,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -7511,13 +8611,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7538,13 +8642,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7565,13 +8673,17 @@
 "sh": 0,
 "xa": 0.14,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7592,13 +8704,17 @@
 "sh": 0,
 "xa": 0.33,
 "tk": 4,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -7619,13 +8735,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7646,13 +8766,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7673,13 +8797,17 @@
 "sh": 1,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7700,13 +8828,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 3,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -7727,13 +8859,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7754,13 +8890,17 @@
 "sh": 1,
 "xa": 0.02,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7781,13 +8921,17 @@
 "sh": 2,
 "xa": 0.13,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 1,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7808,13 +8952,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7835,13 +8983,17 @@
 "sh": 2,
 "xa": 0.06,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7862,13 +9014,17 @@
 "sh": 1,
 "xa": 0.05,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7889,13 +9045,17 @@
 "sh": 4,
 "xa": 0.01,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7916,13 +9076,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7943,13 +9107,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7970,13 +9138,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -7997,13 +9169,17 @@
 "sh": 2,
 "xa": 0.06,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 1,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 1,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8024,13 +9200,17 @@
 "sh": 1,
 "xa": 0.19,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 1,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8051,13 +9231,17 @@
 "sh": 1,
 "xa": 0.2,
 "tk": 1,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 1,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8078,13 +9262,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 0,
+"sv": 3,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 1
 }
 },
 {
@@ -8105,13 +9293,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 3,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 1,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -8132,13 +9324,17 @@
 "sh": 1,
 "xa": 0.09,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 1,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8159,13 +9355,17 @@
 "sh": 1,
 "xa": 0.11,
 "tk": 2,
+"sv": 0,
 "full90": 1,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8186,13 +9386,17 @@
 "sh": 0,
 "xa": 0,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -8213,13 +9417,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 3,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 1
+"top_tk": 1,
+"top_sv": 0
 }
 },
 {
@@ -8240,13 +9448,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 1,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8267,13 +9479,17 @@
 "sh": 1,
 "xa": 0,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8294,13 +9510,17 @@
 "sh": 0,
 "xa": 0.03,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8321,13 +9541,17 @@
 "sh": 2,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 1,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 1,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8348,13 +9572,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8375,13 +9603,17 @@
 "sh": 0,
 "xa": 0.01,
 "tk": 0,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 },
 {
@@ -8402,13 +9634,17 @@
 "sh": 1,
 "xa": 0.05,
 "tk": 2,
+"sv": 0,
 "full90": 0,
+"sot1": 0,
+"booked": 0,
 "top_ga": 0,
 "top_xg": 0,
 "top_sot": 0,
 "top_sh": 0,
 "top_xa": 0,
-"top_tk": 0
+"top_tk": 0,
+"top_sv": 0
 }
 }
 ],
@@ -8457,56 +9693,43 @@
 "squares": [
 1,
 1,
-7,
-1,
-4,
 1,
 1,
-2,
-4
+1,
+1,
+1,
+1,
+1
 ],
 "answers": [
 [
-"Brian Madjo"
+"Maxim De Cuyper"
 ],
 [
-"Ibrahim Mbaye"
+"Diego Gómez"
 ],
 [
-"Ibrahim Mbaye",
-"Alysson",
-"Brian Madjo",
-"Leon Goretzka",
-"Victor Lindelöf",
-"Pau Torres",
-"Ian Maatsen"
+"Bart Verbruggen"
 ],
 [
-"Hugo Larsson"
+"Emmanuel Emegha"
 ],
 [
-"Hugo Larsson",
-"Kenny Tete",
-"Shea Charles",
-"Rodrigo Muniz"
+"Moisés Caicedo"
 ],
 [
-"Kenny Tete"
+"Emiliano Martínez"
 ],
 [
-"Mohamed Belloumi"
+"Jean-Philippe Mateta"
 ],
 [
-"Mohamed Belloumi",
-"Lucas Gourna-Douath"
+"Óscar Mingueza"
 ],
 [
-"Mohamed Belloumi",
-"Lucas Gourna-Douath",
-"Semi Ajayi",
-"Sorba Thomas"
+"Dean Henderson"
 ]
 ],
 "status": "approved",
-"built": "2026-12-08"
+"built": "2026-12-10"
 }

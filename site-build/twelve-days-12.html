@@ -376,7 +376,7 @@ const short = t => (G.short||{})[t] || SHORT[t] || t;
 const GRIDS = TDKO_DATA.GRIDS;
 /* Squares are judged against PLAYERS: clubs, nation, and honours (true / false / null = not confirmed).
    A known player who doesn't fit costs a life; a name we don't have, or an unconfirmed honour, never does. */
-const LEAGUES = {MLS:['New York Red Bulls','LA Galaxy','Inter Miami','New York City','LAFC','Orlando City','Chicago Fire','Toronto FC','DC United','Vancouver Whitecaps','Montreal Impact','New York MetroStars'],
+const LEAGUES = {MLS:['New York Red Bulls','New York MetroStars','LA Galaxy','Inter Miami','New York City','LAFC','Orlando City','Chicago Fire','Toronto FC','DC United','Vancouver Whitecaps','Montreal Impact','Seattle Sounders','Columbus Crew','Portland Timbers','Atlanta United','Sporting Kansas City','Philadelphia Union','New England Revolution','Houston Dynamo','FC Dallas','Colorado Rapids','Real Salt Lake','San Jose Earthquakes','Minnesota United','Nashville SC','Austin FC','FC Cincinnati','Charlotte FC','St. Louis City','San Diego FC'],   /* every MLS club (not the NASL Cosmos) */
   SAU:['Al-Nassr','Al-Hilal','Al-Ittihad','Al-Ahli','Al-Ettifaq'],
   ITA:['Juventus','AC Milan','Inter','Roma','Lazio','Napoli','Parma','Fiorentina','Sampdoria','Brescia','Genoa','Bologna','Torino','Udinese','Verona','Cagliari','Atalanta','Monza','Como','Perugia','Salernitana','Piacenza','Padova','Vicenza','Reggina','Pisa','Lumezzane']};
 const HON = {W:'won the World Cup', B:"won the Ballon d'Or", C:'won the Champions League', G:'won the Premier League Golden Boot'};
@@ -518,14 +518,26 @@ function intro(){
 
 /* ---------- game ---------- */
 let sel=-1, fbMsg='', fbCls='', confirmOpen=false, fresh=-1;
+/* Full time: a missed square shows a player who fits it and isn't already on the board or shown in another missed square,
+   so the reveal never suggests the grid could only be finished with someone already used (owner, 10 Dec 2026). */
+function revealExamples(){
+  const used=new Set(S.cells.filter(Boolean)), out=[], miss=[];
+  for(let i=0;i<9;i++) if(!S.cells[i]) miss.push(i);
+  const cand=i=>{ const r=G.r[Math.floor(i/3)], c=G.c[i%3]; return PLAYERS.filter(p=>!used.has(p.name) && judge(p,r,c).ok===true).map(p=>p.name); };
+  const C={}; miss.forEach(i=>{ const l=cand(i); C[i]= l.includes(G.ex[i]) ? [G.ex[i], ...l.filter(n=>n!==G.ex[i])] : l; });
+  miss.sort((x,y)=>C[x].length-C[y].length).forEach(i=>{ const n=C[i].find(x=>!used.has(x)); out[i]= n || G.ex[i]; if(n) used.add(n); });
+  return out;
+}
+let REV=[];
 function gridHTML(final){
+  if(final) REV=revealExamples();
   let h=`<div class="grid" role="grid" aria-label="Three by three grid"><div class="corner">${final?'':'Tap a<br>square'}</div>`;
   h+=G.cl.map((c,i)=>{ const d=G.cd&&G.cd[G.c[i][1]]; return d ? `<div class="clue col def" role="button" tabindex="0" data-l="${esc(c)}" data-def="${esc(d)}" title="${esc(d)}">${esc(short(c))}</div>` : `<div class="clue col" title="${esc(c)}">${esc(short(c))}</div>`; }).join('');
   for(let r=0;r<3;r++){
     h+=`<div class="clue row" title="${esc(G.rl[r])}">${esc(short(G.rl[r]))}</div>`;
     for(let c=0;c<3;c++){ const i=r*3+c, v=S.cells[i];
       if(v) h+=`<div class="sq ok${i===fresh?' new':''}" role="gridcell" aria-label="${esc(G.rl[r])} and ${esc(G.cl[c])}: ${esc(v)}"><b>${esc(surname(v))}</b></div>`;
-      else if(final) h+=`<div class="sq rev" role="gridcell" aria-label="${esc(G.rl[r])} and ${esc(G.cl[c])}: missed, for example ${esc(G.ex[i])}"><small>e.g.</small><b>${esc(surname(G.ex[i]))}</b></div>`;
+      else if(final){ const ex=REV[i]; h+=`<div class="sq rev" role="gridcell" aria-label="${esc(G.rl[r])} and ${esc(G.cl[c])}: missed, for example ${esc(ex)}"><small>e.g.</small><b>${esc(surname(ex))}</b></div>`; }
       else h+=`<button class="sq${i===sel?' sel':''}" data-i="${i}" aria-label="${esc(G.rl[r])} and ${esc(G.cl[c])}"><span class="q">?</span></button>`;
     }
   }
