@@ -137,7 +137,8 @@ let pickI = 0, mode = 'medium', F, S;
 /* Modes (owner, 10 Dec 2026): Easy shows every name; Medium shows the names on bookings and missed or saved penalties but not
    on goals; Hard shows none. Sides stay hidden until both teams are named, in every mode. */
 const MODES = {easy:'Easy', medium:'Medium', hard:'Hard'};
-const MODE_NOTE = {easy:'Every name shown', medium:'Names on cards and missed penalties', hard:'No names'};
+const WRONG = {easy:20, medium:15, hard:10};   // a wrong answer costs more when more names are shown (owner, 10 Dec 2026)
+const MODE_NOTE = {easy:'Every name shown · wrong answers −20', medium:'Names on cards and missed penalties · wrong answers −15', hard:'No names · wrong answers −10'};
 const byMode = e => mode==='easy' || (mode==='medium' && (e.t==='yellow' || e.t==='red' || e.t==='pensave' || e.t==='miss' || (e.t==='kick' && e.r!=='score')));
 function intro(){
   app.innerHTML = `<section class="card hero">
@@ -149,7 +150,7 @@ function intro(){
       <li><span>Call it</span>Tap Call it to pause, then name the competition, both teams and the year. Each right answer locks in.</li>
       <li><span>Clues</span>Once you've named the teams, the score and sides appear.</li>
       <li><span>Modes</span>Easy shows every player's name, Medium shows names on cards and missed penalties, Hard shows none.</li>
-      <li><span>Points</span>100 at kick-off, sliding to 50 by 90 minutes. Each wrong answer costs 10. After full time, a hidden name costs 20.</li>
+      <li><span>Points</span>100 at kick-off, sliding to 50 by 90 minutes. Each wrong answer costs 20 on Easy, 15 on Medium and 10 on Hard. After full time, a hidden name costs 20.</li>
     </ul>
     <div class="pick" role="group" aria-label="Mode">${Object.keys(MODES).map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===mode}">${MODES[k]}</button>`).join('')}</div>
     <p class="eyebrow" style="margin:-6px 0 0">${MODE_NOTE[mode]}</p>
@@ -180,7 +181,7 @@ function start(){
 const minuteLabel = v => { if(v>120.9) return 'Pens'; const m=Math.floor(v); return m+"'"; };
 const evMin = e => e.m!=null ? (e.x ? `${e.m}+${e.x}'` : `${e.m}'`) : '';
 function clockPts(){ const v=Math.min(S.t,121); return v<=90 ? 100 - v*50/90 : v<=120 ? 50 - (v-90)/3 : 40; }
-function points(){ return Math.max(0, Math.round(clockPts()) - 10*S.wrong - 20*S.hints); }
+function points(){ return Math.max(0, Math.round(clockPts()) - WRONG[mode]*S.wrong - 20*S.hints); }
 const teamsKnown = () => S.teams.length===2;
 
 let timer=0, last=0;
@@ -261,8 +262,8 @@ function wire(){
   on('call', ()=>{ S.calling=true; S.running=false; if(S.calledAt==null) S.calledAt=S.t; game(); });
   on('res', ()=>{ S.calling=false; S.running=true; game(); tick(); });
   on('hint', ()=>{ if(S.revealed>=hidden().length) return; S.hints++; S.revealed++; if(points()<=0) return finish(false); game(); });
-  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ if(b.dataset.c===F.comp){ S.comp=F.comp; S.lvl=1; toast('Right competition'); } else { S.wrong++; S.noComp.push(b.dataset.c); toast('Not that one · −10'); } check(); });
-  app.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{ const y=+b.dataset.y; if(y===F.year){ S.year=y; toast('Right year'); } else { S.wrong++; S.noYear.push(y); toast('Not that year · −10'); } check(); });
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ if(b.dataset.c===F.comp){ S.comp=F.comp; S.lvl=1; toast('Right competition'); } else { S.wrong++; S.noComp.push(b.dataset.c); toast(`Not that one · −${WRONG[mode]}`); } check(); });
+  app.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{ const y=+b.dataset.y; if(y===F.year){ S.year=y; toast('Right year'); } else { S.wrong++; S.noYear.push(y); toast(`Not that year · −${WRONG[mode]}`); } check(); });
   const tf=document.getElementById('tf');
   if(tf){ const ti=document.getElementById('ti'), sg=document.getElementById('sg'); ti.focus();
     ti.oninput=()=>{ const q=norm(ti.value); sg.innerHTML = q.length<2 ? '' : TEAMS.filter(t=>norm(t).includes(q)).slice(0,4).map(t=>`<button type="button">${esc(t)}</button>`).join('');
@@ -270,7 +271,7 @@ function wire(){
     tf.onsubmit=e=>{ e.preventDefault(); const q=norm(ti.value); if(!q) return;
       const i = F.teams.findIndex((t,k)=>!S.teams.includes(k) && t.alias.some(a=>norm(a)===q));
       if(i>=0){ S.teams.push(i); toast(S.teams.length===2?'Both teams named':'Right, one of them'); if(S.teams.length===2) S.lvl=2; }
-      else { S.wrong++; toast(`Not ${ti.value} · −10`); }
+      else { S.wrong++; toast(`Not ${ti.value} · −${WRONG[mode]}`); }
       check(); };
   }
 }
