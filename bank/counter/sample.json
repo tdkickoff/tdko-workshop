@@ -44,7 +44,7 @@
   },
   {
    "type": "year",
-   "label": "Year · last two digits",
+   "label": "Year",
    "q": "In which year did Wimbledon beat Liverpool 1–0 in the FA Cup final?",
    "a": "1988",
    "show": "1988 (Sanchez 37')",
@@ -113,7 +113,7 @@
   },
   {
    "type": "year",
-   "label": "Year · last two digits",
+   "label": "Year",
    "q": "In which year did Nottingham Forest first win the European Cup?",
    "a": "1979",
    "show": "1979 (1–0 v Malmö, Munich)",

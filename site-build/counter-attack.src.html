@@ -74,7 +74,6 @@ main{display:flex;flex-direction:column;gap:14px}
 .key.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .key.dim{border-color:var(--line);color:var(--muted)}
 .wait .key{opacity:.35;pointer-events:none}
-.npv small{font-size:20px;color:var(--muted);font-weight:600}
 .keys.pk{grid-template-columns:1fr}
 .keys.pk .key{text-transform:none;font-size:19px;padding:13px 12px;text-align:left}
 .mc{border:1px solid var(--line);background:var(--soft);padding:9px 12px;display:flex;flex-direction:column;gap:4px}
@@ -140,7 +139,7 @@ function intro(){
     <p class="lede">Ten hard questions. Read fast, answer faster.</p>
     <ul class="rules">
       <li><span>Read</span>Each question plays out letter by letter. The clock starts when it finishes.</li>
-      <li><span>Answer</span>10 seconds. Tap true or false, pick the genuine one, tap the first letter of the answer, or key in the number. For a year, just the last two digits.</li>
+      <li><span>Answer</span>10 seconds. Tap true or false, pick the genuine one, tap the first letter of the answer, or key in the number. A year can be all four digits or just the last two.</li>
       <li><span>Points</span>10 for a right answer inside 3 seconds, sliding to 5 at the buzzer. Up to 100.</li>
       <li><span>Rank</span>At full time, see where you finished against today's players.</li>
     </ul>
@@ -176,15 +175,15 @@ function keys(q){
   if(q.type==='tf') return `<div class="keys tf"><button class="key" data-v="true" type="button">True</button><button class="key" data-v="false" type="button">False</button></div>`;
   if(q.type==='pick') return `<div class="keys pk">${q.opts.map((o,k)=>`<button class="key" data-v="${k}" type="button">${esc(o)}</button>`).join('')}</div>`;
   if(q.type==='letter') return `<div class="keys az">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<button class="key" data-v="${l}" type="button">${l}</button>`).join('')}</div>`;
-  return `<div class="npv" id="npv">${q.type==='year'?'<small>e.g. 88</small>':'&nbsp;'}</div><div class="keys np">${'123456789'.split('').map(n=>`<button class="key" data-n="${n}" type="button">${n}</button>`).join('')}
+  return `<div class="npv" id="npv">&nbsp;</div><div class="keys np">${'123456789'.split('').map(n=>`<button class="key" data-n="${n}" type="button">${n}</button>`).join('')}
     <button class="key dim" data-n="del" type="button">Del</button><button class="key" data-n="0" type="button">0</button><button class="key go" data-n="ok" type="button">Go</button></div>`;
 }
 function wire(q){
   document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>answer(b.dataset.v));
   document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ if(locked) return; const n=b.dataset.n;
     if(n==='ok'){ if(val) answer(val); return; }
-    val = n==='del' ? val.slice(0,-1) : (val+n).slice(0, q.type==='year'?2:3);
-    document.getElementById('npv').innerHTML = val ? esc(val) : q.type==='year' ? '<small>e.g. 88</small>' : '&nbsp;'; });
+    val = n==='del' ? val.slice(0,-1) : (val+n).slice(0, q.type==='year'?4:3);
+    document.getElementById('npv').innerHTML = val ? esc(val) : '&nbsp;'; });
 }
 function go(){
   locked = false; document.getElementById('ans').classList.remove('wait'); t0 = performance.now();
@@ -196,7 +195,7 @@ function go(){
 }
 function answer(v){
   if(locked) return; locked = true; cancelAnimationFrame(timer);
-  const q = Q[i], s = (performance.now()-t0)/1000, want = q.type==='year' ? String(q.a).slice(-2) : String(q.a), ok = v!=null && String(v).toUpperCase()===want.toUpperCase();
+  const q = Q[i], s = (performance.now()-t0)/1000, ok = v!=null && (String(v).toUpperCase()===String(q.a).toUpperCase() || (q.type==='year' && v===String(q.a).slice(-2)));   // a year counts in full (1988) or as its last two digits (88)
   const p = ok ? pts(s) : 0; S.push({v, ok, p, s});
   document.getElementById('ans').outerHTML = `<div class="flash ${ok?'ok':'no'}"><b>${ok?`Right · +${p}`:v==null?'Time up':'Wrong'}</b><p>${esc(q.show)}</p></div>`;
   setTimeout(()=>{ i++; i<Q.length ? ask() : done(); }, ok ? 1300 : 2100);
