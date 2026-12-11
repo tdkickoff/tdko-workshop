@@ -123,7 +123,13 @@ main{display:flex;flex-direction:column;gap:14px}
 <script>
 {
 if(!window.TDKO_TEST){ location.replace('./'); }   // Training Ground only while it's a concept
-const Q = window.CA_DATA.questions, app = document.getElementById('app');
+/* today's ten: days keyed by matchday number (No. 1 = Mon 16 Nov 2026); the Training Ground can try any day with ?day=NN */
+const DAYS = window.CA_DATA.days, now = new Date(), app = document.getElementById('app');
+const todayNo = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026,10,16)) / 864e5) + 1;
+const pick = +((/[?&]day=(\d+)/.exec(location.search)||[])[1]) || todayNo;
+const DAY = DAYS[pick] || DAYS[Object.keys(DAYS).sort((a,b)=>a-b)[0]];
+const Q = DAY.questions;
+const dayLabel = new Date(DAY.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CHAR = 38, LIMIT = 10;                        // ms per subtitle letter; seconds to answer
 /* points: 10 inside 3 seconds, sliding to 5 at the buzzer; wrong or no answer 0 */
@@ -134,7 +140,7 @@ let i, S;
 
 function intro(){
   app.innerHTML = `<section class="card hero">
-    <span class="eyebrow">New game concept · not live</span>
+    <span class="eyebrow">${esc(dayLabel)} · New game concept · not live</span>
     <h1>Counter<br><i>Attack</i></h1>
     <p class="lede">Ten hard questions. Read fast, answer faster.</p>
     <ul class="rules">
@@ -195,7 +201,7 @@ function go(){
 }
 function answer(v){
   if(locked) return; locked = true; cancelAnimationFrame(timer);
-  const q = Q[i], s = (performance.now()-t0)/1000, ok = v!=null && (String(v).toUpperCase()===String(q.a).toUpperCase() || (q.type==='year' && v===String(q.a).slice(-2)));   // a year counts in full (1988) or as its last two digits (88)
+  const q = Q[i], s = (performance.now()-t0)/1000, ok = v!=null && (String(q.a).toUpperCase().split('|').includes(String(v).toUpperCase()) || (q.type==='year' && v===String(q.a).slice(-2)));   // 'V|W': either letter counts (Vienna, Wien); a year counts in full (1988) or as its last two digits (88)
   const p = ok ? pts(s) : 0; S.push({v, ok, p, s});
   document.getElementById('ans').outerHTML = `<div class="flash ${ok?'ok':'no'}"><b>${ok?`Right · +${p}`:v==null?'Time up':'Wrong'}</b><p>${esc(q.show)}</p></div>`;
   setTimeout(()=>{ i++; i<Q.length ? ask() : done(); }, ok ? 1300 : 2100);
@@ -204,7 +210,7 @@ function done(){
   const total = S.reduce((n,s)=>n+s.p,0), band = Math.min(9, Math.floor(total/10));
   const all = SAMPLE.reduce((a,b)=>a+b,0), below = SAMPLE.slice(0,band).reduce((a,b)=>a+b,0) + SAMPLE[band]/2;
   const beat = Math.round(below/all*100), max = Math.max(...SAMPLE);
-  const share = `Counter Attack · ${total}/100 · beat ${beat}% today`;
+  const share = `Counter Attack No. ${pick in DAYS ? pick : Object.keys(DAYS)[0]} · ${total}/100 · beat ${beat}% today`;
   app.innerHTML = `<section class="card"><div class="inner">
     <span class="eyebrow">Full time · Training Ground</span>
     <div class="big"><b>${total}</b><span>/ 100</span></div>

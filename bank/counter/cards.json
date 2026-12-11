@@ -1,0 +1,521 @@
+[
+ {
+  "answer_name": "Chelsea",
+  "card": {
+   "comp": "Champions League final",
+   "venue": "Porto · 2021",
+   "score": "1–0",
+   "note": "Full time",
+   "events": [
+    [
+     "42'",
+     "goal",
+     "Havertz"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "C",
+   "show": "Chelsea beat Manchester City",
+   "d": "H",
+   "src": [
+    "Stats Hub: Manchester City v Chelsea",
+    "https://www.statshub.com/fixture/manchester-city-vs-chelsea-mp9v54/172677"
+   ],
+   "key": "chelsea"
+  }
+ },
+ {
+  "answer_name": "Real Madrid",
+  "card": {
+   "comp": "Champions League final",
+   "venue": "Paris · 2022",
+   "score": "1–0",
+   "note": "Full time",
+   "events": [
+    [
+     "59'",
+     "goal",
+     "Vinícius Júnior"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "R",
+   "show": "Real Madrid beat Liverpool",
+   "d": "H",
+   "src": [
+    "Stats Hub: Liverpool v Real Madrid",
+    "https://www.statshub.com/fixture/liverpool-vs-real-madrid-mp9uxg/172492"
+   ],
+   "key": "real madrid"
+  }
+ },
+ {
+  "answer_name": "Inter",
+  "card": {
+   "comp": "Champions League final",
+   "venue": "Istanbul · 2023",
+   "score": "1–0",
+   "note": "Full time",
+   "events": [
+    [
+     "68'",
+     "goal",
+     "Rodri"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who lost? Tap the first letter.",
+   "a": "I",
+   "show": "Manchester City beat Inter",
+   "d": "H",
+   "src": [
+    "Stats Hub: Manchester City v Inter",
+    "https://www.statshub.com/fixture/manchester-city-vs-inter-mp43hq/159845"
+   ],
+   "key": "inter"
+  }
+ },
+ {
+  "answer_name": "Borussia Dortmund",
+  "card": {
+   "comp": "Champions League final",
+   "venue": "London · 2024",
+   "score": "2–0",
+   "note": "Full time",
+   "events": [
+    [
+     "74'",
+     "goal",
+     "Carvajal"
+    ],
+    [
+     "83'",
+     "goal",
+     "Vinícius Júnior"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who lost? Tap the first letter.",
+   "a": "D",
+   "show": "Real Madrid beat Borussia Dortmund",
+   "d": "H",
+   "src": [
+    "Stats Hub: Borussia Dortmund v Real Madrid",
+    "https://www.statshub.com/fixture/borussia-dortmund-vs-real-madrid-m6td1a/7364"
+   ],
+   "key": "borussia dortmund"
+  }
+ },
+ {
+  "answer_name": "Paris Saint-Germain",
+  "card": {
+   "comp": "Champions League final",
+   "venue": "Munich · 2025",
+   "score": "5–0",
+   "note": "Full time",
+   "events": [
+    [
+     "12'",
+     "goal",
+     "Hakimi"
+    ],
+    [
+     "20'",
+     "goal",
+     "Doué"
+    ],
+    [
+     "63'",
+     "goal",
+     "Doué"
+    ],
+    [
+     "73'",
+     "goal",
+     "Kvaratskhelia"
+    ],
+    [
+     "86'",
+     "goal",
+     "Mayulu"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "P",
+   "show": "Paris Saint-Germain beat Inter",
+   "d": "H",
+   "src": [
+    "Stats Hub: Paris Saint-Germain v Inter",
+    "https://www.statshub.com/fixture/paris-saint-germain-vs-inter-mbdqya/27713"
+   ],
+   "key": "paris saint-germain"
+  }
+ },
+ {
+  "answer_name": "Italy",
+  "card": {
+   "comp": "Euro final",
+   "venue": "London · 2021",
+   "score": "1–1",
+   "note": "After extra time · won 3–2 on penalties",
+   "events": [
+    [
+     "2'",
+     "goal",
+     "Shaw"
+    ],
+    [
+     "67'",
+     "goal",
+     "Bonucci"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "I",
+   "show": "Italy beat England on penalties",
+   "d": "H",
+   "src": [
+    "Stats Hub: Italy v England",
+    "https://www.statshub.com/fixture/italy-vs-england-mpdfh3/177782"
+   ],
+   "key": "italy"
+  }
+ },
+ {
+  "answer_name": "Spain",
+  "card": {
+   "comp": "Euro final",
+   "venue": "Berlin · 2024",
+   "score": "2–1",
+   "note": "Full time",
+   "events": [
+    [
+     "47'",
+     "goal",
+     "Nico Williams"
+    ],
+    [
+     "73'",
+     "goal",
+     "Palmer"
+    ],
+    [
+     "86'",
+     "goal",
+     "Oyarzabal"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "S",
+   "show": "Spain beat England",
+   "d": "H",
+   "src": [
+    "Stats Hub: Spain v England",
+    "https://www.statshub.com/fixture/spain-vs-england-mbh8cw/5918"
+   ],
+   "key": "spain"
+  }
+ },
+ {
+  "answer_name": "Villarreal",
+  "card": {
+   "comp": "Europa League final",
+   "venue": "Gdańsk · 2021",
+   "score": "1–1",
+   "note": "After extra time · won 11–10 on penalties",
+   "events": [
+    [
+     "29'",
+     "goal",
+     "Gerard Moreno"
+    ],
+    [
+     "55'",
+     "goal",
+     "Cavani"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "V",
+   "show": "Villarreal beat Manchester United on penalties",
+   "d": "H",
+   "src": [
+    "Stats Hub: Villarreal v Manchester United",
+    "https://www.statshub.com/fixture/villarreal-vs-manchester-united-mpe91u/211970"
+   ],
+   "key": "villarreal"
+  }
+ },
+ {
+  "answer_name": "Rangers",
+  "card": {
+   "comp": "Europa League final",
+   "venue": "Seville · 2022",
+   "score": "1–1",
+   "note": "After extra time · won 5–4 on penalties",
+   "events": [
+    [
+     "57'",
+     "goal",
+     "Aribo"
+    ],
+    [
+     "69'",
+     "goal",
+     "Borré"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who lost? Tap the first letter.",
+   "a": "R",
+   "show": "Eintracht Frankfurt beat Rangers on penalties",
+   "d": "H",
+   "src": [
+    "Stats Hub: Eintracht Frankfurt v Rangers",
+    "https://www.statshub.com/fixture/eintracht-frankfurt-vs-rangers-mpdop3/189237"
+   ],
+   "key": "rangers"
+  }
+ },
+ {
+  "answer_name": "Sevilla",
+  "card": {
+   "comp": "Europa League final",
+   "venue": "Budapest · 2023",
+   "score": "1–1",
+   "note": "After extra time · won 4–1 on penalties",
+   "events": [
+    [
+     "35'",
+     "goal",
+     "Dybala"
+    ],
+    [
+     "55'",
+     "goal",
+     "Mancini own goal"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "S",
+   "show": "Sevilla beat Roma on penalties",
+   "d": "H",
+   "src": [
+    "Stats Hub: Sevilla v Roma",
+    "https://www.statshub.com/fixture/sevilla-vs-roma-mpdog6/188898"
+   ],
+   "key": "sevilla"
+  }
+ },
+ {
+  "answer_name": "Atalanta",
+  "card": {
+   "comp": "Europa League final",
+   "venue": "Dublin · 2024",
+   "score": "3–0",
+   "note": "Full time",
+   "events": [
+    [
+     "12'",
+     "goal",
+     "Lookman"
+    ],
+    [
+     "26'",
+     "goal",
+     "Lookman"
+    ],
+    [
+     "75'",
+     "goal",
+     "Lookman"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "A",
+   "show": "Atalanta beat Bayer Leverkusen",
+   "d": "H",
+   "src": [
+    "Stats Hub: Atalanta v Bayer 04 Leverkusen",
+    "https://www.statshub.com/fixture/atalanta-vs-bayer-04-leverkusen-m6tfhf/7355"
+   ],
+   "key": "atalanta"
+  }
+ },
+ {
+  "answer_name": "Manchester United",
+  "card": {
+   "comp": "Europa League final",
+   "venue": "Bilbao · 2025",
+   "score": "1–0",
+   "note": "Full time",
+   "events": [
+    [
+     "42'",
+     "goal",
+     "Brennan Johnson"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who lost? Tap the first letter.",
+   "a": "M",
+   "show": "Tottenham Hotspur beat Manchester United",
+   "d": "H",
+   "src": [
+    "Stats Hub: Tottenham Hotspur v Manchester United",
+    "https://www.statshub.com/fixture/tottenham-hotspur-vs-manchester-united-mazg9p/27887"
+   ],
+   "key": "manchester united"
+  }
+ },
+ {
+  "answer_name": "Leicester City",
+  "card": {
+   "comp": "FA Cup final",
+   "venue": "Wembley · 2021",
+   "score": "1–0",
+   "note": "Full time",
+   "events": [
+    [
+     "63'",
+     "goal",
+     "Tielemans"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "L",
+   "show": "Leicester City beat Chelsea",
+   "d": "H",
+   "src": [
+    "Stats Hub: Chelsea v Leicester City",
+    "https://www.statshub.com/fixture/chelsea-vs-leicester-city-mpdh5i/179325"
+   ],
+   "key": "leicester city"
+  }
+ },
+ {
+  "answer_name": "Crystal Palace",
+  "card": {
+   "comp": "FA Cup final",
+   "venue": "Wembley · 2025",
+   "score": "1–0",
+   "note": "Full time",
+   "events": [
+    [
+     "16'",
+     "goal",
+     "Eze"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "C",
+   "show": "Crystal Palace beat Manchester City",
+   "d": "H",
+   "src": [
+    "Stats Hub: Crystal Palace v Manchester City",
+    "https://www.statshub.com/fixture/crystal-palace-vs-manchester-city-mattgi/29575"
+   ],
+   "key": "crystal palace"
+  }
+ },
+ {
+  "answer_name": "Manchester United",
+  "card": {
+   "comp": "Champions League final",
+   "venue": "Moscow · 2008",
+   "score": "1–1",
+   "note": "After extra time · won 6–5 on penalties",
+   "events": [
+    [
+     "26'",
+     "goal",
+     "Ronaldo heads in"
+    ],
+    [
+     "45'",
+     "goal",
+     "Lampard on the stroke of half-time"
+    ],
+    [
+     "Pens",
+     "miss",
+     "Ronaldo's penalty kept out"
+    ],
+    [
+     "Pens",
+     "miss",
+     "Terry slips and hits the post"
+    ],
+    [
+     "Pens",
+     "miss",
+     "Van der Sar saves from Anelka"
+    ]
+   ]
+  },
+  "q": {
+   "type": "letter",
+   "label": "Guess the match",
+   "q": "Who won? Tap the first letter.",
+   "a": "M",
+   "show": "Manchester United",
+   "d": "H",
+   "src": [
+    "UEFA: 2007/08 Manchester United 1-1 Chelsea (6-5 on pens)",
+    "https://uefa.com/uefachampionsleague/news/01e8-0e750333e183-06456a1441e7-1000--2007-08-manchester-united-fc-1-1-chelsea-fc-6-5-on-pens-r"
+   ]
+  }
+ }
+]
