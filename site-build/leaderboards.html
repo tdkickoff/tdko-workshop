@@ -39,12 +39,13 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
   <ol class="board" id="board"></ol>
   <p class="note" id="bme"></p>
 </section>
-<style>
+<style>.mv{display:inline-block;width:14px;margin-left:6px;font-size:11px;line-height:1;text-align:center;vertical-align:1px}.mv.up{color:var(--accent)}.mv.down{color:#E5484D}.mv.same{color:#F2A33A}
+
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink)}
 .seg button{all:unset;text-align:center;padding:11px 6px;cursor:pointer;font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:16px;text-transform:uppercase}
 .seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 .board{list-style:none;margin:0;padding:0;display:grid}
-.board li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--soft)}
+.board li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--soft)}
 .board .r{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
 .board .v{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px;font-variant-numeric:tabular-nums}
 .board small{display:block;font-size:12px;color:var(--muted)}
@@ -65,9 +66,11 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
     fetch(`/api/boards?game=${g}&span=${span}&day=${day}`,{credentials:'same-origin'}).then(r=>r.json()).then(o=>{
       note.textContent = span==='today' ? (g==='all' ? `Average score across the games you played today. At least ${o.min} games to appear.` : `Today's score.`)
         : `Average score across every day played. At least ${o.min} plays to appear.`;
-      list.innerHTML = o.rows.length ? o.rows.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="r">${r.rank}</span><span>${esc(r.name)}<small>${r.plays} ${r.plays===1?'play':'plays'}</small></span><span class="v">${r.value}</span></li>`).join('')
+      /* all-time boards: the move since yesterday, green up, red down, orange level */
+      const mv = m => m===undefined ? '' : m==='new' || m>0 ? `<i class="mv up" title="${m==='new'?'New':'Up '+m}">▲</i>` : m<0 ? `<i class="mv down" title="Down ${-m}">▼</i>` : '<i class="mv same" title="Same place">▬</i>';
+      list.innerHTML = o.rows.length ? o.rows.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="r">${r.rank}${mv(r.mv)}</span><span>${esc(r.name)}<small>${r.plays} ${r.plays===1?'play':'plays'}</small></span><span class="v">${r.value}</span></li>`).join('')
         : '<li><span></span><span class="note">No one here yet.</span><span></span></li>';
-      me.textContent = o.me ? `You: ${o.me.rank}${o.players?` of ${o.players}`:''} · ${o.me.value}` : '';
+      me.innerHTML = o.me ? `You: ${o.me.rank}${o.players?` of ${o.players}`:''} · ${o.me.value}${mv(o.me.mv)}` : '';
     }).catch(()=>{ note.textContent='Couldn’t load the leaderboard. Please try again.'; });
   }
   sel.onchange=load;
