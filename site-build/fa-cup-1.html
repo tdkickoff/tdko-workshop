@@ -371,9 +371,6 @@ function tdkoPlay(day, game, event, gaveUp){ try{ if(window.TDKO_TEST || !day ||
 .procard.fold .phd b{font-size:clamp(18px,5.2vw,22px)}
 .procard.fold .phd small{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
 .procard.fold .chev{display:inline-block;transition:transform .2s}
-.procard.fold.open .chev{transform:rotate(180deg)}
-.procard.fold .pbody{display:none;border-top:1px solid var(--line);padding-bottom:4px}
-.procard.fold.open .pbody{display:block}
 .procard.fold.open{background:color-mix(in oklab,var(--gold) 6%,var(--surface))}
 .prosoon{border-color:var(--gold) !important;color:var(--gold) !important}
 .procard .phd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
@@ -412,15 +409,21 @@ var TDKO_PRO = (function(){
   function card(keys, title, labels, fold){ labels=labels||{};
     var body='<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
       + (title?'<div class="pfoot">'+title+'</div>':'');
-    if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon"><button type="button" class="phd" aria-expanded="false" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, archive &amp; more <span class="chev" aria-hidden="true">▾</span></small></span><span class="prosoon">Coming soon</span></button><div class="pbody">'+body+'</div></section>';
+    if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon" data-keys="'+keys.join(',')+'"><button type="button" class="phd" aria-haspopup="dialog" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, archive &amp; more <span class="chev" aria-hidden="true">▸</span></small></span><span class="prosoon">Coming soon</span></button></section>';
     return '<section class="procard" aria-label="TDKO Pro, coming soon"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
   function sheet(k){ var f=F[k]; if(!f) return; var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
     m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>'+f[0]+'</h2><p>'+f[2]+'</p><ul>'+f[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
     document.body.appendChild(m); var close=function(){ m.remove(); };
     m.addEventListener('click',function(e){ if(e.target===m) close(); }); m.querySelector('#proOk').addEventListener('click',close); m.querySelector('#proOk').focus();
     document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
+  /* the home Pro tile opens one prompt listing what's coming (owner, 11 Dec 2026: no panel opening below; what Pro changes on the site is for 2027) */
+  function overview(keys){ var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>What\u2019s coming</h2><ul>'+keys.filter(function(k){ return F[k]; }).map(function(k){ return '<li><b>'+F[k][0]+'</b>: '+F[k][1]+'</li>'; }).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
+    document.body.appendChild(m); var close=function(){ m.remove(); };
+    m.addEventListener('click',function(e){ if(e.target===m) close(); }); m.querySelector('#proOk').addEventListener('click',close); m.querySelector('#proOk').focus();
+    document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
   document.addEventListener('click',function(e){ var f=e.target.closest && e.target.closest('[data-profold]');
-    if(f){ var c=f.closest('.procard'), o=!c.classList.contains('open'); c.classList.toggle('open',o); f.setAttribute('aria-expanded',o?'true':'false'); return; }
+    if(f){ overview((f.closest('.procard').getAttribute('data-keys')||'').split(',')); return; }
     var t=e.target.closest && e.target.closest('[data-pro]'); if(t){ e.preventDefault(); sheet(t.getAttribute('data-pro')); } });
   return {card:card, sheet:sheet};
 })();
