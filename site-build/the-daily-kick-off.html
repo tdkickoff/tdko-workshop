@@ -156,6 +156,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .fx .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fx.soon .info,.fx.soon .logo{opacity:.55}
 .fx.soon .btn{opacity:.35;cursor:default;pointer-events:none}
+.fx.soon .btn[data-soon]{opacity:1;cursor:pointer;pointer-events:auto}
 .fx .when{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--warn);opacity:1}
 .badge{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted)}
 .badge.open{background:var(--warn);color:#111;box-shadow:none}
@@ -285,14 +286,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .procard .pt svg{flex:none}
 .procard .pt.wide{grid-column:1/-1}
 .procard .pfoot{padding:10px 16px;font-family:var(--f-mono);font-size:11px;letter-spacing:.03em;color:var(--muted);border-top:1px solid var(--line)}
-.prosheet{position:fixed;inset:0;z-index:80;background:rgba(6,12,35,.55);display:grid;place-items:center;padding:16px}
-.prosheet .box{background:var(--surface);color:var(--ink);border:2px solid var(--ink);max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
-.prosheet h2{margin:0;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:30px;line-height:.95;text-transform:uppercase}
-.prosheet p{margin:0;font-size:15px;line-height:1.45}
-.prosheet ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5}
-.prosheet .eb{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
-.prosheet button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:17px;text-transform:uppercase}
-.prosheet button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <script>
 var TDKO_PRO = (function(){
@@ -576,9 +569,10 @@ async function tdkoCupCard(o){
 .lbtile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <script>/* Leaderboards: Training Ground now, everyone from Mon 14 Dec; until then players get a short note */
-document.getElementById('lbTile').addEventListener('click',function(e){ if(window.TDKO_ACC) return; e.preventDefault();
-  var w=document.createElement('div'); w.className='prosheet'; w.innerHTML='<div class="box"><span class="eb">Coming soon</span><h2>Leaderboards</h2><p>Free daily and all-time leaderboards for every game are on the way. Sign in free with Google to keep your streaks on every device and see where you rank.</p><button type="button" id="lbOk">Got it</button></div>';
-  document.body.appendChild(w); var close=function(){ w.remove(); }; w.addEventListener('click',function(ev){ if(ev.target===w||ev.target.id==='lbOk') close(); }); });</script>
+window.TDKO_SOON_TXT = {   // coming-soon notes until Mon 14 Dec (tdkoSoon is in the footer)
+  lb:['Leaderboards','Free daily and all-time leaderboards for every game. Sign in free with Google to keep your streaks on every device and see where you rank. Opens on Mon 14 Dec.'],
+  'counter-attack':['Counter Attack','Our new daily game: ten hard questions, read out letter by letter, ten seconds to answer each. Kicks off on Mon 14 Dec.'] };
+document.getElementById('lbTile').addEventListener('click',function(e){ if(window.TDKO_ACC) return; e.preventDefault(); tdkoSoon.apply(null, TDKO_SOON_TXT.lb); });</script>
 <script>
 /* Multiplayer menu: opens below the buttons like Daily Puzzles; only one of the two is open at a time */
 (function(){ var m=document.getElementById('mpmenu'), b=document.getElementById('mpBtn'), d=document.getElementById('daily'), db=document.getElementById('dpBtn'); if(!m||!b) return;
@@ -666,7 +660,7 @@ const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 
 const SOFT_LAUNCH_ENDS = '2026-11-30';   // soft launch runs 16-29 Nov; the world launch starts Mon 30 Nov
 const GAMES_ALL = [
   {id:'fast-break',       a:'Fast',      b:'Break',  file:'fast-break.html',       desc:'On the clock twenty quick-fire questions.', fmt:'20 questions · Speed quiz'},
-  {id:'counter-attack',   a:'Counter',   b:'Attack', file:'counter-attack.html',   desc:'Ten hard questions, read out fast. Ten seconds to answer each.', fmt:'10 questions · Tap to answer', from:'2026-12-14', newUntil:'2026-12-21', quiet:true},   // quiet: not teased before its start date
+  {id:'counter-attack',   a:'Counter',   b:'Attack', file:'counter-attack.html',   desc:'Ten hard questions, read out fast. Ten seconds to answer each.', fmt:'10 questions · Tap to answer', from:'2026-12-14', newUntil:'2026-12-21', teaser:true},   // teaser: shown in its own place before its start date, Kick off opens a coming-soon note
   {id:'whos-that-baller', a:"Who's That",b:'Baller', file:'whos-that-baller.html', desc:'Name the mystery footballer from his career file.', fmt:'Guess the player · 10 clues'},
   {id:'clean-sweep',      a:'Clean',     b:'Sweep',  file:'clean-sweep.html',      desc:'One list of footballers. Name them all before the clock runs out.', fmt:'Name 10, 15 or 20 · Against the clock', from:'2026-11-23', newUntil:SOFT_LAUNCH_ENDS},
   {id:'cup-run',          a:'Cup',       b:'Run',    file:'cup-run.html',          desc:'Every team they beat on the way to the trophy. Who lifted it?', fmt:'Guess the winners · 5 lives', from:'2026-11-23', newUntil:SOFT_LAUNCH_ENDS},
@@ -683,7 +677,7 @@ const GAMES_ALL = [
 const fromLabel = f => { const [y,m,d]=f.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); };
 const GAMES = GAMES_ALL.filter(g=>{ if(window.TDKO_TEST) return true; const d=new Date(), k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; if(g.pauseFrom && k>=g.pauseFrom) return false; return !g.from || k>=g.from; });
 const isNew = g => { if(!('newUntil' in g)) return false; const d=new Date(), k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; return (!g.from || k>=g.from) && (!g.newUntil || k<g.newUntil); };
-const SOON = GAMES_ALL.filter(g=>!GAMES.includes(g) && !g.quiet);   // shown greyed out with their start date, unless quiet
+const SOON = GAMES_ALL.filter(g=>!GAMES.includes(g));   // shown greyed out with their start date (a teaser in its list place, the rest at the bottom)
 const WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen'];
 /* the headline number: every game that has started (a resting game still counts), so it reads Thirteen from Mon 14 Dec */
 const NWC = (n => (WORDS[n]||String(n)).replace(/^./, c=>c.toUpperCase()))(GAMES_ALL.filter(g=>window.TDKO_TEST || !g.from || (d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date())>=g.from).length);
@@ -720,8 +714,14 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const stk = id => { const s=tdkoStreak(id); if(!s.best) return '';
   return `<span class="stk${s.cur?' on':''}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1C6 4 2 5.5 2 9a4 4 0 0 0 8 0c0-2-1-3-2-4 0 1.5-.8 2.5-1.6 2.5C7 5.5 7 3 6 1Z"/></svg>Streak ${s.cur} · Best ${s.best}</span>`; };
 /* leaderboard link on each daily panel: straight to that game's board when signed in, otherwise to sign in first */
-const lbl = id => { if(!window.TDKO_ACC) return ''; let s=false; try{ s=!!localStorage.getItem('tdko-signed'); }catch(e){}
+const lbl = id => { if(!window.TDKO_ACC) return `<a class="lbl" href="leaderboards.html" data-soon="lb">Leaderboard ▸</a>`;   // before Mon 14 Dec: a coming-soon note
+  let s=false; try{ s=!!localStorage.getItem('tdko-signed'); }catch(e){}
   return `<a class="lbl" href="${s?'leaderboards.html':'account.html'}?game=${id}">Leaderboard ▸</a>`; };
+document.addEventListener('click', e => { const a=e.target.closest('[data-soon]'); if(!a || typeof tdkoSoon!=='function') return; e.preventDefault(); tdkoSoon.apply(null, TDKO_SOON_TXT[a.dataset.soon]); });
+const soonLi = g => `<li class="fx soon">
+      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${g.pauseFrom?'<span class="when">Taking a short break. New grids coming soon.</span>':`<span class="when">Available ${esc(fromLabel(g.from))}</span>`}</div>
+      <div class="side"><span class="badge">${g.pauseFrom?'Back soon':'Coming soon'}</span>${g.teaser?`<button class="btn" type="button" data-soon="${g.id}">Kick off</button>`:'<span class="btn" aria-disabled="true">Kick off</span>'}</div>
+    </li>`;
 function render(){
   const t = today(); shownKey = t.key;
   let st = {}; try{ st = JSON.parse(localStorage.getItem('tdko:'+t.key+'#'+t.no)||'{}'); }catch(e){}
@@ -735,10 +735,7 @@ function render(){
     return `<li class="fx ${s}">
       <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${stk(g.id)}${lbl(g.id)}</div>
       <div class="side">${s==='ready'?'':`<span class="badge ${s}">${BADGE[s]}</span>`}${gave?'<span class="badge gave">Gave up</span>':''}<a class="btn" href="${g.file}">${CTA[s]}</a></div>
-    </li>`; }).join('') + SOON.map(g=>`<li class="fx soon">
-      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${g.pauseFrom?'<span class="when">Taking a short break. New grids coming soon.</span>':`<span class="when">Available ${esc(fromLabel(g.from))}</span>`}</div>
-      <div class="side"><span class="badge">${g.pauseFrom?'Back soon':'Coming soon'}</span><span class="btn" aria-disabled="true">Kick off</span></div>
-    </li>`).join('');
+    </li>${g.id==='fast-break' ? SOON.filter(x=>x.teaser).map(soonLi).join('') : ''}`; }).join('') + SOON.filter(x=>!x.teaser).map(soonLi).join('');
   document.querySelectorAll('#ng,.ngw').forEach(e=>e.textContent=NWC);   // every game on the list today, counting any that are resting
   allDone(t, st, done);
 }
@@ -844,6 +841,15 @@ tick(); setInterval(tick,1000);
 </script>
 <!--tdko-chrome-->
 <style>
+/* pop-up note (TDKO Pro, coming-soon features): one style everywhere */
+.prosheet{position:fixed;inset:0;z-index:80;background:rgba(6,12,35,.55);display:grid;place-items:center;padding:16px}
+.prosheet .box{background:var(--surface);color:var(--ink);border:2px solid var(--ink);max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.prosheet h2{margin:0;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:30px;line-height:.95;text-transform:uppercase}
+.prosheet p{margin:0;font-size:15px;line-height:1.45}
+.prosheet ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5}
+.prosheet .eb{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.prosheet button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:17px;text-transform:uppercase}
+.prosheet button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* shared chrome on every page: beta status bar (with counters + light/dark switch) at the top, support box and footer at the bottom */
 .statusbar{max-width:560px;margin:0 auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 9px;border-bottom:1px dashed var(--line);
   font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
@@ -1039,11 +1045,19 @@ header.top{margin-bottom:-6px}
   bar.hidden=true;
   setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
     if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
-  /* account button (Training Ground from 11 Dec 2026, everyone from Mon 14 Dec): a person by the light/dark button.
-     Outline = not signed in (tip: Sign in); filled green with a dot = signed in (tip: Your account). */
-  if((window.TDKO_TEST || Date.now()>=new Date(2026,11,14).getTime()) && !/\/account(\.html)?$/.test(location.pathname)) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  /* a short pop-up note, e.g. for a feature that's coming soon: tdkoSoon('Leaderboards', 'text') */
+  window.tdkoSoon=function(title,text){ var w=document.createElement('div'); w.className='prosheet'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true');
+    w.innerHTML='<div class="box"><span class="eb">Coming soon · Mon 14 Dec</span><h2></h2><p></p><button type="button">Got it</button></div>';
+    w.querySelector('h2').textContent=title; w.querySelector('p').textContent=text; document.body.appendChild(w); var bt=w.querySelector('button'); bt.focus();
+    var close=function(){ w.remove(); document.removeEventListener('keydown',esc); }, esc=function(e){ if(e.key==='Escape') close(); };
+    w.addEventListener('click',function(e){ if(e.target===w||e.target===bt) close(); }); document.addEventListener('keydown',esc); };
+  window.TDKO_SIGNIN_TXT='Sign in free with Google to keep your streaks on every device, pick your leaderboard name and see where you rank. Opens on Mon 14 Dec.';
+  /* account button: a person by the light/dark button on every page. Outline = not signed in (tip: Sign in); filled green with a dot = signed in (tip: Your account).
+     Before launch (midnight Mon 14 Dec) players see it too, but it opens a coming-soon note; the Training Ground has the real thing. */
+  if(!/\/account(\.html)?$/.test(location.pathname)) try{ var live=window.TDKO_TEST || Date.now()>=new Date(2026,11,14).getTime(); var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var ab=document.createElement('a'); ab.href='account.html'; ab.className='accbtn'+(signed?' in':''); var lab=signed?'Your account':'Sign in';
     ab.setAttribute('aria-label',lab); ab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg><span class="tip">'+lab+'</span>';
+    if(!live) ab.addEventListener('click',function(e){ e.preventDefault(); tdkoSoon('Sign in', TDKO_SIGNIN_TXT); });
     var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); }catch(e){}
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
   var TEST=!!window.TDKO_TEST;
