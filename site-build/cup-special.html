@@ -133,12 +133,12 @@
     html+='<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k"><span class="baubles" aria-hidden="true">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span>Day '+day+' of 12</span><b>12 Days of <i>Christmas</i></b></span>'
       +'<span class="go">Play ›</span></a>';
   } else if(xm){ var n=dayDiff(today,xm.start);
-    html+='<a class="slim xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Next Cup Special · '+n+' day'+(n===1?'':'s')+' to go</span><b>12 Days of <i>Christmas</i></b></span><span class="when">'+nice(xm.start)+'</span></a>';
+    html+='<a class="slim xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">'+n+' day'+(n===1?'':'s')+' to go</span><b>12 Days of <i>Christmas</i></b></span><span class="when">'+nice(xm.start)+'</span></a>';
   }
   if(other){ var cl=FAC(other)?' fac':'', ic=FAC(other)?CUP:'', nm=FAC(other)?other.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':other.name;
     if(isLive(other)) html+='<a class="live'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">Cup Special · '+other.n+' puzzles</span><b>'+nm+'</b></span><span class="go">Play ›</span></a>';
-    else if(other.tbc) html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+'</span><b>'+nm+'</b></span><span class="when">Coming<br>soon</span></a>';
-    else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+' · '+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
+    else if(other.tbc) html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">Date to come</span><b>'+nm+'</b></span><span class="when">Coming soon</span></a>';
+    else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
   }
   el.innerHTML=html;
   /* lock the Cup Special, TDKO Pro and Support us buttons to the Daily Puzzles button's height (owner, 8 Dec 2026) */
