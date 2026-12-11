@@ -152,7 +152,7 @@ document.getElementById('meta').textContent = TG ? 'Training Ground' : 'No. '+pi
 const Q = DAY.questions;
 const dayLabel = new Date(DAY.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CHAR = 38, LIMIT = 10;                        // ms per subtitle letter; seconds to answer
+const CHAR = 60, LIMIT = 10;                        // ms per subtitle letter; seconds to answer
 /* points: 10 inside 3 seconds, sliding to 5 at the buzzer; wrong or no answer 0 */
 const pts = s => s <= 3 ? 10 : Math.max(5, Math.round(10 - (s-3) * 5/7));
 let i, S;
