@@ -60,6 +60,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const d=new Date(), day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   let span='today';
+  const want=new URLSearchParams(location.search).get('game'); if(want && NAMES[want]) sel.value=want;
   function load(){
     const g=sel.value; list.innerHTML=''; me.textContent=''; note.textContent='Loading…';
     fetch(`/api/boards?game=${g}&span=${span}&day=${day}`,{credentials:'same-origin'}).then(r=>r.json()).then(o=>{

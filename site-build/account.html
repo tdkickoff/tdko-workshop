@@ -89,7 +89,8 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
       s.onload=()=>{ google.accounts.id.initialize({client_id:j.clientId, callback:resp=>{
           api('/api/auth',{method:'POST',body:JSON.stringify({credential:resp.credential})}).then(({ok,j})=>{
             if(!ok){ document.getElementById('gmsg').textContent=j.error||'Please try again.'; return; }
-            sync().then(r=>signedIn(r.name, r.n ? `Welcome. We've brought your account's results onto this device.` : null)); }); }});
+            const want=new URLSearchParams(location.search).get('game');
+            sync().then(r=>{ if(want && /^[a-z-]+$/.test(want)){ try{ localStorage.setItem('tdko-signed','1'); }catch(e){} location.replace('leaderboards.html?game='+want); return; } signedIn(r.name, r.n ? `Welcome. We've brought your account's results onto this device.` : null); }); }); }});
         google.accounts.id.renderButton(document.getElementById('gbtn'),{theme:'filled_black',size:'large',shape:'rectangular',text:'signin_with',width:300}); };
       document.head.appendChild(s);
     }).catch(()=>{ box.innerHTML='<p class="note">Couldn’t reach the server. Please try again.</p>'; });

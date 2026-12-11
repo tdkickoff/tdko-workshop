@@ -149,6 +149,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .stk svg{width:11px;height:13px;fill:currentColor}
 .stk.on{color:var(--accent)}
 .fx.open .stk,.fx.done .stk{color:var(--on)}
+.lbl{align-self:flex-start;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px;margin-top:2px}
 .fx .fmt{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .fx .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fx.soon .info,.fx.soon .logo{opacity:.55}
@@ -715,6 +716,9 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 /* streak line on each card, from this device's history */
 const stk = id => { const s=tdkoStreak(id); if(!s.best) return '';
   return `<span class="stk${s.cur?' on':''}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1C6 4 2 5.5 2 9a4 4 0 0 0 8 0c0-2-1-3-2-4 0 1.5-.8 2.5-1.6 2.5C7 5.5 7 3 6 1Z"/></svg>Streak ${s.cur} · Best ${s.best}</span>`; };
+/* leaderboard link on each daily panel: straight to that game's board when signed in, otherwise to sign in first */
+const lbl = id => { if(!window.TDKO_TEST) return ''; let s=false; try{ s=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  return `<a class="lbl" href="${s?'leaderboards.html':'account.html'}?game=${id}">Leaderboard ▸</a>`; };
 function render(){
   const t = today(); shownKey = t.key;
   let st = {}; try{ st = JSON.parse(localStorage.getItem('tdko:'+t.key+'#'+t.no)||'{}'); }catch(e){}
@@ -724,16 +728,17 @@ function render(){
   document.getElementById('bar').innerHTML = GAMES.map(g=>`<span class="${status(g.id)}"></span>`).join('');
   document.getElementById('count').innerHTML = `<b>${done} of ${GAMES.length}</b> at full time`;
   document.getElementById('hint').textContent = '';   // the count on the left already shows when all are done
-  document.getElementById('fixtures').innerHTML = GAMES.map(g=>{ const s=status(g.id), gave=s==='done'&&st[g.id].gaveUp;
-    return `<li class="fx ${s}">
-      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${stk(g.id)}</div>
-      <div class="side">${s==='ready'?'':`<span class="badge ${s}">${BADGE[s]}</span>`}${gave?'<span class="badge gave">Gave up</span>':''}<a class="btn" href="${g.file}">${CTA[s]}</a></div>
-    </li>`; }).join('') + SOON.map(g=>`<li class="fx soon">
-      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${g.pauseFrom?'<span class="when">Taking a short break. New grids coming soon.</span>':`<span class="when">Available ${esc(fromLabel(g.from))}</span>`}</div>
-      <div class="side"><span class="badge">${g.pauseFrom?'Back soon':'Coming soon'}</span><span class="btn" aria-disabled="true">Kick off</span></div>
-    </li>`).join('') + TRIAL.map(g=>`<li class="fx ready">
+  const trial = TRIAL.map(g=>`<li class="fx ready">
       <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span><span class="when">New concept · Training Ground only</span></div>
       <div class="side"><a class="btn" href="${g.file}">Kick off</a></div>
+    </li>`).join('');
+  document.getElementById('fixtures').innerHTML = GAMES.map((g,i)=>{ const s=status(g.id), gave=s==='done'&&st[g.id].gaveUp;
+    return `<li class="fx ${s}">
+      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${stk(g.id)}${lbl(g.id)}</div>
+      <div class="side">${s==='ready'?'':`<span class="badge ${s}">${BADGE[s]}</span>`}${gave?'<span class="badge gave">Gave up</span>':''}<a class="btn" href="${g.file}">${CTA[s]}</a></div>
+    </li>${i===0?trial:''}`; }).join('') + SOON.map(g=>`<li class="fx soon">
+      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${g.pauseFrom?'<span class="when">Taking a short break. New grids coming soon.</span>':`<span class="when">Available ${esc(fromLabel(g.from))}</span>`}</div>
+      <div class="side"><span class="badge">${g.pauseFrom?'Back soon':'Coming soon'}</span><span class="btn" aria-disabled="true">Kick off</span></div>
     </li>`).join('');
   const ngEl=document.getElementById('ng'); if(ngEl) ngEl.textContent='Twelve';   // the headline count stays at twelve, even while a game is resting
   allDone(t, st, done);
