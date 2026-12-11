@@ -928,6 +928,18 @@ header.top .themebtn.in-head.floating,.wrap > .themebtn.floating{position:absolu
 .wrap > .themebtn.in-head{all:unset;box-sizing:border-box;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;cursor:pointer;position:absolute;top:16px;right:0;z-index:5}
 .wrap > .themebtn.in-head svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .testerrow{display:flex;justify-content:flex-start}
+.accbtn{box-sizing:border-box;position:relative;flex:none;width:clamp(18px,5.4vw,24px);height:clamp(18px,5.4vw,24px);border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;align-self:center;text-decoration:none}
+.accbtn svg{width:clamp(10px,3vw,13px);height:clamp(10px,3vw,13px);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.accbtn::before{content:'';position:absolute;inset:-9px}
+.accbtn:hover{background:var(--ink);color:var(--bg)}
+.accbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.accbtn.in{background:var(--accent);border-color:var(--accent);color:#fff}
+.accbtn.in svg{fill:currentColor;stroke:none}
+.accbtn.in::after{content:'';position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.accbtn .tip{position:absolute;top:calc(100% + 8px);right:-6px;white-space:nowrap;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:5px 8px;pointer-events:none;opacity:0;transform:translateY(-3px);transition:opacity .15s,transform .15s;z-index:20}
+.accbtn:hover .tip,.accbtn:focus-visible .tip{opacity:1;transform:none}
+.wrap > .accbtn{position:absolute;top:16px;right:34px;z-index:5;width:24px;height:24px}
+.wrap > .accbtn svg{width:13px;height:13px}
 header.top:has(> .hend){flex-wrap:nowrap !important;align-items:center}
 header.top:has(> .hend) > h1{min-width:0}
 .testerrow .testertag{position:static !important;transform:none !important;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px}
@@ -1045,9 +1057,13 @@ header.top{margin-bottom:-6px}
      Testers get Exit Training Ground on its own line under the header instead. */
   bar.hidden=true;
   setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
-    /* accounts and leaderboards are being built in the Training Ground (11 Dec 2026): links sit beside Exit until they go live */
-    [['account.html','Account'],['leaderboards.html','Leaderboards']].forEach(function(x){ if(location.pathname.indexOf(x[0])>=0) return; var a=document.createElement('a'); a.href=x[0]; a.className='testertag'; a.textContent=x[1]; a.style.marginLeft='8px'; row.appendChild(a); });
     if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
+  /* account button (Training Ground while accounts are built, 11 Dec 2026): a person by the light/dark button.
+     Outline = not signed in (tip: Sign in); filled green with a dot = signed in (tip: Your account). */
+  if(window.TDKO_TEST && location.pathname.indexOf('account.html')<0) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+    var ab=document.createElement('a'); ab.href='account.html'; ab.className='accbtn'+(signed?' in':''); var lab=signed?'Your account':'Sign in';
+    ab.setAttribute('aria-label',lab); ab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg><span class="tip">'+lab+'</span>';
+    var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); }catch(e){}
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
   var TEST=!!window.TDKO_TEST;
   if(TEST) try{ var right=bar.querySelector('.sb-right');
