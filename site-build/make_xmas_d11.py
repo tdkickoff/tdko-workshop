@@ -1,4 +1,4 @@
-# 12 Days of Christmas · Day 11 (4 Jan): Cup Run, Crystal Palace's 2025 FA Cup win (leads into the FA Cup Third Round Cup Special, 9–10 Jan). Run from make_xmas.py.
+# 12 Days of Christmas · Day 11 (4 Jan): Cup Run, Crystal Palace's 2025 FA Cup win (leads into the FA Cup Third Round Cup Special, 8–11 Jan). Run from make_xmas.py.
 # Owner's choice 6 Dec 2026 (Wigan 2013 was the first pick, but it is daily Cup Run No. 33 on 18 Dec). Palace 2025 is not in the daily bank.
 # Sources: https://www.wikiwand.com/en/articles/2025_FA_Cup_final ;
 #   https://www.expressandstar.com/uk-sports/2025/05/14/the-eagles-have-landed-at-wembley-how-did-crystal-palace-reach-fa-cup-final

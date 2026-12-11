@@ -1,4 +1,4 @@
-"""Cup Special: FA Cup Third Round, Sat 9 – Sun 10 Jan 2027. 6 puzzles, all released on 9 Jan (owner's 2027 schedule). Approved by the owner 8 Dec 2026.
+"""Cup Special: FA Cup Third Round, Fri 8 – Mon 11 Jan 2027 (moved from 9–10 Jan, owner 11 Dec 2026). 6 puzzles, all released on 8 Jan (owner's 2027 schedule). Approved by the owner 8 Dec 2026.
 Games: Fast Break, Who's That Baller, Squad Goals, Ranked Highly, Shirt Swap (7 letters), In The Mixer. Colours: Dark Blue, Red, Silver, White, Light Blue."""
 SHOCKS=('The FA: classic FA Cup third round upsets (Jan 2023)','https://www.thefa.com/news/2023/jan/04/fa-cup-third-round-classic-upsets-20230401')
 # Fast Break: 20 questions. bank = approved question already in the bank (never used in the daily); new = written for this event

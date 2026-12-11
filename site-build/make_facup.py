@@ -1,8 +1,8 @@
-"""Cup Special: FA Cup Third Round (Sat 9 – Sun 10 Jan 2027). Training Ground only for now. Approved by the owner 8 Dec 2026.
+"""Cup Special: FA Cup Third Round (Fri 8 – Mon 11 Jan 2027; moved from 9–10 Jan by the owner, 11 Dec 2026). Training Ground only for now. Approved by the owner 8 Dec 2026.
 Builds fa-cup.html (hub) and fa-cup-1..6.html from the built daily game pages, the same way make_xmas.py builds 12 Days of Christmas:
 the 12 Days game builders (make_xmas_d2/3/4/5/10.py) are reused with FA Cup data, FA Cup colours (dark blue, red, silver, white, light blue),
 FA Cup trophies in place of baubles and floodlights in place of snow and Christmas lights.
-All six open at once on 9 Jan (any order). Separate saved progress (fa27r3:...), never touches the daily status, streaks, stats or the bank.
+All six open at once on 8 Jan (any order). Separate saved progress (fa27r3:...), never touches the daily status, streaks, stats or the bank.
 Puzzles: /home/claude/bank/events/facup_r3_27.py. Run after build.py, before package.py (package.py runs it)."""
 import re, json, sqlite3, importlib.util
 R='/home/claude/site-build/'
@@ -45,9 +45,9 @@ TROPHY=('<svg viewBox="0 0 32 40" aria-hidden="true"><g fill="currentColor"><cir
 def TROPHIES(n):
     return ('<div class="ftr" aria-label="Puzzle %d of 6">'%n+''.join('<a href="%s" class="%s" data-ft="%d" aria-label="%s">%s</a>'%(PAGE[i],'now' if i==n else '',i,GAMES[i],TROPHY) for i in GAMES)
             +'</div><script>(function(){try{[].forEach.call(document.querySelectorAll(".ftr [data-ft]"),function(a){if(localStorage.getItem("fa27r3:done:g"+a.getAttribute("data-ft")))a.classList.add("on")})}catch(e){}})();</script>')
-def FGUARD(n):   # players Sat 9 – Sun 10 Jan 2027 only (owner, 8 Dec 2026); Training Ground any time; a puzzle already played stays viewable. No scores leave the device.
+def FGUARD(n):   # players Fri 8 – Mon 11 Jan 2027 only (owner, 11 Dec 2026); Training Ground any time; a puzzle already played stays viewable. No scores leave the device.
     return ('<script>(function(){try{var t=localStorage.getItem("tdko-tester")==="4",now=Date.now();'
-            'if(!t&&(now<new Date(2027,0,9).getTime()||(now>=new Date(2027,0,11).getTime()&&!localStorage.getItem("fa27r3:done:g%d"))))location.replace(now<new Date(2027,0,9).getTime()?"./":"fa-cup.html");}catch(e){}})();'
+            'if(!t&&(now<new Date(2027,0,8).getTime()||(now>=new Date(2027,0,12).getTime()&&!localStorage.getItem("fa27r3:done:g%d"))))location.replace(now<new Date(2027,0,8).getTime()?"./":"fa-cup.html");}catch(e){}})();'
             'window.tdkoFaSend=function(){};</script>')%n
 
 def adapt(src, d, g):

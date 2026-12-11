@@ -115,6 +115,17 @@ main{display:flex;flex-direction:column;gap:14px}
 .recap small{display:block;color:var(--muted)} .recap a{color:var(--muted)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .note,.pct .note{font-size:13px;color:var(--muted);margin:0}
+/* 5-second kick-off countdown: the same as Fast Break's */
+.count{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:44px 20px 40px;text-align:center;min-height:360px;box-sizing:border-box}
+.count .num{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(150px,48vw,230px);line-height:.8;font-variant-numeric:tabular-nums;color:var(--ink)}
+.count .num.go{color:var(--accent)}
+.count .call{font-family:var(--f-display);font-weight:800;font-stretch:82%;font-size:clamp(26px,7vw,36px);line-height:1.05;text-transform:uppercase;margin:0;text-wrap:balance;min-height:2.1em;display:flex;align-items:center}
+.count .ticks{display:flex;gap:6px}
+.count .ticks span{width:28px;height:4px;background:var(--line)}
+.count .ticks span.on{background:var(--accent)}
+@keyframes pop{from{transform:scale(1.25);opacity:.2}to{transform:none;opacity:1}}
+.pop{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){.pop{animation:none}}
 @media (prefers-reduced-motion:reduce){.sub span{transition:none}}
 </style>
 
@@ -157,7 +168,37 @@ function intro(){
     </ul>
     <button class="btn go" id="go" type="button">Kick off</button>
   </section>`;
-  document.getElementById('go').onclick = () => { i = 0; S = []; ask(); };
+  document.getElementById('go').onclick = () => { i = 0; S = []; countdown(); };
+}
+
+/* ---------- 5-second countdown, the same as Fast Break's ---------- */
+const CALLS = [
+  ["Switch on.","Wake up.","Eyes on the ball.","Come on.","Let's go!"],
+  ["Boots laced.","Shin pads in.","Heads up.","First touch counts.","Let's go!"],
+  ["Phone down.","Head in the game.","Stay sharp.","Quick feet, quick mind.","Let's go!"],
+  ["Tunnel's quiet.","Hear the crowd.","No passengers today.","Win every second ball.","Let's go!"],
+  ["Captains shake hands.","Find your shape.","Concentrate.","Whistle's coming.","Let's go!"],
+  ["Lock in.","No distractions.","Read the play.","Be first to it.","Let's go!"]
+];
+function countdown(){
+  const lines = CALLS[Math.floor(Math.random()*CALLS.length)];
+  app.innerHTML = `<section class="card"><div class="count">
+    <span class="eyebrow">Kick-off in</span>
+    <div class="num" id="cnum" aria-live="assertive">5</div>
+    <p class="call" id="ccall"></p>
+    <div class="ticks" aria-hidden="true">${'<span></span>'.repeat(5)}</div>
+    <span class="eyebrow">Up first: Q01 · ${esc(Q[0].d==='S'?'Super hard':'Hard')}</span>
+  </div></section>`;
+  const num=document.getElementById('cnum'), call=document.getElementById('ccall'), ticks=[...app.querySelectorAll('.ticks span')];
+  let n = 5;
+  const step = () => {
+    if(n===0) return ask();
+    num.textContent = n; num.className = 'num pop' + (n===1?' go':'');
+    call.textContent = lines[5-n]; call.className = 'call pop';
+    ticks.forEach((t,k)=>t.classList.toggle('on', k < 6-n));
+    void num.offsetWidth; n--; setTimeout(step, 1000);
+  };
+  step();
 }
 
 let timer = 0, t0 = 0, val = '', locked = true;
@@ -235,7 +276,7 @@ function done(){
     <ul class="recap">${Q.map((q,k)=>{ const r=S[k]; return `<li><span class="n">${k+1}</span><span>${esc(q.q)}<small>${esc(q.show)}${r.ok?` · ${r.s.toFixed(1)}s`:r.v==null?' · no answer':` · you said ${esc(q.type==='pick'?q.opts[r.v]:String(r.v).replace(/^true$/,'True').replace(/^false$/,'False'))}`} · <a href="${esc(q.src[1])}" target="_blank" rel="noopener">source</a></small></span><span class="p ${r.ok?'':'no'}">${r.p}</span></li>`; }).join('')}</ul>
     <div class="row2"><button class="btn ghost" id="again" type="button">Play again</button><a class="btn" href="./">Done</a></div>
   </div></section>`;
-  document.getElementById('again').onclick = () => { i = 0; S = []; ask(); };
+  document.getElementById('again').onclick = () => { i = 0; S = []; countdown(); };
 }
 intro();
 }
