@@ -37,6 +37,16 @@
 .cupsp .baubles i.today{background:var(--xr);border-color:#fff}
 /* FA Cup Cup Specials: dark blue, red, silver, white and light blue, with a floodlit glow and the trophy (owner's 2027 schedule; 8 Dec 2026) */
 .cupsp{display:flex;flex-direction:column;gap:8px}
+/* home grid (owner, 11 Dec 2026): Cup Specials sit side by side as the middle row of a 2 x 3 grid of equal tiles; one alone spans the row */
+.cupsp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.cupsp > a:only-child{grid-column:1/-1}
+.cupsp > a{position:relative;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px}
+.cupsp > a > svg:first-child{position:absolute;right:12px;bottom:14px}
+.cupsp > a .tx{align-self:stretch;min-width:0}
+.cupsp > a .when{text-align:left;white-space:nowrap;padding-right:30px}
+.cupsp > a .k{white-space:normal}
+.cupsp > a.slim b,.cupsp > a.live b{font-size:clamp(16px,4.6vw,20px);line-height:1;white-space:normal}
+.cupsp > a .k{font-size:10px;line-height:1.3}
 .cupsp .fac{position:relative;overflow:hidden;background:#0A1F44;color:#fff;border:1.5px solid #D7192D;box-shadow:inset 0 -4px 0 #D7192D;
   background-image:linear-gradient(115deg,rgba(220,236,255,.22) 0,rgba(220,236,255,0) 32%),linear-gradient(245deg,rgba(220,236,255,.18) 0,rgba(220,236,255,0) 30%)}
 .cupsp .fac .k{color:#7CC4F2}
@@ -123,16 +133,22 @@
     html+='<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k"><span class="baubles" aria-hidden="true">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span>Day '+day+' of 12</span><b>12 Days of <i>Christmas</i></b></span>'
       +'<span class="go">Play ›</span></a>';
   } else if(xm){ var n=dayDiff(today,xm.start);
-    html+='<a class="slim xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Next Cup Special · '+n+' day'+(n===1?'':'s')+' to go</span><b>12 Days of <i>Christmas</i></b></span><span class="when">'+nice(xm.start).replace(' ','<br>')+'</span></a>';
+    html+='<a class="slim xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Next Cup Special · '+n+' day'+(n===1?'':'s')+' to go</span><b>12 Days of <i>Christmas</i></b></span><span class="when">'+nice(xm.start)+'</span></a>';
   }
   if(other){ var cl=FAC(other)?' fac':'', ic=FAC(other)?CUP:'', nm=FAC(other)?other.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':other.name;
     if(isLive(other)) html+='<a class="live'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">Cup Special · '+other.n+' puzzles</span><b>'+nm+'</b></span><span class="go">Play ›</span></a>';
     else if(other.tbc) html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+'</span><b>'+nm+'</b></span><span class="when">Coming<br>soon</span></a>';
-    else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+' · '+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start).replace(' ','<br>')+'</span></a>'; }
+    else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+(xm?'Then':'Next Cup Special')+' · '+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
   }
   el.innerHTML=html;
   /* lock the Cup Special, TDKO Pro and Support us buttons to the Daily Puzzles button's height (owner, 8 Dec 2026) */
-  var fit=function(){ var d=document.querySelector('.modes a.dpmode'); if(!d) return; var h=d.getBoundingClientRect().height; if(h) [].forEach.call(document.querySelectorAll('#cupsp a, .procard .phd, .support summary'),function(a){ a.style.boxSizing='border-box'; a.style.minHeight='0'; a.style.height=h+'px'; if(!a.closest('#cupsp')){ a.style.paddingTop='10px'; a.style.paddingBottom='12px'; } }); };   /* and TDKO Pro and Support us (owner, 8 Dec 2026) */
+  /* every tile in the home grid (2 x 3: Daily | Multiplayer, Cup Specials, Pro | Leaderboards) is the same height: the tallest sets it (owner, 11 Dec 2026). Support keeps the Daily button's natural height. */
+  var fit=function(){ var d=document.querySelector('.modes a.dpmode'); if(!d) return;
+    var tiles=[].slice.call(document.querySelectorAll('.modes a, #cupsp > a, .duo .procard.fold .phd, .lbtile'));
+    tiles.forEach(function(a){ a.style.boxSizing='border-box'; a.style.minHeight='0'; a.style.height='auto'; if(!a.closest('#cupsp') && !a.closest('.modes')){ a.style.paddingTop='10px'; a.style.paddingBottom='12px'; } });
+    var h=Math.max.apply(null, tiles.map(function(a){ return Math.ceil(a.getBoundingClientRect().height); })), base=Math.ceil(d.getBoundingClientRect().height);
+    if(h>0) tiles.forEach(function(a){ var c=a.closest('.procard'); a.style.height=(c ? h-(c.offsetHeight-a.offsetHeight) : h)+'px'; });   // Pro's border sits on its card, not its header
+    [].forEach.call(document.querySelectorAll('.support summary'),function(a){ a.style.boxSizing='border-box'; a.style.minHeight='0'; a.style.height=(window.TDKO_SUPPORT_H=window.TDKO_SUPPORT_H||base)+'px'; a.style.paddingTop='10px'; a.style.paddingBottom='12px'; }); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fit); else fit();
   addEventListener('load',fit); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   var GN={'fast-break':'Fast Break','whos-that-baller':'Who’s That Baller','squad-goals':'Squad Goals','ranked-highly':'Ranked Highly','shirt-swap':'Shirt Swap','in-the-mixer':'In The Mixer'};
