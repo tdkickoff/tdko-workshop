@@ -729,7 +729,7 @@ function render(){
   document.getElementById('count').innerHTML = `<b>${done} of ${GAMES.length}</b> at full time`;
   document.getElementById('hint').textContent = '';   // the count on the left already shows when all are done
   const trial = TRIAL.map(g=>`<li class="fx ready">
-      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span><span class="when">New concept · Training Ground only</span></div>
+      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span><span class="when">New concept · Training Ground only</span>${lbl(g.id)}</div>
       <div class="side"><a class="btn" href="${g.file}">Kick off</a></div>
     </li>`).join('');
   document.getElementById('fixtures').innerHTML = GAMES.map((g,i)=>{ const s=status(g.id), gave=s==='done'&&st[g.id].gaveUp;

@@ -312,6 +312,10 @@ function done(){
     <div class="row2"><button class="btn ghost" id="again" type="button">Play again</button><a class="btn" href="./">Done</a></div>
   </div></section>`;
   document.getElementById('again').onclick = () => { i = 0; S = []; countdown(); };
+  /* today's set only: keep the first finished result on this device, and send it to a signed-in player's account for the leaderboards */
+  if(!DAY.demo && pick===todayNo) try{ const k='tdko:'+DAY.date+'#'+todayNo, all=JSON.parse(localStorage.getItem(k)||'{}');
+    if(!(all['counter-attack'] && all['counter-attack'].status==='done')){ all['counter-attack']={status:'done', gaveUp:false, score:total}; localStorage.setItem(k, JSON.stringify(all));
+      if(localStorage.getItem('tdko-signed')) fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays:{[DAY.date]:{'counter-attack':all['counter-attack']}}})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); } }catch(e){}
   /* where this score sits today: the same anonymous tally as every game (/api/score); shows once 20 have played */
   fetch(`/api/score?day=${DAY.date}&game=counter-attack&score=${total}`).then(r=>r.json()).then(o=>{
     const el=document.getElementById('pct'); if(!el) return;

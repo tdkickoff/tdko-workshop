@@ -38,7 +38,6 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
   <p class="note" id="bnote"></p>
   <ol class="board" id="board"></ol>
   <p class="note" id="bme"></p>
-  <p class="note">Only signed-in players appear here. <a href="account.html">Sign in or change your name</a>.</p>
 </section>
 <style>
 .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink)}
@@ -53,7 +52,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
 </style>
 <script>
 (function(){
-  const NAMES={all:'Overall (every game)','fast-break':'Fast Break','whos-that-baller':"Who's That Baller",'clean-sweep':'Clean Sweep','cup-run':'Cup Run','squad-goals':'Squad Goals',
+  const NAMES={all:'Overall','fast-break':'Fast Break','counter-attack':'Counter Attack','whos-that-baller':"Who's That Baller",'clean-sweep':'Clean Sweep','cup-run':'Cup Run','squad-goals':'Squad Goals',
     'link-up-play':'Link Up Play','in-the-mixer':'In The Mixer','offside':'Offside','top-four':'Top Four','tiki-taka-toe':'Tiki-Taka-Toe','shirt-swap':'Shirt Swap','ranked-highly':'Ranked Highly'};
   const sel=document.getElementById('bg'), tabs=[...document.querySelectorAll('.seg button')], list=document.getElementById('board'), note=document.getElementById('bnote'), me=document.getElementById('bme');
   sel.innerHTML=Object.entries(NAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
@@ -68,7 +67,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
         : `Average score across every day played. At least ${o.min} plays to appear.`;
       list.innerHTML = o.rows.length ? o.rows.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="r">${r.rank}</span><span>${esc(r.name)}<small>${r.plays} ${r.plays===1?'play':'plays'}</small></span><span class="v">${r.value}</span></li>`).join('')
         : '<li><span></span><span class="note">No one here yet.</span><span></span></li>';
-      me.textContent = o.me ? `You: ${o.me.rank}${o.players?` of ${o.players}`:''} · ${o.me.value}` : o.signedIn ? "You're not on this board yet." : '';
+      me.textContent = o.me ? `You: ${o.me.rank}${o.players?` of ${o.players}`:''} · ${o.me.value}` : '';
     }).catch(()=>{ note.textContent='Couldn’t load the leaderboard. Please try again.'; });
   }
   sel.onchange=load;
