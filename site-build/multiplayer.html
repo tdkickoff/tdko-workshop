@@ -317,6 +317,15 @@ button.chatopt.locked .lk{margin:0;flex:none}
 .busy .note a{color:var(--accent);font-weight:600}
 </style></head><body data-mp="phone"><div class="wrap"><div class="top"><a href="./">← The Daily Kick Off</a></div><main id="mp"></main></div><script src="/mp.js?v=789688fc"></script><!--tdko-chrome-->
 <style>
+/* pop-up note (TDKO Pro, coming-soon features): one style everywhere */
+.prosheet{position:fixed;inset:0;z-index:80;background:rgba(6,12,35,.55);display:grid;place-items:center;padding:16px}
+.prosheet .box{background:var(--surface);color:var(--ink);border:2px solid var(--ink);max-width:420px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.prosheet h2{margin:0;font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:30px;line-height:.95;text-transform:uppercase}
+.prosheet p{margin:0;font-size:15px;line-height:1.45}
+.prosheet ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5}
+.prosheet .eb{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.prosheet button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:13px;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:17px;text-transform:uppercase}
+.prosheet button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* shared chrome on every page: beta status bar (with counters + light/dark switch) at the top, support box and footer at the bottom */
 .statusbar{max-width:560px;margin:0 auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 9px;border-bottom:1px dashed var(--line);
   font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
@@ -512,11 +521,19 @@ header.top{margin-bottom:-6px}
   bar.hidden=true;
   setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
     if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
-  /* account button (Training Ground from 11 Dec 2026, everyone from Mon 14 Dec): a person by the light/dark button.
-     Outline = not signed in (tip: Sign in); filled green with a dot = signed in (tip: Your account). */
-  if((window.TDKO_TEST || Date.now()>=new Date(2026,11,14).getTime()) && !/\/account(\.html)?$/.test(location.pathname)) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  /* a short pop-up note, e.g. for a feature that's coming soon: tdkoSoon('Leaderboards', 'text') */
+  window.tdkoSoon=function(title,text){ var w=document.createElement('div'); w.className='prosheet'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true');
+    w.innerHTML='<div class="box"><span class="eb">Coming soon · Mon 14 Dec</span><h2></h2><p></p><button type="button">Got it</button></div>';
+    w.querySelector('h2').textContent=title; w.querySelector('p').textContent=text; document.body.appendChild(w); var bt=w.querySelector('button'); bt.focus();
+    var close=function(){ w.remove(); document.removeEventListener('keydown',esc); }, esc=function(e){ if(e.key==='Escape') close(); };
+    w.addEventListener('click',function(e){ if(e.target===w||e.target===bt) close(); }); document.addEventListener('keydown',esc); };
+  window.TDKO_SIGNIN_TXT='Sign in free with Google to keep your streaks on every device, pick your leaderboard name and see where you rank. Opens on Mon 14 Dec.';
+  /* account button: a person by the light/dark button on every page. Outline = not signed in (tip: Sign in); filled green with a dot = signed in (tip: Your account).
+     Before launch (midnight Mon 14 Dec) players see it too, but it opens a coming-soon note; the Training Ground has the real thing. */
+  if(!/\/account(\.html)?$/.test(location.pathname)) try{ var live=window.TDKO_TEST || Date.now()>=new Date(2026,11,14).getTime(); var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var ab=document.createElement('a'); ab.href='account.html'; ab.className='accbtn'+(signed?' in':''); var lab=signed?'Your account':'Sign in';
     ab.setAttribute('aria-label',lab); ab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg><span class="tip">'+lab+'</span>';
+    if(!live) ab.addEventListener('click',function(e){ e.preventDefault(); tdkoSoon('Sign in', TDKO_SIGNIN_TXT); });
     var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); }catch(e){}
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
   var TEST=!!window.TDKO_TEST;
@@ -582,7 +599,7 @@ header.top{margin-bottom:-6px}
   fit(); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); })();
 (function(){ var w=document.querySelector('.wrap'); if(!w || w.querySelector('.legal')) return;
   var s=document.createElement('details'); s.className='support';
-  s.innerHTML='<summary><span class="sup-tx"><span class="sup-k">Like what you see?</span><b>Support us</b></span><span class="sup-go">☕ Ko-fi <span class="sup-chev" aria-hidden="true">▾</span></span></summary><div class="sup-body"><p>Like what you see? Help support our next big signings: accounts, progress that follows you across devices, access to the archives, all your stats, leaderboards, private leagues with your friends and more. Every cuppa counts.</p><a class="kofi" href="https://ko-fi.com/tdko" target="_blank" rel="noopener">☕ Support us on Ko-fi</a></div>';
+  s.innerHTML='<summary><span class="sup-tx"><span class="sup-k">Like what you see?</span><b>Support us</b></span><span class="sup-go">☕ Ko-fi <span class="sup-chev" aria-hidden="true">▾</span></span></summary><div class="sup-body"><p>Help fund our next signings: the archive, your stats, private leagues and more.</p><a class="kofi" href="https://ko-fi.com/tdko" target="_blank" rel="noopener">☕ Support us on Ko-fi</a></div>';
   w.appendChild(s);
   var f=document.createElement('footer'); f.className='legal';
   f.innerHTML='<div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div><nav class="flinks" aria-label="Site links"><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a id="tdko-genrep" href="mailto:hello@tdko.app" target="_blank" rel="noopener">Report a problem</a><a href="training-ground.html">Training Ground</a><a href="performance.html">Performance</a></nav><p>© 2026 The Daily Kick Off. All rights reserved.<br>Not affiliated with any club, league or player.</p>';
