@@ -249,7 +249,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
     <p class="lede"><span class="dpl"><span id="ng">Nine</span> puzzles on today's fixture list. Get them all to full time before the next round drops at midnight.</span><span class="mpl">Twelve fresh football puzzles every day. Play them solo, or take on your mates live in Multiplayer.</span></p>
   </section>
 
-  <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small></a><a class="mpmode" id="mpBtn" href="#mpmenu" aria-controls="mpmenu" aria-expanded="false"><b>Multiplayer</b><small>Play with friends <span class="chev" aria-hidden="true">▾</span></small></a></nav>
+  <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small><span class="livenow"><i aria-hidden="true"></i>Live now</span></a><a class="mpmode" id="mpBtn" href="#mpmenu" aria-controls="mpmenu" aria-expanded="false"><b>Multiplayer</b><small>Play with friends <span class="chev" aria-hidden="true">▾</span></small><span class="livenow"><i aria-hidden="true"></i>Live now</span></a></nav>
 <!--tdko-pro-->
 <style>
 /* TDKO Pro "coming soon" previews. Locked, faded, badged; a tap explains the feature */
@@ -549,7 +549,7 @@ async function tdkoCupCard(o){
 </script>
 <!--/tdko-cupsp-->
 <div class="duo"><script>document.write(TDKO_PRO.card(["signin","archive","stats","boards","extra","mp"],"",null,true));</script>
-<a class="lbtile" href="leaderboards.html" id="lbTile"><span class="pl"><b>Leader<i>boards</i></b><small>Today &amp; all-time ▸</small></span><span class="lbfree">Free</span></a></div>
+<a class="lbtile" href="leaderboards.html" id="lbTile"><span class="pl"><b>Leader<i>boards</i></b><small>Today &amp; all-time ▸</small></span><span class="livenow tgonly"><i aria-hidden="true"></i>Live now</span></a></div>
 <style>
 /* bottom row of the home grid (owner, 11 Dec 2026): TDKO Pro beside the free Leaderboards; Pro opens across the full width */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:-10px 0 0}
@@ -564,7 +564,13 @@ async function tdkoCupCard(o){
 .lbtile b,.duo .procard.fold .phd b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:clamp(15px,4.3vw,19px);text-transform:uppercase;line-height:1}
 .lbtile b i{font-style:normal;color:#E3D6FF}
 .lbtile small{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.85)}
-.lbfree{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #fff;padding:3px 6px}
+/* "Live now" on the tiles you can play straight away (owner, 11 Dec 2026), bottom left; Leaderboards only where they're open (Training Ground for now) */
+.livenow{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:inherit;opacity:.95}
+.livenow i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:livepulse 1.8s ease-out infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.livenow i{animation:none}}
+.livenow.tgonly{display:none}.tdko-test .livenow.tgonly{display:inline-flex}
+.modes a.dpmode,.modes a.mpmode{justify-content:flex-start}
 .lbtile:hover{filter:brightness(1.08)}
 .lbtile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
