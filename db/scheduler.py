@@ -59,6 +59,10 @@ class Bank:
             if r['slug'] == 'fast-break':
                 sh, topic = _shape(p.get('q', ''))
                 self.q[r['question_id']].update(shape=sh, topic=topic or self.q[r['question_id']]['final'])
+        # Fast Break questions re-asked in Counter Attack (owner, 11 Dec 2026) never go back into a Fast Break day
+        for (pl,) in c.execute("SELECT q.payload FROM fact_question q JOIN dim_game g USING(game_id) WHERE g.slug='counter-attack'"):
+            f = json.loads(pl).get('from_qid')
+            if f in self.q and self.q[f]['game'] == 'fast-break': del self.q[f]
         self.players = collections.defaultdict(set)   # answer players, for the same-day clash rule
         for r in c.execute("SELECT question_id, p.name FROM bridge_question_player b JOIN dim_player p USING(player_id) WHERE b.role IN ('answer','in_list')"):
             self.players[r['question_id']].add(r['name'])

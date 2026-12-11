@@ -30,6 +30,8 @@ def export(db=DB):
                 o=[ix[q] for _,q in sorted(days[n])]
                 DAYS.append({'e':[i for i in o if Q[i][2]=='e'],'m':[i for i in o if Q[i][2]=='m'],'h':[i for i in o if Q[i][2]=='h'],'o':o})
             out[g]={'Q':Q,'DAYS':DAYS}; continue
+        if g=='counter-attack':   # its own page (site-build/make_concepts.py): each day's ten cards, keyed by day number
+            out[g]={'days':{str(n):{'date':c.execute('SELECT date FROM dim_date WHERE day_no=?',(n,)).fetchone()[0],'questions':[pl(q) for _,q in sorted(days[n])]} for n in nos}}; continue
         if g=='shirt-swap':
             arr=[{str(pl(q)['len']):pl(q)['name'] for _,q in sorted(days[n])} for n in nos]
         else:

@@ -25,12 +25,13 @@ def upsert(table,key,val,**extra):
     nid=regid(table,str(val)); cols=[idc,key]+list(extra); cur.execute(f'INSERT INTO {table}({",".join(cols)}) VALUES({",".join("?"*len(cols))})',[nid,val]+list(extra.values())); return nid
 GAMES=[('fast-break','Fast Break',1,20,'question'),('whos-that-baller',"Who's That Baller",2,1,'player'),('clean-sweep','Clean Sweep',3,1,'list'),('cup-run','Cup Run',4,1,'run'),
  ('squad-goals','Squad Goals',5,1,'xi'),('link-up-play','Link Up Play',6,1,'chain'),('in-the-mixer','In The Mixer',7,1,'anagram'),('offside','Offside',8,1,'odd one out'),
- ('top-four','Top Four',9,1,'ranking'),('tiki-taka-toe','Tiki-Taka-Toe',10,1,'grid'),('shirt-swap','Shirt Swap',11,3,'word'),('ranked-highly','Ranked Highly',12,1,'chain of stats')]
+ ('top-four','Top Four',9,1,'ranking'),('tiki-taka-toe','Tiki-Taka-Toe',10,1,'grid'),('shirt-swap','Shirt Swap',11,3,'word'),('ranked-highly','Ranked Highly',12,1,'chain of stats'),
+ ('counter-attack','Counter Attack',13,10,'quick fire')]
 G={g[0]:i for i,g in enumerate(GAMES,1)}
-D={'E':1,'M':2,'H':3,'e':1,'m':2,'h':3}
-QT=['multiple_choice','guess_player','name_them_all','guess_winner','name_the_xi','chain','anagram','odd_one_out','rank','grid','word','higher_lower']
+D={'E':1,'M':2,'H':3,'S':4,'e':1,'m':2,'h':3,'s':4}
+QT=['multiple_choice','guess_player','name_them_all','guess_winner','name_the_xi','chain','anagram','odd_one_out','rank','grid','word','higher_lower','quick_fire']
 QTID={c:i for i,c in enumerate(QT,1)}
-GQT={'fast-break':'multiple_choice','whos-that-baller':'guess_player','clean-sweep':'name_them_all','cup-run':'guess_winner','squad-goals':'name_the_xi','link-up-play':'chain','in-the-mixer':'anagram','offside':'odd_one_out','top-four':'rank','tiki-taka-toe':'grid','shirt-swap':'word','ranked-highly':'higher_lower'}
+GQT={'fast-break':'multiple_choice','whos-that-baller':'guess_player','clean-sweep':'name_them_all','cup-run':'guess_winner','squad-goals':'name_the_xi','link-up-play':'chain','in-the-mixer':'anagram','offside':'odd_one_out','top-four':'rank','tiki-taka-toe':'grid','shirt-swap':'word','ranked-highly':'higher_lower','counter-attack':'quick_fire'}
 CODES={'ENG':'England','ESP':'Spain','FRA':'France','GER':'Germany','ITA':'Italy','NED':'Netherlands','POR':'Portugal','BRA':'Brazil','ARG':'Argentina','CZE':'Czech Republic','AUS':'Australia','NOR':'Norway','IRL':'Republic of Ireland','FIN':'Finland','POL':'Poland','MLI':'Mali','URU':'Uruguay','BEL':'Belgium','CRO':'Croatia','SCO':'Scotland','WAL':'Wales','DEN':'Denmark','SWE':'Sweden','CMR':'Cameroon','CIV':'Ivory Coast','NGA':'Nigeria','SEN':'Senegal','GHA':'Ghana','EGY':'Egypt','ALG':'Algeria','MAR':'Morocco','USA':'United States','KOR':'South Korea','JPN':'Japan','SUI':'Switzerland','AUT':'Austria','SRB':'Serbia','TUR':'Turkey','RUS':'Russia','UKR':'Ukraine','GRE':'Greece','CHI':'Chile','COL':'Colombia','MEX':'Mexico','NIR':'Northern Ireland','ISL':'Iceland','SVK':'Slovakia','SVN':'Slovenia','BIH':'Bosnia and Herzegovina','GAB':'Gabon','TOG':'Togo','JAM':'Jamaica','CAN':'Canada','PAR':'Paraguay','ECU':'Ecuador','PER':'Peru','HUN':'Hungary','ROU':'Romania','BUL':'Bulgaria','GEO':'Georgia','ALB':'Albania'}
 def nation(n,code=None):
     if not n: return None

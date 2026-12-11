@@ -36,7 +36,7 @@ for g in games:
     mix={'E':0,'M':0,'H':0,'U':0,'draft':0,'unused':0}
     for r in c.execute("""SELECT COALESCE(d.code,'U') lv, q.status, EXISTS(SELECT 1 FROM fact_schedule s WHERE s.question_id=q.question_id) used
         FROM fact_question q LEFT JOIN dim_difficulty d USING(difficulty_id) WHERE q.game_id=? AND q.status<>'retired'""",(g['game_id'],)):
-        if r['status']=='approved': mix[r['lv']]+=1; mix['unused']+=0 if r['used'] else 1
+        if r['status']=='approved': mix['H' if r['lv']=='S' else r['lv']]+=1; mix['unused']+=0 if r['used'] else 1   # Super hard (Counter Attack) counts as Hard here
         else: mix['draft']+=1
     g['mix']=mix; del g['game_id']
 PAUSED={}   # games taken off the menu (site-build/the-daily-kick-off.html pauseFrom)

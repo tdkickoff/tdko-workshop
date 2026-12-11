@@ -1,7 +1,7 @@
 """Training Ground game concepts, built from the packaged Cup Run page's <head> (theme, fonts, Training Ground switch) so they
 match the site. Each concept = a page source in site-build + its data (window.<var> = json). Run by package.py.
   Full Time (10 Dec 2026): full-time.src.html + bank/fulltime/finals.json (+ a team list from the Tiki-Taka-Toe players)
-  Counter Attack (11 Dec 2026): counter-attack.src.html + bank/counter/plan.json (a day's ten, from plan.py)"""
+  Counter Attack (11 Dec 2026): counter-attack.src.html + the bank (each day's ten, loaded from bank/counter/plan.json)"""
 import json
 SITE = '/home/claude/tdko-site'
 cup = open(f'{SITE}/cup-run.html').read()
@@ -19,7 +19,8 @@ D = json.load(open('/home/claude/bank/fulltime/finals.json'))
 P = json.load(open('/home/claude/bank/tiki/players.json'))
 teams = sorted({c for p in P for c in p['clubs']} | {n for p in P for n in p.get('nat', [])} | {t['name'] for f in D['finals'] for t in f['teams']})
 page('full-time', {'FT_DATA': D, 'FT_TEAMS': teams})
-CA = json.load(open('/home/claude/bank/counter/plan.json'))
+import sys; sys.path.insert(0,'/home/claude/db'); from export import export
+CA = export()['counter-attack']['days']   # the bank is the master copy (loaded 11 Dec 2026 by bank/counter/load.py)
 def ca_demo(plan):
     """Training Ground 'every question type' set (owner, 11 Dec 2026): the first of each kind from the plan, in a sensible order."""
     allq = [q for v in plan.values() for q in v['questions']] + json.load(open('/home/claude/bank/counter/sample.json'))['questions']   # the prototype ten cover any kind the plan lacks
