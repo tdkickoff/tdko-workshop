@@ -52,19 +52,25 @@
     api('/api/auth').then(({j})=>{
       if(j.signedIn) return sync().then(r=>signedIn(r.name));
       if(!j.on){ box.innerHTML='<span class="eyebrow">Coming soon</span><p class="lede">Sign-in is nearly ready. It will be switched on once Google has approved it.</p>'; return; }
-      box.innerHTML='<p class="lede">Sign in to keep your streaks on every device and appear on the leaderboards. It’s free.</p><div id="gbtn"></div><p class="note" id="gmsg"></p>';
+      box.innerHTML='<p class="lede">Sign in to keep your streaks on every device and appear on the leaderboards. It’s free.</p><div class="gwrap"><span class="btn gface"><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.4 0 24 0 14.6 0 6.6 5.4 2.6 13.3l8 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-8 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span>Sign in with Google</span></span><div id="gbtn" class="gover"></div></div><p class="note" id="gmsg"></p>';
       const s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true;
       s.onload=()=>{ google.accounts.id.initialize({client_id:j.clientId, callback:resp=>{
           api('/api/auth',{method:'POST',body:JSON.stringify({credential:resp.credential})}).then(({ok,j})=>{
             if(!ok){ document.getElementById('gmsg').textContent=j.error||'Please try again.'; return; }
             const want=new URLSearchParams(location.search).get('game');
             sync().then(r=>{ if(want && /^[a-z-]+$/.test(want)){ try{ localStorage.setItem('tdko-signed','1'); }catch(e){} location.replace('leaderboards.html?game='+want); return; } signedIn(r.name, r.n ? `Welcome. We've brought your account's results onto this device.` : null); }); }); }});
-        google.accounts.id.renderButton(document.getElementById('gbtn'),{theme:'filled_black',size:'large',shape:'rectangular',text:'signin_with',width:300}); };
+        /* Google's own button sits invisibly over ours, stretched to cover it, so the look stays TDKO's and the sign-in stays Google's */
+        const gb=document.getElementById('gbtn'), wrap=gb.parentNode;
+        google.accounts.id.renderButton(gb,{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width:Math.min(400,wrap.clientWidth)});
+        const fit=()=>{ const f=gb.querySelector('iframe'); if(!f) return; const w=f.offsetWidth||1, h=f.offsetHeight||1;
+          f.style.transformOrigin='0 0'; f.style.transform=`scale(${wrap.clientWidth/w},${wrap.clientHeight/h})`; };
+        new MutationObserver(fit).observe(gb,{childList:true,subtree:true,attributes:true}); addEventListener('resize',fit); setTimeout(fit,400); };
       document.head.appendChild(s);
     }).catch(()=>{ box.innerHTML='<p class="note">Couldn’t reach the server. Please try again.</p>'; });
   }
   start();
 })();
 </script>
-<style>.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.link{all:unset;cursor:pointer;font-size:13px;color:var(--bad);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}#gbtn{min-height:44px}
+<style>.gwrap{position:relative;margin-top:4px}.gface{display:flex;align-items:center;justify-content:center;gap:12px}.gface .gg{width:22px;height:22px;flex:none;background:#fff;border-radius:50%;padding:3px;box-sizing:content-box}.gover{position:absolute;inset:0;opacity:.01;overflow:hidden}.gover iframe{margin:0!important}.gwrap:hover .gface{opacity:.9}.gwrap:focus-within .gface{outline:2px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.link{all:unset;cursor:pointer;font-size:13px;color:var(--bad);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}#gbtn{min-height:44px}
 .nmrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.nmrow input{min-width:0;width:100%;box-sizing:border-box}.shuf{all:unset;cursor:pointer;box-sizing:border-box;padding:0 14px;border:1.5px solid var(--ink);font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:15px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);display:flex;align-items:center}.shuf:hover{background:var(--ink);color:var(--bg)}</style>
