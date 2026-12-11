@@ -1,0 +1,204 @@
+<title>Counter Attack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Counter Attack (concept, Training Ground only, 11 Dec 2026): ten hard questions, each read out like a subtitle, then 10 seconds
+   to answer by tapping (true/false, a first letter, or a number). Speed scores; the end shows where you rank today.
+   Same tokens and parts as the daily games. */
+:root{
+  --bg:#F2F4F1; --surface:#FFFFFF; --ink:#0E1712; --muted:#5D6A62; --line:#D7DDD8;
+  --accent:#0A8A4A; --accent-ink:#FFFFFF; --warn:#C98A00; --bad:#C93A2B; --soft:#E7ECE8;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+:root[data-tdko="dark"]{
+  --bg:#0B110E; --surface:#121A16; --ink:#EAF0EC; --muted:#8A988F; --line:#24302A;
+  --accent:#34D27F; --accent-ink:#06120B; --warn:#F2B53A; --bad:#FF6B5A; --soft:#1A241F; color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:18px;min-height:100%;box-sizing:border-box}
+main{display:flex;flex-direction:column;gap:14px}
+.back{align-self:flex-start;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:4px 0;margin-bottom:-8px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.mark{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:28px;text-transform:uppercase;line-height:1;white-space:nowrap}
+.mark i{font-style:normal;color:var(--accent)}
+.meta{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;text-align:right;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line)}
+.inner{padding:20px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.hero{display:flex;flex-direction:column;gap:14px;padding:26px 20px 22px}
+.hero h1{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(60px,19vw,104px);line-height:.86;margin:0;text-transform:uppercase}
+.hero h1 i{font-style:normal;color:var(--accent)}
+.lede{font-size:17px;color:var(--muted);margin:0;max-width:36ch}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.rules li{display:grid;grid-template-columns:72px 1fr;gap:10px}
+.rules li>span{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.btn{all:unset;box-sizing:border-box;display:block;text-align:center;cursor:pointer;background:var(--ink);color:var(--bg);touch-action:manipulation;
+  font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:18px;text-transform:uppercase;letter-spacing:.03em;padding:15px 12px;white-space:nowrap}
+.btn:hover{background:var(--accent);color:var(--accent-ink)}
+.btn:focus-visible,.key:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.go{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* a question */
+.status{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.qn b,.tot b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:40px;line-height:.85;font-variant-numeric:tabular-nums}
+.tot b{color:var(--accent)}
+.qn,.tot{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.dots{display:flex;gap:3px;flex:1;max-width:170px}
+.dots i{flex:1;height:6px;background:var(--line)}
+.dots i.ok{background:var(--accent)} .dots i.no{background:var(--bad)} .dots i.now{background:var(--ink)}
+.q{padding:16px 18px 0;display:flex;flex-direction:column;gap:10px;min-height:178px}
+.tag{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;background:var(--soft)}
+.tag.s{background:var(--ink);color:var(--bg)}
+.sub{margin:0;font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:23px;line-height:1.22}
+.sub span{opacity:.12;transition:opacity .12s}
+.sub span.on{opacity:1}
+.clock{position:relative;height:10px;margin:6px 18px 0;background:var(--soft)}
+.secs{margin:14px 18px 0;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.clock i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:100%}
+.clock i.mid{background:var(--warn)} .clock i.low{background:var(--bad)}
+.ans{padding:14px 18px 18px}
+.keys{display:grid;gap:6px}
+.keys.az{grid-template-columns:repeat(7,1fr)}
+.keys.tf{grid-template-columns:1fr 1fr}
+.keys.np{grid-template-columns:repeat(3,1fr)}
+.key{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;text-align:center;border:1.5px solid var(--ink);padding:11px 0;
+  font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:20px;text-transform:uppercase;user-select:none}
+.keys.tf .key{padding:22px 0;font-size:24px}
+.key:active{background:var(--ink);color:var(--bg)}
+.key.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.key.dim{border-color:var(--line);color:var(--muted)}
+.wait .key{opacity:.35;pointer-events:none}
+.npv{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:40px;line-height:1;text-align:center;padding:4px 0 10px;min-height:40px;font-variant-numeric:tabular-nums}
+.flash{padding:22px 18px;display:flex;flex-direction:column;gap:6px}
+.flash b{font-family:var(--f-display);font-weight:900;font-stretch:70%;font-size:34px;line-height:1;text-transform:uppercase}
+.flash.ok b{color:var(--accent)} .flash.no b{color:var(--bad)}
+.flash p{margin:0;font-size:17px}
+/* result */
+.big{display:flex;align-items:baseline;gap:8px}
+.big b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:96px;line-height:.85}
+.big span{font-family:var(--f-mono);font-size:22px;color:var(--muted)}
+.pct{display:flex;flex-direction:column;gap:6px}
+.pct p{margin:0;font-size:18px}
+.pct p b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px}
+.hist{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;align-items:end;height:56px}
+.hist i{background:var(--line)} .hist i.me{background:var(--accent)}
+.hl{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;font-family:var(--f-mono);font-size:9px;color:var(--muted);text-align:center}
+.recap{list-style:none;margin:0;padding:0}
+.recap li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--soft);font-size:14px}
+.recap .n{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.recap .p{font-family:var(--f-display);font-weight:800;font-size:18px}
+.recap .p.no{color:var(--bad)}
+.recap small{display:block;color:var(--muted)} .recap a{color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note,.pct .note{font-size:13px;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){.sub span{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Counter <i>Attack</i></div>
+    <div class="meta">Concept · Training Ground</div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+{
+if(!window.TDKO_TEST){ location.replace('./'); }   // Training Ground only while it's a concept
+const Q = window.CA_DATA.questions, app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WORD = 260, LIMIT = 10;                       // ms per subtitle word; seconds to answer
+/* points: 10 inside 3 seconds, sliding to 5 at the buzzer; wrong or no answer 0 */
+const pts = s => s <= 3 ? 10 : Math.max(5, Math.round(10 - (s-3) * 5/7));
+/* percentile: a sample spread of today's scores in tens (0-9, 10-19 ... 90-100) until the real anonymous tally is switched on */
+const SAMPLE = [3, 6, 11, 17, 21, 18, 12, 7, 4, 1];
+let i, S;
+
+function intro(){
+  app.innerHTML = `<section class="card hero">
+    <span class="eyebrow">New game concept · not live</span>
+    <h1>Counter<br><i>Attack</i></h1>
+    <p class="lede">Ten hard questions. Read fast, answer faster.</p>
+    <ul class="rules">
+      <li><span>Read</span>Each question plays out word by word. The clock starts when it finishes.</li>
+      <li><span>Answer</span>10 seconds. Tap true or false, the first letter of the answer, or type the number.</li>
+      <li><span>Points</span>10 for a right answer inside 3 seconds, sliding to 5 at the buzzer. Up to 100.</li>
+      <li><span>Rank</span>At full time, see where you finished against today's players.</li>
+    </ul>
+    <button class="btn go" id="go" type="button">Kick off</button>
+  </section>`;
+  document.getElementById('go').onclick = () => { i = 0; S = []; ask(); };
+}
+
+let timer = 0, t0 = 0, val = '', locked = true;
+function ask(){
+  const q = Q[i], words = q.q.split(' ');
+  val = ''; locked = true;
+  app.innerHTML = `<section class="card">
+    <div class="status"><div class="qn"><b>${i+1}</b><span class="eyebrow">of ${Q.length}</span></div>
+      <div class="dots" aria-hidden="true">${Q.map((_,k)=>`<i class="${k<i?(S[k].p?'ok':'no'):k===i?'now':''}"></i>`).join('')}</div>
+      <div class="tot"><b>${S.reduce((n,s)=>n+s.p,0)}</b><span class="eyebrow">pts</span></div></div>
+    <div class="q"><span class="tag ${q.d==='S'?'s':''}">${esc(q.label)} · ${q.d==='S'?'Super hard':'Hard'}</span>
+      <p class="sub" id="sub" aria-live="polite">${words.map(w=>`<span>${esc(w)}</span>`).join(' ')}</p></div>
+    <div class="secs" id="secs">Get ready</div><div class="clock" aria-hidden="true"><i id="bar"></i></div>
+    <div class="ans wait" id="ans">${keys(q)}</div>
+  </section>`;
+  wire(q);
+  const spans = [...document.querySelectorAll('#sub span')];
+  spans.forEach((s,k)=>setTimeout(()=>s.classList.add('on'), k*WORD));
+  setTimeout(go, spans.length*WORD + 150);
+}
+function keys(q){
+  if(q.type==='tf') return `<div class="keys tf"><button class="key" data-v="true" type="button">True</button><button class="key" data-v="false" type="button">False</button></div>`;
+  if(q.type==='letter') return `<div class="keys az">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<button class="key" data-v="${l}" type="button">${l}</button>`).join('')}</div>`;
+  return `<div class="npv" id="npv">&nbsp;</div><div class="keys np">${'123456789'.split('').map(n=>`<button class="key" data-n="${n}" type="button">${n}</button>`).join('')}
+    <button class="key dim" data-n="del" type="button">Del</button><button class="key" data-n="0" type="button">0</button><button class="key go" data-n="ok" type="button">Go</button></div>`;
+}
+function wire(q){
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>answer(b.dataset.v));
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ if(locked) return; const n=b.dataset.n;
+    if(n==='ok'){ if(val) answer(val); return; }
+    val = n==='del' ? val.slice(0,-1) : (val+n).slice(0, q.type==='year'?4:3);
+    document.getElementById('npv').textContent = val || ' '; });
+}
+function go(){
+  locked = false; document.getElementById('ans').classList.remove('wait'); t0 = performance.now();
+  const bar = document.getElementById('bar'), secs = document.getElementById('secs');
+  const step = () => { const s = (performance.now()-t0)/1000, left = Math.max(0, LIMIT-s);
+    bar.style.width = (left/LIMIT*100)+'%'; bar.className = left>5?'':left>2.5?'mid':'low'; secs.textContent = left.toFixed(1)+'s';
+    if(left<=0) return answer(null); timer = requestAnimationFrame(step); };
+  timer = requestAnimationFrame(step);
+}
+function answer(v){
+  if(locked) return; locked = true; cancelAnimationFrame(timer);
+  const q = Q[i], s = (performance.now()-t0)/1000, ok = v!=null && String(v).toUpperCase()===String(q.a).toUpperCase();
+  const p = ok ? pts(s) : 0; S.push({v, ok, p, s});
+  document.getElementById('ans').outerHTML = `<div class="flash ${ok?'ok':'no'}"><b>${ok?`Right · +${p}`:v==null?'Time up':'Wrong'}</b><p>${esc(q.show)}</p></div>`;
+  setTimeout(()=>{ i++; i<Q.length ? ask() : done(); }, ok ? 1300 : 2100);
+}
+function done(){
+  const total = S.reduce((n,s)=>n+s.p,0), band = Math.min(9, Math.floor(total/10));
+  const all = SAMPLE.reduce((a,b)=>a+b,0), below = SAMPLE.slice(0,band).reduce((a,b)=>a+b,0) + SAMPLE[band]/2;
+  const beat = Math.round(below/all*100), max = Math.max(...SAMPLE);
+  const share = `Counter Attack · ${total}/100 · beat ${beat}% today`;
+  app.innerHTML = `<section class="card"><div class="inner">
+    <span class="eyebrow">Full time · Training Ground</span>
+    <div class="big"><b>${total}</b><span>/ 100</span></div>
+    <div class="pct"><p>You beat <b>${beat}%</b> of today's players.</p>
+      <div class="hist" aria-hidden="true">${SAMPLE.map((n,k)=>`<i class="${k===band?'me':''}" style="height:${Math.max(6,n/max*100)}%"></i>`).join('')}</div>
+      <div class="hl" aria-hidden="true">${SAMPLE.map((_,k)=>`<span>${k*10}</span>`).join('')}</div>
+      <p class="note">Sample figures for the concept. Live, this uses an anonymous tally of today's scores and shows once 20 people have played.</p></div>
+    <p class="eyebrow">${esc(share)}</p>
+    <ul class="recap">${Q.map((q,k)=>{ const r=S[k]; return `<li><span class="n">${k+1}</span><span>${esc(q.q)}<small>${esc(q.show)}${r.ok?` · ${r.s.toFixed(1)}s`:r.v==null?' · no answer':` · you said ${esc(String(r.v).replace(/^true$/,'True').replace(/^false$/,'False'))}`} · <a href="${esc(q.src[1])}" target="_blank" rel="noopener">source</a></small></span><span class="p ${r.ok?'':'no'}">${r.p}</span></li>`; }).join('')}</ul>
+    <div class="row2"><button class="btn ghost" id="again" type="button">Play again</button><a class="btn" href="./">Done</a></div>
+  </div></section>`;
+  document.getElementById('again').onclick = () => { i = 0; S = []; ask(); };
+}
+intro();
+}
+</script>

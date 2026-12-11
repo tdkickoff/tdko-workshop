@@ -1,0 +1,22 @@
+{"questions":[
+ {"type":"tf","label":"True or false","q":"Leicester City won the 2015–16 Premier League title by ten points.","a":"true","show":"True: 81 points, ten clear","d":"H",
+  "src":["Sky Sports: Leicester City 2015/16 season review","https://www.skysports.com/football/news/10283289/leicester-city-201516-premier-league-season-review"]},
+ {"type":"num","label":"Number","q":"How many Premier League goals did Erling Haaland score in the 2022–23 season?","a":"36","show":"36","d":"H",
+  "src":["Olympics.com: most goals in a Premier League season","https://olympics.com/en/news/most-goals-scored-in-a-premier-league-season-football"]},
+ {"type":"letter","label":"First letter","q":"Who scored Manchester City's stoppage-time title winner against QPR in May 2012? Tap the first letter of his surname.","a":"A","show":"Sergio Agüero","d":"H",
+  "src":["SI: this day in sports history, Man City's title finish","https://www.si.com/soccer/2020/05/13/this-day-in-sports-history-manchester-city-premier-league-title-finish"]},
+ {"type":"year","label":"Year","q":"In which year did Wimbledon beat Liverpool 1–0 in the FA Cup final?","a":"1988","show":"1988 (Sanchez 37')","d":"H",
+  "src":["11v11: Wimbledon v Liverpool, 14 May 1988","https://www.11v11.com/matches/wimbledon-v-liverpool-14-may-1988-215942/"]},
+ {"type":"letter","label":"Guess the match","q":"Champions League final, Luzhniki Stadium, Moscow, 2008. 1–1 after extra time: Ronaldo 26', Lampard on the stroke of half-time. Won 6–5 on penalties. Who won? Tap the first letter.","a":"M","show":"Manchester United","d":"H",
+  "src":["UEFA: 2007/08 Manchester United 1-1 Chelsea (6-5 on pens)","https://uefa.com/uefachampionsleague/news/01e8-0e750333e183-06456a1441e7-1000--2007-08-manchester-united-fc-1-1-chelsea-fc-6-5-on-pens-r"]},
+ {"type":"tf","label":"True or false","q":"Brazil have never lost a penalty shoot-out at a World Cup.","a":"false","show":"False: Croatia beat them 4–2 on penalties in 2022","d":"H",
+  "src":["11v11: Croatia v Brazil, 9 December 2022","https://www.11v11.com/matches/croatia-v-brazil-09-december-2022-377804/"]},
+ {"type":"year","label":"Year","q":"In which year did Nottingham Forest first win the European Cup?","a":"1979","show":"1979 (1–0 v Malmö, Munich)","d":"S",
+  "src":["11v11: Malmö FF v Nottingham Forest, 30 May 1979","https://www.11v11.com/matches/malmo-ff-v-nottingham-forest-30-may-1979-307662/"]},
+ {"type":"letter","label":"First letter","q":"Which club did Arsène Wenger manage immediately before Arsenal? Tap the first letter.","a":"N","show":"Nagoya Grampus Eight","d":"S",
+  "src":["FourFourTwo: Wenger at Nagoya Grampus Eight","https://www.fourfourtwo.com/features/wenger-nagoya-grampus-eight-how-arsene-rediscovered-his-greatest-love-japan"]},
+ {"type":"num","label":"Number","q":"Just Fontaine still holds the record for goals at a single World Cup, set in 1958. How many did he score?","a":"13","show":"13","d":"S",
+  "src":["Guinness World Records: most goals in a single FIFA World Cup","https://www.guinnessworldrecords.com/world-records/most-goals-in-a-single-football-(soccer)-fifa-world-cup"]},
+ {"type":"letter","label":"First letter","q":"Who scored the first ever Premier League goal, in August 1992? Tap the first letter of his surname.","a":"D","show":"Brian Deane (Sheffield United v Manchester United)","d":"S",
+  "src":["Sky Sports: Brian Deane, the story of the first Premier League goal","https://www.skysports.com/football/news/11095/11867410/brian-deane-the-story-of-the-first-premier-league-goal"]}
+ ]}
