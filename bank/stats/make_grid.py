@@ -110,7 +110,7 @@ def build(raw, no, setname, rows=None):
         cs = cells(P, o, cols)
         if clean(cs) and (ex := examples(cs)): break
     else: raise SystemExit('no grid from those clubs can always be finished')
-    G = dict(kind='stat', no=no, set=setname, comp=raw['competition'], label=f"{raw['competition']} round {raw['round']}", dates=raw['dates'],
+    G = dict(kind='stat', no=no, set=setname, comp=raw['competition'], label=f"{raw['competition']} gameweek {raw['round']}", dates=raw['dates'],
              r=[['club', c] for c in o], c=[['stat', k, 1] for k in cols], rl=list(o), cl=[COLS[k][0] for k in cols],
              sw={k: COLS[k][1] for k in cols}, cd={k: DEFS[k] for k in cols}, ex=ex, P=P,
              src=[dict(title=f"{m['data']['homeTeam']['name']} {m['score']['final']} {m['data']['awayTeam']['name']}", url=m.get('url')) for m in raw['matches']],

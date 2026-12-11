@@ -189,7 +189,7 @@ body{margin-top:0}
   <tbody id="rows"><tr><td colspan="11">Loading…</td></tr></tbody><tfoot id="tot"></tfoot></table></div>
 </details>
 
-<script src="data/tiki-stat-days.js"></script>
+<script src="live/tiki-stat-days.js"></script>
 <details class="sec" id="sec-tiki" open><summary><h2>Tiki-Taka-Toe: stats v classic</h2></summary>
 <div class="tcard"><table>
   <thead><tr><th rowspan="2">Grid</th><th rowspan="2" class="grp">Days</th><th colspan="2" class="grp">Started a day</th><th colspan="2" class="grp">Finished a day</th><th colspan="2" class="grp">Finished %</th></tr>
@@ -338,7 +338,7 @@ function load(){ const my=++seq;
   .catch(()=>{ $('rows').innerHTML='<tr><td colspan="11">Stats not available right now.</td></tr>'; }); }
 
 /* Tiki-Taka-Toe stats v classic: the day-by-day Tiki numbers for the picked dates, split by grid type. TIKI_STAT_DAYS is filled in by make_perf.py. */
-const TIKI_STAT_DAYS=window.TIKI_STAT_DAYS||[];   // data/tiki-stat-days.js, written by build.py
+const TIKI_STAT_DAYS=window.TIKI_STAT_DAYS||[];   // live/tiki-stat-days.js, written by build.py
 function loadTiki(k){ fetch(`/api/stats?from=${S.from}&to=${S.to}&grain=day&game=tiki-taka-toe`,{headers:{'x-tdko-stats':k}}).then(r=>r.json()).then(j=>{
   const g={stat:{d:0,st:0,su:0,ft:0,fu:0},classic:{d:0,st:0,su:0,ft:0,fu:0}};
   (j.series||[]).forEach(r=>{ if(!r.st) return; const x=g[TIKI_STAT_DAYS.includes(r.k)?'stat':'classic']; x.d++; ['st','su','ft','fu'].forEach(f=>x[f]+=r[f]||0); });

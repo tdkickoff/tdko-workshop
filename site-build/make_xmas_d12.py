@@ -43,7 +43,7 @@ def r12(a,b,n=1):
 r12('<script src="data/tiki-players.js?v=','<script data-x="',1)
 t=re.sub(r'<script data-x="[0-9a-f]+"></script>','<script>window.XMASG='+json.dumps(G,ensure_ascii=False)+';if(!window.TDKO_TEST)location.replace("./");</script>'+GUARD(12),t,count=1)
 r12("<title>Tiki-Taka-Toe</title>","<title>12 Days of Christmas · Day 12</title>")
-t=re.sub(r'<script src="data/tiki-stats\.js\?v=[0-9a-f]+"></script>\n','',t,count=1)
+t=t.replace('<script src="live/tiki-stats.js"></script>\n','',1)
 r12("const G0 = window.TDKO_TEST ? TDKO_T : GRIDS[(dayNo-1) % GRIDS.length];","const G0 = XMASG;")
 r12("if(!window.TDKO_TEST && dayNo > GRIDS.length && !STATG[dayNo]){","if(false){")
 r12("KEY = 'tikitaka:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');","KEY = 'xmas12:d12' + (REPLAY?':replay':'');")

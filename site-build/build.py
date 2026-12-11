@@ -37,7 +37,7 @@ def tiki_stat_grids(test=None):
     # dates that played (or will play) an approved stats grid: the Performance page's stats v classic table reads these
     days = sorted((_dt.date(2026, 11, 16) + _dt.timedelta(days=json.load(open(f))['no'] - 1)).isoformat()
                   for f in glob.glob('/home/claude/bank/stats/grids/*.json') if json.load(open(f))['status'] == 'approved')
-    open(f'{ROOT}/data/tiki-stat-days.js', 'w').write('window.TIKI_STAT_DAYS = ' + json.dumps(days) + ';\n')
+    os.makedirs(f'{ROOT}/live', exist_ok=True); open(f'{ROOT}/live/tiki-stat-days.js', 'w').write('window.TIKI_STAT_DAYS = ' + json.dumps(days) + ';\n')
     return '/* Tiki-Taka-Toe stats grids: bank/stats/make_grid.py */\nwindow.TDKO_STATGRIDS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
 def trim_stat_grid(g):
     keys = {c[1] for c in g['c']}
@@ -110,8 +110,8 @@ for src, gid in GAMES.items():
             s = f'<script src="data/tiki-players.js?v={_hl.md5(_pl.encode()).hexdigest()[:8]}"></script>\n' + s
             # stats grids (bank/stats/make_grid.py): approved ones from yesterday on, trimmed to what the game reads; they replace that day's classic grid
             _sg = tiki_stat_grids()
-            open(f'{ROOT}/data/tiki-stats.js','w').write(_sg)
-            s = '<script src="data/tiki-stats.js"></script>\n' + s   # no ?v=: the nightly grid job updates only the data files (bank/stats/publish.sh)
+            open(f'{ROOT}/live/tiki-stats.js','w').write(_sg)
+            s = '<script src="live/tiki-stats.js"></script>\n' + s   # live/ is never cached long (see _headers): the nightly grid job updates only these files (bank/stats/publish.sh)
         # "Report a problem": opens an email to hello@tdko.app with the game, puzzle number and date filled in
         NAMES = {'fast-break':'Fast Break','whos-that-baller':"Who's That Baller",'in-the-mixer':'In The Mixer','link-up-play':'Link Up Play','squad-goals':'Squad Goals',
                  'shirt-swap':'Shirt Swap','tiki-taka-toe':'Tiki-Taka-Toe','offside':'Offside','top-four':'Top Four','ranked-highly':'Ranked Highly','clean-sweep':'Clean Sweep','cup-run':'Cup Run'}
