@@ -119,6 +119,35 @@ def clashes(i, d):
         if set(i['year']) & set(re.findall(r'\b(19\d\d|20\d\d)\b', fp)) and len(caps(i['prompt']) & caps(fp)) >= 1: return True
     return False
 
+# ---------- guess the player: one a day ----------
+from players import PLAYERS, W as WIKI
+from crests import CRESTS
+HARDER = {'Gheorghe Hagi', 'Enzo Francescoli', 'Iván Zamorano', 'Jay-Jay Okocha', 'Kevin Keegan', 'Michael Laudrup'}
+def player_q(p):
+    name, letters, clue, spells, page = p
+    clubs = [dict(zip(('code', 'c1', 'c2'), CRESTS[s if isinstance(s, str) else s[0]]), n=s if isinstance(s, str) else s[0],
+                  **({'loan': 1} if not isinstance(s, str) else {})) for s in spells]
+    for k, v in ((", Champions League winner", " who won the Champions League"), (", Ballon d'Or winner", " who won the Ballon d'Or"),
+                 (", World Cup winner", " who won the World Cup"), (", European Cup winner", " who won the European Cup")): clue = clue.replace(k, v)
+    return dict(type='letter', label='Guess the player', q=f"Who is this {clue}? Tap the first letter of his surname.",
+                a=letters, show=name, clubs=clubs, d='S' if name in HARDER else 'H', src=[f'Wikipedia: {name}', WIKI + page], key=norm(name))
+PQ = [player_q(p) for p in PLAYERS]; random.shuffle(PQ)
+def player_clash(q, d):
+    k, sur = q['key'], norm(q['show'].split()[-1])
+    return any(k in o or (len(sur) > 4 and sur in o) for dd in (d, d - datetime.timedelta(1)) for o in OTHER[dd][0])
+
+# one player per day with no clash: match days to players (augmenting paths)
+OK = {n: [k for k, q in enumerate(PQ) if not player_clash(q, d)] for n, d in enumerate(dates)}
+owner = {}
+def place(n, seen):
+    for k in OK[n]:
+        if k in seen: continue
+        seen.add(k)
+        if k not in owner or place(owner[k], seen): owner[k] = n; return True
+    return False
+for n in range(DAYS): assert place(n, set()), f'no clash-free player for {dates[n]}'
+DAY_PLAYER = {n: PQ[k] for k, n in owner.items()}
+
 # ---------- match cards ----------
 cards = json.load(open('/home/claude/bank/counter/cards.json'))
 card_days = [round(k * DAYS / len(cards)) for k in range(len(cards))]
@@ -133,7 +162,8 @@ for n, d in enumerate(dates):
         cd = cards[card_days.index(n)]
         day.append(dict(cd['q'], card=cd['card']))
         used_key.add(norm(cd['answer_name']))
-    want = {'tf': 2, 'pick': 2, 'letter': 4, 'year': 1}
+    pq = DAY_PLAYER[n]; day.append(dict(pq)); used_key.add(pq['key'])
+    want = {'tf': 2, 'pick': 2, 'letter': 3, 'year': 1}
     for loose, i in [(L, i) for L in (0, 1) for i in sorted(pool, key=lambda i: last_seen.get(i['pat'], -9))]:
         if len(day) == 10: break
         if i not in pool: continue
@@ -155,6 +185,7 @@ for n, d in enumerate(dates):
     day.sort(key=lambda q: (q['d'] == 'S', q['type'] == 'year'))   # Hard first, Super hard last
     if any('card' in q for q in day):   # match card sits in the middle
         cq = next(q for q in day if 'card' in q); day.remove(cq); day.insert(4, cq)
+    pq = next(q for q in day if 'clubs' in q); day.remove(pq); day.insert(2, pq)   # guess the player is the third question
     plan[str(NO0 + n)] = dict(date=d.isoformat(), questions=day)
 
 json.dump(plan, open('/home/claude/bank/counter/plan.json', 'w'), ensure_ascii=False, indent=1)

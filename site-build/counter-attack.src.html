@@ -86,6 +86,12 @@ main{display:flex;flex-direction:column;gap:14px}
 .mce span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .mce i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .mce li.miss i{background:transparent;box-shadow:inset 0 0 0 2px var(--bad)}
+.cc{list-style:none;margin:0;padding:8px 10px;border:1px solid var(--line);background:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;counter-reset:cc}
+.cc li{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.1;min-width:0;counter-increment:cc}
+.cc li::before{content:counter(cc);font-family:var(--f-mono);font-size:11px;color:var(--muted);width:10px;flex:none}
+.cc .crest{width:18px;height:21px;flex:none}
+.cc span{min-width:0;overflow-wrap:anywhere}
+.cc small{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-transform:uppercase}
 .npv{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:40px;line-height:1;text-align:center;padding:4px 0 10px;min-height:40px;font-variant-numeric:tabular-nums}
 .flash{padding:22px 18px;display:flex;flex-direction:column;gap:6px}
 .flash b{font-family:var(--f-display);font-weight:900;font-stretch:70%;font-size:34px;line-height:1;text-transform:uppercase}
@@ -163,7 +169,7 @@ function ask(){
       <div class="dots" aria-hidden="true">${Q.map((_,k)=>`<i class="${k<i?(S[k].p?'ok':'no'):k===i?'now':''}"></i>`).join('')}</div>
       <div class="tot"><b>${S.reduce((n,s)=>n+s.p,0)}</b><span class="eyebrow">pts</span></div></div>
     <div class="q"><span class="tag ${q.d==='S'?'s':''}">${esc(q.label)} · ${q.d==='S'?'Super hard':'Hard'}</span>
-      ${q.card?matchCard(q.card):''}<p class="sub" id="sub" aria-label="${esc(q.q)}">${words.map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>
+      ${q.card?matchCard(q.card):''}${q.clubs?clubCard(q.clubs):''}<p class="sub" id="sub" aria-label="${esc(q.q)}">${words.map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>
     <div class="secs" id="secs">Get ready</div><div class="clock" aria-hidden="true"><i id="bar"></i></div>
     <div class="ans wait" id="ans">${keys(q)}</div>
   </section>`;
@@ -171,6 +177,13 @@ function ask(){
   const cs = [...document.querySelectorAll('#sub .c')];
   cs.forEach((s,k)=>setTimeout(()=>s.classList.add('on'), k*CHAR));
   setTimeout(go, cs.length*CHAR + 250);
+}
+/* guess the player: club history in order, each club as our own plain shield in its colours (the same crest as Cup Run) */
+function crest(t){ const a=t.c1, b=t.c2, light=(h=>{ const n=parseInt(h.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150; })(a);
+  return `<svg class="crest" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2h22v12c0 7-5 11-11 14C7 25 2 21 2 14z" fill="${a}" stroke="${b}" stroke-width="2"/><path d="M2 20c3 0 8-1 22-6v0c0 6-5 10-11 14C8 26 3 23 2 20z" fill="${b}" opacity=".35"/>
+    <text x="13" y="15" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="7" fill="${light?'#0E1712':'#fff'}">${esc(t.code)}</text></svg>`; }
+function clubCard(cs){
+  return `<ol class="cc">${cs.map((c,k)=>`<li>${crest(c)}<span>${esc(c.n)}${c.loan?' <small>loan</small>':''}</span></li>`).join('')}</ol>`;
 }
 function matchCard(c){
   return `<div class="mc"><div class="mch"><span>${esc(c.comp)}</span><span>${esc(c.venue)}</span></div>
