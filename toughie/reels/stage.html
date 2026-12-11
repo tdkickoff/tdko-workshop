@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0B110E;--ink:#EAF0EC;--mute:#8FA59A;--acc:#34D27F;--line:#22312A;--card:#121A16}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+.pitch{position:absolute;inset:0;opacity:.5}
+.eb{position:absolute;left:72px;top:84px;font:600 26px "DejaVu Sans Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.eb b{color:var(--acc);font-weight:600}
+.hl{position:absolute;left:72px;right:72px;top:150px;font-family:"Inter Display";font-weight:900;font-size:128px;line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+.hl span{display:block}
+.hl .a{color:var(--acc)}
+.phone{position:absolute;left:50%;top:640px;width:574px;height:1088px;margin-left:-287px;border-radius:64px;background:#000;padding:16px;box-shadow:0 0 0 3px #2A3A32,0 40px 80px rgba(0,0,0,.5)}
+.phone .scr{width:100%;height:100%;border-radius:50px;overflow:hidden;position:relative;background:var(--bg)}
+.phone iframe{position:absolute;left:0;top:0;width:390px;height:776px;border:0;transform-origin:0 0;transform:scale(1.3897)}
+.cap{position:absolute;left:72px;right:72px;top:1756px;font:600 46px/1.2 Inter,sans-serif;text-align:center}
+.cap b{color:var(--acc);font-weight:700}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:44px}
+.end .logo{font-family:"Inter Display";font-weight:900;font-size:150px;line-height:.9;text-transform:uppercase;letter-spacing:-.02em}
+.end .logo i{font-style:normal;color:var(--acc);display:block}
+.end .sub{font:600 30px "DejaVu Sans Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.end .big{font-family:"Inter Display";font-weight:900;font-size:76px;line-height:1;text-transform:uppercase}
+.end .btn{background:var(--acc);color:#06110B;font-family:"Inter Display";font-weight:900;font-size:72px;padding:26px 70px;letter-spacing:.01em}
+.end .foot{font:600 44px Inter,sans-serif}
+.end .foot b{color:var(--acc)}
+.pct{position:absolute;left:96px;right:96px;top:760px;background:var(--card);border:2px solid var(--line);padding:64px 64px 56px}
+.pct .k{font:600 28px "DejaVu Sans Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pct .n{font-family:"Inter Display";font-weight:900;font-size:300px;line-height:.9;color:var(--acc);margin-top:22px}
+.pct .t{font:600 52px/1.15 Inter,sans-serif;margin-top:16px}
+.hist{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;align-items:end;height:220px;margin-top:56px}
+.hist i{background:#2A3A32;display:block}
+.hist i.me{background:var(--acc)}
+.fade{opacity:0}
+</style></head><body>
+<svg class="pitch" viewBox="0 0 1080 1920" aria-hidden="true"><g fill="none" stroke="#1A2820" stroke-width="4"><circle cx="540" cy="960" r="230"/><path d="M0 960H1080"/><rect x="250" y="-4" width="580" height="260"/><rect x="250" y="1664" width="580" height="260"/></g></svg>
+<div class="eb" id="eb"></div>
+<div class="hl" id="hl"></div>
+<div class="phone fade" id="phone"><div class="scr"><iframe id="f"></iframe></div></div>
+<div class="cap" id="cap"></div>
+<div id="extra"></div>
+<script>
+/* scene engine: everything moves on performance.now(), which the recorder steps one frame at a time */
+const $=id=>document.getElementById(id), ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+let S=null, t0=0;
+window.frameSrc=u=>{ $('f').src=u; };
+window.scene=s=>{ S=s; t0=performance.now();
+  $('eb').innerHTML=s.eb||''; $('hl').style.fontSize=(s.size||128)+'px'; $('hl').innerHTML=(s.hl||[]).map((l,k)=>`<span class="${l.a?'a':''}" data-k="${k}">${l.t}</span>`).join('');
+  const top=Math.min(632, 150+$('hl').offsetHeight+64); $('phone').style.top=top+'px'; $('cap').style.top=(top+1088+40)+'px';
+  $('cap').innerHTML=s.cap||''; $('extra').innerHTML=s.extra||''; $('phone').classList.toggle('fade',!s.phone); };
+function tick(){ requestAnimationFrame(tick); if(!S) return; const t=(performance.now()-t0)/1000;
+  document.querySelectorAll('#hl span').forEach(e=>{ const k=+e.dataset.k, p=ease((t-k*.18)/.45); e.style.opacity=p; e.style.transform=`translateY(${(1-p)*60}px)`; });
+  const c=$('cap'), pc=ease((t-.35)/.5); c.style.opacity=pc; c.style.transform=`translateY(${(1-pc)*30}px)`;
+  const ph=$('phone'); if(!S.phone){ ph.style.opacity=0; } else { const pp=ease((t-.1)/.6); ph.style.opacity=S.phoneIn?pp:1; ph.style.transform=S.phoneIn?`translateY(${(1-pp)*140}px)`:'none'; }
+  document.querySelectorAll('[data-in]').forEach(e=>{ const p=ease((t-(+e.dataset.in))/.5); e.style.opacity=p; e.style.transform=`translateY(${(1-p)*50}px) scale(${.96+.04*p})`; });
+  document.querySelectorAll('[data-count]').forEach(e=>{ const to=+e.dataset.count, p=ease((t-.4)/1.4); e.textContent=Math.round(to*p)+'%'; });
+  document.querySelectorAll('[data-grow]').forEach((e,k)=>{ const p=ease((t-.5-k*.06)/.6); e.style.height=(+e.dataset.grow*p)+'%'; });
+}
+tick();
+</script></body></html>
