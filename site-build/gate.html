@@ -6,7 +6,9 @@
 var TDKO_TEST_NO=14;
 (function(){var tester=false,FLAG=(Date.now()>=Date.UTC(2026,10,30)?'4':'3');
 try{var q=location.search.match(/[?&]tester=([^&#]+)/);if(q){var v=decodeURIComponent(q[1]).toUpperCase();if(v==='OFF')localStorage.removeItem('tdko-tester');}
-tester=localStorage.getItem('tdko-tester')===FLAG;window.TDKO_TEST=tester;if(tester)document.documentElement.classList.add('tdko-test');}catch(e){window.TDKO_TEST=false;}})();
+tester=localStorage.getItem('tdko-tester')===FLAG;window.TDKO_TEST=tester;if(tester)document.documentElement.classList.add('tdko-test');}catch(e){window.TDKO_TEST=false;}
+/* launch switch (owner, 11 Dec 2026): sign-in, leaderboards, percentiles and Counter Attack open to everyone from midnight Mon 14 Dec, the player's own time; the Training Ground has them now */
+window.TDKO_ACC=!!window.TDKO_TEST||Date.now()>=new Date(2026,11,14).getTime();if(window.TDKO_ACC)document.documentElement.classList.add('tdko-acc');})();
 function tdkoTestBox(){return '<section class="card replaybox"><div class="inner"><span class="eyebrow">Training Ground · doesn’t count</span><p>Same puzzle every time. Nothing here touches your scores, streaks or stats.</p><button class="btn ghost" type="button" data-replay>Play again</button></div></section>';}
 </script>
 <script>/* Share cards: Safari draws canvas text without the condensed font width, so long lines could run off the card.

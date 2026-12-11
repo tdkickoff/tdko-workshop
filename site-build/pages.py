@@ -59,26 +59,30 @@ contact_body = (f'''
 </section>''')
 
 OPTOUT = open('/home/claude/site-build/privacy_optout.html').read()
-ACCOUNTS_LIVE = False   # sign-in and leaderboards (owner, 11 Dec 2026): Training Ground only. Set True when they go live, so this notice changes first.
-ACCOUNT_PRIVACY = """
+# Sign-in, leaderboards and percentiles go live at midnight on Mon 14 Dec 2026 (owner, 11 Dec): the notice carries both versions and
+# swaps itself at that moment (player's own clock), so it changes no later than the features do. v(before, after) marks each difference.
+v = lambda a, b: f'<span class="pv-old">{a}</span><span class="pv-new">{b}</span>'
+ACCOUNT_PRIVACY = """<div class="pv-new">
   <h2>Signing in (optional, free)</h2>
   <p>You can sign in with Google to keep your streaks and scores on every device and appear on the leaderboards. You don't have to: everything works without it.</p>
   <p>When you sign in, Google tells us a number that identifies your account. We don't receive or keep your email address, name or photo. We keep that number, your leaderboard name (we make one up, and you can change it), and each day's results from your devices: which games you played, finished or gave up, and your scores. A cookie keeps you signed in on that device for up to 180 days; it does nothing else.</p>
   <p>Your leaderboard name, scores and number of plays are shown on the public leaderboards. You can change your name or delete your account, with all its results, at any time from your account page.</p>
   <h2>How you compare</h2>
-  <p>After a game, we show how your score compares with everyone who played that day. To do that, each device's first finished score of the day is sent with its random ID (below), never your name.</p>""" if ACCOUNTS_LIVE else ''
+  <p>After a game, we show how your score compares with everyone who played that day. To do that, each device's first finished score of the day is sent with its random ID (below), never your name.</p></div>"""
+PV_SWITCH = """<style>.pv-new{display:none}html.pv-on .pv-new{display:revert}html.pv-on .pv-old{display:none}</style>
+<script>if(Date.now()>=new Date(2026,11,14).getTime()) document.documentElement.classList.add('pv-on');</script>"""
 
-privacy = f'''
+privacy = f'''{PV_SWITCH}
 <section class="card">
-  <p class="lede">Short version: we don't ask who you are, we don't track you, and your game progress stays on your own device.</p>
+  <p class="lede">Short version: {v("we don't ask who you are, we don't track you, and your game progress stays on your own device.", "we don't ask who you are and we don't track you. Your game progress stays on your own device unless you choose to sign in.")}</p>
   <h2>Your game progress</h2>
-  <p>Your scores, streaks and today's progress are saved in your browser's local storage on your device. They are never sent to us. Clearing your browser data, or switching device, starts you afresh.</p>
-  <h2>{'No ads or tracking' if ACCOUNTS_LIVE else 'No accounts, ads or tracking'}</h2>
-  <p>{'There are no adverts and no tracking cookies on The Daily Kick Off, and signing in is optional.' if ACCOUNTS_LIVE else 'There are no logins, no adverts and no tracking cookies on The Daily Kick Off.'} We use Cloudflare Web Analytics, which counts visits without cookies or personal data.</p>
+  <p>Your scores, streaks and today's progress are saved in your browser's local storage on your device. {v("They are never sent to us.", "They aren't sent to us unless you sign in (below), apart from your first score of the day for the comparison (below).")} Clearing your browser data, or switching device, starts you afresh.</p>
+  <h2>{v('No accounts, ads or tracking', 'No ads or tracking')}</h2>
+  <p>{v('There are no logins, no adverts and no tracking cookies on The Daily Kick Off.', 'There are no adverts and no tracking cookies on The Daily Kick Off, and signing in is optional.')} We use Cloudflare Web Analytics, which counts visits without cookies or personal data.</p>
 {ACCOUNT_PRIVACY}
   <h2>Visit and play counts</h2>
   <p>To count visits and unique players, your device gets a random ID stored in your browser. It isn't linked to your name, email or location, and we only keep the ID and the date it was first seen.</p>
-  <p>We also count how many players start and finish each game each day (and whether they gave up), using the same random ID so each device is counted once, and how many times games are finished, replays included. This helps us see which games people enjoy and where they stop. Your scores and answers are not sent.</p>
+  <p>We also count how many players start and finish each game each day (and whether they gave up), using the same random ID so each device is counted once, and how many times games are finished, replays included. This helps us see which games people enjoy and where they stop. {v('Your scores and answers are not sent.', 'Your answers are not sent.')}</p>
   <h2>Don't want to be counted?</h2>
   <p>You can switch the counting off for this device. You'll still see the counters, but your visits and plays won't be added to them. It's free and doesn't change how the games work.</p>
   <label style="flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-size:16px;color:var(--ink)"><input type="checkbox" id="nocount" style="width:22px;height:22px;padding:0;accent-color:var(--accent)"> Don't count my visits and plays on this device</label>
@@ -97,7 +101,7 @@ privacy = f'''
   <h2>Your rights</h2>
   <p>You can ask what we hold about you, or ask us to delete it, through our <a href="contact.html">contact page</a>.</p>
   <h2>Changes</h2>
-  <p>If we add accounts, streaks across devices or stats, we'll update this page first. Last updated November {YEAR}.</p>
+  <p>{v(f"If we add accounts, streaks across devices or stats, we'll update this page first. Last updated November {YEAR}.", f'If we change what we keep, we update this page first. Last updated 14 December {YEAR}.')}</p>
 </section>'''
 
 open('/home/claude/site-build/contact.html','w').write(page('Contact', 'Contact <i>us</i>', contact_body))

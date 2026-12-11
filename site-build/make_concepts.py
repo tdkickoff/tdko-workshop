@@ -1,4 +1,4 @@
-"""Training Ground game concepts, built from the packaged Cup Run page's <head> (theme, fonts, Training Ground switch) so they
+"""Counter Attack (and any future game concept), built from the packaged Cup Run page's <head> (theme, fonts, Training Ground switch) so they
 match the site. Each concept = a page source in site-build + its data (window.<var> = json). Run by package.py.
   Counter Attack (11 Dec 2026): counter-attack.src.html + the bank (each day's ten, loaded from bank/counter/plan.json)"""
 import json
@@ -11,6 +11,7 @@ def page(name, data):
     body = open(f'/home/claude/site-build/{name}.src.html').read()
     body = body.replace('<header class="top">', '<a class="back" href="./">← The Daily Kick Off</a>\n  <header class="top">', 1)
     js = '<script>' + ''.join(f'window.{k}={j(v)};' for k, v in data.items()) + '</script>\n'
+    js = open('/home/claude/site-build/streak.html').read() + open('/home/claude/site-build/pro-soon.html').read() + js   # streaks, percentile and the Pro card, the same as every daily game
     open(f'{SITE}/{name}.html', 'w').write(head + js + body + '</body></html>')
     print(f'{name}.html')
 

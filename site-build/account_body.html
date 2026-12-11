@@ -1,5 +1,5 @@
 <script>/* Account (free sign-in with Google, owner 11 Dec 2026). Training Ground only while it's being built. */
-(function(){ var t=false; try{ t=localStorage.getItem('tdko-tester')===(Date.now()>=Date.UTC(2026,10,30)?'4':'3'); }catch(e){} window.TDKO_TEST=t; if(!t) location.replace('./'); })();</script>
+(function(){ var t=false; try{ t=localStorage.getItem('tdko-tester')===(Date.now()>=Date.UTC(2026,10,30)?'4':'3'); }catch(e){} window.TDKO_TEST=t; if(!t && !(Date.now()>=new Date(2026,11,14).getTime())) location.replace('./'); })();</script>
 <section class="card" id="acct">
   <p class="lede">Sign in to keep your streaks on every device and appear on the leaderboards. It's free.</p>
   <p class="note">Checking…</p>

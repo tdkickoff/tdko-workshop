@@ -6,7 +6,9 @@
 var TDKO_TEST_NO=14;
 (function(){var tester=false,FLAG=(Date.now()>=Date.UTC(2026,10,30)?'4':'3');
 try{var q=location.search.match(/[?&]tester=([^&#]+)/);if(q){var v=decodeURIComponent(q[1]).toUpperCase();if(v==='OFF')localStorage.removeItem('tdko-tester');}
-tester=localStorage.getItem('tdko-tester')===FLAG;window.TDKO_TEST=tester;if(tester)document.documentElement.classList.add('tdko-test');}catch(e){window.TDKO_TEST=false;}})();
+tester=localStorage.getItem('tdko-tester')===FLAG;window.TDKO_TEST=tester;if(tester)document.documentElement.classList.add('tdko-test');}catch(e){window.TDKO_TEST=false;}
+/* launch switch (owner, 11 Dec 2026): sign-in, leaderboards, percentiles and Counter Attack open to everyone from midnight Mon 14 Dec, the player's own time; the Training Ground has them now */
+window.TDKO_ACC=!!window.TDKO_TEST||Date.now()>=new Date(2026,11,14).getTime();if(window.TDKO_ACC)document.documentElement.classList.add('tdko-acc');})();
 function tdkoTestBox(){return '<section class="card replaybox"><div class="inner"><span class="eyebrow">Training Ground · doesn’t count</span><p>Same puzzle every time. Nothing here touches your scores, streaks or stats.</p><button class="btn ghost" type="button" data-replay>Play again</button></div></section>';}
 </script>
 <script>/* Share cards: Safari draws canvas text without the condensed font width, so long lines could run off the card.
@@ -247,7 +249,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
   <section class="hero">
     <span class="crest" aria-hidden="true"><svg viewBox="20 95 472 290" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M28 237H484" stroke-width="6"/><circle cx="256" cy="237" r="115" stroke-width="8"/><path d="M142 117l22 22M164 117l-22 22" stroke-width="8"/><circle cx="366" cy="338" r="12" stroke-width="7"/><path class="pass" d="M284 222L343 170" stroke-width="9" stroke-dasharray="0.1 17"/><path class="pass head" d="M334 142L360 137L355 163Z" stroke-width="9" stroke-linejoin="round"/></g><circle class="ball" cx="256" cy="237" r="26"/></svg></span>
     <h1>The Daily<br><i>Kick Off</i></h1>
-    <p class="lede"><span class="dpl"><span id="ng">Nine</span> puzzles on today's fixture list. Get them all to full time before the next round drops at midnight.</span><span class="mpl">Twelve fresh football puzzles every day. Play them solo, or take on your mates live in Multiplayer.</span></p>
+    <p class="lede"><span class="dpl"><span id="ng">Nine</span> puzzles on today's fixture list. Get them all to full time before the next round drops at midnight.</span><span class="mpl"><span class="ngw">Twelve</span> fresh football puzzles every day. Play them solo, or take on your mates live in Multiplayer.</span></p>
   </section>
 
   <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small><span class="livenow"><i aria-hidden="true"></i>Live now</span></a><a class="mpmode" id="mpBtn" href="#mpmenu" aria-controls="mpmenu" aria-expanded="false"><b>Multiplayer</b><small>Play with friends <span class="chev" aria-hidden="true">▾</span></small><span class="livenow"><i aria-hidden="true"></i>Live now</span></a></nav>
@@ -296,10 +298,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 var TDKO_PRO = (function(){
   var LOCK='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var F={
-    archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['All 12 games, every past matchday','First score counts']],
-    stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with all 12 done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
+    archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['Every daily game, every past matchday','First score counts']],
+    stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with every game done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
     extra:['Extra Time','Missed a day? Save your streak.','Extra Time lets you play a missed day from the last 30 days and keep your streak going.',['One for each game to start','Earn another after a month without using one','Save up to 3 per game']],
-    mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','All 12 games in Multiplayer']]
+    mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','Every daily game in Multiplayer']]
   };
   function tile(k,label,wide){ var f=F[k]; return '<button type="button" class="pt'+(wide?' wide':'')+'" data-pro="'+k+'" aria-label="'+(label||f[0])+': coming soon"><span class="pn">'+LOCK+(label||f[0])+'</span><span class="pd">'+f[1]+'</span></button>'; }
   function card(keys, title, labels, fold){ labels=labels||{};
@@ -551,7 +553,7 @@ async function tdkoCupCard(o){
 </script>
 <!--/tdko-cupsp-->
 <div class="duo"><script>document.write(TDKO_PRO.card(["archive","stats","extra","mp"],"",null,true));</script>
-<a class="lbtile" href="leaderboards.html" id="lbTile"><span class="pl"><b>Leaderboards</b><small>Today &amp; all-time ▸</small></span><span class="livenow tgonly"><i aria-hidden="true"></i>Live now</span></a></div>
+<a class="lbtile" href="leaderboards.html" id="lbTile"><span class="pl"><b>Leaderboards</b><small>Today &amp; all-time ▸</small></span><span class="livenow acc"><i aria-hidden="true"></i>Live now</span></a></div>
 <style>
 /* bottom row of the home grid (owner, 11 Dec 2026): TDKO Pro beside the free Leaderboards; Pro opens across the full width */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:-10px 0 0}
@@ -568,13 +570,13 @@ async function tdkoCupCard(o){
 .livenow i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:livepulse 1.8s ease-out infinite}
 @keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
 @media (prefers-reduced-motion:reduce){.livenow i{animation:none}}
-.livenow.tgonly{display:none}.tdko-test .livenow.tgonly{display:inline-flex}
+.livenow.acc{display:none}.tdko-acc .livenow.acc{display:inline-flex}
 .modes a.dpmode,.modes a.mpmode{justify-content:flex-start}
 .lbtile:hover{filter:brightness(1.08)}
 .lbtile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
-<script>/* Leaderboards are in the Training Ground until sign-in goes live; everyone else gets a short note */
-document.getElementById('lbTile').addEventListener('click',function(e){ if(window.TDKO_TEST) return; e.preventDefault();
+<script>/* Leaderboards: Training Ground now, everyone from Mon 14 Dec; until then players get a short note */
+document.getElementById('lbTile').addEventListener('click',function(e){ if(window.TDKO_ACC) return; e.preventDefault();
   var w=document.createElement('div'); w.className='prosheet'; w.innerHTML='<div class="box"><span class="eb">Coming soon</span><h2>Leaderboards</h2><p>Free daily and all-time leaderboards for every game are on the way. Sign in free with Google to keep your streaks on every device and see where you rank.</p><button type="button" id="lbOk">Got it</button></div>';
   document.body.appendChild(w); var close=function(){ w.remove(); }; w.addEventListener('click',function(ev){ if(ev.target===w||ev.target.id==='lbOk') close(); }); });</script>
 <script>
@@ -664,6 +666,7 @@ const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 
 const SOFT_LAUNCH_ENDS = '2026-11-30';   // soft launch runs 16-29 Nov; the world launch starts Mon 30 Nov
 const GAMES_ALL = [
   {id:'fast-break',       a:'Fast',      b:'Break',  file:'fast-break.html',       desc:'On the clock twenty quick-fire questions.', fmt:'20 questions · Speed quiz'},
+  {id:'counter-attack',   a:'Counter',   b:'Attack', file:'counter-attack.html',   desc:'Ten hard questions, read out fast. Ten seconds to answer each.', fmt:'10 questions · Tap to answer', from:'2026-12-14', newUntil:'2026-12-21', quiet:true},   // quiet: not teased before its start date
   {id:'whos-that-baller', a:"Who's That",b:'Baller', file:'whos-that-baller.html', desc:'Name the mystery footballer from his career file.', fmt:'Guess the player · 10 clues'},
   {id:'clean-sweep',      a:'Clean',     b:'Sweep',  file:'clean-sweep.html',      desc:'One list of footballers. Name them all before the clock runs out.', fmt:'Name 10, 15 or 20 · Against the clock', from:'2026-11-23', newUntil:SOFT_LAUNCH_ENDS},
   {id:'cup-run',          a:'Cup',       b:'Run',    file:'cup-run.html',          desc:'Every team they beat on the way to the trophy. Who lifted it?', fmt:'Guess the winners · 5 lives', from:'2026-11-23', newUntil:SOFT_LAUNCH_ENDS},
@@ -674,16 +677,16 @@ const GAMES_ALL = [
   {id:'top-four',         a:'Top',       b:'Four',   file:'top-four.html',         desc:'Rank four footballers before the clock runs your points down.', fmt:'Rank 4 · Against the clock', newUntil:'2026-11-23'},
   {id:'tiki-taka-toe',    a:'Tiki-Taka-',b:'Toe',    file:'tiki-taka-toe.html',    desc:'Fill the grid with footballers who fit each row and column.', fmt:'Guess 9 players · 5 lives'},   // paused (user, 23 Nov 2026) until new grids are ready
   {id:'shirt-swap',       a:'Shirt',     b:'Swap',   file:'shirt-swap.html',       desc:'Guess the surname on the back of the shirt.', fmt:'Guess the player · 3 modes · 6 lives'},
-  {id:'counter-attack',   a:'Counter',   b:'Attack', file:'counter-attack.html',   desc:'Ten hard questions, read out fast. Ten seconds to answer each.', fmt:'10 questions · Tap to answer', testOnly:true},
   {id:'ranked-highly',    a:'Ranked',    b:'Highly', file:'ranked-highly.html',    desc:'Higher or lower? Five right calls in a row to be ranked highly.', fmt:'Higher or lower · 5 calls', from:'2026-11-19', newUntil:SOFT_LAUNCH_ENDS},
 ];
 /* a game with a 'from' date joins the menu on that day (testers see it straight away) */
 const fromLabel = f => { const [y,m,d]=f.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); };
-const GAMES = GAMES_ALL.filter(g=>{ if(g.testOnly) return false; if(window.TDKO_TEST) return true; const d=new Date(), k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; if(g.pauseFrom && k>=g.pauseFrom) return false; return !g.from || k>=g.from; });
+const GAMES = GAMES_ALL.filter(g=>{ if(window.TDKO_TEST) return true; const d=new Date(), k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; if(g.pauseFrom && k>=g.pauseFrom) return false; return !g.from || k>=g.from; });
 const isNew = g => { if(!('newUntil' in g)) return false; const d=new Date(), k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; return (!g.from || k>=g.from) && (!g.newUntil || k<g.newUntil); };
-const SOON = GAMES_ALL.filter(g=>!GAMES.includes(g) && !g.testOnly);   // shown greyed out with their start date; Training Ground games stay hidden
-/* new game concepts: their own panels under the dailies, Training Ground only, not counted in the day's set */
-const TRIAL = window.TDKO_TEST ? GAMES_ALL.filter(g=>g.testOnly) : [];
+const SOON = GAMES_ALL.filter(g=>!GAMES.includes(g) && !g.quiet);   // shown greyed out with their start date, unless quiet
+const WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen'];
+/* the headline number: every game that has started (a resting game still counts), so it reads Thirteen from Mon 14 Dec */
+const NWC = (n => (WORDS[n]||String(n)).replace(/^./, c=>c.toUpperCase()))(GAMES_ALL.filter(g=>window.TDKO_TEST || !g.from || (d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date())>=g.from).length);
 /* Logos drawn like tactics-board chalk: O for a player, X for an opponent, arrows for runs and passes. */
 const svg = b => `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true">${b}</svg>`;
 const LOGO = {
@@ -717,7 +720,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const stk = id => { const s=tdkoStreak(id); if(!s.best) return '';
   return `<span class="stk${s.cur?' on':''}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1C6 4 2 5.5 2 9a4 4 0 0 0 8 0c0-2-1-3-2-4 0 1.5-.8 2.5-1.6 2.5C7 5.5 7 3 6 1Z"/></svg>Streak ${s.cur} · Best ${s.best}</span>`; };
 /* leaderboard link on each daily panel: straight to that game's board when signed in, otherwise to sign in first */
-const lbl = id => { if(!window.TDKO_TEST) return ''; let s=false; try{ s=!!localStorage.getItem('tdko-signed'); }catch(e){}
+const lbl = id => { if(!window.TDKO_ACC) return ''; let s=false; try{ s=!!localStorage.getItem('tdko-signed'); }catch(e){}
   return `<a class="lbl" href="${s?'leaderboards.html':'account.html'}?game=${id}">Leaderboard ▸</a>`; };
 function render(){
   const t = today(); shownKey = t.key;
@@ -728,25 +731,21 @@ function render(){
   document.getElementById('bar').innerHTML = GAMES.map(g=>`<span class="${status(g.id)}"></span>`).join('');
   document.getElementById('count').innerHTML = `<b>${done} of ${GAMES.length}</b> at full time`;
   document.getElementById('hint').textContent = '';   // the count on the left already shows when all are done
-  const trial = TRIAL.map(g=>`<li class="fx ready">
-      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span><span class="when">New concept · Training Ground only</span>${lbl(g.id)}</div>
-      <div class="side"><a class="btn" href="${g.file}">Kick off</a></div>
-    </li>`).join('');
-  document.getElementById('fixtures').innerHTML = GAMES.map((g,i)=>{ const s=status(g.id), gave=s==='done'&&st[g.id].gaveUp;
+  document.getElementById('fixtures').innerHTML = GAMES.map(g=>{ const s=status(g.id), gave=s==='done'&&st[g.id].gaveUp;
     return `<li class="fx ${s}">
       <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${stk(g.id)}${lbl(g.id)}</div>
       <div class="side">${s==='ready'?'':`<span class="badge ${s}">${BADGE[s]}</span>`}${gave?'<span class="badge gave">Gave up</span>':''}<a class="btn" href="${g.file}">${CTA[s]}</a></div>
-    </li>${i===0?trial:''}`; }).join('') + SOON.map(g=>`<li class="fx soon">
+    </li>`; }).join('') + SOON.map(g=>`<li class="fx soon">
       <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)} <i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${g.pauseFrom?'<span class="when">Taking a short break. New grids coming soon.</span>':`<span class="when">Available ${esc(fromLabel(g.from))}</span>`}</div>
       <div class="side"><span class="badge">${g.pauseFrom?'Back soon':'Coming soon'}</span><span class="btn" aria-disabled="true">Kick off</span></div>
     </li>`).join('');
-  const ngEl=document.getElementById('ng'); if(ngEl) ngEl.textContent='Twelve';   // the headline count stays at twelve, even while a game is resting
+  document.querySelectorAll('#ng,.ngw').forEach(e=>e.textContent=NWC);   // every game on the list today, counting any that are resting
   allDone(t, st, done);
 }
 
 /* ---------- every game at full time: a share card like the games' own, with the time from first kick-off to final whistle ---------- */
 const SITE = 'https://tdko.app/';
-const NG = GAMES.length, NW = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][NG]||String(NG);
+const NG = GAMES.length, NW = WORDS[NG]||String(NG);
 let allSig = '';
 function dur(ms){ const m=Math.round(ms/60000); if(ms<60000) return `${Math.max(1,Math.round(ms/1000))}s`; if(m<60) return `${m}m`; return `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`; }
 function allDone(t, st, done){
@@ -761,7 +760,7 @@ function allDone(t, st, done){
     let vid=localStorage.getItem('tdko-vid')||''; if(localStorage.getItem('tdko-nocount')!=='1') fetch('/api/play',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid,day:t.key,game:'all',event:'all8'})}).catch(()=>{}); } }catch(e){}
   const dateLabel=t.d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   const line = took!=null ? `All ${NG} puzzles at full time in ${dur(took)}` : `All ${NG} puzzles at full time`;
-  const text = `⚽ The Daily Kick Off · Matchday ${t.no}\n${line}${gave.length?` (${gave.length} gave up)`:''}\n${GAMES.map(g=>st[g.id].gaveUp?'🏳️':'✅').join('')}\n\nCan you complete them all? Twelve new football puzzles every day.\nPlay today's: ${SITE}`;
+  const text = `⚽ The Daily Kick Off · Matchday ${t.no}\n${line}${gave.length?` (${gave.length} gave up)`:''}\n${GAMES.map(g=>st[g.id].gaveUp?'🏳️':'✅').join('')}\n\nCan you complete them all? ${NWC} new football puzzles every day.\nPlay today's: ${SITE}`;
   const noUrl = text.replace(/\nPlay today's: .*$/,"\nPlay today's:");
   box.innerHTML = `<section class="card sharecard"><div class="inner share">
     <h3>All ${NW} at full time</h3>
@@ -1040,9 +1039,9 @@ header.top{margin-bottom:-6px}
   bar.hidden=true;
   setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
     if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
-  /* account button (Training Ground while accounts are built, 11 Dec 2026): a person by the light/dark button.
+  /* account button (Training Ground from 11 Dec 2026, everyone from Mon 14 Dec): a person by the light/dark button.
      Outline = not signed in (tip: Sign in); filled green with a dot = signed in (tip: Your account). */
-  if(window.TDKO_TEST && !/\/account(\.html)?$/.test(location.pathname)) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  if((window.TDKO_TEST || Date.now()>=new Date(2026,11,14).getTime()) && !/\/account(\.html)?$/.test(location.pathname)) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var ab=document.createElement('a'); ab.href='account.html'; ab.className='accbtn'+(signed?' in':''); var lab=signed?'Your account':'Sign in';
     ab.setAttribute('aria-label',lab); ab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg><span class="tip">'+lab+'</span>';
     var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); }catch(e){}

@@ -43,10 +43,10 @@
 var TDKO_PRO = (function(){
   var LOCK='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var F={
-    archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['All 12 games, every past matchday','First score counts']],
-    stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with all 12 done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
+    archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['Every daily game, every past matchday','First score counts']],
+    stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with every game done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
     extra:['Extra Time','Missed a day? Save your streak.','Extra Time lets you play a missed day from the last 30 days and keep your streak going.',['One for each game to start','Earn another after a month without using one','Save up to 3 per game']],
-    mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','All 12 games in Multiplayer']]
+    mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','Every daily game in Multiplayer']]
   };
   function tile(k,label,wide){ var f=F[k]; return '<button type="button" class="pt'+(wide?' wide':'')+'" data-pro="'+k+'" aria-label="'+(label||f[0])+': coming soon"><span class="pn">'+LOCK+(label||f[0])+'</span><span class="pd">'+f[1]+'</span></button>'; }
   function card(keys, title, labels, fold){ labels=labels||{};

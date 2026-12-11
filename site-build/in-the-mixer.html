@@ -6,7 +6,9 @@
 var TDKO_TEST_NO=14;
 (function(){var tester=false,FLAG=(Date.now()>=Date.UTC(2026,10,30)?'4':'3');
 try{var q=location.search.match(/[?&]tester=([^&#]+)/);if(q){var v=decodeURIComponent(q[1]).toUpperCase();if(v==='OFF')localStorage.removeItem('tdko-tester');}
-tester=localStorage.getItem('tdko-tester')===FLAG;window.TDKO_TEST=tester;if(tester)document.documentElement.classList.add('tdko-test');}catch(e){window.TDKO_TEST=false;}})();
+tester=localStorage.getItem('tdko-tester')===FLAG;window.TDKO_TEST=tester;if(tester)document.documentElement.classList.add('tdko-test');}catch(e){window.TDKO_TEST=false;}
+/* launch switch (owner, 11 Dec 2026): sign-in, leaderboards, percentiles and Counter Attack open to everyone from midnight Mon 14 Dec, the player's own time; the Training Ground has them now */
+window.TDKO_ACC=!!window.TDKO_TEST||Date.now()>=new Date(2026,11,14).getTime();if(window.TDKO_ACC)document.documentElement.classList.add('tdko-acc');})();
 function tdkoTestBox(){return '<section class="card replaybox"><div class="inner"><span class="eyebrow">Training Ground · doesn’t count</span><p>Same puzzle every time. Nothing here touches your scores, streaks or stats.</p><button class="btn ghost" type="button" data-replay>Play again</button></div></section>';}
 </script>
 <script>/* Share cards: Safari draws canvas text without the condensed font width, so long lines could run off the card.
@@ -245,8 +247,8 @@ function tdkoStreak(gid){
   return {cur, best:Math.max(best,cur), today, gaveToday};
 }
 /* Percentile on the full-time screen (owner, 11 Dec 2026): "You beat X% of today's players", from anonymous scores (/api/score).
-   Training Ground only until it goes live (TDKO_PCT_LIVE). Each device's first finished score of the day counts; replays and tests never do. */
-const TDKO_PCT_LIVE = false;
+   Training Ground first, everyone from Mon 14 Dec (TDKO_PCT_LIVE). Each device's first finished score of the day counts; replays and tests never do. */
+const TDKO_PCT_LIVE = Date.now()>=new Date(2026,11,14).getTime();   // launch: Mon 14 Dec
 function tdkoPctSlot(gid){
   if(!TDKO_PCT_LIVE && !window.TDKO_TEST) return '';
   let day='', score=null;
@@ -350,10 +352,10 @@ function tdkoPlay(day, game, event, gaveUp){ try{ if(window.TDKO_TEST || !day ||
 var TDKO_PRO = (function(){
   var LOCK='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var F={
-    archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['All 12 games, every past matchday','First score counts']],
-    stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with all 12 done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
+    archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['Every daily game, every past matchday','First score counts']],
+    stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with every game done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
     extra:['Extra Time','Missed a day? Save your streak.','Extra Time lets you play a missed day from the last 30 days and keep your streak going.',['One for each game to start','Earn another after a month without using one','Save up to 3 per game']],
-    mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','All 12 games in Multiplayer']]
+    mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','Every daily game in Multiplayer']]
   };
   function tile(k,label,wide){ var f=F[k]; return '<button type="button" class="pt'+(wide?' wide':'')+'" data-pro="'+k+'" aria-label="'+(label||f[0])+': coming soon"><span class="pn">'+LOCK+(label||f[0])+'</span><span class="pd">'+f[1]+'</span></button>'; }
   function card(keys, title, labels, fold){ labels=labels||{};
@@ -907,9 +909,9 @@ header.top{margin-bottom:-6px}
   bar.hidden=true;
   setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
     if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
-  /* account button (Training Ground while accounts are built, 11 Dec 2026): a person by the light/dark button.
+  /* account button (Training Ground from 11 Dec 2026, everyone from Mon 14 Dec): a person by the light/dark button.
      Outline = not signed in (tip: Sign in); filled green with a dot = signed in (tip: Your account). */
-  if(window.TDKO_TEST && !/\/account(\.html)?$/.test(location.pathname)) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  if((window.TDKO_TEST || Date.now()>=new Date(2026,11,14).getTime()) && !/\/account(\.html)?$/.test(location.pathname)) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var ab=document.createElement('a'); ab.href='account.html'; ab.className='accbtn'+(signed?' in':''); var lab=signed?'Your account':'Sign in';
     ab.setAttribute('aria-label',lab); ab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg><span class="tip">'+lab+'</span>';
     var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); }catch(e){}

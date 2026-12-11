@@ -251,9 +251,9 @@ header.top{margin-bottom:-6px}
   bar.hidden=true;
   setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
     if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
-  /* account button (Training Ground while accounts are built, 11 Dec 2026): a person by the light/dark button.
+  /* account button (Training Ground from 11 Dec 2026, everyone from Mon 14 Dec): a person by the light/dark button.
      Outline = not signed in (tip: Sign in); filled green with a dot = signed in (tip: Your account). */
-  if(window.TDKO_TEST && !/\/account(\.html)?$/.test(location.pathname)) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  if((window.TDKO_TEST || Date.now()>=new Date(2026,11,14).getTime()) && !/\/account(\.html)?$/.test(location.pathname)) try{ var signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var ab=document.createElement('a'); ab.href='account.html'; ab.className='accbtn'+(signed?' in':''); var lab=signed?'Your account':'Sign in';
     ab.setAttribute('aria-label',lab); ab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg><span class="tip">'+lab+'</span>';
     var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); }catch(e){}

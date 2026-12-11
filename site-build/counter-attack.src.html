@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Counter Attack (concept, Training Ground only, 11 Dec 2026): ten hard questions, each read out like a subtitle, then 10 seconds
+/* Counter Attack (owner, 11 Dec 2026; a daily from Mon 14 Dec): ten hard questions, each read out like a subtitle, then 10 seconds
    to answer by tapping (true/false, a first letter, or a number). Speed scores; the end shows where you rank today.
    Same tokens and parts as the daily games. */
 :root{
@@ -104,12 +104,6 @@ main{display:flex;flex-direction:column;gap:14px}
 .big{display:flex;align-items:baseline;gap:8px}
 .big b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:96px;line-height:.85}
 .big span{font-family:var(--f-mono);font-size:22px;color:var(--muted)}
-.pct{display:flex;flex-direction:column;gap:6px}
-.pct p{margin:0;font-size:18px}
-.pct p b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px}
-.hist{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;align-items:end;height:56px}
-.hist i{background:var(--line)} .hist i.me{background:var(--accent)}
-.hl{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;font-family:var(--f-mono);font-size:9px;color:var(--muted);text-align:center}
 .recap{list-style:none;margin:0;padding:0}
 .recap li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--soft);font-size:14px}
 .recap .n{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
@@ -117,7 +111,7 @@ main{display:flex;flex-direction:column;gap:14px}
 .recap .p.no{color:var(--bad)}
 .recap small{display:block;color:var(--muted)} .recap a{color:var(--muted)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.note,.pct .note{font-size:13px;color:var(--muted);margin:0}
+.note{font-size:13px;color:var(--muted);margin:0}
 /* 5-second kick-off countdown: the same as Fast Break's */
 .count{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:44px 20px 40px;text-align:center;min-height:360px;box-sizing:border-box}
 .count .num{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(150px,48vw,230px);line-height:.8;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -135,19 +129,25 @@ main{display:flex;flex-direction:column;gap:14px}
 <div class="wrap">
   <header class="top">
     <div class="mark">Counter <i>Attack</i></div>
-    <div class="meta">Concept · Training Ground</div>
+    <div class="meta" id="meta"></div>
   </header>
   <main id="app"></main>
 </div>
 
 <script>
 {
-if(!window.TDKO_TEST){ location.replace('./'); }   // Training Ground only while it's a concept
-/* today's ten: days keyed by matchday number (No. 1 = Mon 16 Nov 2026); the Training Ground can try any day with ?day=NN */
-const DAYS = window.CA_DATA.days, now = new Date(), app = document.getElementById('app');
+/* today's ten: days keyed by matchday number (No. 1 = Mon 16 Nov 2026). The Training Ground can try any day with ?day=NN, or ?day=demo (one of every question type) */
+if(!window.TDKO_TEST && Date.now() < new Date(2026,11,14).getTime()) location.replace('./');   // a daily for everyone from midnight Mon 14 Dec
+const TG = !!window.TDKO_TEST, DAYS = window.CA_DATA.days, now = new Date(), app = document.getElementById('app');
 const todayNo = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026,10,16)) / 864e5) + 1;
-const pick = +((/[?&]day=(\d+)/.exec(location.search)||[])[1]) || todayNo;
-const DAY = /[?&]day=demo/.test(location.search) ? DAYS.demo : DAYS[pick] || DAYS[Object.keys(DAYS).filter(k=>k!=='demo').sort((a,b)=>a-b)[0]];   // ?day=demo: one of every question type
+const pick = (TG && +((/[?&]day=(\d+)/.exec(location.search)||[])[1])) || todayNo;
+const DAY = TG && /[?&]day=demo/.test(location.search) ? DAYS.demo : DAYS[pick] || DAYS[Object.keys(DAYS).filter(k=>k!=='demo').sort((a,b)=>a-b)[0]];
+/* one go a day, like Fast Break: the first finished run of today's set is the one that counts; after that, replays count for nothing */
+const KEY = 'tdko:'+DAY.date+'#'+todayNo, LOG = 'tdko-ca:'+DAY.date, TODAY = !DAY.demo && pick===todayNo;
+const rec = () => { try{ return JSON.parse(localStorage.getItem(KEY)||'{}')['counter-attack']||null; }catch(e){ return null; } };
+const save = r => { try{ const all=JSON.parse(localStorage.getItem(KEY)||'{}'); all['counter-attack']=r; localStorage.setItem(KEY, JSON.stringify(all)); if(typeof tdkoStamp==='function') tdkoStamp(KEY,'counter-attack',r); }catch(e){} };
+window.REPLAY = !TODAY || TG;   // the shared streak and percentile code reads this
+document.getElementById('meta').textContent = TG ? 'Training Ground' : 'No. '+pick;
 const Q = DAY.questions;
 const dayLabel = new Date(DAY.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -157,8 +157,10 @@ const pts = s => s <= 3 ? 10 : Math.max(5, Math.round(10 - (s-3) * 5/7));
 let i, S;
 
 function intro(){
+  const r0 = rec(), played = r0 && r0.status==='done' && TODAY ? r0 : null;
+  window.REPLAY = !!played || !TODAY || TG;
   app.innerHTML = `<section class="card hero">
-    <span class="eyebrow">${esc(dayLabel)} · New game concept · not live</span>
+    <span class="eyebrow">${esc(dayLabel)}</span>
     <h1>Counter<br><i>Attack</i></h1>
     <p class="lede">Ten hard questions. Read fast, answer faster.</p>
     <ul class="rules">
@@ -167,10 +169,12 @@ function intro(){
       <li><span>Points</span>10 for a right answer inside 3 seconds, sliding to 5 at the buzzer. Up to 100.</li>
       <li><span>Rank</span>At full time, see where you finished against today's players.</li>
     </ul>
-    <button class="btn go" id="go" type="button">Kick off</button>
-    ${DAY.demo ? '' : '<a class="btn ghost" href="?day=demo">Try every question type</a>'}
+    ${played ? `<p class="note">You've played today: <b>${played.score}/100</b>. Play again for fun; only your first go counts.</p><button class="btn go" id="res" type="button">See your result</button><button class="btn ghost" id="go" type="button">Play again</button>`
+      : '<button class="btn go" id="go" type="button">Kick off</button>'}
+    ${TG && !DAY.demo ? '<a class="btn ghost" href="?day=demo">Try every question type</a>' : ''}
   </section>`;
-  document.getElementById('go').onclick = () => { i = 0; S = []; countdown(); };
+  document.getElementById('go').onclick = () => { if(!played && TODAY && !TG){ window.REPLAY=false; save({status:'open', gaveUp:false}); } i = 0; S = []; countdown(); };
+  if(played) document.getElementById('res').onclick = () => { try{ S = JSON.parse(localStorage.getItem(LOG)||'null'); }catch(e){ S = null; } S && S.length===Q.length ? done(true) : intro(); };
 }
 
 /* ---------- 5-second countdown, the same as Fast Break's ---------- */
@@ -300,32 +304,19 @@ function answer(v){
   document.getElementById('ans').outerHTML = `<div class="flash ${ok?'ok':'no'}"><b>${ok?`Right · +${p}`:v==null?'Time up':'Wrong'}</b><p>${esc(q.show)}</p></div>`;
   setTimeout(()=>{ i++; i<Q.length ? ask() : done(); }, ok ? 1300 : 2100);
 }
-function done(){
-  const total = S.reduce((n,s)=>n+s.p,0), band = Math.min(9, Math.floor(total/10));
-  const share = `Counter Attack ${DAY.demo ? 'every type' : 'No. ' + (pick in DAYS ? pick : Object.keys(DAYS)[0])} · ${total}/100`;
+function done(again){
+  const total = S.reduce((n,s)=>n+s.p,0);
+  /* today's set, first go: keep the result, then the shared streak card sends it to a signed-in player's account and the percentile tally */
+  if(!again && !window.REPLAY){ save({status:'done', gaveUp:false, score:total, zero:total===0}); try{ localStorage.setItem(LOG, JSON.stringify(S)); }catch(e){} }
+  const share = `⚽ Counter Attack ${DAY.demo ? '· every question type' : 'No. ' + pick} · ${total}/100\n${S.map(s=>s.ok?'🟩':'⬛').join('')}\nThink you're quicker? https://tdko.app/`;
   app.innerHTML = `<section class="card"><div class="inner">
-    <span class="eyebrow">Full time · Training Ground</span>
+    <span class="eyebrow">Full time${window.REPLAY && !again ? ' · Replay, not counted' : ''}</span>
     <div class="big"><b>${total}</b><span>/ 100</span></div>
-    <div class="pct" id="pct"><p class="note">Comparing with today's players…</p></div>
-    <p class="eyebrow" id="share">${esc(share)}</p>
-    <ul class="recap">${Q.map((q,k)=>{ const r=S[k]; return `<li><span class="n">${k+1}</span><span>${esc(q.q)}<small>${esc(q.show)}${r.ok?` · ${r.s.toFixed(1)}s`:r.v==null?' · no answer':` · you said ${esc(q.type==='pick'?q.opts[r.v]:String(r.v).replace(/^true$/,'True').replace(/^false$/,'False'))}`} · <a href="${esc(q.src[1])}" target="_blank" rel="noopener">source</a></small></span><span class="p ${r.ok?'':'no'}">${r.p}</span></li>`; }).join('')}</ul>
-    <div class="row2"><button class="btn ghost" id="again" type="button">Play again</button><a class="btn" href="./">Done</a></div>
-  </div></section>`;
-  document.getElementById('again').onclick = () => { i = 0; S = []; countdown(); };
-  /* today's set only: keep the first finished result on this device, and send it to a signed-in player's account for the leaderboards */
-  if(!DAY.demo && pick===todayNo) try{ const k='tdko:'+DAY.date+'#'+todayNo, all=JSON.parse(localStorage.getItem(k)||'{}');
-    if(!(all['counter-attack'] && all['counter-attack'].status==='done')){ all['counter-attack']={status:'done', gaveUp:false, score:total}; localStorage.setItem(k, JSON.stringify(all));
-      if(localStorage.getItem('tdko-signed')) fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays:{[DAY.date]:{'counter-attack':all['counter-attack']}}})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); } }catch(e){}
-  /* where this score sits today: the same anonymous tally as every game (/api/score); shows once 20 have played */
-  fetch(`/api/score?day=${DAY.date}&game=counter-attack&score=${total}`).then(r=>r.json()).then(o=>{
-    const el=document.getElementById('pct'); if(!el) return;
-    if(o.beat==null){ el.innerHTML=`<p class="note">Check back later to see how you compare (${o.n||0} of 20 players so far today).</p>`; return; }
-    const max=Math.max(...o.bins,1);
-    el.innerHTML=`<p>You beat <b>${o.beat}%</b> of today's players.</p>
-      <div class="hist" aria-hidden="true">${o.bins.map((n,k)=>`<i class="${k===band?'me':''}" style="height:${Math.max(6,n/max*100)}%"></i>`).join('')}</div>
-      <div class="hl" aria-hidden="true">${o.bins.map((_,k)=>`<span>${k*10}</span>`).join('')}</div>`;
-    document.getElementById('share').textContent=share+` · beat ${o.beat}% today`;
-  }).catch(()=>{ const el=document.getElementById('pct'); if(el) el.remove(); });
+    <ul class="recap">${Q.map((q,k)=>{ const r=S[k]; return `<li><span class="n">${k+1}</span><span>${esc(q.q)}<small>${esc(q.show)}${r.ok?` · ${r.s.toFixed(1)}s`:r.v==null?' · no answer':` · you said ${esc(q.type==='pick'?q.opts[r.v]:String(r.v).replace(/^true$/,'True').replace(/^false$/,'False'))}`} · <a href="${esc(q.src[1])}" target="_blank" rel="noopener">source</a></small></span><span class="p${r.ok?'':' no'}">${r.ok?'+'+r.p:'0'}</span></li>`; }).join('')}</ul>
+    <div class="row2"><button class="btn ghost" id="again" type="button">Play again</button><button class="btn" id="share" type="button">Share</button></div>
+  </div></section>${typeof tdkoStreakCard==='function' ? tdkoStreakCard('counter-attack') : ''}`;
+  document.getElementById('again').onclick = () => { window.REPLAY = true; i = 0; S = []; countdown(); };
+  document.getElementById('share').onclick = e => { const b=e.currentTarget; (navigator.share ? navigator.share({text:share}) : navigator.clipboard.writeText(share).then(()=>{ b.textContent='Copied'; setTimeout(()=>b.textContent='Share',1500); })).catch(()=>{}); };
 }
 intro();
 }

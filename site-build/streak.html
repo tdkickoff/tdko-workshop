@@ -33,8 +33,8 @@ function tdkoStreak(gid){
   return {cur, best:Math.max(best,cur), today, gaveToday};
 }
 /* Percentile on the full-time screen (owner, 11 Dec 2026): "You beat X% of today's players", from anonymous scores (/api/score).
-   Training Ground only until it goes live (TDKO_PCT_LIVE). Each device's first finished score of the day counts; replays and tests never do. */
-const TDKO_PCT_LIVE = false;
+   Training Ground first, everyone from Mon 14 Dec (TDKO_PCT_LIVE). Each device's first finished score of the day counts; replays and tests never do. */
+const TDKO_PCT_LIVE = Date.now()>=new Date(2026,11,14).getTime();   // launch: Mon 14 Dec
 function tdkoPctSlot(gid){
   if(!TDKO_PCT_LIVE && !window.TDKO_TEST) return '';
   let day='', score=null;
