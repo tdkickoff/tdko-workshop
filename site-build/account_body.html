@@ -33,12 +33,13 @@
   function signedIn(name, note){
     try{ localStorage.setItem('tdko-signed','1'); }catch(e){}
     box.innerHTML=`<span class="eyebrow">Signed in</span>
-      <label for="nm">Leaderboard name<input id="nm" maxlength="30" value="${esc(name)}"></label>
+      <label for="nm">Leaderboard name<span class="nmrow"><input id="nm" maxlength="30" value="${esc(name)}"><button type="button" class="shuf" id="nmShuf" aria-label="Suggest another name">Shuffle</button></span></label>
       <p class="note" id="nmMsg">${esc(note||'Your streaks and scores now follow you to any device you sign in on.')}</p>
       <button class="btn" id="nmSave" type="button">Save name</button>
       <a class="btn" href="leaderboards.html">Leaderboards</a>
       <button class="btn ghost" id="out" type="button">Sign out of this device</button>
       <button class="link" id="del" type="button">Delete my account</button>`;
+    document.getElementById('nmShuf').onclick=()=>api('/api/me?suggest=1').then(({j})=>{ if(j.name){ document.getElementById('nm').value=j.name; document.getElementById('nmMsg').textContent=''; } });
     document.getElementById('nmSave').onclick=()=>{ const v=document.getElementById('nm').value, msg=document.getElementById('nmMsg');
       api('/api/me',{method:'POST',body:JSON.stringify({name:v})}).then(({ok,j})=>{ msg.textContent= ok ? 'Saved.' : (j.error||'Please try again.'); }); };
     document.getElementById('out').onclick=()=>api('/api/auth',{method:'DELETE'}).then(()=>{ try{ localStorage.removeItem('tdko-signed'); }catch(e){} start(); });
@@ -64,4 +65,5 @@
   start();
 })();
 </script>
-<style>.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.link{all:unset;cursor:pointer;font-size:13px;color:var(--bad);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}#gbtn{min-height:44px}</style>
+<style>.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.link{all:unset;cursor:pointer;font-size:13px;color:var(--bad);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}#gbtn{min-height:44px}
+.nmrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.nmrow input{min-width:0;width:100%;box-sizing:border-box}.shuf{all:unset;cursor:pointer;box-sizing:border-box;padding:0 14px;border:1.5px solid var(--ink);font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:15px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);display:flex;align-items:center}.shuf:hover{background:var(--ink);color:var(--bg)}</style>
