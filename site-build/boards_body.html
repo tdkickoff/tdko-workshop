@@ -1,0 +1,45 @@
+<script>/* Free leaderboards (owner, 11 Dec 2026), from signed-in players only. Training Ground only while it's being built. */
+(function(){ var t=false; try{ t=localStorage.getItem('tdko-tester')===(Date.now()>=Date.UTC(2026,10,30)?'4':'3'); }catch(e){} window.TDKO_TEST=t; if(!t) location.replace('./'); })();</script>
+<section class="card">
+  <label for="bg">Game<select id="bg"></select></label>
+  <div class="seg" role="tablist"><button type="button" role="tab" data-s="today" aria-selected="true">Today</button><button type="button" role="tab" data-s="all" aria-selected="false">All-time</button></div>
+  <p class="note" id="bnote"></p>
+  <ol class="board" id="board"></ol>
+  <p class="note" id="bme"></p>
+  <p class="note">Only signed-in players appear here. <a href="account.html">Sign in or change your name</a>.</p>
+</section>
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink)}
+.seg button{all:unset;text-align:center;padding:11px 6px;cursor:pointer;font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:16px;text-transform:uppercase}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.board{list-style:none;margin:0;padding:0;display:grid}
+.board li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--soft)}
+.board .r{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.board .v{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px;font-variant-numeric:tabular-nums}
+.board small{display:block;font-size:12px;color:var(--muted)}
+.board li.top .r{color:var(--accent);font-weight:600}
+</style>
+<script>
+(function(){
+  const NAMES={all:'Overall (every game)','fast-break':'Fast Break','whos-that-baller':"Who's That Baller",'clean-sweep':'Clean Sweep','cup-run':'Cup Run','squad-goals':'Squad Goals',
+    'link-up-play':'Link Up Play','in-the-mixer':'In The Mixer','offside':'Offside','top-four':'Top Four','tiki-taka-toe':'Tiki-Taka-Toe','shirt-swap':'Shirt Swap','ranked-highly':'Ranked Highly'};
+  const sel=document.getElementById('bg'), tabs=[...document.querySelectorAll('.seg button')], list=document.getElementById('board'), note=document.getElementById('bnote'), me=document.getElementById('bme');
+  sel.innerHTML=Object.entries(NAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const d=new Date(), day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  let span='today';
+  function load(){
+    const g=sel.value; list.innerHTML=''; me.textContent=''; note.textContent='Loading…';
+    fetch(`/api/boards?game=${g}&span=${span}&day=${day}`,{credentials:'same-origin'}).then(r=>r.json()).then(o=>{
+      note.textContent = span==='today' ? (g==='all' ? `Average score across the games you played today. At least ${o.min} games to appear.` : `Today's score.`)
+        : `Average score across every day played. At least ${o.min} plays to appear.`;
+      list.innerHTML = o.rows.length ? o.rows.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="r">${r.rank}</span><span>${esc(r.name)}<small>${r.plays} ${r.plays===1?'play':'plays'}</small></span><span class="v">${r.value}</span></li>`).join('')
+        : '<li><span></span><span class="note">No one here yet.</span><span></span></li>';
+      me.textContent = o.me ? `You: ${o.me.rank}${o.players?` of ${o.players}`:''} · ${o.me.value}` : o.signedIn ? "You're not on this board yet." : '';
+    }).catch(()=>{ note.textContent='Couldn’t load the leaderboard. Please try again.'; });
+  }
+  sel.onchange=load;
+  tabs.forEach(b=>b.onclick=()=>{ span=b.dataset.s; tabs.forEach(x=>x.setAttribute('aria-selected', x===b)); load(); });
+  load();
+})();
+</script>

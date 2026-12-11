@@ -1,0 +1,67 @@
+<script>/* Account (free sign-in with Google, owner 11 Dec 2026). Training Ground only while it's being built. */
+(function(){ var t=false; try{ t=localStorage.getItem('tdko-tester')===(Date.now()>=Date.UTC(2026,10,30)?'4':'3'); }catch(e){} window.TDKO_TEST=t; if(!t) location.replace('./'); })();</script>
+<section class="card" id="acct">
+  <p class="lede">Sign in to keep your streaks on every device and appear on the leaderboards. It's free.</p>
+  <p class="note">Checking…</p>
+</section>
+<section class="card">
+  <h2>What we keep</h2>
+  <ul>
+    <li>A number Google gives us to recognise your account. Never your email, name or photo.</li>
+    <li>Your leaderboard name, which you can change.</li>
+    <li>Each day's results: which games you played, finished or gave up, and your scores.</li>
+  </ul>
+  <p class="note">You can delete your account and everything with it at any time from this page. More in our <a href="privacy.html">privacy notice</a>.</p>
+</section>
+<script>
+(function(){
+  const box=document.getElementById('acct'), LAUNCH=Date.UTC(2026,10,16);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const api=(path,opt)=>fetch(path,Object.assign({credentials:'same-origin',headers:{'content-type':'application/json'}},opt||{})).then(r=>r.json().then(j=>({ok:r.ok,j})));
+  /* this device's daily results, the same records the games keep: tdko:<date>#<no> -> {game: {status, score, gaveUp}} */
+  function localPlays(){ const out={};
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i)||'', m=/^tdko:(\d{4}-\d\d-\d\d)#\d+$/.exec(k); if(!m) continue;
+      try{ const o=JSON.parse(localStorage.getItem(k)||'{}'); for(const g in o){ const r=o[g]; if(r && (r.status==='done'||r.status==='open')) (out[m[1]]=out[m[1]]||{})[g]={status:r.status,score:r.score,gaveUp:!!r.gaveUp}; } }catch(e){} }
+    return out; }
+  /* write the account's history back onto this device, never replacing a result the device already has */
+  function mergeIn(plays){ let n=0;
+    for(const day in plays){ const [y,mo,d]=day.split('-').map(Number), no=Math.round((Date.UTC(y,mo-1,d)-LAUNCH)/864e5)+1, k='tdko:'+day+'#'+no;
+      let o={}; try{ o=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){}
+      for(const g in plays[day]){ if(o[g] && o[g].status==='done') continue; o[g]=plays[day][g]; n++; }
+      try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){} }
+    return n; }
+  function signedIn(name, note){
+    try{ localStorage.setItem('tdko-signed','1'); }catch(e){}
+    box.innerHTML=`<span class="eyebrow">Signed in</span>
+      <label for="nm">Leaderboard name<input id="nm" maxlength="30" value="${esc(name)}"></label>
+      <p class="note" id="nmMsg">${esc(note||'Your streaks and scores now follow you to any device you sign in on.')}</p>
+      <button class="btn" id="nmSave" type="button">Save name</button>
+      <a class="btn" href="leaderboards.html">Leaderboards</a>
+      <button class="btn ghost" id="out" type="button">Sign out of this device</button>
+      <button class="link" id="del" type="button">Delete my account</button>`;
+    document.getElementById('nmSave').onclick=()=>{ const v=document.getElementById('nm').value, msg=document.getElementById('nmMsg');
+      api('/api/me',{method:'POST',body:JSON.stringify({name:v})}).then(({ok,j})=>{ msg.textContent= ok ? 'Saved.' : (j.error||'Please try again.'); }); };
+    document.getElementById('out').onclick=()=>api('/api/auth',{method:'DELETE'}).then(()=>{ try{ localStorage.removeItem('tdko-signed'); }catch(e){} start(); });
+    document.getElementById('del').onclick=()=>{ const b=document.getElementById('del');
+      if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to delete your account and all its results for good'; return; }
+      api('/api/me',{method:'DELETE'}).then(()=>{ try{ localStorage.removeItem('tdko-signed'); }catch(e){} box.innerHTML='<p>Your account and everything with it has been deleted. The results on this device stay here.</p>'; }); };
+  }
+  function sync(){ return api('/api/me',{method:'POST',body:JSON.stringify({plays:localPlays()})}).then(({ok,j})=>{ if(!ok) throw 0; const n=mergeIn(j.plays||{}); return {name:j.name, n}; }); }
+  function start(){
+    api('/api/auth').then(({j})=>{
+      if(j.signedIn) return sync().then(r=>signedIn(r.name));
+      if(!j.on){ box.innerHTML='<span class="eyebrow">Coming soon</span><p class="lede">Sign-in is nearly ready. It will be switched on once Google has approved it.</p>'; return; }
+      box.innerHTML='<p class="lede">Sign in to keep your streaks on every device and appear on the leaderboards. It’s free.</p><div id="gbtn"></div><p class="note" id="gmsg"></p>';
+      const s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true;
+      s.onload=()=>{ google.accounts.id.initialize({client_id:j.clientId, callback:resp=>{
+          api('/api/auth',{method:'POST',body:JSON.stringify({credential:resp.credential})}).then(({ok,j})=>{
+            if(!ok){ document.getElementById('gmsg').textContent=j.error||'Please try again.'; return; }
+            sync().then(r=>signedIn(r.name, r.n ? `Welcome. We've brought your account's results onto this device.` : null)); }); }});
+        google.accounts.id.renderButton(document.getElementById('gbtn'),{theme:'filled_black',size:'large',shape:'rectangular',text:'signin_with',width:300}); };
+      document.head.appendChild(s);
+    }).catch(()=>{ box.innerHTML='<p class="note">Couldn’t reach the server. Please try again.</p>'; });
+  }
+  start();
+})();
+</script>
+<style>.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.link{all:unset;cursor:pointer;font-size:13px;color:var(--bad);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}#gbtn{min-height:44px}</style>

@@ -19,4 +19,17 @@ D = json.load(open('/home/claude/bank/fulltime/finals.json'))
 P = json.load(open('/home/claude/bank/tiki/players.json'))
 teams = sorted({c for p in P for c in p['clubs']} | {n for p in P for n in p.get('nat', [])} | {t['name'] for f in D['finals'] for t in f['teams']})
 page('full-time', {'FT_DATA': D, 'FT_TEAMS': teams})
-page('counter-attack', {'CA_DATA': {'days': json.load(open('/home/claude/bank/counter/plan.json'))}})
+CA = json.load(open('/home/claude/bank/counter/plan.json'))
+def ca_demo(plan):
+    """Training Ground 'every question type' set (owner, 11 Dec 2026): the first of each kind from the plan, in a sensible order."""
+    allq = [q for v in plan.values() for q in v['questions']] + json.load(open('/home/claude/bank/counter/sample.json'))['questions']   # the prototype ten cover any kind the plan lacks
+    kinds = [lambda q: q['type'] == 'tf', lambda q: q['type'] == 'pick' and q['label'] != 'Pick one', lambda q: 'clubs' in q,
+             lambda q: q['type'] == 'letter' and q['label'] == 'First letter', lambda q: 'card' in q, lambda q: q['type'] == 'num',
+             lambda q: 'ff' in q, lambda q: q['type'] == 'year', lambda q: q['label'] == 'Pick one', lambda q: q['type'] == 'tf' and q['a'] == 'false']
+    out = []
+    for k in kinds:
+        q = next((q for q in allq if k(q) and q not in out), None)
+        if q: out.append(q)
+    return {'date': min(v['date'] for v in plan.values()), 'questions': out[:10], 'demo': True}
+CA['demo'] = ca_demo(CA)
+page('counter-attack', {'CA_DATA': {'days': CA}})

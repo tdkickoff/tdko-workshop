@@ -59,13 +59,23 @@ contact_body = (f'''
 </section>''')
 
 OPTOUT = open('/home/claude/site-build/privacy_optout.html').read()
+ACCOUNTS_LIVE = False   # sign-in and leaderboards (owner, 11 Dec 2026): Training Ground only. Set True when they go live, so this notice changes first.
+ACCOUNT_PRIVACY = """
+  <h2>Signing in (optional, free)</h2>
+  <p>You can sign in with Google to keep your streaks and scores on every device and appear on the leaderboards. You don't have to: everything works without it.</p>
+  <p>When you sign in, Google tells us a number that identifies your account. We don't receive or keep your email address, name or photo. We keep that number, your leaderboard name (we make one up, and you can change it), and each day's results from your devices: which games you played, finished or gave up, and your scores. A cookie keeps you signed in on that device for up to 180 days; it does nothing else.</p>
+  <p>Your leaderboard name, scores and number of plays are shown on the public leaderboards. You can change your name or delete your account, with all its results, at any time from your account page.</p>
+  <h2>How you compare</h2>
+  <p>After a game, we show how your score compares with everyone who played that day. To do that, each device's first finished score of the day is sent with its random ID (below), never your name.</p>""" if ACCOUNTS_LIVE else ''
+
 privacy = f'''
 <section class="card">
   <p class="lede">Short version: we don't ask who you are, we don't track you, and your game progress stays on your own device.</p>
   <h2>Your game progress</h2>
   <p>Your scores, streaks and today's progress are saved in your browser's local storage on your device. They are never sent to us. Clearing your browser data, or switching device, starts you afresh.</p>
-  <h2>No accounts, ads or tracking</h2>
-  <p>There are no logins, no adverts and no tracking cookies on The Daily Kick Off. We use Cloudflare Web Analytics, which counts visits without cookies or personal data.</p>
+  <h2>{'No ads or tracking' if ACCOUNTS_LIVE else 'No accounts, ads or tracking'}</h2>
+  <p>{'There are no adverts and no tracking cookies on The Daily Kick Off, and signing in is optional.' if ACCOUNTS_LIVE else 'There are no logins, no adverts and no tracking cookies on The Daily Kick Off.'} We use Cloudflare Web Analytics, which counts visits without cookies or personal data.</p>
+{ACCOUNT_PRIVACY}
   <h2>Visit and play counts</h2>
   <p>To count visits and unique players, your device gets a random ID stored in your browser. It isn't linked to your name, email or location, and we only keep the ID and the date it was first seen.</p>
   <p>We also count how many players start and finish each game each day (and whether they gave up), using the same random ID so each device is counted once, and how many times games are finished, replays included. This helps us see which games people enjoy and where they stop. Your scores and answers are not sent.</p>
@@ -119,6 +129,8 @@ open('/home/claude/site-build/multiplayer-faq.html','w').write('<!doctype html><
 open('/home/claude/site-build/how-to-host.html','w').write(page('How to host', 'How to <i>host</i>', open('/home/claude/site-build/host_body.html').read()))
 open('/home/claude/site-build/tester.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=training-ground.html"><link rel="canonical" href="training-ground.html"><title>Training Ground</title></head><body><a href="training-ground.html">Training Ground</a></body></html>')
 open('/home/claude/site-build/stats-login.html','w').write(page('Stats login', 'Stats <i>login</i>', open('/home/claude/site-build/stats_body.html').read()))
+open('/home/claude/site-build/account.html','w').write(page('Your account', 'Your <i>account</i>', open('/home/claude/site-build/account_body.html').read()))
+open('/home/claude/site-build/leaderboards.html','w').write(page('Leaderboards', 'Leader <i>boards</i>', open('/home/claude/site-build/boards_body.html').read()))
 open('/home/claude/site-build/terms.html','w').write(page('Terms', 'Terms of <i>use</i>', open('/home/claude/site-build/terms_body.html').read()))
 print('built contact, privacy, tester, stats login, terms')
 

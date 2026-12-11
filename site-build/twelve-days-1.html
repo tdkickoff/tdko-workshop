@@ -262,6 +262,7 @@ textarea.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font
 <style>
 /* streaks: kept on this device only, read from the daily status the games already save */
 .streakcard .inner{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.pctcard .tdko-pct{padding:14px 20px;font-size:15px;color:var(--muted)}.pctcard .tdko-pct b{color:var(--ink);font-family:var(--f-display);font-weight:900;font-size:19px}
 .streakcard .sk{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
 .streakcard .sk+.sk{border-left:1px solid var(--line)}
 .streakcard .sk b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:52px;line-height:.85;font-variant-numeric:tabular-nums}
@@ -292,7 +293,35 @@ function tdkoStreak(gid){
     prev=t; best=Math.max(best,run); });
   return {cur, best:Math.max(best,cur), today, gaveToday};
 }
-function tdkoStreakCard(gid){
+/* Percentile on the full-time screen (owner, 11 Dec 2026): "You beat X% of today's players", from anonymous scores (/api/score).
+   Training Ground only until it goes live (TDKO_PCT_LIVE). Each device's first finished score of the day counts; replays and tests never do. */
+const TDKO_PCT_LIVE = false;
+function tdkoPctSlot(gid){
+  if(!TDKO_PCT_LIVE && !window.TDKO_TEST) return '';
+  let day='', score=null;
+  try{ const today=tdkoDateKey(new Date());
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i)||''; if(!k.startsWith('tdko:'+today+'#')) continue;
+      const r=JSON.parse(localStorage.getItem(k)||'{}')[gid]; if(r && r.status==='done' && !r.gaveUp && Number.isInteger(r.score)){ day=today; score=r.score; } } }catch(e){}
+  if(score===null) return '';
+  setTimeout(()=>tdkoPctFill(gid, day, score), 0);
+  return `<section class="card pctcard"><div class="tdko-pct" id="tdko-pct-${gid}">Comparing with today's players…</div></section>`;
+}
+function tdkoPctFill(gid, day, score){
+  const el=document.getElementById('tdko-pct-'+gid); if(!el) return;
+  let vid=null; try{ vid=localStorage.getItem('tdko-vid'); }catch(e){}
+  const send = !window.TDKO_TEST && vid && !(typeof REPLAY!=='undefined' && REPLAY) && localStorage.getItem('tdko-nocount')!=='1';
+  const req = send ? fetch('/api/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game:gid,score})})
+                   : fetch(`/api/score?day=${day}&game=${gid}&score=${score}`);
+  req.then(r=>r.json()).then(o=>{ el.innerHTML = o.beat==null ? `Check back later to see how you compare (${o.n||0} of 20 players so far today).`
+      : `You beat <b>${o.beat}%</b> of today's players.`; }).catch(()=>{ el.remove(); });
+}
+/* signed-in players: send today's result to their account so it follows them to other devices and counts on the leaderboards */
+function tdkoSyncToday(){ try{ if(!localStorage.getItem('tdko-signed')) return;
+  const today=tdkoDateKey(new Date()), plays={};
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i)||''; if(!k.startsWith('tdko:'+today+'#')) continue;
+    const o=JSON.parse(localStorage.getItem(k)||'{}'); for(const g in o){ const r=o[g]; if(r && (r.status==='done'||r.status==='open')) (plays[today]=plays[today]||{})[g]={status:r.status,score:r.score,gaveUp:!!r.gaveUp}; } }
+  fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); }catch(e){} }
+function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) setTimeout(tdkoSyncToday, 0);
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
   const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
     : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
@@ -301,7 +330,7 @@ function tdkoStreakCard(gid){
   return `<section class="card streakcard"><div class="inner">
     <div class="sk${s.cur?' on':''}"><span class="eyebrow">Streak</span><b>${s.cur}<small>${day(s.cur)}</small></b></div>
     <div class="sk"><span class="eyebrow">Best</span><b>${s.best}<small>${day(s.best)}</small></b></div>
-    ${note}</div></section>` + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], '', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
+    ${note}</div></section>` + tdkoPctSlot(gid) + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], '', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
 }
 </script>
 <script>
@@ -985,6 +1014,8 @@ header.top{margin-bottom:-6px}
      Testers get Exit Training Ground on its own line under the header instead. */
   bar.hidden=true;
   setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
+    /* accounts and leaderboards are being built in the Training Ground (11 Dec 2026): links sit beside Exit until they go live */
+    [['account.html','Account'],['leaderboards.html','Leaderboards']].forEach(function(x){ if(location.pathname.indexOf(x[0])>=0) return; var a=document.createElement('a'); a.href=x[0]; a.className='testertag'; a.textContent=x[1]; a.style.marginLeft='8px'; row.appendChild(a); });
     if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
   var TEST=!!window.TDKO_TEST;

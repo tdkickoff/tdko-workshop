@@ -147,15 +147,13 @@ if(!window.TDKO_TEST){ location.replace('./'); }   // Training Ground only while
 const DAYS = window.CA_DATA.days, now = new Date(), app = document.getElementById('app');
 const todayNo = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026,10,16)) / 864e5) + 1;
 const pick = +((/[?&]day=(\d+)/.exec(location.search)||[])[1]) || todayNo;
-const DAY = DAYS[pick] || DAYS[Object.keys(DAYS).sort((a,b)=>a-b)[0]];
+const DAY = /[?&]day=demo/.test(location.search) ? DAYS.demo : DAYS[pick] || DAYS[Object.keys(DAYS).filter(k=>k!=='demo').sort((a,b)=>a-b)[0]];   // ?day=demo: one of every question type
 const Q = DAY.questions;
 const dayLabel = new Date(DAY.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CHAR = 38, LIMIT = 10;                        // ms per subtitle letter; seconds to answer
 /* points: 10 inside 3 seconds, sliding to 5 at the buzzer; wrong or no answer 0 */
 const pts = s => s <= 3 ? 10 : Math.max(5, Math.round(10 - (s-3) * 5/7));
-/* percentile: a sample spread of today's scores in tens (0-9, 10-19 ... 90-100) until the real anonymous tally is switched on */
-const SAMPLE = [3, 6, 11, 17, 21, 18, 12, 7, 4, 1];
 let i, S;
 
 function intro(){
@@ -170,6 +168,7 @@ function intro(){
       <li><span>Rank</span>At full time, see where you finished against today's players.</li>
     </ul>
     <button class="btn go" id="go" type="button">Kick off</button>
+    ${DAY.demo ? '' : '<a class="btn ghost" href="?day=demo">Try every question type</a>'}
   </section>`;
   document.getElementById('go').onclick = () => { i = 0; S = []; countdown(); };
 }
@@ -303,21 +302,26 @@ function answer(v){
 }
 function done(){
   const total = S.reduce((n,s)=>n+s.p,0), band = Math.min(9, Math.floor(total/10));
-  const all = SAMPLE.reduce((a,b)=>a+b,0), below = SAMPLE.slice(0,band).reduce((a,b)=>a+b,0) + SAMPLE[band]/2;
-  const beat = Math.round(below/all*100), max = Math.max(...SAMPLE);
-  const share = `Counter Attack No. ${pick in DAYS ? pick : Object.keys(DAYS)[0]} · ${total}/100 · beat ${beat}% today`;
+  const share = `Counter Attack ${DAY.demo ? 'every type' : 'No. ' + (pick in DAYS ? pick : Object.keys(DAYS)[0])} · ${total}/100`;
   app.innerHTML = `<section class="card"><div class="inner">
     <span class="eyebrow">Full time · Training Ground</span>
     <div class="big"><b>${total}</b><span>/ 100</span></div>
-    <div class="pct"><p>You beat <b>${beat}%</b> of today's players.</p>
-      <div class="hist" aria-hidden="true">${SAMPLE.map((n,k)=>`<i class="${k===band?'me':''}" style="height:${Math.max(6,n/max*100)}%"></i>`).join('')}</div>
-      <div class="hl" aria-hidden="true">${SAMPLE.map((_,k)=>`<span>${k*10}</span>`).join('')}</div>
-      <p class="note">Sample figures for the concept. Live, this uses an anonymous tally of today's scores and shows once 20 people have played.</p></div>
-    <p class="eyebrow">${esc(share)}</p>
+    <div class="pct" id="pct"><p class="note">Comparing with today's players…</p></div>
+    <p class="eyebrow" id="share">${esc(share)}</p>
     <ul class="recap">${Q.map((q,k)=>{ const r=S[k]; return `<li><span class="n">${k+1}</span><span>${esc(q.q)}<small>${esc(q.show)}${r.ok?` · ${r.s.toFixed(1)}s`:r.v==null?' · no answer':` · you said ${esc(q.type==='pick'?q.opts[r.v]:String(r.v).replace(/^true$/,'True').replace(/^false$/,'False'))}`} · <a href="${esc(q.src[1])}" target="_blank" rel="noopener">source</a></small></span><span class="p ${r.ok?'':'no'}">${r.p}</span></li>`; }).join('')}</ul>
     <div class="row2"><button class="btn ghost" id="again" type="button">Play again</button><a class="btn" href="./">Done</a></div>
   </div></section>`;
   document.getElementById('again').onclick = () => { i = 0; S = []; countdown(); };
+  /* where this score sits today: the same anonymous tally as every game (/api/score); shows once 20 have played */
+  fetch(`/api/score?day=${DAY.date}&game=counter-attack&score=${total}`).then(r=>r.json()).then(o=>{
+    const el=document.getElementById('pct'); if(!el) return;
+    if(o.beat==null){ el.innerHTML=`<p class="note">Check back later to see how you compare (${o.n||0} of 20 players so far today).</p>`; return; }
+    const max=Math.max(...o.bins,1);
+    el.innerHTML=`<p>You beat <b>${o.beat}%</b> of today's players.</p>
+      <div class="hist" aria-hidden="true">${o.bins.map((n,k)=>`<i class="${k===band?'me':''}" style="height:${Math.max(6,n/max*100)}%"></i>`).join('')}</div>
+      <div class="hl" aria-hidden="true">${o.bins.map((_,k)=>`<span>${k*10}</span>`).join('')}</div>`;
+    document.getElementById('share').textContent=share+` · beat ${o.beat}% today`;
+  }).catch(()=>{ const el=document.getElementById('pct'); if(el) el.remove(); });
 }
 intro();
 }

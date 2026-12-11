@@ -1,0 +1,390 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Leaderboards</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap"><style>
+:root{--bg:#F2F4F1;--surface:#FFFFFF;--ink:#0E1712;--muted:#5D6A62;--line:#D7DDD8;--accent:#0A8A4A;--accent-ink:#FFFFFF;--bad:#C93A2B;--soft:#E7ECE8;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;--f-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme: dark){:root[data-tdko="dark"]{--bg:#0B110E;--surface:#121A16;--ink:#EAF0EC;--muted:#8A988F;--line:#24302A;--accent:#34D27F;--accent-ink:#06120B;--bad:#FF6B5A;--soft:#1A241F;color-scheme:dark}}
+:root[data-tdko="dark"]{--bg:#0B110E;--surface:#121A16;--ink:#EAF0EC;--muted:#8A988F;--line:#24302A;--accent:#34D27F;--accent-ink:#06120B;--bad:#FF6B5A;--soft:#1A241F;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:18px}
+.back{align-self:flex-start;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:4px 0;margin-bottom:-8px}
+.back:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:2px solid var(--ink);padding-bottom:10px}
+h1{margin:0;font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(52px,16vw,88px);line-height:.86;text-transform:uppercase}
+h1 i{font-style:normal;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}
+.lede{margin:0;color:var(--muted);font-size:17px}
+h2{margin:6px 0 0;font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+p{margin:0} ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.card a:not(.btn){color:var(--ink);text-underline-offset:3px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+label{display:flex;flex-direction:column;gap:6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input,textarea,select{font:inherit;font-family:var(--f-body);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:0;padding:12px 14px;-webkit-appearance:none}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.btn{all:unset;box-sizing:border-box;display:block;text-align:center;cursor:pointer;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:18px;text-transform:uppercase;letter-spacing:.03em;padding:15px 12px}
+.btn:hover{background:var(--accent);color:var(--accent-ink)}
+.btn[aria-disabled="true"]{opacity:.4;cursor:default}
+.hp{position:absolute;left:-9999px}
+.note{font-size:13px;color:var(--muted)}
+.foot{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:center;letter-spacing:.04em;text-transform:uppercase}
+</style><script>/* theme (6 Dec 2026): a saved choice always wins. New players start in dark mode; anyone who has played before keeps the light mode they've been using (saved now so it never changes on them). */try{var s=localStorage,t=s.getItem('tdko-theme');if(t!=='dark'&&t!=='light'){var back=false;for(var i=0;i<s.length;i++){if((s.key(i)||'').indexOf('tdko')===0){back=true;break}}t=back?'light':'dark';s.setItem('tdko-theme',t)}document.documentElement.setAttribute('data-tdko',t)}catch(e){document.documentElement.setAttribute('data-tdko','dark')}</script></head><body><div class="wrap"><a class="back" href="./">← The Daily Kick Off</a><header class="top"><h1>Leader <i>boards</i></h1></header><script>/* Free leaderboards (owner, 11 Dec 2026), from signed-in players only. Training Ground only while it's being built. */
+(function(){ var t=false; try{ t=localStorage.getItem('tdko-tester')===(Date.now()>=Date.UTC(2026,10,30)?'4':'3'); }catch(e){} window.TDKO_TEST=t; if(!t) location.replace('./'); })();</script>
+<section class="card">
+  <label for="bg">Game<select id="bg"></select></label>
+  <div class="seg" role="tablist"><button type="button" role="tab" data-s="today" aria-selected="true">Today</button><button type="button" role="tab" data-s="all" aria-selected="false">All-time</button></div>
+  <p class="note" id="bnote"></p>
+  <ol class="board" id="board"></ol>
+  <p class="note" id="bme"></p>
+  <p class="note">Only signed-in players appear here. <a href="account.html">Sign in or change your name</a>.</p>
+</section>
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink)}
+.seg button{all:unset;text-align:center;padding:11px 6px;cursor:pointer;font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:16px;text-transform:uppercase}
+.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.board{list-style:none;margin:0;padding:0;display:grid}
+.board li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--soft)}
+.board .r{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.board .v{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:22px;font-variant-numeric:tabular-nums}
+.board small{display:block;font-size:12px;color:var(--muted)}
+.board li.top .r{color:var(--accent);font-weight:600}
+</style>
+<script>
+(function(){
+  const NAMES={all:'Overall (every game)','fast-break':'Fast Break','whos-that-baller':"Who's That Baller",'clean-sweep':'Clean Sweep','cup-run':'Cup Run','squad-goals':'Squad Goals',
+    'link-up-play':'Link Up Play','in-the-mixer':'In The Mixer','offside':'Offside','top-four':'Top Four','tiki-taka-toe':'Tiki-Taka-Toe','shirt-swap':'Shirt Swap','ranked-highly':'Ranked Highly'};
+  const sel=document.getElementById('bg'), tabs=[...document.querySelectorAll('.seg button')], list=document.getElementById('board'), note=document.getElementById('bnote'), me=document.getElementById('bme');
+  sel.innerHTML=Object.entries(NAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const d=new Date(), day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  let span='today';
+  function load(){
+    const g=sel.value; list.innerHTML=''; me.textContent=''; note.textContent='Loading…';
+    fetch(`/api/boards?game=${g}&span=${span}&day=${day}`,{credentials:'same-origin'}).then(r=>r.json()).then(o=>{
+      note.textContent = span==='today' ? (g==='all' ? `Average score across the games you played today. At least ${o.min} games to appear.` : `Today's score.`)
+        : `Average score across every day played. At least ${o.min} plays to appear.`;
+      list.innerHTML = o.rows.length ? o.rows.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="r">${r.rank}</span><span>${esc(r.name)}<small>${r.plays} ${r.plays===1?'play':'plays'}</small></span><span class="v">${r.value}</span></li>`).join('')
+        : '<li><span></span><span class="note">No one here yet.</span><span></span></li>';
+      me.textContent = o.me ? `You: ${o.me.rank}${o.players?` of ${o.players}`:''} · ${o.me.value}` : o.signedIn ? "You're not on this board yet." : '';
+    }).catch(()=>{ note.textContent='Couldn’t load the leaderboard. Please try again.'; });
+  }
+  sel.onchange=load;
+  tabs.forEach(b=>b.onclick=()=>{ span=b.dataset.s; tabs.forEach(x=>x.setAttribute('aria-selected', x===b)); load(); });
+  load();
+})();
+</script>
+</div><!--tdko-chrome-->
+<style>
+/* shared chrome on every page: beta status bar (with counters + light/dark switch) at the top, support box and footer at the bottom */
+.statusbar{max-width:560px;margin:0 auto;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 9px;border-bottom:1px dashed var(--line);
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.themebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+}
+.statusbar b{color:var(--ink);font-weight:600}
+.statusbar .sb-right{display:flex;align-items:center;gap:12px}
+.statusbar .sb-count{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.statusbar .sb-count svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.statusbar .counts{display:flex;gap:10px}
+.statusbar .counts[hidden]{display:none}
+.testertag{all:unset;cursor:pointer;font:inherit;letter-spacing:inherit;color:var(--warn);border:1px dashed var(--warn);padding:3px 6px}
+@media (max-width:400px){.statusbar.is-tester .counts{display:none}}
+.statusbar .sb-count[hidden]{display:none}
+.testertag.on{background:var(--warn);color:#111;border-style:solid}
+/* test day: label the header, as replays do */
+.tdko-test.replaying header.top::after,.tdko-test header.top::after{content:none;display:none}
+.tdko-test header.top{flex-wrap:nowrap !important}
+.tdko-test .sharecard,.tdko-test .streakcard,.tdko-test .stk,.tdko-test .next:not(.clue){display:none !important}
+.testertag:hover{background:var(--warn);color:#111}
+.testertag:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.themebtn{all:unset;box-sizing:border-box;width:26px;height:26px;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);touch-action:manipulation}
+.themebtn:hover{border-color:var(--ink)}
+.themebtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:360px){.statusbar{font-size:9.5px;letter-spacing:.05em}.statusbar .sb-right{gap:8px}}
+/* page header: both headings stay on one line, shrinking a touch on narrow phones */
+header.top:has(.meta){flex-wrap:nowrap !important;align-items:baseline}
+header.top:has(.meta) > *{white-space:nowrap}
+header.top:has(.meta) > :first-child{flex:none}
+header.top .meta{flex:none;font-size:clamp(7.5px,2.35vw,12px)}
+header.top .eyebrow{font-size:clamp(7.5px,2.35vw,12px)}
+@media (max-width:420px){header.top .meta,header.top .eyebrow{letter-spacing:.03em}}
+header.top .mark{font-size:clamp(20px,6.4vw,28px)}
+.replaying header.top{flex-wrap:wrap !important}
+/* one line: eyebrow (with mark) and matchday the same size, centred on the mark */
+header.top:has(.meta){align-items:center !important}
+header.top .eyebrow,header.top .meta{font-size:clamp(8px,2.45vw,12px) !important;letter-spacing:.06em !important;line-height:1}
+@media (max-width:340px){header.top .eyebrow,header.top .meta{letter-spacing:.03em !important}header.top:has(.meta){gap:4px 8px}}
+/* scoreboard strip (owner, 6 Dec 2026): the status bar is a slim black ticker across the full width, numbers in words */
+body:has(> .statusbar){margin-top:0}
+.statusbar{max-width:none !important;width:100vw;margin-inline:calc(50% - 50vw) !important;padding:8px max(16px,calc((100vw - 560px)/2)) !important;
+  background:#0D1712;color:#AEB8B2;border-bottom:0 !important;font-size:10.5px}
+.statusbar b,.statusbar .sb-count span[id]{color:#fff;font-weight:600}
+.statusbar .counts{gap:0}
+.statusbar .sb-count + .sb-count::before{content:'·';margin:0 7px;color:#56635C}
+.statusbar .themebtn{background:transparent;border-color:#3A453F;color:#fff;border-radius:50%}
+.statusbar .themebtn:hover{border-color:#fff}
+/* sits inside the bar with room above and below (owner, 6 Dec 2026); bigger invisible tap area */
+.statusbar .themebtn{width:20px;height:20px}
+.statusbar .themebtn svg{width:11px;height:11px}
+.statusbar .themebtn::before{content:'';position:absolute;inset:-8px}
+/* the numbers now live on the performance page, so keep the strip tall enough for the toggle on its own */
+.statusbar{min-height:30px;box-sizing:border-box}
+.statusbar[hidden]{display:none !important}
+.statusbar ~ .wrap header.top{position:relative}
+header.top .hend{display:inline-flex;align-items:center;gap:clamp(6px,2vw,10px);flex:none;white-space:nowrap;margin-left:auto}
+header.top .themebtn.in-head{all:unset;box-sizing:border-box;position:relative;flex:none;width:clamp(18px,5.4vw,24px);height:clamp(18px,5.4vw,24px);border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;align-self:center}
+header.top .themebtn.in-head svg{width:clamp(10px,3vw,13px);height:clamp(10px,3vw,13px);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+header.top .themebtn.in-head::before{content:'';position:absolute;inset:-9px}
+header.top .themebtn.in-head:hover{background:var(--ink);color:var(--bg)}
+header.top .themebtn.in-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top .themebtn.in-head.floating,.wrap > .themebtn.floating{position:absolute;top:16px;right:0;z-index:5}
+.wrap > .themebtn.in-head{all:unset;box-sizing:border-box;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;cursor:pointer;position:absolute;top:16px;right:0;z-index:5}
+.wrap > .themebtn.in-head svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.testerrow{display:flex;justify-content:flex-start}
+header.top:has(> .hend){flex-wrap:nowrap !important;align-items:center}
+header.top:has(> .hend) > h1{min-width:0}
+.testerrow .testertag{position:static !important;transform:none !important;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px}
+/* with no strip above, give the page its normal top space back */
+body:has(> .statusbar[hidden]) > .wrap{padding-top:16px !important}
+.statusbar .testertag{color:#F2C14E;border-color:#F2C14E}
+.statusbar .testertag.on{background:#F2C14E;color:#111}
+:root[data-tdko="dark"] .statusbar{background:#000;box-shadow:inset 0 -1px 0 #26302B}
+/* all four numbers on one centred line (owner, 6 Dec 2026); the light/dark button always sits at the right, the tester tag at the left.
+   The line shrinks to fit narrow phones (tdkoFitSB below), in the condensed display font so it stays readable. */
+.statusbar{position:relative;justify-content:center !important}
+.statusbar > span:first-child{display:none}
+.statusbar .sb-right{flex:1;min-width:0;justify-content:center}
+.statusbar .counts{min-width:0;max-width:100%;padding:0 36px 0 0;box-sizing:border-box;justify-content:center;overflow:visible;
+  font-size:12px}
+.statusbar .sb-count span[id]{font-weight:700}
+.statusbar .sb-count + .sb-count::before{content:none}
+.statusbar .counts{gap:14px !important}
+.statusbar .counts .sb-count{gap:4px;flex:none;position:relative;cursor:default}
+.statusbar .sb-count svg{color:#AEB8B2}
+/* labels as tooltips (owner, 6 Dec 2026): hover on a computer, tap on a phone */
+.statusbar .sb-count.tip::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:50;white-space:nowrap;
+  background:#0D1712;color:#fff;border:1px solid #3A453F;padding:5px 8px;font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:none}
+@media (hover:hover){.statusbar .sb-count:hover::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:50;white-space:nowrap;
+  background:#0D1712;color:#fff;border:1px solid #3A453F;padding:5px 8px;font:500 11px var(--f-mono);letter-spacing:.04em;text-transform:none}}
+@media (min-width:600px){.statusbar .counts{padding:0 36px}}
+.statusbar .themebtn{position:absolute;right:max(16px,calc((100vw - 560px)/2));top:50%;transform:translateY(-50%)}
+.statusbar .testertag{position:absolute;left:max(16px,calc((100vw - 560px)/2));top:50%;transform:translateY(-50%)}
+.statusbar.is-tester .counts{padding-left:170px}
+/* tighter top (owner, 6 Dec 2026): slimmer status bar, less air above and below the page header */
+.statusbar{padding:6px 0 !important}
+.statusbar + .wrap,.statusbar ~ .wrap{padding-top:12px !important}
+header.top{margin-bottom:-6px}
+.hero{padding-top:0 !important}
+/* support box + footer */
+/* support: a black button the size of the Cup Special bar; tap to open the passage and the Ko-fi link (owner, 6 Dec 2026) */
+.support{margin-top:8px;box-sizing:border-box}
+.support summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;min-height:80px;padding:12px 14px 16px;
+  background:#141414;color:#fff;box-shadow:inset 0 -4px 0 #000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.support summary::-webkit-details-marker{display:none}
+.support summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.support .sup-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.support .sup-k{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B5B5B5}
+.support b{font-family:var(--f-display);font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:1;font-size:clamp(18px,5.2vw,22px)}
+.support .sup-go{font-family:var(--f-display);font-weight:800;font-stretch:85%;font-size:15px;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.support .sup-chev{display:inline-block;transition:transform .2s}
+.support[open] .sup-chev{transform:rotate(180deg)}
+.support .sup-body{border:1.5px solid #141414;border-top:0;background:var(--surface);padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.support p{margin:0;font-size:15px;line-height:1.45;color:var(--muted);max-width:34ch}
+:root[data-tdko="dark"] .support summary{background:#000;box-shadow:inset 0 0 0 1.5px #3A3A3A,inset 0 -4px 0 #3A3A3A}
+:root[data-tdko="dark"] .support .sup-body{border-color:#3A3A3A}
+@media (prefers-color-scheme: dark){:root:not([data-tdko="light"]) .support summary{background:#000;box-shadow:inset 0 0 0 1.5px #3A3A3A,inset 0 -4px 0 #3A3A3A}:root:not([data-tdko="light"]) .support .sup-body{border-color:#3A3A3A}}
+@media (prefers-reduced-motion: reduce){.support .sup-chev{transition:none}}
+.kofi{display:inline-block;box-sizing:border-box;margin-top:4px;text-decoration:none;background:var(--ink);color:var(--bg);font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:17px;text-transform:uppercase;letter-spacing:.03em;padding:12px 18px;white-space:nowrap;transition:background .12s}
+.kofi:hover{background:var(--accent);color:var(--accent-ink)}
+.kofi:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.legal{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin-top:2px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.legal p{margin:0;line-height:1.6}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px}
+.legal a{color:var(--ink);text-underline-offset:3px;padding:4px}
+.legal a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* follow links: just the logos, in the text colour */
+.socials{display:flex;justify-content:center;gap:18px}
+.soc{display:block;width:26px;height:26px;padding:4px;background:var(--ink);background-clip:content-box;-webkit-mask:var(--m) center/26px no-repeat;mask:var(--m) center/26px no-repeat;opacity:.85}
+.soc:hover{opacity:1;background-color:var(--accent)}
+.soc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.soc-fb{--m:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTkuMTAxIDIzLjY5MXYtNy45OEg2LjYyN3YtMy42NjdoMi40NzR2LTEuNThjMC00LjA4NSAxLjg0OC01Ljk3OCA1Ljg1OC01Ljk3OC40MDEgMCAuOTU1LjA0MiAxLjQ2OC4xMDNhOC42OCA4LjY4IDAgMCAxIDEuMTQxLjE5NXYzLjMyNWE4LjYyMyA4LjYyMyAwIDAgMC0uNjUzLS4wMzYgMjYuODA1IDI2LjgwNSAwIDAgMC0uNzMzLS4wMDljLS43MDcgMC0xLjI1OS4wOTYtMS42NzUuMzA5YTEuNjg2IDEuNjg2IDAgMCAwLS42NzkuNjIyYy0uMjU4LjQyLS4zNzQuOTk1LS4zNzQgMS43NTJ2MS4yOTdoMy45MTlsLS4zODYgMi4xMDMtLjI4NyAxLjU2NGgtMy4yNDZ2OC4yNDVDMTkuMzk2IDIzLjIzOCAyNCAxOC4xNzkgMjQgMTIuMDQ0YzAtNi42MjctNS4zNzMtMTItMTItMTJzLTEyIDUuMzczLTEyIDEyYzAgNS42MjggMy44NzQgMTAuMzUgOS4xMDEgMTEuNjQ3WiIvPjwvc3ZnPg==)}
+.soc-ig{--m:url(data:image/svg+xml;base64,PHN2ZyBhcmlhLWhpZGRlbj0idHJ1ZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjk1LjQyLDZjLTUzLjIsMi41MS04OS41MywxMS0xMjEuMjksMjMuNDgtMzIuODcsMTIuODEtNjAuNzMsMzAtODguNDUsNTcuODJTNDAuODksMTQzLDI4LjE3LDE3NS45MmMtMTIuMzEsMzEuODMtMjAuNjUsNjguMTktMjMsMTIxLjQyUzIuMywzNjcuNjgsMi41Niw1MDMuNDYsMy40Miw2NTYuMjYsNiw3MDkuNmMyLjU0LDUzLjE5LDExLDg5LjUxLDIzLjQ4LDEyMS4yOCwxMi44MywzMi44NywzMCw2MC43Miw1Ny44Myw4OC40NVMxNDMsOTY0LjA5LDE3Niw5NzYuODNjMzEuOCwxMi4yOSw2OC4xNywyMC42NywxMjEuMzksMjNzNzAuMzUsMi44NywyMDYuMDksMi42MSwxNTIuODMtLjg2LDIwNi4xNi0zLjM5Uzc5OS4xLDk4OCw4MzAuODgsOTc1LjU4YzMyLjg3LTEyLjg2LDYwLjc0LTMwLDg4LjQ1LTU3Ljg0Uzk2NC4xLDg2Miw5NzYuODEsODI5LjA2YzEyLjMyLTMxLjgsMjAuNjktNjguMTcsMjMtMTIxLjM1LDIuMzMtNTMuMzcsMi44OC03MC40MSwyLjYyLTIwNi4xN3MtLjg3LTE1Mi43OC0zLjQtMjA2LjEtMTEtODkuNTMtMjMuNDctMTIxLjMyYy0xMi44NS0zMi44Ny0zMC02MC43LTU3LjgyLTg4LjQ1Uzg2Miw0MC44Nyw4MjkuMDcsMjguMTljLTMxLjgyLTEyLjMxLTY4LjE3LTIwLjctMTIxLjM5LTIzUzYzNy4zMywyLjMsNTAxLjU0LDIuNTYsMzQ4Ljc1LDMuNCwyOTUuNDIsNm01Ljg0LDkwMy44OGMtNDguNzUtMi4xMi03NS4yMi0xMC4yMi05Mi44Ni0xNy0yMy4zNi05LTQwLTE5Ljg4LTU3LjU4LTM3LjI5cy0yOC4zOC0zNC4xMS0zNy41LTU3LjQyYy02Ljg1LTE3LjY0LTE1LjEtNDQuMDgtMTcuMzgtOTIuODMtMi40OC01Mi42OS0zLTY4LjUxLTMuMjktMjAycy4yMi0xNDkuMjksMi41My0yMDJjMi4wOC00OC43MSwxMC4yMy03NS4yMSwxNy05Mi44NCw5LTIzLjM5LDE5Ljg0LTQwLDM3LjI5LTU3LjU3czM0LjEtMjguMzksNTcuNDMtMzcuNTFjMTcuNjItNi44OCw0NC4wNi0xNS4wNiw5Mi43OS0xNy4zOCw1Mi43My0yLjUsNjguNTMtMywyMDItMy4yOXMxNDkuMzEuMjEsMjAyLjA2LDIuNTNjNDguNzEsMi4xMiw3NS4yMiwxMC4xOSw5Mi44MywxNywyMy4zNyw5LDQwLDE5LjgxLDU3LjU3LDM3LjI5czI4LjQsMzQuMDcsMzcuNTIsNTcuNDVjNi44OSwxNy41NywxNS4wNyw0NCwxNy4zNyw5Mi43NiwyLjUxLDUyLjczLDMuMDgsNjguNTQsMy4zMiwyMDJzLS4yMywxNDkuMzEtMi41NCwyMDJjLTIuMTMsNDguNzUtMTAuMjEsNzUuMjMtMTcsOTIuODktOSwyMy4zNS0xOS44NSw0MC0zNy4zMSw1Ny41NnMtMzQuMDksMjguMzgtNTcuNDMsMzcuNWMtMTcuNiw2Ljg3LTQ0LjA3LDE1LjA3LTkyLjc2LDE3LjM5LTUyLjczLDIuNDgtNjguNTMsMy0yMDIuMDUsMy4yOXMtMTQ5LjI3LS4yNS0yMDItMi41M200MDcuNi02NzQuNjFhNjAsNjAsMCwxLDAsNTkuODgtNjAuMSw2MCw2MCwwLDAsMC01OS44OCw2MC4xTTI0NS43Nyw1MDNjLjI4LDE0MS44LDExNS40NCwyNTYuNDksMjU3LjIxLDI1Ni4yMlM3NTkuNTIsNjQzLjgsNzU5LjI1LDUwMiw2NDMuNzksMjQ1LjQ4LDUwMiwyNDUuNzYsMjQ1LjUsMzYxLjIyLDI0NS43Nyw1MDNtOTAuMDYtLjE4YTE2Ni42NywxNjYuNjcsMCwxLDEsMTY3LDE2Ni4zNCwxNjYuNjUsMTY2LjY1LDAsMCwxLTE2Ny0xNjYuMzQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yLjUgLTIuNSkiLz48L3N2Zz4=)}
+.soc-x{--m:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIxMjI3IiB2aWV3Qm94PSIwIDAgMTIwMCAxMjI3IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNNzE0LjE2MyA1MTkuMjg0TDExNjAuODkgMEgxMDU1LjAzTDY2Ny4xMzcgNDUwLjg4N0wzNTcuMzI4IDBIMEw0NjguNDkyIDY4MS44MjFMMCAxMjI2LjM3SDEwNS44NjZMNTE1LjQ5MSA3NTAuMjE4TDg0Mi42NzIgMTIyNi4zN0gxMjAwTDcxNC4xMzcgNTE5LjI4NEg3MTQuMTYzWk01NjkuMTY1IDY4Ny44MjhMNTIxLjY5NyA2MTkuOTM0TDE0NC4wMTEgNzkuNjk0NEgzMDYuNjE1TDYxMS40MTIgNTE1LjY4NUw2NTguODggNTgzLjU3OUwxMDU1LjA4IDExNTAuM0g4OTIuNDc2TDU2OS4xNjUgNjg3Ljg1NFY2ODcuODI4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==)}
+.soc-tt{--m:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyLjUzLjAyYzEuMzEtLjAyIDIuNjEtLjAxIDMuOTEtLjAyLjA4IDEuNTMuNjMgMy4wOSAxLjc1IDQuMTcgMS4xMiAxLjExIDIuNyAxLjYyIDQuMjQgMS43OXY0LjAzYy0xLjQ0LS4wNS0yLjg5LS4zNS00LjItLjk3LS41Ny0uMjYtMS4xLS41OS0xLjYyLS45My0uMDEgMi45Mi4wMSA1Ljg0LS4wMiA4Ljc1LS4wOCAxLjQtLjU0IDIuNzktMS4zNSAzLjk0LTEuMzEgMS45Mi0zLjU4IDMuMTctNS45MSAzLjIxLTEuNDMuMDgtMi44Ni0uMzEtNC4wOC0xLjAzLTIuMDItMS4xOS0zLjQ0LTMuMzctMy42NS01LjcxLS4wMi0uNS0uMDMtMS0uMDEtMS40OS4xOC0xLjkgMS4xMi0zLjcyIDIuNTgtNC45NiAxLjY2LTEuNDQgMy45OC0yLjEzIDYuMTUtMS43Mi4wMiAxLjQ4LS4wNCAyLjk2LS4wNCA0LjQ0LS45OS0uMzItMi4xNS0uMjMtMy4wMi4zNy0uNjMuNDEtMS4xMSAxLjA0LTEuMzYgMS43NS0uMjEuNTEtLjE1IDEuMDctLjE0IDEuNjEuMjQgMS42NCAxLjgyIDMuMDIgMy41IDIuODcgMS4xMi0uMDEgMi4xOS0uNjYgMi43Ny0xLjYxLjE5LS4zMy40LS42Ny40MS0xLjA2LjEtMS43OS4wNi0zLjU3LjA3LTUuMzYuMDEtNC4wMy0uMDEtOC4wNS4wMi0xMi4wN3oiLz48L3N2Zz4=)}
+
+/* hint-cost boxes on the game intros sit on one line, however many there are (owner, 7 Dec 2026) */
+.ladder:not(:has(> :nth-child(7))){grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.ladder:not(:has(> :nth-child(7))) > *{min-width:0}
+@media (max-width:420px){.ladder:not(:has(> :nth-child(7))):has(> :nth-child(5)) span{font-size:9.5px;letter-spacing:0}
+  .ladder:not(:has(> :nth-child(7))):has(> :nth-child(6)) b{font-size:20px}.ladder:not(:has(> :nth-child(7))):has(> :nth-child(6)) span{font-size:8.5px}}
+</style>
+<script>
+/* status bar: beta notice, site-wide visit counters, light/dark switch */
+(function(){ var w=document.querySelector('.wrap'); if(!w || document.querySelector('.statusbar')) return;
+  var root=document.documentElement;
+  var cur=function(){ return root.getAttribute('data-tdko')==='dark'?'dark':'light'; };
+  var EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var USER='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+  var DONE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg>';
+  var MPQ='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 15.2a4.5 4.5 0 0 1 8 3.3"/></svg>';
+  var SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';
+  var bar=document.createElement('div'); bar.className='statusbar'; bar.setAttribute('role','note');
+  bar.innerHTML='<span></span>'
+    +'<span class="sb-right"><span class="counts" hidden><span class="sb-count" title="Visits" data-tip="Visits">'+EYE+'<span id="tdko-visits"></span><span class="sr" style="position:absolute;left:-9999px"> visits</span></span>'
+    +'<span class="sb-count" title="Unique visits" data-tip="Unique visits">'+USER+'<span id="tdko-uniques"></span><span class="sr" style="position:absolute;left:-9999px"> unique visits</span></span>'
+    +'<span class="sb-count" title="Daily puzzles finished" data-tip="Daily puzzles finished">'+DONE+'<span id="tdko-done"></span><span class="sr" style="position:absolute;left:-9999px"> daily puzzles finished</span></span>'
+    +'<span class="sb-count" id="tdko-mpwrap" title="Multiplayer games finished" data-tip="Multiplayer games finished" hidden>'+MPQ+'<span id="tdko-mp"></span><span class="sr" style="position:absolute;left:-9999px"> multiplayer games finished</span></span></span>'
+    +'<button type="button" class="themebtn"></button></span>';
+  document.body.insertBefore(bar, w);
+  /* 6 Dec 2026: the light/dark button sits at the end of the header line (logo · Daily football puzzles · date · button).
+     The black strip stays only for testers (it carries Exit Training Ground) and on pages with no header line. */
+  var HT=document.querySelector('header.top');
+  if(HT && HT.querySelector('.meta')){ var tb=bar.querySelector('.themebtn'), mt=HT.querySelector('.meta');
+    var end=document.createElement('span'); end.className='hend';
+    if(mt){ HT.insertBefore(end, mt); end.appendChild(mt); } else HT.appendChild(end);
+    end.appendChild(tb); tb.classList.add('in-head');
+    /* keep logo · Daily football puzzles · date · button on one line: shrink the text a little until the button fits */
+    var hfit=function(){ var els=[].slice.call(HT.querySelectorAll('.eyebrow,.meta,.mark')); els.forEach(function(e){ e.style.removeProperty('font-size'); });
+      var over=function(){ return tb.getBoundingClientRect().right > HT.getBoundingClientRect().right + 0.5; }, n=0;
+      while(over() && n++<40) els.forEach(function(e){ var f=parseFloat(getComputedStyle(e).fontSize); var min=e.classList.contains('mark')?14:7; if(f>min) e.style.setProperty('font-size',(f*0.97)+'px','important'); }); };
+    hfit(); addEventListener('resize',hfit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(hfit);
+    try{ new MutationObserver(function(m,o){ o.disconnect(); hfit(); o.observe(mt,{childList:true,characterData:true,subtree:true}); }).observe(mt,{childList:true,characterData:true,subtree:true}); }catch(e){} }
+  else { var tb2=bar.querySelector('.themebtn'); tb2.classList.add('in-head','floating'); w.style.position='relative'; var f0=w.firstElementChild; w.insertBefore(tb2, f0);
+    /* line it up with the first line of the page (the back link) */
+    var pos=function(){ if(!f0) return; tb2.style.top=Math.max(0, f0.offsetTop + f0.offsetHeight/2 - 12)+'px'; }; pos(); addEventListener('resize',pos); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pos); }
+  /* no black strip on public pages (owner, 6 Dec 2026): the counts live on the performance page only.
+     Testers get Exit Training Ground on its own line under the header instead. */
+  bar.hidden=true;
+  setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
+    /* accounts and leaderboards are being built in the Training Ground (11 Dec 2026): links sit beside Exit until they go live */
+    [['account.html','Account'],['leaderboards.html','Leaderboards']].forEach(function(x){ if(location.pathname.indexOf(x[0])>=0) return; var a=document.createElement('a'); a.href=x[0]; a.className='testertag'; a.textContent=x[1]; a.style.marginLeft='8px'; row.appendChild(a); });
+    if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
+  /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
+  var TEST=!!window.TDKO_TEST;
+  if(TEST) try{ var right=bar.querySelector('.sb-right');
+    var tg=document.createElement('button'); tg.type='button'; tg.className='testertag on'; tg.textContent='Exit Training Ground'; tg.title='Leave the Training Ground on this device';
+    tg.addEventListener('click',function(){ try{localStorage.removeItem('tdko-tester')}catch(e){} location.replace('./'); });
+    right.insertBefore(tg, right.firstChild); bar.classList.add('is-tester'); }catch(e){}
+  /* shrink the numbers line until it fits on one line (never below 8px) */
+  (function(){ var c=bar.querySelector('.counts'); if(!c) return;
+    function need(){ var k=[].filter.call(c.children,function(x){return !x.hidden}); if(!k.length) return 0; return k[k.length-1].getBoundingClientRect().right-k[0].getBoundingClientRect().left; }
+    function room(){ var t=bar.querySelector('.themebtn'), cs=getComputedStyle(bar), L=bar.getBoundingClientRect().left+parseFloat(cs.paddingLeft);
+      var tg=bar.querySelector('.testertag'); if(tg) L=tg.getBoundingClientRect().right+8; return (t?t.getBoundingClientRect().left-10:bar.getBoundingClientRect().right)-L; }
+    function fit(){ if(c.hidden) return; var f=10.5; c.style.fontSize=f+'px'; var r=room(); while(need()>r && f>7){ f-=0.25; c.style.fontSize=f+'px'; } }
+    window.tdkoFitSB=fit; addEventListener('resize',fit);
+    /* tap a number to see what it is (phones have no hover) */
+    c.addEventListener('click',function(e){ var k=e.target.closest('.sb-count'); [].forEach.call(c.querySelectorAll('.tip'),function(x){ if(x!==k) x.classList.remove('tip'); }); if(k){ k.classList.toggle('tip'); clearTimeout(k._t); k._t=setTimeout(function(){k.classList.remove('tip')},2500); } });
+    /* watch for the numbers arriving (text, or the hidden flag) but not our own font-size change, which would loop */
+    try{ var mo=new MutationObserver(function(){ fit(); mo.takeRecords(); }); mo.observe(c,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']}); }catch(e){}
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); })();
+  if(TEST){ var mt=document.querySelector('header.top .meta'); if(mt && !document.getElementById('fixtures')) mt.textContent='Training Ground'; }
+  var btn=document.querySelector('.themebtn.in-head')||bar.querySelector('.themebtn');
+  var paint=function(){ var d=cur()==='dark'; btn.innerHTML=d?SUN:MOON; btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode'); btn.title=btn.getAttribute('aria-label'); };
+  btn.addEventListener('click',function(){ var next=cur()==='dark'?'light':'dark'; root.setAttribute('data-tdko',next); try{localStorage.setItem('tdko-theme',next)}catch(e){} paint(); });
+  addEventListener('storage',function(e){ if(e.key==='tdko-theme'&&(e.newValue==='light'||e.newValue==='dark')){ root.setAttribute('data-tdko',e.newValue); paint(); } });
+  paint();
+  /* counters: a visit = opening the site in a new tab or session; a unique player = a new device (random id, nothing personal) */
+  var vid=null, visit=false;
+  try{ vid=localStorage.getItem('tdko-vid'); if(!vid){ vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)); localStorage.setItem('tdko-vid',vid); } }catch(e){}
+  /* a visit = a new tab or session, or the first page of a new day in an open tab (so every device seen on a day has at least one visit that day) */
+  try{ var vd=(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date());
+    if(sessionStorage.getItem('tdko-sess')!==vd){ sessionStorage.setItem('tdko-sess',vd); visit=true; } }catch(e){}
+  var fmt=function(n){ return Number(n).toLocaleString('en-GB'); };
+  /* 'Don't count my visits' (privacy page) sets tdko-nocount: the counters are still shown, but this device is never counted */
+  var NOC=false; try{ NOC=localStorage.getItem('tdko-nocount')==='1'; }catch(e){}
+  if(!TEST) try{ fetch('/api/hit',NOC?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid:vid,visit:visit,page:location.pathname.replace(/^.*\//,'').replace(/\.html$/,''),day:(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(new Date())})})
+    .then(function(r){ return r.ok?r.json():null; })
+    .then(function(d){ if(!d||typeof d.visits!=='number') return; document.getElementById('tdko-visits').textContent=fmt(d.visits); document.getElementById('tdko-uniques').textContent=fmt(d.uniques); document.getElementById('tdko-done').textContent=fmt(d.completed||0); if(typeof d.mpDone==='number'&&Date.now()>=Date.UTC(2026,10,30)){ document.getElementById('tdko-mp').textContent=fmt(d.mpDone); document.getElementById('tdko-mpwrap').hidden=false; } /* numbers show on the performance page only (owner, 6 Dec 2026); every page still counts the visit */ })
+    .catch(function(){}); }catch(e){}
+  /* self-healing stats: once a day, re-send what this device's saved progress shows for the last 7 days; anything already counted is ignored,
+     anything lost (e.g. the server was down) is added. Days run from 16 Nov 2026 (No. 1). */
+  if(!TEST && !NOC && vid) try{
+    var td=(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})(new Date());
+    if(localStorage.getItem('tdko-backfill')!==td){
+      var from=new Date(); from.setDate(from.getDate()-7);
+      var fk=from.getFullYear()+'-'+String(from.getMonth()+1).padStart(2,'0')+'-'+String(from.getDate()).padStart(2,'0');
+      var items=[], days={};
+      for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i), m=/^tdko:(20\d\d-\d\d-\d\d)#\d+$/.exec(k||''); if(!m) continue;
+        var day=m[1]; if(day<fk||day<'2026-11-16'||day>td) continue; var all={}; try{ all=JSON.parse(localStorage.getItem(k)||'{}'); }catch(e){}
+        for(var g in all){ var s=all[g]; if(!s) continue;
+          if(s.status==='open'||s.status==='done'){ items.push({day:day,game:g,event:'start'}); days[day]=1; }
+          if(s.status==='done') items.push({day:day,game:g,event:'finish',gaveUp:!!s.gaveUp}); }
+        if(localStorage.getItem('tdko-all8:'+day)) items.push({day:day,game:'all',event:'all8'}); }
+      var dl=Object.keys(days);
+      if(!items.length && !dl.length) localStorage.setItem('tdko-backfill',td);
+      else fetch('/api/backfill',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid:vid,items:items.slice(0,200),days:dl})})
+        .then(function(r){ if(r.ok) localStorage.setItem('tdko-backfill',td); }).catch(function(){});
+    } }catch(e){}
+})();
+/* long game names (Who's That Baller) shrink until the name and the date share one line */
+(function(){ var h=document.querySelector('header.top'); if(!h||!h.querySelector('.meta')||h.querySelector('.hend')) return; var t=h.firstElementChild;   /* the header-line fit above now does this job */
+  var fit=function(){ t.style.fontSize=''; var f=parseFloat(getComputedStyle(t).fontSize), min=t.classList.contains('mark')?13:8;
+    while(h.scrollWidth>h.clientWidth+1 && f>min){ f-=0.5; t.style.fontSize=f+'px'; } };
+  fit(); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); })();
+(function(){ var w=document.querySelector('.wrap'); if(!w || w.querySelector('.legal')) return;
+  var s=document.createElement('details'); s.className='support';
+  s.innerHTML='<summary><span class="sup-tx"><span class="sup-k">Like what you see?</span><b>Support us</b></span><span class="sup-go">☕ Ko-fi <span class="sup-chev" aria-hidden="true">▾</span></span></summary><div class="sup-body"><p>Like what you see? Help support our next big signings: accounts, progress that follows you across devices, access to the archives, all your stats, leaderboards, private leagues with your friends and more. Every cuppa counts.</p><a class="kofi" href="https://ko-fi.com/tdko" target="_blank" rel="noopener">☕ Support us on Ko-fi</a></div>';
+  w.appendChild(s);
+  var f=document.createElement('footer'); f.className='legal';
+  f.innerHTML='<div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div><nav class="flinks" aria-label="Site links"><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a id="tdko-genrep" href="mailto:hello@tdko.app" target="_blank" rel="noopener">Report a problem</a><a href="training-ground.html">Training Ground</a><a href="performance.html">Performance</a></nav><p>© 2026 The Daily Kick Off. All rights reserved.<br>Not affiliated with any club, league or player.</p>';
+  try{ var gr=f.querySelector('#tdko-genrep'), pf=location.pathname.replace(/^.*\//,''), pg=(document.title||'The Daily Kick Off')+(pf&&pf!=='index.html'?' ('+pf+')':''); gr.href='mailto:hello@tdko.app?subject='+encodeURIComponent('Problem on tdko.app: '+pg)+'&body='+encodeURIComponent('Page: '+pg+'\n\nWhat went wrong?\n\n'); }catch(e){}
+  w.appendChild(f); })();
+</script>
+<script>
+/* Share block: lifted out of the bottom 'Challenge a friend' card and placed straight under the score verdict, so it is seen
+   before people screenshot or move on. The card image is no longer shown (it is still drawn and attached when sharing).
+   Share funnel counted per device per day and game: 'share' (tapped the button), 'shared' (sent: share sheet completed,
+   a send-with link or copy), 'invite' (arrived from a friend's challenge link). */
+(function(){ var T='Challenge a friend to beat it, or post it to your story and tag The Daily Kick Off for a shot at our Hall of Fame.';
+  var st=document.createElement('style'); st.textContent=
+   '.share.share-top{margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}'+
+   '.share.share-top h3,.share.share-top img{display:none}'+
+   '.share.share-top .btn{order:-1;margin:0 0 2px;width:100%;padding-top:12px;padding-bottom:12px}'+
+   '.share.share-top p{display:none}.share.share-top p.storyline{display:block;margin:0;font-size:11.5px;line-height:1.35;color:var(--muted)}'+
+   '.share-top .replay-mini{order:-2}.replay-mini{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;line-height:1}'+
+   '.replay-mini svg{width:14px;height:14px}'+
+   '.replaying .share-top,.tdko-test .share-top{display:none !important}';
+  document.head.appendChild(st);
+  var TEST=!!window.TDKO_TEST, game=(location.pathname.replace(/^.*\//,'').replace(/\.html$/,'')||'');
+  var day=function(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  var post=function(ev){ if(TEST||!game) return; var vid=null,noc=false; try{ vid=localStorage.getItem('tdko-vid'); noc=localStorage.getItem('tdko-nocount')==='1'; }catch(e){}
+    if(!vid||noc) return; try{ fetch('/api/play',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({vid:vid,day:day(),game:game,event:ev})}).catch(function(){}); }catch(e){} };
+  if(/^#c\d+-\d{1,3}/.test(location.hash)) post('invite');
+  try{ if(navigator.share){ var o=navigator.share.bind(navigator); Object.defineProperty(navigator,'share',{configurable:true,value:function(d){ return o(d).then(function(r){ post('shared'); return r; }); }}); } }catch(e){}
+  document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('.share'); if(!t) return;
+    if(e.target.closest('.tgt,#copyInvite')) post('shared'); else if(e.target.closest('.btn')) post('share'); },true);
+  var lift=function(){ document.querySelectorAll('.sharecard .share').forEach(function(sh){
+      var p=sh.querySelector('p'); if(p&&!sh.querySelector('.storyline')){ var n=document.createElement('p'); n.className='storyline'; n.textContent=T; p.insertAdjacentElement('afterend',n); }
+      var b=sh.querySelector('.btn'); if(b&&!b.dataset.lifted){ b.dataset.lifted='1'; b.textContent='Share my score'; }
+      var v=document.querySelector('.verdict'), card=sh.closest('.sharecard');
+      if(v&&card){ sh.classList.add('share-top'); v.insertAdjacentElement('afterend',sh); card.remove();
+        /* tighter result card so the score, share, replay and stats fit on the first screen */
+        var bx=v.parentElement, cs=getComputedStyle(bx); if(parseFloat(cs.rowGap)>12) bx.style.rowGap='12px';
+        if(parseFloat(cs.paddingTop)>16 && !bx.style.paddingTop) bx.style.paddingTop='16px';
+        v.style.lineHeight='1.1';
+        /* results always sit below Share: whatever came before the score (answer reveal, board, route, line-up, list) moves under it.
+           Shirt Swap's Easy/Medium/Hard tabs stay at the top. */
+        var crd=bx.parentElement;
+        if(crd && crd.matches('section.card') && !crd.dataset.ro){ crd.dataset.ro='1'; var pre=[], moved=false;
+          for(var el=crd.firstElementChild; el && el!==bx; el=el.nextElementSibling) if(!el.matches('.modes')) pre.push(el);
+          var at=bx; pre.forEach(function(el){ at.insertAdjacentElement('afterend',el); at=el; moved=true; });
+          [].slice.call(bx.children).filter(function(k){ return k.matches('.reveal'); }).reverse().forEach(function(r){ sh.insertAdjacentElement('afterend',r); moved=true; });
+          if(moved && parseFloat(getComputedStyle(bx).paddingTop)<16) bx.style.paddingTop='16px'; } } });
+    /* Replay: a small button in the score row (the white space right of the score) instead of a card further down */
+    document.querySelectorAll('.replaybox').forEach(function(rb){ var ob=rb.querySelector('[data-replay]'), sc=document.querySelector('.verdict')&&document.querySelector('.score');
+      if(!ob||!sc||document.querySelector('.replay-mini')) return;
+      var mb=document.createElement('button'); mb.type='button'; mb.className='replay-mini'; mb.setAttribute('data-replay','');
+      mb.setAttribute('aria-label',ob.textContent.trim()+': play today\u2019s puzzle again. Your first score stays on the board.');
+      mb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'+(/again/i.test(ob.textContent)?'Replay again':'Replay today\u2019s puzzle');
+      /* thin full-width button straight above Share my score, the same on every game */
+      var top=document.querySelector('.share-top'), v=document.querySelector('.verdict');
+      if(top && !document.querySelector('.replaying')) top.insertBefore(mb, top.firstChild); else v.insertAdjacentElement('afterend',mb);
+      rb.remove(); }); };
+  new MutationObserver(lift).observe(document.body,{childList:true,subtree:true}); lift();
+})();
+</script>
+<!--/tdko-chrome-->
+</body></html>

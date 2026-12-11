@@ -37,6 +37,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
   <p>Your scores, streaks and today's progress are saved in your browser's local storage on your device. They are never sent to us. Clearing your browser data, or switching device, starts you afresh.</p>
   <h2>No accounts, ads or tracking</h2>
   <p>There are no logins, no adverts and no tracking cookies on The Daily Kick Off. We use Cloudflare Web Analytics, which counts visits without cookies or personal data.</p>
+
   <h2>Visit and play counts</h2>
   <p>To count visits and unique players, your device gets a random ID stored in your browser. It isn't linked to your name, email or location, and we only keep the ID and the date it was first seen.</p>
   <p>We also count how many players start and finish each game each day (and whether they gave up), using the same random ID so each device is counted once, and how many times games are finished, replays included. This helps us see which games people enjoy and where they stop. Your scores and answers are not sent.</p>
@@ -247,6 +248,8 @@ header.top{margin-bottom:-6px}
      Testers get Exit Training Ground on its own line under the header instead. */
   bar.hidden=true;
   setTimeout(function(){ var tg=bar.querySelector('.testertag'); if(!tg) return; var row=document.createElement('div'); row.className='testerrow'; row.appendChild(tg);
+    /* accounts and leaderboards are being built in the Training Ground (11 Dec 2026): links sit beside Exit until they go live */
+    [['account.html','Account'],['leaderboards.html','Leaderboards']].forEach(function(x){ if(location.pathname.indexOf(x[0])>=0) return; var a=document.createElement('a'); a.href=x[0]; a.className='testertag'; a.textContent=x[1]; a.style.marginLeft='8px'; row.appendChild(a); });
     if(HT && HT.parentNode===w) w.insertBefore(row, HT.nextSibling); else w.insertBefore(row, w.firstChild); },0);
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
   var TEST=!!window.TDKO_TEST;
