@@ -97,6 +97,17 @@ def build(i, form):
         return dict(base, type='tf', label='True or false', q=s, a='true' if truth else 'false',
                     show='True' if truth else f'False: it was {a}')
 
+# ---------- topic: the competition a question is about (owner, 11 Dec 2026: never two MLS Cup questions in a day) ----------
+TOPICS = [('MLS', r'MLS'), ('AFCON', r'Africa Cup of Nations'), ('Copa', r'Copa Am'), ('second tier', r'play-off|second-tier|Championship|First Division'),
+          ('Scottish', r'Scottish'), ('Olympics', r'Olympic'), ('Ballon', r"Ballon d'Or"), ('World Cup', r'World Cup'), ('Euro', r'\bEuro\b|European Championship'),
+          ('Champions League', r'Champions League|European Cup'), ('UEFA Cup', r'UEFA Cup|Europa League'), ('FA Cup', r'FA Cup'), ('League Cup', r'League Cup'),
+          ('top flight', r'top flight|Premier League|La Liga|Serie A|Bundesliga')]
+BIG = {'World Cup', 'Euro', 'Champions League', 'UEFA Cup', 'FA Cup', 'League Cup', 'top flight'}   # up to 2 a day; every other topic 1 a day
+def topic(text):
+    return next((n for n, rx in TOPICS if re.search(rx, text)), None)
+def topic_ok(text, counts):
+    tp = topic(text); return tp is None or counts.get(tp, 0) < (2 if tp in BIG else 1)
+
 # ---------- what else plays each day ----------
 def day_text(d):
     out, fb = set(), []
@@ -163,6 +174,10 @@ for n, d in enumerate(dates):
         day.append(dict(cd['q'], card=cd['card']))
         used_key.add(norm(cd['answer_name']))
     pq = DAY_PLAYER[n]; day.append(dict(pq)); used_key.add(pq['key'])
+    tcount = {}
+    for q in day:
+        tp = topic(q.get('card', {}).get('comp', '') or q['q'])
+        if tp: tcount[tp] = tcount.get(tp, 0) + 1
     want = {'tf': 2, 'pick': 2, 'letter': 3, 'year': 1}
     for loose, i in [(L, i) for L in (0, 1) for i in sorted(pool, key=lambda i: last_seen.get(i['pat'], -9))]:
         if len(day) == 10: break
@@ -170,17 +185,22 @@ for n, d in enumerate(dates):
         cap = (2 if i['pat'] in ('beat', 'city') else 1) + loose * (2 if i['pat'] in ('beat', 'city') else 1)   # second pass: one more per pattern if the day is short
         if used_pat.get(i['pat'], 0) >= cap: continue
         k = norm(i['answer'])
-        if k in used_key or n - last_seen.get('a:' + k, -9) < 4 - 2 * loose or clashes(i, d): continue
+        if k in used_key or n - last_seen.get('a:' + k, -9) < 4 - 2 * loose or clashes(i, d) or not topic_ok(i['prompt'], tcount): continue
         fs = [f for f in forms(i) if used_form.get(f, 0) < want.get(f, 1) + (1 if len(day) >= 8 else 0) + loose]
         if used_pat.get(i['pat']) and not loose: fs = [f for f in fs if f not in used_pat.get('forms:' + i['pat'], [])]
         if not fs: continue
         f = fs[0] if random.random() < .6 else random.choice(fs)
         q = build(i, f); day.append(q); pool.remove(i)
+        tp = topic(i['prompt'])
+        if tp: tcount[tp] = tcount.get(tp, 0) + 1
         used_pat[i['pat']] = used_pat.get(i['pat'], 0) + 1; used_pat.setdefault('forms:' + i['pat'], []).append(f)
         used_form[f] = used_form.get(f, 0) + 1; used_key.add(k)
         last_seen['a:' + k] = n; last_seen[i['pat']] = n
-    while len(day) < 10 and EXTRA:   # top up from the 9 hand-written prototype questions
-        day.append(dict(EXTRA.pop(0)))
+    for x in list(EXTRA):   # top up from the 9 hand-written prototype questions, same topic rule
+        if len(day) == 10: break
+        if topic_ok(x['q'], tcount) and x['key'] not in used_key:
+            day.append(dict(x)); EXTRA.remove(x); tp = topic(x['q'])
+            if tp: tcount[tp] = tcount.get(tp, 0) + 1
     if len(day) < 10: print("SHORT", d, len(day), len(pool))
     day.sort(key=lambda q: (q['d'] == 'S', q['type'] == 'year'))   # Hard first, Super hard last
     if any('card' in q for q in day):   # match card sits in the middle
@@ -193,3 +213,10 @@ from collections import Counter
 allq = [q for v in plan.values() for q in v['questions']]
 print(len(plan), 'days', len(allq), 'questions', Counter(q['type'] for q in allq), Counter(q['d'] for q in allq),
       'cards', sum('card' in q for q in allq), 'spare left', len(pool))
+
+# ---------- check: topic limits hold on every day ----------
+for no, v in plan.items():
+    c = Counter(topic(q.get('card', {}).get('comp', '') or q['q']) for q in v['questions'])
+    bad = {k: n for k, n in c.items() if k and n > (2 if k in BIG else 1)}
+    assert not bad, (v['date'], bad)
+print('topic check OK')

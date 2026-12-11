@@ -29,7 +29,7 @@ Last full review: 9 Dec 2026.
 - Difficulty: lists/questions covering **2000 or earlier are Hard**. Easier early in the week, tougher at weekends.
 - Themed days are **not** part of the daily: they run as Cup Specials. On an event day the daily stays ordinary.
 - Fill gaps in the bank (e.g. if 5 of the last 10 World Cup winners are in, add the other 5).
-- Spread similar puzzles out (e.g. Offside "who didn't start this final" never several days running). No answer reused across games on the same day where one game has a small answer pool.
+- Spread similar puzzles out (e.g. Offside "who didn't start this final" never several days running). Within one game's day, never two questions on the same niche competition (e.g. two MLS Cup questions; owner, 11 Dec 2026): one a day for niche ones (MLS, AFCON, Copa América, play-offs/second tier, Scottish, Olympics, Ballon d'Or), two at most for the big ones (World Cup, Euros, Champions League, UEFA Cup/Europa League, FA Cup, League Cup, top flights). `bank/counter/plan.py` enforces and checks this. No answer reused across games on the same day where one game has a small answer pool.
 - Sources: see "Data sources" below.
 - More detail (Fast Break variety, Clean Sweep clocks and levels, Tiki-Taka-Toe square rules, clash rule): `bank/themes/PLAN.md`.
 
