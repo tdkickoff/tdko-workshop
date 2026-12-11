@@ -299,7 +299,7 @@ function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) setTi
   return `<section class="card streakcard"><div class="inner">
     <div class="sk${s.cur?' on':''}"><span class="eyebrow">Streak</span><b>${s.cur}<small>${day(s.cur)}</small></b></div>
     <div class="sk"><span class="eyebrow">Best</span><b>${s.best}<small>${day(s.best)}</small></b></div>
-    ${note}</div></section>` + tdkoPctSlot(gid) + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','boards','archive','extra'], '', {stats:'Your stats', boards:'Today\u2019s top 100'}) : '');
+    ${note}</div></section>` + tdkoPctSlot(gid) + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','archive','extra'], '', {stats:'Your stats'}) : '');
 }
 </script>
 <script>
@@ -371,10 +371,8 @@ function tdkoPlay(day, game, event, gaveUp){ try{ if(window.TDKO_TEST || !day ||
 var TDKO_PRO = (function(){
   var LOCK='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var F={
-    signin:['Sign in','Google or Apple. Your progress on every device.','Sign in with Google or Apple and your scores, streaks and stats follow you to any phone, tablet or laptop.',['No passwords to remember','Pick a player name from a few quick questions']],
     archive:['The Archive','Every past puzzle, any day you missed.','Play every puzzle since day one. Your first go at each one is the score that counts, so there are no endless replays.',['All 12 games, every past matchday','First score counts']],
     stats:['Stats & streaks','Your best runs and averages.','See how you’re really doing, game by game.',['Current and best streak for every game','Current and best run of days with all 12 done','Average points per game and across all 12','Multiplayer quizzes hosted, played and won']],
-    boards:['World leaderboards','Top 100, updated every day.','See where you rank against everyone playing TDKO.',['World top 100 for every game and overall','Up and down arrows against yesterday','Make any top 100 and your name turns gold']],
     extra:['Extra Time','Missed a day? Save your streak.','Extra Time lets you play a missed day from the last 30 days and keep your streak going.',['One for each game to start','Earn another after a month without using one','Save up to 3 per game']],
     mp:['Multiplayer Pro','Bigger quizzes, more control.','Everything you need to run a proper quiz night.',['Unlimited quizzes every day','Up to 20 players, and host without playing','Choose the games, rounds, question types and difficulty','All 12 games in Multiplayer']]
   };
@@ -382,7 +380,7 @@ var TDKO_PRO = (function(){
   function card(keys, title, labels, fold){ labels=labels||{};
     var body='<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
       + (title?'<div class="pfoot">'+title+'</div>':'');
-    if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon"><button type="button" class="phd" aria-expanded="false" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, leaderboards &amp; more <span class="chev" aria-hidden="true">▾</span></small></span><span class="prosoon">Coming soon</span></button><div class="pbody">'+body+'</div></section>';
+    if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon"><button type="button" class="phd" aria-expanded="false" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, archive &amp; more <span class="chev" aria-hidden="true">▾</span></small></span><span class="prosoon">Coming soon</span></button><div class="pbody">'+body+'</div></section>';
     return '<section class="procard" aria-label="TDKO Pro, coming soon"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
   function sheet(k){ var f=F[k]; if(!f) return; var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
     m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>'+f[0]+'</h2><p>'+f[2]+'</p><ul>'+f[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';

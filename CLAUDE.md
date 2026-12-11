@@ -7,7 +7,7 @@ Last full review: 9 Dec 2026.
 **The ultimate daily football quiz.** tdko.app: 12 free daily football puzzles, a new set every midnight, with streaks, stats and share cards.
 - **Multiplayer** for home play (watch-party on the telly), travel and quiz masters: up to 6 phones in a room, a host screen and a live leaderboard.
 - **Regular events (Cup Specials):** themed sets for real-world football moments (FA Cup rounds, Champions League nights, derbies, finals, Christmas), sitting alongside the daily puzzles.
-- **Revenue later:** TDKO Pro (subscription: accounts, archive, leaderboards, private leagues, no ads, make-your-own quiz). Shown as "Coming soon" for now.
+- **Revenue later:** TDKO Pro (subscription: in-depth stats, archive, extra time, Multiplayer Pro, private leagues, no ads, make-your-own quiz). Shown as "Coming soon" for now. Sign-in and the high-level leaderboards are free (owner, 11 Dec 2026), so they're not in the Pro list.
 - **Automate as much as possible** using rules, logic and well-sourced data: a question bank with checks, a Scheduler, scheduled tasks for nightly/weekly work, and a daily check on any facts that can still change.
 
 ## The owner's standing rules
