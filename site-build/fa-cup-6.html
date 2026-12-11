@@ -385,7 +385,7 @@ var TDKO_PRO = (function(){
     document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
   /* the home Pro tile opens one prompt listing what's coming (owner, 11 Dec 2026: no panel opening below; what Pro changes on the site is for 2027) */
   function overview(keys){ var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
-    m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>What\u2019s coming</h2><ul>'+keys.filter(function(k){ return F[k]; }).map(function(k){ return '<li><b>'+F[k][0]+'</b>: '+F[k][1]+'</li>'; }).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
+    m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro</span><h2>Coming soon</h2><ul>'+keys.filter(function(k){ return F[k]; }).map(function(k){ return '<li><b>'+F[k][0]+'</b>: '+F[k][1]+'</li>'; }).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
     document.body.appendChild(m); var close=function(){ m.remove(); };
     m.addEventListener('click',function(e){ if(e.target===m) close(); }); m.querySelector('#proOk').addEventListener('click',close); m.querySelector('#proOk').focus();
     document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
