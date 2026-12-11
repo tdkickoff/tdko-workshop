@@ -63,11 +63,11 @@ main{display:flex;flex-direction:column;gap:14px}
 .clock i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:100%}
 .clock i.mid{background:var(--warn)} .clock i.low{background:var(--bad)}
 .ans{padding:10px 18px 16px}
-.keys{display:grid;gap:6px}
+.keys{display:grid;gap:5px}
 .keys.az{grid-template-columns:repeat(7,1fr)}
 .keys.tf{grid-template-columns:1fr 1fr}
 .keys.np{grid-template-columns:repeat(3,1fr)}
-.key{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;text-align:center;border:1.5px solid var(--ink);padding:9px 0;
+.key{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;text-align:center;border:1.5px solid var(--ink);padding:8px 0;
   font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:20px;text-transform:uppercase;user-select:none}
 .keys.tf .key{padding:22px 0;font-size:24px}
 .key:active{background:var(--ink);color:var(--bg)}
@@ -87,6 +87,9 @@ main{display:flex;flex-direction:column;gap:14px}
 .mce i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .mce li.miss i{background:transparent;box-shadow:inset 0 0 0 2px var(--bad)}
 .cc{list-style:none;margin:0;padding:8px 10px;border:1px solid var(--line);background:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;counter-reset:cc}
+.ffw{display:flex;flex-direction:column;gap:4px}.ff{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.ffl{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ffk{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--muted)}.ffk i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid;margin-right:5px;vertical-align:-1px}
 .cc li{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:1.1;min-width:0;counter-increment:cc}
 .cc li::before{content:counter(cc);font-family:var(--f-mono);font-size:11px;color:var(--muted);width:10px;flex:none}
 .cc .crest{width:18px;height:21px;flex:none}
@@ -210,11 +213,11 @@ function ask(){
       <div class="dots" aria-hidden="true">${Q.map((_,k)=>`<i class="${k<i?(S[k].p?'ok':'no'):k===i?'now':''}"></i>`).join('')}</div>
       <div class="tot"><b>${S.reduce((n,s)=>n+s.p,0)}</b><span class="eyebrow">pts</span></div></div>
     <div class="q"><span class="tag ${q.d==='S'?'s':''}">${esc(q.label)} · ${q.d==='S'?'Super hard':'Hard'}</span>
-      ${q.card?matchCard(q.card):''}${q.clubs?clubCard(q.clubs):''}<p class="sub" id="sub" aria-label="${esc(q.q)}">${words.map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>
+      ${q.card?matchCard(q.card):''}${q.clubs?clubCard(q.clubs):''}${q.ff?ffCard(q.ff):''}<p class="sub" id="sub" aria-label="${esc(q.q)}">${words.map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>
     <div class="secs" id="secs">Get ready</div><div class="clock" aria-hidden="true"><i id="bar"></i></div>
     <div class="ans wait" id="ans">${keys(q)}</div>
   </section>`;
-  wire(q);
+  wire(q); if(q.ff) playFF(q.ff);
   const cs = [...document.querySelectorAll('#sub .c')];
   cs.forEach((s,k)=>setTimeout(()=>s.classList.add('on'), k*CHAR));
   setTimeout(go, cs.length*CHAR + 250);
@@ -225,6 +228,44 @@ function crest(t){ const a=t.c1, b=t.c2, light=(h=>{ const n=parseInt(h.slice(1)
     <text x="13" y="15" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="7" fill="${light?'#0E1712':'#fff'}">${esc(t.code)}</text></svg>`; }
 function clubCard(cs){
   return `<ol class="cc">${cs.map((c,k)=>`<li>${crest(c)}<span>${esc(c.n)}${c.loan?' <small>loan</small>':''}</span></li>`).join('')}</ol>`;
+}
+/* who scored? an illustrated freeze frame that plays the last pass and the finish, then holds. The dots are our drawing
+   (the card says so); the match, minute, score, teams, keeper and how the goal went in are sourced. */
+function ffCard(f){
+  const dot=(p,fill,line,id)=>`<circle ${id?`id="${id}" `:''}cx="${p[0]}" cy="${p[1]}" r="6.5" fill="${fill}" stroke="${line}" stroke-width="2"/>`;
+  const [sn,s1,s2]=f.shoot, [dn,d1,d2]=f.defend;
+  return `<div class="ffw"><svg class="ff" id="ff" viewBox="0 0 340 172" role="img" aria-label="Illustration of the goal">
+    <rect width="340" height="172" fill="#1F7A45"/>${[0,1,2,3].map(k=>`<rect y="${k*44}" width="340" height="22" fill="#000" opacity=".06"/>`).join('')}
+    <g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2"><rect x="134" y="-6" width="72" height="8" stroke-width="3"/><rect x="110" y="1" width="120" height="33"/><rect x="58" y="1" width="224" height="111"/><path d="M134 112 A44 44 0 0 0 206 112"/><circle cx="170" cy="76" r="1.6" fill="#fff"/></g>
+    <path id="ffpath" fill="none" stroke="#FFE066" stroke-width="2" stroke-dasharray="5 5" opacity="0"/>
+    ${f.dfn.map(p=>dot(p,d1,d2)).join('')}${f.att.map(p=>dot(p,s1,s2)).join('')}
+    ${dot(f.passer,s1,s2)}${dot(f.kp,'#E8F04A','#0E1712','ffk')}${dot(f.s0,s1,s2,'ffs')}
+    <circle id="ffr" r="12" fill="none" stroke="#fff" stroke-width="2.2" cx="${f.s0[0]}" cy="${f.s0[1]}"/>
+    <text x="334" y="166" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing=".08em" fill="#fff" opacity=".75">ILLUSTRATION</text>
+    <circle id="ffb" r="3.4" fill="#fff" stroke="#0E1712" stroke-width="1.2" cx="${f.passer[0]}" cy="${f.passer[1]}"/>
+  </svg>
+  <div class="ffl"><span>${esc(f.comp)} · ${esc(f.city)} · ${f.year}</span><span>${esc(f.min)} · ${esc(f.score)}</span></div>
+  <div class="ffk"><span><i style="background:${s1};border-color:${s2}"></i>${esc(sn)}</span><span><i style="background:${d1};border-color:${d2}"></i>${esc(dn)}</span><span><i style="background:#E8F04A;border-color:#0E1712"></i>${esc(f.keeper)}</span></div></div>`;
+}
+let ffRaf = 0;
+function playFF(f){
+  cancelAnimationFrame(ffRaf);
+  const b=document.getElementById('ffb'), s=document.getElementById('ffs'), r=document.getElementById('ffr'), path=document.getElementById('ffpath'); if(!b) return;
+  const [px,py]=f.passer, [ax,ay]=f.s0, [sx,sy]=f.s1, [tx,ty]=f.target;
+  const cx = f.pass_==='cross' ? (px+sx)/2 + (sx>170?-30:30) : (px+sx)/2, cy = f.pass_==='cross' ? Math.min(py,sy)-40 : (py+sy)/2;   // a cross bends, a pass runs straight
+  path.setAttribute('d', `M${px} ${py} Q${cx} ${cy} ${sx} ${sy}`);
+  const T=[1100, 600, 1100, 500], L=T.reduce((a,b)=>a+b), t0=performance.now();
+  const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, set=(el,x,y)=>{ el.setAttribute('cx',x); el.setAttribute('cy',y); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step=now=>{
+    let e = still ? T[0] : (now-t0) % L, x, y;
+    if(e < T[0]){ const k=ease(e/T[0]); x=(1-k)*(1-k)*px+2*(1-k)*k*cx+k*k*sx; y=(1-k)*(1-k)*py+2*(1-k)*k*cy+k*k*sy; set(s, ax+(sx-ax)*k, ay+(sy-ay)*k); path.setAttribute('opacity', .9); }
+    else if((e-=T[0]) < T[1]){ const k=ease(e/T[1]); x=sx+(tx-sx)*k; y=sy+(ty-sy)*k; set(s,sx,sy); }
+    else { x=tx; y=ty; set(s,sx,sy); if(e-T[1] > T[2]) path.setAttribute('opacity', 0); }
+    set(b,x,y); set(r, +s.getAttribute('cx'), +s.getAttribute('cy'));
+    if(!still) ffRaf=requestAnimationFrame(step);
+  };
+  ffRaf=requestAnimationFrame(step);
 }
 function matchCard(c){
   return `<div class="mc"><div class="mch"><span>${esc(c.comp)}</span><span>${esc(c.venue)}</span></div>
@@ -254,7 +295,7 @@ function go(){
   timer = requestAnimationFrame(step);
 }
 function answer(v){
-  if(locked) return; locked = true; cancelAnimationFrame(timer);
+  if(locked) return; locked = true; cancelAnimationFrame(timer); cancelAnimationFrame(ffRaf);
   const q = Q[i], s = (performance.now()-t0)/1000, ok = v!=null && (String(q.a).toUpperCase().split('|').includes(String(v).toUpperCase()) || (q.type==='year' && v===String(q.a).slice(-2)));   // 'V|W': either letter counts (Vienna, Wien); a year counts in full (1988) or as its last two digits (88)
   const p = ok ? pts(s) : 0; S.push({v, ok, p, s});
   document.getElementById('ans').outerHTML = `<div class="flash ${ok?'ok':'no'}"><b>${ok?`Right · +${p}`:v==null?'Time up':'Wrong'}</b><p>${esc(q.show)}</p></div>`;

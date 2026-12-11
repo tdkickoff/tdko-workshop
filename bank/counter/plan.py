@@ -159,8 +159,32 @@ def place(n, seen):
 for n in range(DAYS): assert place(n, set()), f'no clash-free player for {dates[n]}'
 DAY_PLAYER = {n: PQ[k] for k, n in owner.items()}
 
+# ---------- who scored? (illustrated freeze frames, owner 11 Dec 2026) ----------
+from goals import GOALS
+def ff_q(g):
+    ff = {k: g[k] for k in ('comp', 'city', 'year', 'min', 'score', 'shoot', 'defend', 'keeper', 'passer', 's0', 's1', 'target', 'kp', 'pass_', 'att', 'dfn')}
+    ff.update(head=g.get('head', False), volley=g.get('volley', False))
+    return dict(type='letter', label='Who scored?', q="Who scored this goal? Tap the first letter.",
+                a=g['a'], show=f"{g['scorer']}: {g['how']}", ff=ff, d='H', src=list(g['src'][0]), src2=list(g['src'][1]), key=norm(g['scorer']))
+FFQ = [ff_q(g) for g in GOALS]
+FINALS_DRAWN = {(g['comp'].split()[0], str(g['year'])) for g in GOALS}   # their match cards would give the scorers away
+slots = [round(k * DAYS / len(FFQ) + DAYS / len(FFQ) / 2) for k in range(len(FFQ))]
+OKF = {s: [k for k, q in enumerate(FFQ) if not player_clash(dict(q, show=q['show'].split(':')[0]), dates[s])] for s in slots}
+ownf = {}
+def placef(s, seen):
+    for k in OKF[s]:
+        if k in seen: continue
+        seen.add(k)
+        if k not in ownf or placef(ownf[k], seen): ownf[k] = s; return True
+    return False
+for s in slots: assert placef(s, set()), f'no clash-free goal for {dates[s]}'
+DAY_FF = {s: FFQ[k] for k, s in ownf.items()}
+_e = sorted(s for s, q in DAY_FF.items() if 'Berlin' == q['ff']['city'])
+assert len(_e) < 2 or _e[1] - _e[0] >= 7, 'the two Euro 2024 goals too close together'
+
 # ---------- match cards ----------
-cards = json.load(open('/home/claude/bank/counter/cards.json'))
+cards = [c for c in json.load(open('/home/claude/bank/counter/cards.json'))
+         if (c['card']['comp'].split()[0], c['card']['venue'].split()[-1]) not in FINALS_DRAWN]
 card_days = [round(k * DAYS / len(cards)) for k in range(len(cards))]
 
 EXTRA = [dict(q, key=norm(q['show'])) for q in json.load(open('/home/claude/bank/counter/sample.json'))['questions'] if 'card' not in q]
@@ -174,9 +198,10 @@ for n, d in enumerate(dates):
         day.append(dict(cd['q'], card=cd['card']))
         used_key.add(norm(cd['answer_name']))
     pq = DAY_PLAYER[n]; day.append(dict(pq)); used_key.add(pq['key'])
+    if n in DAY_FF: day.append(dict(DAY_FF[n])); used_key.add(DAY_FF[n]['key'])
     tcount = {}
     for q in day:
-        tp = topic(q.get('card', {}).get('comp', '') or q['q'])
+        tp = topic(q.get('card', {}).get('comp', '') or q.get('ff', {}).get('comp', '') or q['q'])
         if tp: tcount[tp] = tcount.get(tp, 0) + 1
     want = {'tf': 2, 'pick': 2, 'letter': 3, 'year': 1}
     for loose, i in [(L, i) for L in (0, 1) for i in sorted(pool, key=lambda i: last_seen.get(i['pat'], -9))]:
@@ -206,6 +231,8 @@ for n, d in enumerate(dates):
     if any('card' in q for q in day):   # match card sits in the middle
         cq = next(q for q in day if 'card' in q); day.remove(cq); day.insert(4, cq)
     pq = next(q for q in day if 'clubs' in q); day.remove(pq); day.insert(2, pq)   # guess the player is the third question
+    if any('ff' in q for q in day):   # who scored? is the seventh
+        fq = next(q for q in day if 'ff' in q); day.remove(fq); day.insert(6, fq)
     plan[str(NO0 + n)] = dict(date=d.isoformat(), questions=day)
 
 json.dump(plan, open('/home/claude/bank/counter/plan.json', 'w'), ensure_ascii=False, indent=1)
@@ -216,7 +243,7 @@ print(len(plan), 'days', len(allq), 'questions', Counter(q['type'] for q in allq
 
 # ---------- check: topic limits hold on every day ----------
 for no, v in plan.items():
-    c = Counter(topic(q.get('card', {}).get('comp', '') or q['q']) for q in v['questions'])
+    c = Counter(topic(q.get('card', {}).get('comp', '') or q.get('ff', {}).get('comp', '') or q['q']) for q in v['questions'])
     bad = {k: n for k, n in c.items() if k and n > (2 if k in BIG else 1)}
     assert not bad, (v['date'], bad)
 print('topic check OK')

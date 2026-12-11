@@ -111,27 +111,46 @@
     "type": "letter",
     "label": "Guess the match",
     "q": "Who won? Tap the first letter.",
-    "a": "C",
-    "show": "Chelsea beat Manchester City",
+    "a": "I",
+    "show": "Italy beat England on penalties",
     "d": "H",
     "src": [
-     "Stats Hub: Manchester City v Chelsea",
-     "https://www.statshub.com/fixture/manchester-city-vs-chelsea-mp9v54/172677"
+     "Stats Hub: Italy v England",
+     "https://www.statshub.com/fixture/italy-vs-england-mpdfh3/177782"
     ],
-    "key": "chelsea",
+    "key": "italy",
     "card": {
-     "comp": "Champions League final",
-     "venue": "Porto · 2021",
-     "score": "1–0",
-     "note": "Full time",
+     "comp": "Euro final",
+     "venue": "London · 2021",
+     "score": "1–1",
+     "note": "After extra time · won 3–2 on penalties",
      "events": [
       [
-       "42'",
+       "2'",
        "goal",
-       "Havertz"
+       "Shaw"
+      ],
+      [
+       "67'",
+       "goal",
+       "Bonucci"
       ]
      ]
     }
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1313,
+    "d": "H",
+    "key": "london",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2024 Champions League final played? Tap the first letter.",
+    "a": "L",
+    "show": "London"
    },
    {
     "src": [
@@ -141,11 +160,11 @@
     "from_qid": 1509,
     "d": "H",
     "key": "yugoslavia",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Yugoslavia hosted the 1976 European Championship.",
-    "a": "true",
-    "show": "True"
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country hosted the 1976 European Championship? Tap the first letter.",
+    "a": "Y",
+    "show": "Yugoslavia"
    },
    {
     "src": [
@@ -169,11 +188,11 @@
     "from_qid": 2488,
     "d": "S",
     "key": "egypt",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country won the 2010 Africa Cup of Nations? Tap the first letter.",
-    "a": "E",
-    "show": "Egypt"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Egypt won the 2010 Africa Cup of Nations.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -188,20 +207,6 @@
     "q": "Which club won the Scottish top flight in 2018–19? Tap the first letter.",
     "a": "C",
     "show": "Celtic"
-   },
-   {
-    "src": [
-     "List of Copa América finals",
-     "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
-    ],
-    "from_qid": 2499,
-    "d": "S",
-    "key": "2001",
-    "type": "year",
-    "label": "Year",
-    "q": "In which year since 2000 did Colombia win the Copa América?",
-    "a": "2001",
-    "show": "2001"
    }
   ]
  },
@@ -216,11 +221,17 @@
     "from_qid": 1323,
     "d": "H",
     "key": "ajax",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Juventus won the 1992 UEFA Cup final.",
-    "a": "false",
-    "show": "False: it was Ajax"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who won the 1992 UEFA Cup final?",
+    "opts": [
+     "Juventus",
+     "Roma",
+     "Ajax",
+     "Torino"
+    ],
+    "a": "2",
+    "show": "Ajax"
    },
    {
     "src": [
@@ -230,10 +241,16 @@
     "from_qid": 1817,
     "d": "H",
     "key": "czechoslovakia",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country has Josef Masopust played for? Tap the first letter.",
-    "a": "C",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which country has Josef Masopust played for?",
+    "opts": [
+     "Czechoslovakia",
+     "Romania",
+     "Russia",
+     "Soviet Union"
+    ],
+    "a": "0",
     "show": "Czechoslovakia"
    },
    {
@@ -301,11 +318,11 @@
     "from_qid": 1109,
     "d": "H",
     "key": "arsnewenger",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Gérard Houllier managed Arsenal to the 2003 FA Cup.",
-    "a": "false",
-    "show": "False: it was Arsène Wenger"
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who managed Arsenal to the 2003 FA Cup? Tap the first letter of his surname.",
+    "a": "W",
+    "show": "Arsène Wenger"
    },
    {
     "src": [
@@ -329,31 +346,11 @@
     "from_qid": 1890,
     "d": "H",
     "key": "lille",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which club sold Nicolas Pépé to Arsenal in 2019?",
-    "opts": [
-     "Paris Saint-Germain",
-     "Barcelona",
-     "Newcastle United",
-     "Lille"
-    ],
-    "a": "3",
-    "show": "Lille"
-   },
-   {
-    "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
-    ],
-    "from_qid": 1229,
-    "d": "H",
-    "key": "sunderland",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Manchester City beat in the 2014 League Cup final? Tap the first letter.",
-    "a": "S",
-    "show": "Sunderland"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Barcelona sold Nicolas Pépé to Arsenal in 2019.",
+    "a": "false",
+    "show": "False: it was Lille"
    },
    {
     "src": [
@@ -377,31 +374,39 @@
     "from_qid": 2861,
     "d": "S",
     "key": "aik",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which club did Alexander Isak come through the academy of?",
-    "opts": [
-     "Malmö FF",
-     "Djurgården",
-     "IFK Göteborg",
-     "AIK"
-    ],
-    "a": "3",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club did Alexander Isak come through the academy of? Tap the first letter.",
+    "a": "A",
     "show": "AIK"
+   },
+   {
+    "src": [
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+    ],
+    "from_qid": 2344,
+    "d": "S",
+    "key": "2013",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year since 2000 did Sporting Kansas City win the MLS Cup?",
+    "a": "2013",
+    "show": "2013"
    },
    {
     "src": [
      "List of Africa Cup of Nations finals",
      "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
     ],
-    "from_qid": 2492,
+    "from_qid": 2490,
     "d": "S",
-    "key": "2013",
+    "key": "2012",
     "type": "year",
     "label": "Year",
-    "q": "In which year did Nigeria win the Africa Cup of Nations? (Since 2000)",
-    "a": "2013",
-    "show": "2013"
+    "q": "In which year did Zambia win the Africa Cup of Nations? (Since 2000)",
+    "a": "2012",
+    "show": "2012"
    }
   ]
  },
@@ -410,31 +415,17 @@
   "questions": [
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
-    "from_qid": 1379,
+    "from_qid": 1522,
     "d": "H",
-    "key": "bucharest",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 2012 Europa League final was played in Istanbul.",
-    "a": "false",
-    "show": "False: it was Bucharest"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1313,
-    "d": "H",
-    "key": "london",
+    "key": "portugal",
     "type": "letter",
     "label": "First letter",
-    "q": "In which city was the 2024 Champions League final played? Tap the first letter.",
-    "a": "L",
-    "show": "London"
+    "q": "Who did Greece beat in the 2004 Euro final? Tap the first letter.",
+    "a": "P",
+    "show": "Portugal"
    },
    {
     "type": "letter",
@@ -501,6 +492,54 @@
    },
    {
     "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1112,
+    "d": "H",
+    "key": "millwall",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Manchester United beat Southampton in the 2004 FA Cup final.",
+    "a": "false",
+    "show": "False: it was Millwall"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1379,
+    "d": "H",
+    "key": "bucharest",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "In which city was the 2012 Europa League final played?",
+    "opts": [
+     "Istanbul",
+     "Bucharest",
+     "Amsterdam",
+     "Dublin"
+    ],
+    "a": "1",
+    "show": "Bucharest"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1303,
+    "d": "H",
+    "key": "kyiv",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2018 Champions League final was played in Kyiv.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
      "List of FIFA World Cup finals",
      "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
     ],
@@ -514,58 +553,98 @@
     "show": "France"
    },
    {
-    "src": [
-     "List of UEFA European Championship finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
-    ],
-    "from_qid": 1522,
-    "d": "H",
-    "key": "portugal",
     "type": "letter",
-    "label": "First letter",
-    "q": "Who did Greece beat in the 2004 Euro final? Tap the first letter.",
-    "a": "P",
-    "show": "Portugal"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "R",
-    "show": "Real Madrid beat Liverpool",
-    "d": "H",
-    "src": [
-     "Stats Hub: Liverpool v Real Madrid",
-     "https://www.statshub.com/fixture/liverpool-vs-real-madrid-mp9uxg/172492"
-    ],
-    "key": "real madrid",
-    "card": {
-     "comp": "Champions League final",
-     "venue": "Paris · 2022",
-     "score": "1–0",
-     "note": "Full time",
-     "events": [
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "E",
+    "show": "Eberechi Eze: Muñoz races up the right wing and crosses; he volleys it first time",
+    "ff": {
+     "comp": "FA Cup final",
+     "city": "Wembley",
+     "year": 2025,
+     "min": "16'",
+     "score": "0–0",
+     "shoot": [
+      "Crystal Palace",
+      "#1B458F",
+      "#C4122E"
+     ],
+     "defend": [
+      "Manchester City",
+      "#6CABDD",
+      "#1C2C5B"
+     ],
+     "keeper": "Ortega",
+     "passer": [
+      286,
+      60
+     ],
+     "s0": [
+      150,
+      120
+     ],
+     "s1": [
+      142,
+      50
+     ],
+     "target": [
+      186,
+      0
+     ],
+     "kp": [
+      176,
+      12
+     ],
+     "pass_": "cross",
+     "att": [
       [
-       "59'",
-       "goal",
-       "Vinícius Júnior"
+       196,
+       40
+      ],
+      [
+       112,
+       92
+      ],
+      [
+       240,
+       120
       ]
-     ]
-    }
-   },
-   {
-    "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1112,
+     ],
+     "dfn": [
+      [
+       168,
+       34
+      ],
+      [
+       206,
+       30
+      ],
+      [
+       236,
+       50
+      ],
+      [
+       120,
+       60
+      ],
+      [
+       180,
+       84
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
     "d": "H",
-    "key": "millwall",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Manchester United beat Millwall in the 2004 FA Cup final.",
-    "a": "true",
-    "show": "True"
+    "src": [
+     "Wikipedia: 2025 FA Cup final",
+     "https://www.wikiwand.com/en/articles/2025_FA_Cup_final"
+    ],
+    "src2": [
+     "Stats Hub: Crystal Palace v Manchester City",
+     "https://www.statshub.com/fixture/crystal-palace-vs-manchester-city-mattgi/29575"
+    ],
+    "key": "eberechieze"
    },
    {
     "src": [
@@ -575,11 +654,11 @@
     "from_qid": 2350,
     "d": "S",
     "key": "atlantaunited",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Atlanta United won the 2018 MLS Cup.",
-    "a": "true",
-    "show": "True"
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2018 MLS Cup? Tap the first letter.",
+    "a": "A",
+    "show": "Atlanta United"
    },
    {
     "src": [
@@ -600,14 +679,14 @@
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2457,
+    "from_qid": 2467,
     "d": "S",
-    "key": "2011",
-    "type": "year",
-    "label": "Year",
-    "q": "In which year since 2000 did Swansea City win the second-tier play-off final?",
-    "a": "2011",
-    "show": "2011"
+    "key": "fulham",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Fulham won the 2018 Championship play-off final.",
+    "a": "true",
+    "show": "True"
    }
   ]
  },
@@ -636,11 +715,11 @@
     "from_qid": 1338,
     "d": "H",
     "key": "parma",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Parma won the 1999 UEFA Cup final.",
-    "a": "true",
-    "show": "True"
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who won the 1999 UEFA Cup final? Tap the first letter.",
+    "a": "P",
+    "show": "Parma"
    },
    {
     "type": "letter",
@@ -701,17 +780,11 @@
     "from_qid": 1814,
     "d": "H",
     "key": "sovietunion",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which country has Oleg Blokhin played for?",
-    "opts": [
-     "Soviet Union",
-     "Bulgaria",
-     "Russia",
-     "Yugoslavia"
-    ],
-    "a": "0",
-    "show": "Soviet Union"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Oleg Blokhin played for Soviet Union.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -726,9 +799,9 @@
     "q": "Who managed Liverpool to the 1992 FA Cup?",
     "opts": [
      "Graeme Souness",
-     "Terry Venables",
+     "Joe Royle",
      "Alex Ferguson",
-     "Joe Royle"
+     "Terry Venables"
     ],
     "a": "0",
     "show": "Graeme Souness"
@@ -741,11 +814,17 @@
     "from_qid": 1896,
     "d": "H",
     "key": "monaco",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Arsenal sold Aurélien Tchouaméni to Real Madrid in 2022.",
-    "a": "false",
-    "show": "False: it was Monaco"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club sold Aurélien Tchouaméni to Real Madrid in 2022?",
+    "opts": [
+     "Monaco",
+     "Juventus",
+     "Manchester United",
+     "Arsenal"
+    ],
+    "a": "0",
+    "show": "Monaco"
    },
    {
     "src": [
@@ -755,16 +834,10 @@
     "from_qid": 1589,
     "d": "H",
     "key": "piraeus",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city are Olympiacos based?",
-    "opts": [
-     "Athens",
-     "Piraeus",
-     "Patras",
-     "Thessaloniki"
-    ],
-    "a": "1",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city are Olympiacos based? Tap the first letter.",
+    "a": "P",
     "show": "Piraeus"
    },
    {
@@ -786,28 +859,28 @@
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2467,
+    "from_qid": 2457,
     "d": "S",
-    "key": "fulham",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2018 Championship play-off final? Tap the first letter.",
-    "a": "F",
-    "show": "Fulham"
+    "key": "2011",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year since 2000 did Swansea City win the second-tier play-off final?",
+    "a": "2011",
+    "show": "2011"
    },
    {
     "src": [
      "List of Africa Cup of Nations finals",
      "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
     ],
-    "from_qid": 2490,
+    "from_qid": 2485,
     "d": "S",
-    "key": "2012",
+    "key": "2004",
     "type": "year",
     "label": "Year",
-    "q": "In which year did Zambia win the Africa Cup of Nations? (Since 2000)",
-    "a": "2012",
-    "show": "2012"
+    "q": "In which year did Tunisia win the Africa Cup of Nations? (Since 2000)",
+    "a": "2004",
+    "show": "2004"
    }
   ]
  },
@@ -889,20 +962,6 @@
    },
    {
     "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1303,
-    "d": "H",
-    "key": "kyiv",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 2018 Champions League final was played in Milan.",
-    "a": "false",
-    "show": "False: it was Kyiv"
-   },
-   {
-    "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
@@ -917,6 +976,20 @@
    },
    {
     "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1251,
+    "d": "H",
+    "key": "vienna",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 1990 European Cup final was played in Vienna.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
      "List of UEFA European Championship finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
@@ -927,12 +1000,12 @@
     "label": "Pick one",
     "q": "Which country hosted the 1980 European Championship?",
     "opts": [
+     "Yugoslavia",
      "Italy",
-     "Sweden",
      "Belgium",
-     "Yugoslavia"
+     "Sweden"
     ],
-    "a": "0",
+    "a": "1",
     "show": "Italy"
    },
    {
@@ -975,8 +1048,8 @@
     "label": "Pick one",
     "q": "Which country won the 2004 Copa América?",
     "opts": [
-     "Mexico",
      "Peru",
+     "Mexico",
      "Uruguay",
      "Brazil"
     ],
@@ -1015,20 +1088,6 @@
     "q": "Where was the 2003 FA Cup final played? Tap the first letter.",
     "a": "M",
     "show": "Millennium Stadium"
-   },
-   {
-    "src": [
-     "list-player-of-year-ballondor",
-     "https://www.topendsports.com/sport/soccer/list-player-of-year-ballondor.htm"
-    ],
-    "from_qid": 1760,
-    "d": "H",
-    "key": "spain",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country has Luis Suárez Miramontes played for? Tap the first letter.",
-    "a": "S",
-    "show": "Spain"
    },
    {
     "type": "letter",
@@ -1083,6 +1142,51 @@
    },
    {
     "src": [
+     "list-player-of-year-ballondor",
+     "https://www.topendsports.com/sport/soccer/list-player-of-year-ballondor.htm"
+    ],
+    "from_qid": 1760,
+    "d": "H",
+    "key": "spain",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country has Luis Suárez Miramontes played for? Tap the first letter.",
+    "a": "S",
+    "show": "Spain"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the match",
+    "q": "Who won? Tap the first letter.",
+    "a": "V",
+    "show": "Villarreal beat Manchester United on penalties",
+    "d": "H",
+    "src": [
+     "Stats Hub: Villarreal v Manchester United",
+     "https://www.statshub.com/fixture/villarreal-vs-manchester-united-mpe91u/211970"
+    ],
+    "key": "villarreal",
+    "card": {
+     "comp": "Europa League final",
+     "venue": "Gdańsk · 2021",
+     "score": "1–1",
+     "note": "After extra time · won 11–10 on penalties",
+     "events": [
+      [
+       "29'",
+       "goal",
+       "Gerard Moreno"
+      ],
+      [
+       "55'",
+       "goal",
+       "Cavani"
+      ]
+     ]
+    }
+   },
+   {
+    "src": [
      "List of FA Cup finals",
      "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
     ],
@@ -1091,35 +1195,9 @@
     "key": "alexferguson",
     "type": "tf",
     "label": "True or false",
-    "q": "Alex Ferguson managed Manchester United to the 1990 FA Cup.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who lost? Tap the first letter.",
-    "a": "I",
-    "show": "Manchester City beat Inter",
-    "d": "H",
-    "src": [
-     "Stats Hub: Manchester City v Inter",
-     "https://www.statshub.com/fixture/manchester-city-vs-inter-mp43hq/159845"
-    ],
-    "key": "inter",
-    "card": {
-     "comp": "Champions League final",
-     "venue": "Istanbul · 2023",
-     "score": "1–0",
-     "note": "Full time",
-     "events": [
-      [
-       "68'",
-       "goal",
-       "Rodri"
-      ]
-     ]
-    }
+    "q": "Graeme Souness managed Manchester United to the 1990 FA Cup.",
+    "a": "false",
+    "show": "False: it was Alex Ferguson"
    },
    {
     "src": [
@@ -1131,9 +1209,107 @@
     "key": "athleticbilbao",
     "type": "tf",
     "label": "True or false",
-    "q": "Real Madrid sold Kepa Arrizabalaga to Chelsea in 2018.",
+    "q": "Manchester United sold Kepa Arrizabalaga to Chelsea in 2018.",
     "a": "false",
     "show": "False: it was Athletic Bilbao"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "R",
+    "show": "Rodri: Bernardo Silva pulls it back from the right to the edge of the box; a side-footed finish into the right of the net",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "Istanbul",
+     "year": 2023,
+     "min": "68'",
+     "score": "0–0",
+     "shoot": [
+      "Manchester City",
+      "#6CABDD",
+      "#1C2C5B"
+     ],
+     "defend": [
+      "Inter",
+      "#0068A8",
+      "#000000"
+     ],
+     "keeper": "Onana",
+     "passer": [
+      262,
+      70
+     ],
+     "s0": [
+      182,
+      138
+     ],
+     "s1": [
+      178,
+      116
+     ],
+     "target": [
+      198,
+      0
+     ],
+     "kp": [
+      168,
+      12
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       150,
+       60
+      ],
+      [
+       214,
+       46
+      ],
+      [
+       110,
+       94
+      ]
+     ],
+     "dfn": [
+      [
+       160,
+       40
+      ],
+      [
+       196,
+       34
+      ],
+      [
+       230,
+       60
+      ],
+      [
+       140,
+       86
+      ],
+      [
+       206,
+       92
+      ],
+      [
+       250,
+       100
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Wikipedia: 2023 UEFA Champions League final",
+     "https://wiki.riteme.site/wiki/2023_UEFA_Champions_League_final"
+    ],
+    "src2": [
+     "Stats Hub: Manchester City v Inter",
+     "https://www.statshub.com/fixture/manchester-city-vs-inter-mp43hq/159845"
+    ],
+    "key": "rodri"
    },
    {
     "src": [
@@ -1148,26 +1324,6 @@
     "q": "Who won the 1998 Ballon d'Or? Tap the first letter of his surname.",
     "a": "Z",
     "show": "Zinedine Zidane"
-   },
-   {
-    "src": [
-     "Sami Hyypiä",
-     "https://en.wikipedia.org/wiki/Sami_Hyypi%C3%A4"
-    ],
-    "from_qid": 2870,
-    "d": "H",
-    "key": "willemii",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which club did Liverpool sign Sami Hyypiä from in 1999?",
-    "opts": [
-     "Ajax",
-     "Willem II",
-     "PSV",
-     "Feyenoord"
-    ],
-    "a": "1",
-    "show": "Willem II"
    },
    {
     "src": [
@@ -1188,14 +1344,14 @@
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2344,
+    "from_qid": 2340,
     "d": "S",
-    "key": "2013",
+    "key": "2010",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Sporting Kansas City win the MLS Cup?",
-    "a": "2013",
-    "show": "2013"
+    "q": "In which year since 2000 did Colorado Rapids win the MLS Cup?",
+    "a": "2010",
+    "show": "2010"
    }
   ]
  },
@@ -1204,37 +1360,37 @@
   "questions": [
    {
     "src": [
+     "Sami Hyypiä",
+     "https://en.wikipedia.org/wiki/Sami_Hyypi%C3%A4"
+    ],
+    "from_qid": 2870,
+    "d": "H",
+    "key": "willemii",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club did Liverpool sign Sami Hyypiä from in 1999? Tap the first letter.",
+    "a": "W",
+    "show": "Willem II"
+   },
+   {
+    "src": [
      "List of UEFA European Championship finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
     "from_qid": 1518,
     "d": "H",
     "key": "germany",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Denmark beat in the 1992 Euro final? Tap the first letter.",
-    "a": "G",
-    "show": "Germany"
-   },
-   {
-    "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1067,
-    "d": "H",
-    "key": "crystalpalace",
     "type": "pick",
     "label": "Pick one",
-    "q": "Who did Manchester United beat in the 1990 FA Cup final?",
+    "q": "Who did Denmark beat in the 1992 Euro final?",
     "opts": [
-     "Sunderland",
-     "Nottingham Forest",
-     "Sheffield Wednesday",
-     "Crystal Palace"
+     "Germany",
+     "Netherlands",
+     "Soviet Union",
+     "France"
     ],
-    "a": "3",
-    "show": "Crystal Palace"
+    "a": "0",
+    "show": "Germany"
    },
    {
     "type": "letter",
@@ -1289,17 +1445,17 @@
    },
    {
     "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
     ],
-    "from_qid": 1251,
+    "from_qid": 1067,
     "d": "H",
-    "key": "vienna",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 1990 European Cup final played? Tap the first letter.",
-    "a": "V|W",
-    "show": "Vienna"
+    "key": "crystalpalace",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Manchester United beat Nottingham Forest in the 1990 FA Cup final.",
+    "a": "false",
+    "show": "False: it was Crystal Palace"
    },
    {
     "src": [
@@ -1309,17 +1465,25 @@
     "from_qid": 1270,
     "d": "H",
     "key": "amsterdam",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 1998 Champions League final played?",
-    "opts": [
-     "Barcelona",
-     "Rome",
-     "Amsterdam",
-     "Vienna"
-    ],
-    "a": "2",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 1998 Champions League final played? Tap the first letter.",
+    "a": "A",
     "show": "Amsterdam"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1361,
+    "d": "H",
+    "key": "eindhoven",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2006 UEFA Cup final was played in Manchester.",
+    "a": "false",
+    "show": "False: it was Eindhoven"
    },
    {
     "src": [
@@ -1345,9 +1509,9 @@
     "key": "westgermany",
     "type": "tf",
     "label": "True or false",
-    "q": "West Germany won the 1974 World Cup.",
-    "a": "true",
-    "show": "True"
+    "q": "Brazil won the 1974 World Cup.",
+    "a": "false",
+    "show": "False: it was West Germany"
    },
    {
     "src": [
@@ -1357,10 +1521,16 @@
     "from_qid": 1319,
     "d": "H",
     "key": "juventus",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 1990 UEFA Cup final? Tap the first letter.",
-    "a": "J",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who won the 1990 UEFA Cup final?",
+    "opts": [
+     "Ajax",
+     "Juventus",
+     "Borussia Dortmund",
+     "Fiorentina"
+    ],
+    "a": "1",
     "show": "Juventus"
    },
    {
@@ -1368,28 +1538,14 @@
      "List of Africa Cup of Nations finals",
      "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
     ],
-    "from_qid": 2485,
+    "from_qid": 2492,
     "d": "S",
-    "key": "2004",
+    "key": "2013",
     "type": "year",
     "label": "Year",
-    "q": "In which year did Tunisia win the Africa Cup of Nations? (Since 2000)",
-    "a": "2004",
-    "show": "2004"
-   },
-   {
-    "src": [
-     "mls-cup-champions-complete-list-of-winners-by-year",
-     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
-    ],
-    "from_qid": 2340,
-    "d": "S",
-    "key": "2010",
-    "type": "year",
-    "label": "Year",
-    "q": "In which year since 2000 did Colorado Rapids win the MLS Cup?",
-    "a": "2010",
-    "show": "2010"
+    "q": "In which year did Nigeria win the Africa Cup of Nations? (Since 2000)",
+    "a": "2013",
+    "show": "2013"
    }
   ]
  },
@@ -1420,9 +1576,9 @@
     "key": "hungary",
     "type": "tf",
     "label": "True or false",
-    "q": "Flórián Albert played for Soviet Union.",
-    "a": "false",
-    "show": "False: it was Hungary"
+    "q": "Flórián Albert played for Hungary.",
+    "a": "true",
+    "show": "True"
    },
    {
     "type": "letter",
@@ -1485,40 +1641,9 @@
     "key": "joeroyle",
     "type": "tf",
     "label": "True or false",
-    "q": "Joe Royle managed Everton to the 1995 FA Cup.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who lost? Tap the first letter.",
-    "a": "D",
-    "show": "Real Madrid beat Borussia Dortmund",
-    "d": "H",
-    "src": [
-     "Stats Hub: Borussia Dortmund v Real Madrid",
-     "https://www.statshub.com/fixture/borussia-dortmund-vs-real-madrid-m6td1a/7364"
-    ],
-    "key": "borussia dortmund",
-    "card": {
-     "comp": "Champions League final",
-     "venue": "London · 2024",
-     "score": "2–0",
-     "note": "Full time",
-     "events": [
-      [
-       "74'",
-       "goal",
-       "Carvajal"
-      ],
-      [
-       "83'",
-       "goal",
-       "Vinícius Júnior"
-      ]
-     ]
-    }
+    "q": "George Graham managed Everton to the 1995 FA Cup.",
+    "a": "false",
+    "show": "False: it was Joe Royle"
    },
    {
     "src": [
@@ -1532,12 +1657,12 @@
     "label": "Pick one",
     "q": "Which club sold Gonzalo Higuaín to Juventus in 2016?",
     "opts": [
-     "Arsenal",
-     "Tottenham Hotspur",
      "Chelsea",
-     "Napoli"
+     "Arsenal",
+     "Napoli",
+     "Tottenham Hotspur"
     ],
-    "a": "3",
+    "a": "2",
     "show": "Napoli"
    },
    {
@@ -1548,11 +1673,25 @@
     "from_qid": 1824,
     "d": "H",
     "key": "lotharmatthus",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who won the 1990 Ballon d'Or? Tap the first letter of his surname.",
+    "a": "M",
+    "show": "Lothar Matthäus"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1229,
+    "d": "H",
+    "key": "sunderland",
     "type": "tf",
     "label": "True or false",
-    "q": "Roberto Baggio won the 1990 Ballon d'Or.",
-    "a": "false",
-    "show": "False: it was Lothar Matthäus"
+    "q": "Manchester City beat Sunderland in the 2014 League Cup final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -1584,23 +1723,17 @@
    },
    {
     "src": [
-     "Carlos Tevez",
-     "https://en.wikipedia.org/wiki/Carlos_Tevez"
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2874,
+    "from_qid": 2349,
     "d": "S",
-    "key": "carlostevez",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who was the top scorer at the 2004 Olympic football tournament?",
-    "opts": [
-     "Carlos Tevez",
-     "Fernando Torres",
-     "Javier Saviola",
-     "Ronaldinho"
-    ],
-    "a": "0",
-    "show": "Carlos Tevez"
+    "key": "2017",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year since 2000 did Toronto FC win the MLS Cup?",
+    "a": "2017",
+    "show": "2017"
    }
   ]
  },
@@ -1609,31 +1742,17 @@
   "questions": [
    {
     "src": [
-     "List of UEFA European Championship finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1520,
+    "from_qid": 1274,
     "d": "H",
-    "key": "czechrepublic",
+    "key": "milan",
     "type": "tf",
     "label": "True or false",
-    "q": "Germany beat Czech Republic in the 1996 Euro final.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1091,
-    "d": "H",
-    "key": "newcastleunited",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Arsenal beat in the 1998 FA Cup final? Tap the first letter.",
-    "a": "N",
-    "show": "Newcastle United"
+    "q": "The 2001 Champions League final was played in Paris.",
+    "a": "false",
+    "show": "False: it was Milan"
    },
    {
     "type": "letter",
@@ -1703,28 +1822,20 @@
      "List of European Cup and UEFA Champions League finals",
      "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1274,
+    "from_qid": 1288,
     "d": "H",
-    "key": "milan",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 2001 Champions League final played? Tap the first letter.",
-    "a": "M",
-    "show": "Milan"
-   },
-   {
-    "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    "key": "rome",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "In which city was the 2009 Champions League final played?",
+    "opts": [
+     "Rome",
+     "London",
+     "Athens",
+     "Paris"
     ],
-    "from_qid": 1361,
-    "d": "H",
-    "key": "eindhoven",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 2006 UEFA Cup final was played in Eindhoven.",
-    "a": "true",
-    "show": "True"
+    "a": "0",
+    "show": "Rome"
    },
    {
     "src": [
@@ -1748,25 +1859,135 @@
     "from_qid": 1180,
     "d": "H",
     "key": "sheffieldwednesday",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 1991 League Cup final? Tap the first letter.",
-    "a": "S",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who won the 1991 League Cup final?",
+    "opts": [
+     "Manchester United",
+     "Aston Villa",
+     "Oldham Athletic",
+     "Sheffield Wednesday"
+    ],
+    "a": "3",
     "show": "Sheffield Wednesday"
    },
    {
     "src": [
-     "List of FIFA World Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
-    "from_qid": 1469,
+    "from_qid": 1520,
     "d": "H",
-    "key": "brazil",
+    "key": "czechrepublic",
     "type": "tf",
     "label": "True or false",
-    "q": "Brazil hosted the 1950 World Cup.",
-    "a": "true",
-    "show": "True"
+    "q": "Germany beat Denmark in the 1996 Euro final.",
+    "a": "false",
+    "show": "False: it was Czech Republic"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "G",
+    "show": "İlkay Gündoğan: Ortega's long ball, De Bruyne knocks it down and he volleys a thunderbolt into the top corner",
+    "ff": {
+     "comp": "FA Cup final",
+     "city": "Wembley",
+     "year": 2023,
+     "min": "12 secs",
+     "score": "0–0",
+     "shoot": [
+      "Manchester City",
+      "#6CABDD",
+      "#1C2C5B"
+     ],
+     "defend": [
+      "Manchester United",
+      "#DA291C",
+      "#FFFFFF"
+     ],
+     "keeper": "De Gea",
+     "passer": [
+      176,
+      120
+     ],
+     "s0": [
+      206,
+      164
+     ],
+     "s1": [
+      200,
+      150
+     ],
+     "target": [
+      194,
+      0
+     ],
+     "kp": [
+      166,
+      14
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       120,
+       96
+      ],
+      [
+       250,
+       100
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       110
+      ],
+      [
+       196,
+       108
+      ],
+      [
+       236,
+       120
+      ],
+      [
+       110,
+       120
+      ],
+      [
+       170,
+       150
+      ]
+     ],
+     "head": false,
+     "volley": true
+    },
+    "d": "H",
+    "src": [
+     "The FA: FA Cup final report",
+     "https://www.thefa.com/news/2023/jun/03/emirates-fa-cup-final-report-20230603"
+    ],
+    "src2": [
+     "Stats Hub: Manchester City v Manchester United",
+     "https://www.statshub.com/fixture/manchester-city-vs-manchester-united-mpdjmi/182711"
+    ],
+    "key": "ilkaygndoan"
+   },
+   {
+    "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1091,
+    "d": "H",
+    "key": "newcastleunited",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Arsenal beat in the 1998 FA Cup final? Tap the first letter.",
+    "a": "N",
+    "show": "Newcastle United"
    },
    {
     "src": [
@@ -1776,31 +1997,25 @@
     "from_qid": 2484,
     "d": "S",
     "key": "tunisia",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which country won the 2004 Africa Cup of Nations?",
-    "opts": [
-     "Algeria",
-     "Egypt",
-     "Tunisia",
-     "Ghana"
-    ],
-    "a": "2",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country won the 2004 Africa Cup of Nations? Tap the first letter.",
+    "a": "T",
     "show": "Tunisia"
    },
    {
     "src": [
-     "mls-cup-champions-complete-list-of-winners-by-year",
-     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+     "Carlos Tevez",
+     "https://en.wikipedia.org/wiki/Carlos_Tevez"
     ],
-    "from_qid": 2349,
+    "from_qid": 2874,
     "d": "S",
-    "key": "2017",
-    "type": "year",
-    "label": "Year",
-    "q": "In which year since 2000 did Toronto FC win the MLS Cup?",
-    "a": "2017",
-    "show": "2017"
+    "key": "carlostevez",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who was the top scorer at the 2004 Olympic football tournament? Tap the first letter.",
+    "a": "C",
+    "show": "Carlos Tevez"
    }
   ]
  },
@@ -1809,31 +2024,31 @@
   "questions": [
    {
     "src": [
-     "list-player-of-year-ballondor",
-     "https://www.topendsports.com/sport/soccer/list-player-of-year-ballondor.htm"
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
-    "from_qid": 1758,
+    "from_qid": 1504,
     "d": "H",
     "key": "italy",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country has Gianni Rivera played for? Tap the first letter.",
-    "a": "I",
-    "show": "Italy"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Italy hosted the 1968 European Championship.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+     "list-player-of-year-ballondor",
+     "https://www.topendsports.com/sport/soccer/list-player-of-year-ballondor.htm"
     ],
-    "from_qid": 1080,
+    "from_qid": 1816,
     "d": "H",
-    "key": "alexferguson",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Joe Royle managed Manchester United to the 1994 FA Cup.",
-    "a": "false",
-    "show": "False: it was Alex Ferguson"
+    "key": "sovietunion",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country has Lev Yashin played for? Tap the first letter.",
+    "a": "S|U",
+    "show": "Soviet Union"
    },
    {
     "type": "letter",
@@ -1888,6 +2103,20 @@
    },
    {
     "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1080,
+    "d": "H",
+    "key": "alexferguson",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who managed Manchester United to the 1994 FA Cup? Tap the first letter of his surname.",
+    "a": "F",
+    "show": "Alex Ferguson"
+   },
+   {
+    "src": [
      "List of most expensive association football transfers",
      "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
     ],
@@ -1896,55 +2125,9 @@
     "key": "intermilan",
     "type": "tf",
     "label": "True or false",
-    "q": "Real Madrid sold Romelu Lukaku to Chelsea in 2021.",
-    "a": "false",
-    "show": "False: it was Inter Milan"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "P",
-    "show": "Paris Saint-Germain beat Inter",
-    "d": "H",
-    "src": [
-     "Stats Hub: Paris Saint-Germain v Inter",
-     "https://www.statshub.com/fixture/paris-saint-germain-vs-inter-mbdqya/27713"
-    ],
-    "key": "paris saint-germain",
-    "card": {
-     "comp": "Champions League final",
-     "venue": "Munich · 2025",
-     "score": "5–0",
-     "note": "Full time",
-     "events": [
-      [
-       "12'",
-       "goal",
-       "Hakimi"
-      ],
-      [
-       "20'",
-       "goal",
-       "Doué"
-      ],
-      [
-       "63'",
-       "goal",
-       "Doué"
-      ],
-      [
-       "73'",
-       "goal",
-       "Kvaratskhelia"
-      ],
-      [
-       "86'",
-       "goal",
-       "Mayulu"
-      ]
-     ]
-    }
+    "q": "Inter Milan sold Romelu Lukaku to Chelsea in 2021.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -1954,73 +2137,18 @@
     "from_qid": 1826,
     "d": "H",
     "key": "robertobaggio",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Marco van Basten won the 1993 Ballon d'Or.",
-    "a": "false",
-    "show": "False: it was Roberto Baggio"
-   },
-   {
-    "src": [
-     "EFL Championship play-offs",
-     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who won the 1993 Ballon d'Or?",
+    "opts": [
+     "Marco van Basten",
+     "Hristo Stoichkov",
+     "Jean-Pierre Papin",
+     "Roberto Baggio"
     ],
-    "from_qid": 2462,
-    "d": "S",
-    "key": "norwichcity",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2015 Championship play-off final? Tap the first letter.",
-    "a": "N",
-    "show": "Norwich City"
+    "a": "3",
+    "show": "Roberto Baggio"
    },
-   {
-    "src": [
-     "List of Scottish football champions",
-     "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions"
-    ],
-    "from_qid": 2379,
-    "d": "S",
-    "key": "celtic",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the Scottish top flight in 2012–13? Tap the first letter.",
-    "a": "C",
-    "show": "Celtic"
-   },
-   {
-    "src": [
-     "List of European stadiums by capacity",
-     "https://en.wikipedia.org/wiki/List_of_European_stadiums_by_capacity"
-    ],
-    "from_qid": 1547,
-    "d": "S",
-    "key": "lille",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club plays its home games at the Stade Pierre-Mauroy? Tap the first letter.",
-    "a": "L",
-    "show": "Lille"
-   },
-   {
-    "src": [
-     "List of Africa Cup of Nations finals",
-     "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
-    ],
-    "from_qid": 2495,
-    "d": "S",
-    "key": "2019",
-    "type": "year",
-    "label": "Year",
-    "q": "In which year did Algeria win the Africa Cup of Nations? (Since 2000)",
-    "a": "2019",
-    "show": "2019"
-   }
-  ]
- },
- "37": {
-  "date": "2026-12-22",
-  "questions": [
    {
     "src": [
      "List of UEFA Cup and Europa League finals",
@@ -2045,9 +2173,70 @@
     "key": "bayerleverkusen",
     "type": "tf",
     "label": "True or false",
-    "q": "Real Madrid beat Bayern Munich in the 2002 Champions League final.",
+    "q": "Real Madrid beat Monaco in the 2002 Champions League final.",
     "a": "false",
     "show": "False: it was Bayer Leverkusen"
+   },
+   {
+    "src": [
+     "List of Scottish football champions",
+     "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions"
+    ],
+    "from_qid": 2379,
+    "d": "S",
+    "key": "celtic",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the Scottish top flight in 2012–13? Tap the first letter.",
+    "a": "C",
+    "show": "Celtic"
+   },
+   {
+    "src": [
+     "List of Africa Cup of Nations finals",
+     "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+    ],
+    "from_qid": 2495,
+    "d": "S",
+    "key": "2019",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year did Algeria win the Africa Cup of Nations? (Since 2000)",
+    "a": "2019",
+    "show": "2019"
+   }
+  ]
+ },
+ "37": {
+  "date": "2026-12-22",
+  "questions": [
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1295,
+    "d": "H",
+    "key": "london",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2013 Champions League final played? Tap the first letter.",
+    "a": "L",
+    "show": "London"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1407,
+    "d": "H",
+    "key": "budapest",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2023 Europa League final was played in Cologne.",
+    "a": "false",
+    "show": "False: it was Budapest"
    },
    {
     "type": "letter",
@@ -2104,54 +2293,6 @@
    },
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1407,
-    "d": "H",
-    "key": "budapest",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 2023 Europa League final was played in Seville.",
-    "a": "false",
-    "show": "False: it was Budapest"
-   },
-   {
-    "src": [
-     "List of winners of the EFL Championship and predecessors",
-     "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors"
-    ],
-    "from_qid": 2429,
-    "d": "H",
-    "key": "leedsunited",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the Championship in 2019–20? Tap the first letter.",
-    "a": "L",
-    "show": "Leeds United"
-   },
-   {
-    "src": [
-     "List of FIFA World Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
-    ],
-    "from_qid": 1477,
-    "d": "H",
-    "key": "chile",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which country hosted the 1962 World Cup?",
-    "opts": [
-     "Switzerland",
-     "Chile",
-     "Russia",
-     "Germany"
-    ],
-    "a": "1",
-    "show": "Chile"
-   },
-   {
-    "src": [
      "List of EFL Cup finals",
      "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
@@ -2165,18 +2306,63 @@
     "show": "Nottingham Forest"
    },
    {
-    "src": [
-     "list-player-of-year-ballondor",
-     "https://www.topendsports.com/sport/soccer/list-player-of-year-ballondor.htm"
-    ],
-    "from_qid": 1816,
+    "type": "letter",
+    "label": "Guess the match",
+    "q": "Who lost? Tap the first letter.",
+    "a": "R",
+    "show": "Eintracht Frankfurt beat Rangers on penalties",
     "d": "H",
-    "key": "sovietunion",
+    "src": [
+     "Stats Hub: Eintracht Frankfurt v Rangers",
+     "https://www.statshub.com/fixture/eintracht-frankfurt-vs-rangers-mpdop3/189237"
+    ],
+    "key": "rangers",
+    "card": {
+     "comp": "Europa League final",
+     "venue": "Seville · 2022",
+     "score": "1–1",
+     "note": "After extra time · won 5–4 on penalties",
+     "events": [
+      [
+       "57'",
+       "goal",
+       "Aribo"
+      ],
+      [
+       "69'",
+       "goal",
+       "Borré"
+      ]
+     ]
+    }
+   },
+   {
+    "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1108,
+    "d": "H",
+    "key": "southampton",
     "type": "tf",
     "label": "True or false",
-    "q": "Lev Yashin played for Soviet Union.",
+    "q": "Arsenal beat Southampton in the 2003 FA Cup final.",
     "a": "true",
     "show": "True"
+   },
+   {
+    "src": [
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+    ],
+    "from_qid": 2329,
+    "d": "S",
+    "key": "lagalaxy",
+    "type": "tf",
+    "label": "True or false",
+    "q": "San Jose Earthquakes won the 2002 MLS Cup.",
+    "a": "false",
+    "show": "False: it was LA Galaxy"
    },
    {
     "src": [
@@ -2194,17 +2380,31 @@
    },
    {
     "src": [
-     "mls-cup-champions-complete-list-of-winners-by-year",
-     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+     "List of European stadiums by capacity",
+     "https://en.wikipedia.org/wiki/List_of_European_stadiums_by_capacity"
     ],
-    "from_qid": 2351,
+    "from_qid": 1547,
     "d": "S",
-    "key": "2018",
+    "key": "lille",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club plays its home games at the Stade Pierre-Mauroy? Tap the first letter.",
+    "a": "L",
+    "show": "Lille"
+   },
+   {
+    "src": [
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    ],
+    "from_qid": 2455,
+    "d": "S",
+    "key": "2010",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Atlanta United win the MLS Cup?",
-    "a": "2018",
-    "show": "2018"
+    "q": "In which year since 2000 did Blackpool win the second-tier play-off final?",
+    "a": "2010",
+    "show": "2010"
    }
   ]
  },
@@ -2219,25 +2419,25 @@
     "from_qid": 1206,
     "d": "H",
     "key": "millenniumstadium",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 2003 League Cup final was played at Wembley Stadium.",
-    "a": "false",
-    "show": "False: it was Millennium Stadium"
+    "type": "letter",
+    "label": "First letter",
+    "q": "Where was the 2003 League Cup final played? Tap the first letter.",
+    "a": "M",
+    "show": "Millennium Stadium"
    },
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
     ],
-    "from_qid": 1101,
+    "from_qid": 1477,
     "d": "H",
-    "key": "grardhoullier",
+    "key": "chile",
     "type": "tf",
     "label": "True or false",
-    "q": "Ruud Gullit managed Liverpool to the 2001 FA Cup.",
+    "q": "Switzerland hosted the 1962 World Cup.",
     "a": "false",
-    "show": "False: it was Gérard Houllier"
+    "show": "False: it was Chile"
    },
    {
     "type": "letter",
@@ -2286,54 +2486,37 @@
    },
    {
     "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1101,
+    "d": "H",
+    "key": "grardhoullier",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who managed Liverpool to the 2001 FA Cup?",
+    "opts": [
+     "Rafael Benítez",
+     "Gérard Houllier",
+     "Arsène Wenger",
+     "Ruud Gullit"
+    ],
+    "a": "1",
+    "show": "Gérard Houllier"
+   },
+   {
+    "src": [
      "List of most expensive association football transfers",
      "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
     ],
     "from_qid": 1894,
     "d": "H",
     "key": "eintrachtfrankfurt",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which club sold Hugo Ekitike to Liverpool in 2025?",
-    "opts": [
-     "Paris Saint-Germain",
-     "Chelsea",
-     "Inter Milan",
-     "Eintracht Frankfurt"
-    ],
-    "a": "3",
-    "show": "Eintracht Frankfurt"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "I",
-    "show": "Italy beat England on penalties",
-    "d": "H",
-    "src": [
-     "Stats Hub: Italy v England",
-     "https://www.statshub.com/fixture/italy-vs-england-mpdfh3/177782"
-    ],
-    "key": "italy",
-    "card": {
-     "comp": "Euro final",
-     "venue": "London · 2021",
-     "score": "1–1",
-     "note": "After extra time · won 3–2 on penalties",
-     "events": [
-      [
-       "2'",
-       "goal",
-       "Shaw"
-      ],
-      [
-       "67'",
-       "goal",
-       "Bonucci"
-      ]
-     ]
-    }
+    "type": "tf",
+    "label": "True or false",
+    "q": "Paris Saint-Germain sold Hugo Ekitike to Liverpool in 2025.",
+    "a": "false",
+    "show": "False: it was Eintracht Frankfurt"
    },
    {
     "src": [
@@ -2365,31 +2548,37 @@
    },
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1108,
+    "from_qid": 1279,
     "d": "H",
-    "key": "southampton",
+    "key": "monaco",
     "type": "letter",
     "label": "First letter",
-    "q": "Who did Arsenal beat in the 2003 FA Cup final? Tap the first letter.",
-    "a": "S",
-    "show": "Southampton"
+    "q": "Who did Porto beat in the 2004 Champions League final? Tap the first letter.",
+    "a": "M",
+    "show": "Monaco"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2437,
+    "from_qid": 2462,
     "d": "S",
-    "key": "ipswichtown",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2000 First Division play-off final? Tap the first letter.",
-    "a": "I",
-    "show": "Ipswich Town"
+    "key": "norwichcity",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club won the 2015 Championship play-off final?",
+    "opts": [
+     "Middlesbrough",
+     "Swansea City",
+     "Ipswich Town",
+     "Norwich City"
+    ],
+    "a": "3",
+    "show": "Norwich City"
    },
    {
     "src": [
@@ -2399,16 +2588,10 @@
     "from_qid": 2376,
     "d": "S",
     "key": "rangers",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which club won the Scottish top flight in 2009–10?",
-    "opts": [
-     "Kilmarnock",
-     "Rangers",
-     "Celtic",
-     "Dundee United"
-    ],
-    "a": "1",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the Scottish top flight in 2009–10? Tap the first letter.",
+    "a": "R",
     "show": "Rangers"
    }
   ]
@@ -2421,28 +2604,14 @@
      "List of European Cup and UEFA Champions League finals",
      "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1295,
-    "d": "H",
-    "key": "london",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 2013 Champions League final played? Tap the first letter.",
-    "a": "L",
-    "show": "London"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
     "from_qid": 1280,
     "d": "H",
     "key": "gelsenkirchen",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 2004 Champions League final was played in Milan.",
-    "a": "false",
-    "show": "False: it was Gelsenkirchen"
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2004 Champions League final played? Tap the first letter.",
+    "a": "G",
+    "show": "Gelsenkirchen"
    },
    {
     "type": "letter",
@@ -2491,23 +2660,31 @@
    },
    {
     "src": [
-     "List of UEFA European Championship finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1519,
+    "from_qid": 1387,
     "d": "H",
-    "key": "sweden",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which country hosted the 1992 European Championship?",
-    "opts": [
-     "Spain",
-     "England",
-     "Sweden",
-     "Belgium"
+    "key": "warsaw",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2015 Europa League final was played in Bucharest.",
+    "a": "false",
+    "show": "False: it was Warsaw"
+   },
+   {
+    "src": [
+     "List of winners of the EFL Championship and predecessors",
+     "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors"
     ],
-    "a": "2",
-    "show": "Sweden"
+    "from_qid": 2429,
+    "d": "H",
+    "key": "leedsunited",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the Championship in 2019–20? Tap the first letter.",
+    "a": "L",
+    "show": "Leeds United"
    },
    {
     "src": [
@@ -2517,11 +2694,11 @@
     "from_qid": 1182,
     "d": "H",
     "key": "manchesterunited",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 1992 League Cup final? Tap the first letter.",
-    "a": "M",
-    "show": "Manchester United"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Manchester United won the 1992 League Cup final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -2531,11 +2708,111 @@
     "from_qid": 1369,
     "d": "H",
     "key": "werderbremen",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Shakhtar Donetsk beat Werder Bremen in the 2009 UEFA Cup final.",
-    "a": "true",
-    "show": "True"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Shakhtar Donetsk beat in the 2009 UEFA Cup final?",
+    "opts": [
+     "Espanyol",
+     "Rangers",
+     "Werder Bremen",
+     "Zenit Saint Petersburg"
+    ],
+    "a": "2",
+    "show": "Werder Bremen"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "W",
+    "show": "Nico Williams: Yamal gets in behind on the right, cuts inside and crosses low to the onrushing left winger, who shoots low into the corner",
+    "ff": {
+     "comp": "Euro final",
+     "city": "Berlin",
+     "year": 2024,
+     "min": "47'",
+     "score": "0–0",
+     "shoot": [
+      "Spain",
+      "#C8102E",
+      "#FFD100"
+     ],
+     "defend": [
+      "England",
+      "#FFFFFF",
+      "#1D2B5C"
+     ],
+     "keeper": "Pickford",
+     "passer": [
+      244,
+      84
+     ],
+     "s0": [
+      62,
+      96
+     ],
+     "s1": [
+      104,
+      60
+     ],
+     "target": [
+      198,
+      0
+     ],
+     "kp": [
+      150,
+      14
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       170,
+       70
+      ],
+      [
+       214,
+       120
+      ],
+      [
+       140,
+       140
+      ]
+     ],
+     "dfn": [
+      [
+       158,
+       44
+      ],
+      [
+       196,
+       46
+      ],
+      [
+       234,
+       60
+      ],
+      [
+       130,
+       80
+      ],
+      [
+       176,
+       100
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Wikipedia: UEFA Euro 2024 final (mirror)",
+     "https://www.doc.surf/wiki/uefa-euro-2024-final"
+    ],
+    "src2": [
+     "Stats Hub: Spain v England",
+     "https://www.statshub.com/fixture/spain-vs-england-mbh8cw/5918"
+    ],
+    "key": "nicowilliams"
    },
    {
     "src": [
@@ -2553,20 +2830,6 @@
    },
    {
     "src": [
-     "mls-cup-champions-complete-list-of-winners-by-year",
-     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
-    ],
-    "from_qid": 2329,
-    "d": "S",
-    "key": "lagalaxy",
-    "type": "tf",
-    "label": "True or false",
-    "q": "LA Galaxy won the 2002 MLS Cup.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "src": [
      "List of Africa Cup of Nations finals",
      "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
     ],
@@ -2581,17 +2844,17 @@
    },
    {
     "src": [
-     "List of Copa América finals",
-     "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2502,
+    "from_qid": 2351,
     "d": "S",
-    "key": "2011",
+    "key": "2018",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Uruguay win the Copa América?",
-    "a": "2011",
-    "show": "2011"
+    "q": "In which year since 2000 did Atlanta United win the MLS Cup?",
+    "a": "2018",
+    "show": "2018"
    }
   ]
  },
@@ -2614,17 +2877,17 @@
    },
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
-    "from_qid": 1089,
+    "from_qid": 1519,
     "d": "H",
-    "key": "ruudgullit",
+    "key": "sweden",
     "type": "letter",
     "label": "First letter",
-    "q": "Who managed Chelsea to the 1997 FA Cup? Tap the first letter of his surname.",
-    "a": "G",
-    "show": "Ruud Gullit"
+    "q": "Which country hosted the 1992 European Championship? Tap the first letter.",
+    "a": "S",
+    "show": "Sweden"
    },
    {
     "type": "letter",
@@ -2691,85 +2954,105 @@
    },
    {
     "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1089,
+    "d": "H",
+    "key": "ruudgullit",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Joe Royle managed Chelsea to the 1997 FA Cup.",
+    "a": "false",
+    "show": "False: it was Ruud Gullit"
+   },
+   {
+    "src": [
      "List of most expensive association football transfers",
      "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
     ],
     "from_qid": 1886,
     "d": "H",
     "key": "leicestercity",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club sold Wesley Fofana to Chelsea in 2022?",
+    "opts": [
+     "Tottenham Hotspur",
+     "Leicester City",
+     "Liverpool",
+     "Newcastle United"
+    ],
+    "a": "1",
+    "show": "Leicester City"
+   },
+   {
+    "src": [
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+    ],
+    "from_qid": 1500,
+    "d": "H",
+    "key": "sovietunion",
     "type": "tf",
     "label": "True or false",
-    "q": "Tottenham Hotspur sold Wesley Fofana to Chelsea in 2022.",
+    "q": "Spain beat Italy in the 1964 Euro final.",
     "a": "false",
-    "show": "False: it was Leicester City"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1279,
-    "d": "H",
-    "key": "monaco",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Porto beat in the 2004 Champions League final?",
-    "opts": [
-     "Real Madrid",
-     "AC Milan",
-     "Monaco",
-     "Juventus"
-    ],
-    "a": "2",
-    "show": "Monaco"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1288,
-    "d": "H",
-    "key": "rome",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 2009 Champions League final played?",
-    "opts": [
-     "Athens",
-     "London",
-     "Paris",
-     "Rome"
-    ],
-    "a": "3",
-    "show": "Rome"
+    "show": "False: it was Soviet Union"
    },
    {
     "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1387,
+    "from_qid": 1332,
     "d": "H",
-    "key": "warsaw",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 2015 Europa League final played? Tap the first letter.",
-    "a": "W",
-    "show": "Warsaw"
+    "key": "bordeaux",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Bayern Munich beat in the 1996 UEFA Cup final?",
+    "opts": [
+     "Juventus",
+     "Parma",
+     "Bordeaux",
+     "Schalke 04"
+    ],
+    "a": "2",
+    "show": "Bordeaux"
    },
    {
     "src": [
-     "EFL Championship play-offs",
-     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 2452,
-    "d": "S",
-    "key": "burnley",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Birmingham City won the 2009 Championship play-off final.",
-    "a": "false",
-    "show": "False: it was Burnley"
+    "from_qid": 1315,
+    "d": "H",
+    "key": "munich",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "In which city was the 2025 Champions League final played?",
+    "opts": [
+     "Porto",
+     "Budapest",
+     "Munich",
+     "Istanbul"
+    ],
+    "a": "2",
+    "show": "Munich"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1337,
+    "d": "H",
+    "key": "paris",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 1998 UEFA Cup final played? Tap the first letter.",
+    "a": "P",
+    "show": "Paris"
    },
    {
     "src": [
@@ -2784,20 +3067,6 @@
     "q": "Which club won the Scottish top flight in 2015–16? Tap the first letter.",
     "a": "C",
     "show": "Celtic"
-   },
-   {
-    "src": [
-     "mls-cup-champions-complete-list-of-winners-by-year",
-     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
-    ],
-    "from_qid": 2337,
-    "d": "S",
-    "key": "realsaltlake",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Real Salt Lake won the 2009 MLS Cup.",
-    "a": "true",
-    "show": "True"
    }
   ]
  },
@@ -2806,37 +3075,37 @@
   "questions": [
    {
     "src": [
-     "List of UEFA European Championship finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
-    ],
-    "from_qid": 1523,
-    "d": "H",
-    "key": "portugal",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which country hosted Euro 2004?",
-    "opts": [
-     "Portugal",
-     "Sweden",
-     "England",
-     "West Germany"
-    ],
-    "a": "0",
-    "show": "Portugal"
-   },
-   {
-    "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
     "from_qid": 1331,
     "d": "H",
     "key": "bayernmunich",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Bayern Munich won the 1996 UEFA Cup final.",
-    "a": "true",
-    "show": "True"
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who won the 1996 UEFA Cup final? Tap the first letter.",
+    "a": "B",
+    "show": "Bayern Munich"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1179,
+    "d": "H",
+    "key": "oldhamathletic",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Nottingham Forest beat in the 1990 League Cup final?",
+    "opts": [
+     "Oldham Athletic",
+     "Liverpool",
+     "Manchester United",
+     "Arsenal"
+    ],
+    "a": "0",
+    "show": "Oldham Athletic"
    },
    {
     "type": "letter",
@@ -2891,81 +3160,17 @@
    },
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1332,
-    "d": "H",
-    "key": "bordeaux",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Bayern Munich beat in the 1996 UEFA Cup final? Tap the first letter.",
-    "a": "B",
-    "show": "Bordeaux"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "S",
-    "show": "Spain beat England",
-    "d": "H",
-    "src": [
-     "Stats Hub: Spain v England",
-     "https://www.statshub.com/fixture/spain-vs-england-mbh8cw/5918"
-    ],
-    "key": "spain",
-    "card": {
-     "comp": "Euro final",
-     "venue": "Berlin · 2024",
-     "score": "2–1",
-     "note": "Full time",
-     "events": [
-      [
-       "47'",
-       "goal",
-       "Nico Williams"
-      ],
-      [
-       "73'",
-       "goal",
-       "Palmer"
-      ],
-      [
-       "86'",
-       "goal",
-       "Oyarzabal"
-      ]
-     ]
-    }
-   },
-   {
-    "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
-    ],
-    "from_qid": 1179,
-    "d": "H",
-    "key": "oldhamathletic",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Nottingham Forest beat Manchester United in the 1990 League Cup final.",
-    "a": "false",
-    "show": "False: it was Oldham Athletic"
-   },
-   {
-    "src": [
      "List of European Cup and UEFA Champions League finals",
      "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1315,
+    "from_qid": 1264,
     "d": "H",
-    "key": "munich",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 2025 Champions League final played? Tap the first letter.",
-    "a": "M",
-    "show": "Munich"
+    "key": "ajax",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Juventus beat Ajax in the 1996 Champions League final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -2977,9 +3182,65 @@
     "key": "athens",
     "type": "tf",
     "label": "True or false",
-    "q": "The 2007 Champions League final was played in Moscow.",
+    "q": "The 2007 Champions League final was played in Rome.",
     "a": "false",
     "show": "False: it was Athens"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1397,
+    "d": "H",
+    "key": "baku",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2019 Europa League final played? Tap the first letter.",
+    "a": "B",
+    "show": "Baku"
+   },
+   {
+    "src": [
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+    ],
+    "from_qid": 1523,
+    "d": "H",
+    "key": "portugal",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Portugal hosted the Euro 2004.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    ],
+    "from_qid": 2437,
+    "d": "S",
+    "key": "ipswichtown",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2000 First Division play-off final? Tap the first letter.",
+    "a": "I",
+    "show": "Ipswich Town"
+   },
+   {
+    "src": [
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+    ],
+    "from_qid": 2337,
+    "d": "S",
+    "key": "realsaltlake",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2009 MLS Cup? Tap the first letter.",
+    "a": "R",
+    "show": "Real Salt Lake"
    },
    {
     "src": [
@@ -2989,25 +3250,17 @@
     "from_qid": 2498,
     "d": "S",
     "key": "colombia",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country won the 2001 Copa América? Tap the first letter.",
-    "a": "C",
-    "show": "Colombia"
-   },
-   {
-    "src": [
-     "EFL Championship play-offs",
-     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which country won the 2001 Copa América?",
+    "opts": [
+     "Brazil",
+     "Ecuador",
+     "Colombia",
+     "Chile"
     ],
-    "from_qid": 2455,
-    "d": "S",
-    "key": "2010",
-    "type": "year",
-    "label": "Year",
-    "q": "In which year since 2000 did Blackpool win the second-tier play-off final?",
-    "a": "2010",
-    "show": "2010"
+    "a": "2",
+    "show": "Colombia"
    }
   ]
  },
@@ -3022,25 +3275,17 @@
     "from_qid": 1106,
     "d": "H",
     "key": "millenniumstadium",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Where was the 2002 FA Cup final played? Tap the first letter.",
-    "a": "M",
-    "show": "Millennium Stadium"
-   },
-   {
-    "src": [
-     "List of winners of the EFL Championship and predecessors",
-     "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Where was the 2002 FA Cup final played?",
+    "opts": [
+     "Wembley Stadium",
+     "Old Trafford",
+     "Millennium Stadium",
+     "Villa Park"
     ],
-    "from_qid": 2428,
-    "d": "H",
-    "key": "norwichcity",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the Championship in 2018–19? Tap the first letter.",
-    "a": "N",
-    "show": "Norwich City"
+    "a": "2",
+    "show": "Millennium Stadium"
    },
    {
     "type": "letter",
@@ -3101,6 +3346,224 @@
    },
    {
     "src": [
+     "List of most expensive association football transfers",
+     "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+    ],
+    "from_qid": 1900,
+    "d": "H",
+    "key": "astonvilla",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club sold Jhon Durán to Al-Nassr in 2025? Tap the first letter.",
+    "a": "A",
+    "show": "Aston Villa"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1207,
+    "d": "H",
+    "key": "boltonwanderers",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Middlesbrough beat in the 2004 League Cup final? Tap the first letter.",
+    "a": "B",
+    "show": "Bolton Wanderers"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the match",
+    "q": "Who won? Tap the first letter.",
+    "a": "S",
+    "show": "Sevilla beat Roma on penalties",
+    "d": "H",
+    "src": [
+     "Stats Hub: Sevilla v Roma",
+     "https://www.statshub.com/fixture/sevilla-vs-roma-mpdog6/188898"
+    ],
+    "key": "sevilla",
+    "card": {
+     "comp": "Europa League final",
+     "venue": "Budapest · 2023",
+     "score": "1–1",
+     "note": "After extra time · won 4–1 on penalties",
+     "events": [
+      [
+       "35'",
+       "goal",
+       "Dybala"
+      ],
+      [
+       "55'",
+       "goal",
+       "Mancini own goal"
+      ]
+     ]
+    }
+   },
+   {
+    "src": [
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+    ],
+    "from_qid": 1503,
+    "d": "H",
+    "key": "yugoslavia",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Italy beat West Germany in the 1968 Euro final.",
+    "a": "false",
+    "show": "False: it was Yugoslavia"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "T",
+    "show": "Youri Tielemans: Luke Thomas plays it to him and he strikes from distance into the top-left corner",
+    "ff": {
+     "comp": "FA Cup final",
+     "city": "Wembley",
+     "year": 2021,
+     "min": "63'",
+     "score": "0–0",
+     "shoot": [
+      "Leicester City",
+      "#003090",
+      "#FDBE11"
+     ],
+     "defend": [
+      "Chelsea",
+      "#FFFFFF",
+      "#034694"
+     ],
+     "keeper": "Kepa",
+     "passer": [
+      74,
+      160
+     ],
+     "s0": [
+      150,
+      168
+     ],
+     "s1": [
+      160,
+      146
+     ],
+     "target": [
+      140,
+      0
+     ],
+     "kp": [
+      178,
+      12
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       120,
+       74
+      ],
+      [
+       210,
+       70
+      ],
+      [
+       260,
+       110
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       52
+      ],
+      [
+       190,
+       50
+      ],
+      [
+       226,
+       66
+      ],
+      [
+       176,
+       110
+      ],
+      [
+       120,
+       120
+      ],
+      [
+       210,
+       124
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Wikipedia: 2021 FA Cup final",
+     "https://en.wikipedia.org/wiki/2021_FA_Cup_final"
+    ],
+    "src2": [
+     "Stats Hub: Chelsea v Leicester City",
+     "https://www.statshub.com/fixture/chelsea-vs-leicester-city-mpdh5i/179325"
+    ],
+    "key": "youritielemans"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1265,
+    "d": "H",
+    "key": "rome",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 1996 Champions League final was played in Athens.",
+    "a": "false",
+    "show": "False: it was Rome"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1358,
+    "d": "H",
+    "key": "lisbon",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2005 UEFA Cup final played? Tap the first letter.",
+    "a": "L",
+    "show": "Lisbon"
+   },
+   {
+    "src": [
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    ],
+    "from_qid": 2448,
+    "d": "S",
+    "key": "2006",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year since 2000 did Watford win the second-tier play-off final?",
+    "a": "2006",
+    "show": "2006"
+   }
+  ]
+ },
+ "43": {
+  "date": "2026-12-28",
+  "questions": [
+   {
+    "src": [
      "List of FA Cup finals",
      "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
     ],
@@ -3115,132 +3578,17 @@
    },
    {
     "src": [
-     "List of most expensive association football transfers",
-     "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+     "List of winners of the EFL Championship and predecessors",
+     "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors"
     ],
-    "from_qid": 1900,
+    "from_qid": 2428,
     "d": "H",
-    "key": "astonvilla",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Bayern Munich sold Jhon Durán to Al-Nassr in 2025.",
-    "a": "false",
-    "show": "False: it was Aston Villa"
-   },
-   {
-    "src": [
-     "List of UEFA European Championship finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
-    ],
-    "from_qid": 1500,
-    "d": "H",
-    "key": "sovietunion",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Spain beat Soviet Union in the 1964 Euro final.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1264,
-    "d": "H",
-    "key": "ajax",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Juventus beat in the 1996 Champions League final?",
-    "opts": [
-     "Ajax",
-     "AC Milan",
-     "Marseille",
-     "Barcelona"
-    ],
-    "a": "0",
-    "show": "Ajax"
-   },
-   {
-    "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1337,
-    "d": "H",
-    "key": "paris",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 1998 UEFA Cup final played?",
-    "opts": [
-     "Dortmund",
-     "Paris",
-     "Rotterdam",
-     "Seville"
-    ],
-    "a": "1",
-    "show": "Paris"
-   },
-   {
-    "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1397,
-    "d": "H",
-    "key": "baku",
+    "key": "norwichcity",
     "type": "letter",
     "label": "First letter",
-    "q": "In which city was the 2019 Europa League final played? Tap the first letter.",
-    "a": "B",
-    "show": "Baku"
-   },
-   {
-    "src": [
-     "List of FIFA World Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
-    ],
-    "from_qid": 1467,
-    "d": "H",
-    "key": "uruguay",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Uruguay won the 1950 World Cup.",
-    "a": "true",
-    "show": "True"
-   }
-  ]
- },
- "43": {
-  "date": "2026-12-28",
-  "questions": [
-   {
-    "src": [
-     "List of FIFA World Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
-    ],
-    "from_qid": 1471,
-    "d": "H",
-    "key": "switzerland",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country hosted the 1954 World Cup? Tap the first letter.",
-    "a": "S",
-    "show": "Switzerland"
-   },
-   {
-    "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1329,
-    "d": "H",
-    "key": "parma",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 1995 UEFA Cup final? Tap the first letter.",
-    "a": "P",
-    "show": "Parma"
+    "q": "Which club won the Championship in 2018–19? Tap the first letter.",
+    "a": "N",
+    "show": "Norwich City"
    },
    {
     "type": "letter",
@@ -3295,48 +3643,31 @@
    },
    {
     "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
     ],
-    "from_qid": 1207,
+    "from_qid": 1471,
     "d": "H",
-    "key": "boltonwanderers",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Middlesbrough beat Bolton Wanderers in the 2004 League Cup final.",
-    "a": "true",
-    "show": "True"
+    "key": "switzerland",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country hosted the 1954 World Cup? Tap the first letter.",
+    "a": "S",
+    "show": "Switzerland"
    },
    {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "V",
-    "show": "Villarreal beat Manchester United on penalties",
-    "d": "H",
     "src": [
-     "Stats Hub: Villarreal v Manchester United",
-     "https://www.statshub.com/fixture/villarreal-vs-manchester-united-mpe91u/211970"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "key": "villarreal",
-    "card": {
-     "comp": "Europa League final",
-     "venue": "Gdańsk · 2021",
-     "score": "1–1",
-     "note": "After extra time · won 11–10 on penalties",
-     "events": [
-      [
-       "29'",
-       "goal",
-       "Gerard Moreno"
-      ],
-      [
-       "55'",
-       "goal",
-       "Cavani"
-      ]
-     ]
-    }
+    "from_qid": 1329,
+    "d": "H",
+    "key": "parma",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Parma won the 1995 UEFA Cup final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -3346,17 +3677,31 @@
     "from_qid": 1210,
     "d": "H",
     "key": "liverpool",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Chelsea beat Liverpool in the 2005 League Cup final.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1336,
+    "d": "H",
+    "key": "lazio",
     "type": "pick",
     "label": "Pick one",
-    "q": "Who did Chelsea beat in the 2005 League Cup final?",
+    "q": "Who did Inter Milan beat in the 1998 UEFA Cup final?",
     "opts": [
-     "Bolton Wanderers",
-     "Blackburn Rovers",
-     "Liverpool",
-     "Arsenal"
+     "Bordeaux",
+     "Marseille",
+     "Lazio",
+     "Parma"
     ],
     "a": "2",
-    "show": "Liverpool"
+    "show": "Lazio"
    },
    {
     "src": [
@@ -3388,31 +3733,23 @@
    },
    {
     "src": [
-     "EFL Championship play-offs",
-     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+     "List of Africa Cup of Nations finals",
+     "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
     ],
-    "from_qid": 2465,
+    "from_qid": 2487,
     "d": "S",
-    "key": "huddersfieldtown",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2017 Championship play-off final? Tap the first letter.",
-    "a": "H",
-    "show": "Huddersfield Town"
-   },
-   {
-    "src": [
-     "mls-cup-champions-complete-list-of-winners-by-year",
-     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+    "key": "egypt",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which country won the 2008 Africa Cup of Nations?",
+    "opts": [
+     "Ghana",
+     "Tunisia",
+     "Burkina Faso",
+     "Egypt"
     ],
-    "from_qid": 2332,
-    "d": "S",
-    "key": "2004",
-    "type": "year",
-    "label": "Year",
-    "q": "In which year since 2000 did D.C. United win the MLS Cup?",
-    "a": "2004",
-    "show": "2004"
+    "a": "3",
+    "show": "Egypt"
    }
   ]
  },
@@ -3421,37 +3758,31 @@
   "questions": [
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1092,
-    "d": "H",
-    "key": "arsnewenger",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who managed Arsenal to the 1998 FA Cup?",
-    "opts": [
-     "Alex Ferguson",
-     "Gérard Houllier",
-     "Ruud Gullit",
-     "Arsène Wenger"
-    ],
-    "a": "3",
-    "show": "Arsène Wenger"
-   },
-   {
-    "src": [
      "List of most expensive association football transfers",
      "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
     ],
     "from_qid": 1898,
     "d": "H",
     "key": "atlticomadrid",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club sold Lucas Hernandez to Bayern Munich in 2019? Tap the first letter.",
+    "a": "A",
+    "show": "Atlético Madrid"
+   },
+   {
+    "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1100,
+    "d": "H",
+    "key": "arsenal",
     "type": "tf",
     "label": "True or false",
-    "q": "Inter Milan sold Lucas Hernandez to Bayern Munich in 2019.",
+    "q": "Liverpool beat Southampton in the 2001 FA Cup final.",
     "a": "false",
-    "show": "False: it was Atlético Madrid"
+    "show": "False: it was Arsenal"
    },
    {
     "type": "letter",
@@ -3518,51 +3849,23 @@
    },
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1100,
-    "d": "H",
-    "key": "arsenal",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Liverpool beat Manchester United in the 2001 FA Cup final.",
-    "a": "false",
-    "show": "False: it was Arsenal"
-   },
-   {
-    "src": [
      "List of UEFA European Championship finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
-    "from_qid": 1503,
+    "from_qid": 1516,
     "d": "H",
-    "key": "yugoslavia",
+    "key": "sovietunion",
     "type": "pick",
     "label": "Pick one",
-    "q": "Who did Italy beat in the 1968 Euro final?",
+    "q": "Who did Netherlands beat in the 1988 Euro final?",
     "opts": [
+     "Soviet Union",
      "Spain",
-     "Yugoslavia",
      "West Germany",
-     "Belgium"
+     "Germany"
     ],
-    "a": "1",
-    "show": "Yugoslavia"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1265,
-    "d": "H",
-    "key": "rome",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 1996 Champions League final was played in Munich.",
-    "a": "false",
-    "show": "False: it was Rome"
+    "a": "0",
+    "show": "Soviet Union"
    },
    {
     "src": [
@@ -3572,17 +3875,25 @@
     "from_qid": 1402,
     "d": "H",
     "key": "gdask",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 2021 Europa League final played?",
-    "opts": [
-     "Gdańsk",
-     "Baku",
-     "Budapest",
-     "Cologne"
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2021 Europa League final was played in Baku.",
+    "a": "false",
+    "show": "False: it was Gdańsk"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "a": "0",
-    "show": "Gdańsk"
+    "from_qid": 1409,
+    "d": "H",
+    "key": "dublin",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2024 Europa League final played? Tap the first letter.",
+    "a": "D",
+    "show": "Dublin"
    },
    {
     "src": [
@@ -3600,31 +3911,51 @@
    },
    {
     "src": [
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    ],
+    "from_qid": 2452,
+    "d": "S",
+    "key": "burnley",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2009 Championship play-off final? Tap the first letter.",
+    "a": "B",
+    "show": "Burnley"
+   },
+   {
+    "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
     "from_qid": 2345,
     "d": "S",
     "key": "lagalaxy",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2014 MLS Cup? Tap the first letter.",
-    "a": "L",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club won the 2014 MLS Cup?",
+    "opts": [
+     "Los Angeles FC",
+     "New England Revolution",
+     "LA Galaxy",
+     "Houston Dynamo"
+    ],
+    "a": "2",
     "show": "LA Galaxy"
    },
    {
     "src": [
-     "List of Africa Cup of Nations finals",
-     "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+     "List of Copa América finals",
+     "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
     ],
-    "from_qid": 2487,
+    "from_qid": 2499,
     "d": "S",
-    "key": "egypt",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country won the 2008 Africa Cup of Nations? Tap the first letter.",
-    "a": "E",
-    "show": "Egypt"
+    "key": "2001",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year since 2000 did Colombia win the Copa América?",
+    "a": "2001",
+    "show": "2001"
    }
   ]
  },
@@ -3639,10 +3970,16 @@
     "from_qid": 1507,
     "d": "H",
     "key": "belgium",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country hosted the 1972 European Championship? Tap the first letter.",
-    "a": "B",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which country hosted the 1972 European Championship?",
+    "opts": [
+     "Belgium",
+     "France",
+     "Spain",
+     "Germany"
+    ],
+    "a": "0",
     "show": "Belgium"
    },
    {
@@ -3653,10 +3990,16 @@
     "from_qid": 1321,
     "d": "H",
     "key": "intermilan",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 1991 UEFA Cup final? Tap the first letter.",
-    "a": "I",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who won the 1991 UEFA Cup final?",
+    "opts": [
+     "Inter Milan",
+     "Austria Salzburg",
+     "Roma",
+     "Torino"
+    ],
+    "a": "0",
     "show": "Inter Milan"
    },
    {
@@ -3724,62 +4067,45 @@
    },
    {
     "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1092,
+    "d": "H",
+    "key": "arsnewenger",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who managed Arsenal to the 1998 FA Cup? Tap the first letter of his surname.",
+    "a": "W",
+    "show": "Arsène Wenger"
+   },
+   {
+    "src": [
      "List of EFL Cup finals",
      "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
     "from_qid": 1183,
     "d": "H",
     "key": "nottinghamforest",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Manchester United beat in the 1992 League Cup final? Tap the first letter.",
-    "a": "N",
-    "show": "Nottingham Forest"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who lost? Tap the first letter.",
-    "a": "R",
-    "show": "Eintracht Frankfurt beat Rangers on penalties",
-    "d": "H",
-    "src": [
-     "Stats Hub: Eintracht Frankfurt v Rangers",
-     "https://www.statshub.com/fixture/eintracht-frankfurt-vs-rangers-mpdop3/189237"
-    ],
-    "key": "rangers",
-    "card": {
-     "comp": "Europa League final",
-     "venue": "Seville · 2022",
-     "score": "1–1",
-     "note": "After extra time · won 5–4 on penalties",
-     "events": [
-      [
-       "57'",
-       "goal",
-       "Aribo"
-      ],
-      [
-       "69'",
-       "goal",
-       "Borré"
-      ]
-     ]
-    }
-   },
-   {
-    "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
-    ],
-    "from_qid": 1226,
-    "d": "H",
-    "key": "cardiffcity",
     "type": "tf",
     "label": "True or false",
-    "q": "Liverpool beat Arsenal in the 2012 League Cup final.",
-    "a": "false",
-    "show": "False: it was Cardiff City"
+    "q": "Manchester United beat Nottingham Forest in the 1992 League Cup final.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1375,
+    "d": "H",
+    "key": "braga",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Porto beat in the 2011 Europa League final? Tap the first letter.",
+    "a": "B",
+    "show": "Braga"
    },
    {
     "src": [
@@ -3789,25 +4115,11 @@
     "from_qid": 1267,
     "d": "H",
     "key": "munich",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 1997 Champions League final was played in Vienna.",
-    "a": "false",
-    "show": "False: it was Munich"
-   },
-   {
-    "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1098,
-    "d": "H",
-    "key": "gianlucavialli",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Arsène Wenger managed Chelsea to the 2000 FA Cup.",
-    "a": "false",
-    "show": "False: it was Gianluca Vialli"
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 1997 Champions League final played? Tap the first letter.",
+    "a": "M",
+    "show": "Munich"
    },
    {
     "src": [
@@ -3817,25 +4129,39 @@
     "from_qid": 2493,
     "d": "S",
     "key": "ivorycoast",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country won the 2015 Africa Cup of Nations? Tap the first letter.",
-    "a": "I",
-    "show": "Ivory Coast"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Ivory Coast won the 2015 Africa Cup of Nations.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2338,
+    "from_qid": 2331,
     "d": "S",
-    "key": "2009",
+    "key": "dcunited",
+    "type": "tf",
+    "label": "True or false",
+    "q": "D.C. United won the 2004 MLS Cup.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "List of Copa América finals",
+     "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
+    ],
+    "from_qid": 2502,
+    "d": "S",
+    "key": "2011",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Real Salt Lake win the MLS Cup?",
-    "a": "2009",
-    "show": "2009"
+    "q": "In which year since 2000 did Uruguay win the Copa América?",
+    "a": "2011",
+    "show": "2011"
    }
   ]
  },
@@ -3855,20 +4181,6 @@
     "q": "Where was the 2004 League Cup final played? Tap the first letter.",
     "a": "M",
     "show": "Millennium Stadium"
-   },
-   {
-    "src": [
-     "List of UEFA European Championship finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
-    ],
-    "from_qid": 1516,
-    "d": "H",
-    "key": "sovietunion",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Netherlands beat West Germany in the 1988 Euro final.",
-    "a": "false",
-    "show": "False: it was Soviet Union"
    },
    {
     "type": "letter",
@@ -3932,82 +4244,178 @@
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1336,
+    "from_qid": 1330,
     "d": "H",
-    "key": "lazio",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Inter Milan beat in the 1998 UEFA Cup final?",
-    "opts": [
-     "Bordeaux",
-     "Marseille",
-     "Lazio",
-     "Parma"
-    ],
-    "a": "2",
-    "show": "Lazio"
-   },
-   {
-    "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1358,
-    "d": "H",
-    "key": "lisbon",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 2005 UEFA Cup final played?",
-    "opts": [
-     "Glasgow",
-     "Seville",
-     "Rotterdam",
-     "Lisbon"
-    ],
-    "a": "3",
-    "show": "Lisbon"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1290,
-    "d": "H",
-    "key": "madrid",
+    "key": "juventus",
     "type": "tf",
     "label": "True or false",
-    "q": "The 2010 Champions League final was played in Madrid.",
-    "a": "true",
-    "show": "True"
+    "q": "Parma beat Bayern Munich in the 1995 UEFA Cup final.",
+    "a": "false",
+    "show": "False: it was Juventus"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the match",
+    "q": "Who won? Tap the first letter.",
+    "a": "A",
+    "show": "Atalanta beat Bayer Leverkusen",
+    "d": "H",
+    "src": [
+     "Stats Hub: Atalanta v Bayer 04 Leverkusen",
+     "https://www.statshub.com/fixture/atalanta-vs-bayer-04-leverkusen-m6tfhf/7355"
+    ],
+    "key": "atalanta",
+    "card": {
+     "comp": "Europa League final",
+     "venue": "Dublin · 2024",
+     "score": "3–0",
+     "note": "Full time",
+     "events": [
+      [
+       "12'",
+       "goal",
+       "Lookman"
+      ],
+      [
+       "26'",
+       "goal",
+       "Lookman"
+      ],
+      [
+       "75'",
+       "goal",
+       "Lookman"
+      ]
+     ]
+    }
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1226,
+    "d": "H",
+    "key": "cardiffcity",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Liverpool beat in the 2012 League Cup final?",
+    "opts": [
+     "Arsenal",
+     "Birmingham City",
+     "Cardiff City",
+     "Manchester United"
+    ],
+    "a": "2",
+    "show": "Cardiff City"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2458,
+    "from_qid": 2465,
     "d": "S",
-    "key": "westhamunited",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Millwall won the 2012 Championship play-off final.",
-    "a": "false",
-    "show": "False: it was West Ham United"
-   },
-   {
-    "src": [
-     "mls-cup-champions-complete-list-of-winners-by-year",
-     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
-    ],
-    "from_qid": 2331,
-    "d": "S",
-    "key": "dcunited",
+    "key": "huddersfieldtown",
     "type": "letter",
     "label": "First letter",
-    "q": "Which club won the 2004 MLS Cup? Tap the first letter.",
-    "a": "D",
-    "show": "D.C. United"
+    "q": "Which club won the 2017 Championship play-off final? Tap the first letter.",
+    "a": "H",
+    "show": "Huddersfield Town"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "H",
+    "show": "Achraf Hakimi: Vitinha finds Doué in the box, Doué squares it and he's unmarked at the back post to slot it in",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "Munich",
+     "year": 2025,
+     "min": "12'",
+     "score": "0–0",
+     "shoot": [
+      "Paris Saint-Germain",
+      "#004170",
+      "#DA291C"
+     ],
+     "defend": [
+      "Inter",
+      "#0068A8",
+      "#000000"
+     ],
+     "keeper": "Sommer",
+     "passer": [
+      196,
+      60
+     ],
+     "s0": [
+      78,
+      70
+     ],
+     "s1": [
+      112,
+      24
+     ],
+     "target": [
+      146,
+      0
+     ],
+     "kp": [
+      186,
+      14
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       150,
+       110
+      ],
+      [
+       230,
+       92
+      ],
+      [
+       268,
+       60
+      ]
+     ],
+     "dfn": [
+      [
+       176,
+       36
+      ],
+      [
+       146,
+       46
+      ],
+      [
+       214,
+       40
+      ],
+      [
+       240,
+       76
+      ],
+      [
+       186,
+       96
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Wikipedia: 2025 UEFA Champions League final",
+     "https://www.wikiwand.com/en/articles/2025_UEFA_Champions_League_Final"
+    ],
+    "src2": [
+     "Stats Hub: Paris Saint-Germain v Inter",
+     "https://www.statshub.com/fixture/paris-saint-germain-vs-inter-mbdqya/27713"
+    ],
+    "key": "achrafhakimi"
    },
    {
     "src": [
@@ -4025,6 +4433,20 @@
    },
    {
     "src": [
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+    ],
+    "from_qid": 2326,
+    "d": "S",
+    "key": "kansascitywizards",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2000 MLS Cup? Tap the first letter.",
+    "a": "K",
+    "show": "Kansas City Wizards"
+   },
+   {
+    "src": [
      "List of Africa Cup of Nations finals",
      "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
     ],
@@ -4035,12 +4457,12 @@
     "label": "Pick one",
     "q": "Which country won the 2012 Africa Cup of Nations?",
     "opts": [
-     "Zambia",
+     "Morocco",
      "Senegal",
-     "Ivory Coast",
-     "Morocco"
+     "Zambia",
+     "Ivory Coast"
     ],
-    "a": "0",
+    "a": "2",
     "show": "Zambia"
    }
   ]
@@ -4050,31 +4472,31 @@
   "questions": [
    {
     "src": [
-     "List of FIFA World Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1491,
+    "from_qid": 1405,
     "d": "H",
-    "key": "mexico",
+    "key": "seville",
     "type": "letter",
     "label": "First letter",
-    "q": "Which country hosted the 1986 World Cup? Tap the first letter.",
-    "a": "M",
-    "show": "Mexico"
+    "q": "In which city was the 2022 Europa League final played? Tap the first letter.",
+    "a": "S",
+    "show": "Seville"
    },
    {
     "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1325,
+    "from_qid": 1364,
     "d": "H",
-    "key": "juventus",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 1993 UEFA Cup final? Tap the first letter.",
-    "a": "J",
-    "show": "Juventus"
+    "key": "glasgow",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2007 UEFA Cup final was played in Lisbon.",
+    "a": "false",
+    "show": "False: it was Glasgow"
    },
    {
     "type": "letter",
@@ -4135,17 +4557,31 @@
    },
    {
     "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1491,
+    "d": "H",
+    "key": "mexico",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country hosted the 1986 World Cup? Tap the first letter.",
+    "a": "M",
+    "show": "Mexico"
+   },
+   {
+    "src": [
      "List of FA Cup finals",
      "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
     ],
-    "from_qid": 1071,
+    "from_qid": 1098,
     "d": "H",
-    "key": "terryvenables",
+    "key": "gianlucavialli",
     "type": "letter",
     "label": "First letter",
-    "q": "Who managed Tottenham Hotspur to the 1991 FA Cup? Tap the first letter of his surname.",
+    "q": "Who managed Chelsea to the 2000 FA Cup? Tap the first letter of his surname.",
     "a": "V",
-    "show": "Terry Venables"
+    "show": "Gianluca Vialli"
    },
    {
     "src": [
@@ -4155,42 +4591,17 @@
     "from_qid": 1256,
     "d": "H",
     "key": "acmilan",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Marseille beat AC Milan in the 1993 Champions League final.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "S",
-    "show": "Sevilla beat Roma on penalties",
-    "d": "H",
-    "src": [
-     "Stats Hub: Sevilla v Roma",
-     "https://www.statshub.com/fixture/sevilla-vs-roma-mpdog6/188898"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Marseille beat in the 1993 Champions League final?",
+    "opts": [
+     "AC Milan",
+     "Sampdoria",
+     "Red Star Belgrade",
+     "Juventus"
     ],
-    "key": "sevilla",
-    "card": {
-     "comp": "Europa League final",
-     "venue": "Budapest · 2023",
-     "score": "1–1",
-     "note": "After extra time · won 4–1 on penalties",
-     "events": [
-      [
-       "35'",
-       "goal",
-       "Dybala"
-      ],
-      [
-       "55'",
-       "goal",
-       "Mancini own goal"
-      ]
-     ]
-    }
+    "a": "0",
+    "show": "AC Milan"
    },
    {
     "src": [
@@ -4200,65 +4611,53 @@
     "from_qid": 1221,
     "d": "H",
     "key": "tottenhamhotspur",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Manchester United beat in the 2009 League Cup final?",
-    "opts": [
-     "Arsenal",
-     "Chelsea",
-     "Tottenham Hotspur",
-     "Birmingham City"
-    ],
-    "a": "2",
-    "show": "Tottenham Hotspur"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1262,
-    "d": "H",
-    "key": "vienna",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 1995 Champions League final played?",
-    "opts": [
-     "Athens",
-     "London",
-     "Vienna",
-     "Munich"
-    ],
-    "a": "2",
-    "show": "Vienna"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Manchester United beat Tottenham Hotspur in the 2009 League Cup final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2326,
+    "from_qid": 2346,
     "d": "S",
-    "key": "kansascitywizards",
+    "key": "portlandtimbers",
     "type": "letter",
     "label": "First letter",
-    "q": "Which club won the 2000 MLS Cup? Tap the first letter.",
-    "a": "K",
-    "show": "Kansas City Wizards"
+    "q": "Which club won the 2015 MLS Cup? Tap the first letter.",
+    "a": "P",
+    "show": "Portland Timbers"
+   },
+   {
+    "src": [
+     "List of Africa Cup of Nations finals",
+     "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+    ],
+    "from_qid": 2482,
+    "d": "S",
+    "key": "cameroon",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Senegal won the 2000 Africa Cup of Nations.",
+    "a": "false",
+    "show": "False: it was Cameroon"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2448,
+    "from_qid": 2438,
     "d": "S",
-    "key": "2006",
+    "key": "2000",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Watford win the second-tier play-off final?",
-    "a": "2006",
-    "show": "2006"
+    "q": "In which year since 2000 did Ipswich Town win the second-tier play-off final?",
+    "a": "2000",
+    "show": "2000"
    }
   ]
  },
@@ -4284,14 +4683,14 @@
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1375,
+    "from_qid": 1341,
     "d": "H",
-    "key": "braga",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Porto beat Braga in the 2011 Europa League final.",
-    "a": "true",
-    "show": "True"
+    "key": "galatasaray",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who won the 2000 UEFA Cup final? Tap the first letter.",
+    "a": "G",
+    "show": "Galatasaray"
    },
    {
     "type": "letter",
@@ -4347,17 +4746,51 @@
     "from_qid": 1383,
     "d": "H",
     "key": "benfica",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Sevilla beat Porto in the 2014 Europa League final.",
+    "a": "false",
+    "show": "False: it was Benfica"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1185,
+    "d": "H",
+    "key": "sheffieldwednesday",
     "type": "pick",
     "label": "Pick one",
-    "q": "Who did Sevilla beat in the 2014 Europa League final?",
+    "q": "Who did Arsenal beat in the 1993 League Cup final?",
     "opts": [
-     "Benfica",
-     "Atlético Madrid",
-     "Dnipro",
-     "Porto"
+     "Nottingham Forest",
+     "Bolton Wanderers",
+     "Aston Villa",
+     "Sheffield Wednesday"
     ],
-    "a": "0",
-    "show": "Benfica"
+    "a": "3",
+    "show": "Sheffield Wednesday"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1262,
+    "d": "H",
+    "key": "vienna",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "In which city was the 1995 Champions League final played?",
+    "opts": [
+     "Munich",
+     "Vienna",
+     "London",
+     "Athens"
+    ],
+    "a": "1",
+    "show": "Vienna"
    },
    {
     "src": [
@@ -4367,45 +4800,25 @@
     "from_qid": 1309,
     "d": "H",
     "key": "porto",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 2021 Champions League final played?",
-    "opts": [
-     "Porto",
-     "Lisbon",
-     "Madrid",
-     "Istanbul"
-    ],
-    "a": "0",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2021 Champions League final played? Tap the first letter.",
+    "a": "P",
     "show": "Porto"
    },
    {
     "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 1298,
-    "d": "H",
-    "key": "berlin",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 2015 Champions League final played? Tap the first letter.",
-    "a": "B",
-    "show": "Berlin"
-   },
-   {
-    "src": [
-     "List of Africa Cup of Nations finals",
-     "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
-    ],
-    "from_qid": 2482,
+    "from_qid": 2458,
     "d": "S",
-    "key": "cameroon",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country won the 2000 Africa Cup of Nations? Tap the first letter.",
-    "a": "C",
-    "show": "Cameroon"
+    "key": "westhamunited",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Coventry City won the 2012 Championship play-off final.",
+    "a": "false",
+    "show": "False: it was West Ham United"
    },
    {
     "src": [
@@ -4423,31 +4836,23 @@
    },
    {
     "src": [
-     "EFL Championship play-offs",
-     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
-    ],
-    "from_qid": 2456,
-    "d": "S",
-    "key": "swanseacity",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Swansea City won the 2011 Championship play-off final.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
     "from_qid": 2341,
     "d": "S",
     "key": "lagalaxy",
-    "type": "tf",
-    "label": "True or false",
-    "q": "New York City FC won the 2011 MLS Cup.",
-    "a": "false",
-    "show": "False: it was LA Galaxy"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club won the 2011 MLS Cup?",
+    "opts": [
+     "Los Angeles FC",
+     "LA Galaxy",
+     "Inter Miami",
+     "New York City FC"
+    ],
+    "a": "1",
+    "show": "LA Galaxy"
    }
   ]
  },
@@ -4456,31 +4861,23 @@
   "questions": [
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1341,
-    "d": "H",
-    "key": "galatasaray",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 2000 UEFA Cup final? Tap the first letter.",
-    "a": "G",
-    "show": "Galatasaray"
-   },
-   {
-    "src": [
      "List of FA Cup finals",
      "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
     ],
-    "from_qid": 1086,
+    "from_qid": 1071,
     "d": "H",
-    "key": "alexferguson",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who managed Manchester United to the 1996 FA Cup? Tap the first letter of his surname.",
-    "a": "F",
-    "show": "Alex Ferguson"
+    "key": "terryvenables",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who managed Tottenham Hotspur to the 1991 FA Cup?",
+    "opts": [
+     "Ruud Gullit",
+     "George Graham",
+     "Terry Venables",
+     "Alex Ferguson"
+    ],
+    "a": "2",
+    "show": "Terry Venables"
    },
    {
     "type": "letter",
@@ -4535,20 +4932,6 @@
    },
    {
     "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
-    ],
-    "from_qid": 1185,
-    "d": "H",
-    "key": "sheffieldwednesday",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Arsenal beat in the 1993 League Cup final? Tap the first letter.",
-    "a": "S",
-    "show": "Sheffield Wednesday"
-   },
-   {
-    "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
@@ -4557,23 +4940,37 @@
     "key": "torino",
     "type": "tf",
     "label": "True or false",
-    "q": "Ajax beat Austria Salzburg in the 1992 UEFA Cup final.",
-    "a": "false",
-    "show": "False: it was Torino"
+    "q": "Ajax beat Torino in the 1992 UEFA Cup final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
      "List of European Cup and UEFA Champions League finals",
      "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1260,
+    "from_qid": 1254,
     "d": "H",
-    "key": "athens",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 1994 Champions League final was played in Athens.",
-    "a": "true",
-    "show": "True"
+    "key": "sampdoria",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Barcelona beat in the 1992 European Cup final? Tap the first letter.",
+    "a": "S",
+    "show": "Sampdoria"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1384,
+    "d": "H",
+    "key": "turin",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2014 Europa League final played? Tap the first letter.",
+    "a": "T",
+    "show": "Turin"
    },
    {
     "src": [
@@ -4590,52 +4987,150 @@
     "show": "Millennium Stadium"
    },
    {
-    "src": [
-     "List of UEFA European Championship finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
-    ],
-    "from_qid": 1497,
-    "d": "H",
-    "key": "yugoslavia",
     "type": "letter",
-    "label": "First letter",
-    "q": "Who did Soviet Union beat in the 1960 Euro final? Tap the first letter.",
-    "a": "Y",
-    "show": "Yugoslavia"
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "O",
+    "show": "Mikel Oyarzabal: He plays it short to Cucurella, runs into the box past his marker and gets to the cross before Pickford",
+    "ff": {
+     "comp": "Euro final",
+     "city": "Berlin",
+     "year": 2024,
+     "min": "86'",
+     "score": "1–1",
+     "shoot": [
+      "Spain",
+      "#C8102E",
+      "#FFD100"
+     ],
+     "defend": [
+      "England",
+      "#FFFFFF",
+      "#1D2B5C"
+     ],
+     "keeper": "Pickford",
+     "passer": [
+      52,
+      92
+     ],
+     "s0": [
+      150,
+      104
+     ],
+     "s1": [
+      160,
+      22
+     ],
+     "target": [
+      176,
+      0
+     ],
+     "kp": [
+      178,
+      14
+     ],
+     "pass_": "cross",
+     "att": [
+      [
+       232,
+       74
+      ],
+      [
+       270,
+       112
+      ],
+      [
+       120,
+       140
+      ]
+     ],
+     "dfn": [
+      [
+       146,
+       40
+      ],
+      [
+       188,
+       44
+      ],
+      [
+       226,
+       48
+      ],
+      [
+       108,
+       62
+      ],
+      [
+       180,
+       86
+      ],
+      [
+       100,
+       130
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Wikipedia: UEFA Euro 2024 final (mirror)",
+     "https://www.doc.surf/wiki/uefa-euro-2024-final"
+    ],
+    "src2": [
+     "Stats Hub: Spain v England",
+     "https://www.statshub.com/fixture/spain-vs-england-mbh8cw/5918"
+    ],
+    "key": "mikeloyarzabal"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2346,
+    "from_qid": 2348,
     "d": "S",
-    "key": "portlandtimbers",
+    "key": "torontofc",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2017 MLS Cup? Tap the first letter.",
+    "a": "T",
+    "show": "Toronto FC"
+   },
+   {
+    "src": [
+     "List of Africa Cup of Nations finals",
+     "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+    ],
+    "from_qid": 2494,
+    "d": "S",
+    "key": "cameroon",
     "type": "pick",
     "label": "Pick one",
-    "q": "Which club won the 2015 MLS Cup?",
+    "q": "Which country won the 2017 Africa Cup of Nations?",
     "opts": [
-     "Houston Dynamo",
-     "Sporting Kansas City",
-     "Portland Timbers",
-     "Los Angeles FC"
+     "Zambia",
+     "Cameroon",
+     "Egypt",
+     "Ghana"
     ],
-    "a": "2",
-    "show": "Portland Timbers"
+    "a": "1",
+    "show": "Cameroon"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2438,
+    "from_qid": 2461,
     "d": "S",
-    "key": "2000",
+    "key": "2014",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Ipswich Town win the second-tier play-off final?",
-    "a": "2000",
-    "show": "2000"
+    "q": "In which year since 2000 did Queens Park Rangers win the second-tier play-off final?",
+    "a": "2014",
+    "show": "2014"
    }
   ]
  },
@@ -4658,17 +5153,17 @@
    },
    {
     "src": [
-     "List of UEFA European Championship finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1506,
+    "from_qid": 1325,
     "d": "H",
-    "key": "sovietunion",
+    "key": "juventus",
     "type": "tf",
     "label": "True or false",
-    "q": "West Germany beat Czechoslovakia in the 1972 Euro final.",
-    "a": "false",
-    "show": "False: it was Soviet Union"
+    "q": "Juventus won the 1993 UEFA Cup final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "type": "letter",
@@ -4729,101 +5224,85 @@
    },
    {
     "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
-    "from_qid": 1254,
+    "from_qid": 1506,
     "d": "H",
-    "key": "sampdoria",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Barcelona beat in the 1992 European Cup final?",
-    "opts": [
-     "Juventus",
-     "Sampdoria",
-     "Ajax",
-     "Red Star Belgrade"
-    ],
-    "a": "1",
-    "show": "Sampdoria"
-   },
-   {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "A",
-    "show": "Atalanta beat Bayer Leverkusen",
-    "d": "H",
-    "src": [
-     "Stats Hub: Atalanta v Bayer 04 Leverkusen",
-     "https://www.statshub.com/fixture/atalanta-vs-bayer-04-leverkusen-m6tfhf/7355"
-    ],
-    "key": "atalanta",
-    "card": {
-     "comp": "Europa League final",
-     "venue": "Dublin · 2024",
-     "score": "3–0",
-     "note": "Full time",
-     "events": [
-      [
-       "12'",
-       "goal",
-       "Lookman"
-      ],
-      [
-       "26'",
-       "goal",
-       "Lookman"
-      ],
-      [
-       "75'",
-       "goal",
-       "Lookman"
-      ]
-     ]
-    }
-   },
-   {
-    "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1409,
-    "d": "H",
-    "key": "dublin",
+    "key": "sovietunion",
     "type": "tf",
     "label": "True or false",
-    "q": "The 2024 Europa League final was played in Budapest.",
-    "a": "false",
-    "show": "False: it was Dublin"
+    "q": "West Germany beat Soviet Union in the 1972 Euro final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
      "List of FA Cup finals",
      "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
     ],
-    "from_qid": 1077,
+    "from_qid": 1073,
     "d": "H",
-    "key": "georgegraham",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who managed Arsenal to the 1993 FA Cup? Tap the first letter of his surname.",
-    "a": "G",
-    "show": "George Graham"
+    "key": "sunderland",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Liverpool beat in the 1992 FA Cup final?",
+    "opts": [
+     "Sunderland",
+     "Sheffield Wednesday",
+     "Manchester United",
+     "Tottenham Hotspur"
+    ],
+    "a": "0",
+    "show": "Sunderland"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1290,
+    "d": "H",
+    "key": "madrid",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "In which city was the 2010 Champions League final played?",
+    "opts": [
+     "Athens",
+     "Moscow",
+     "London",
+     "Madrid"
+    ],
+    "a": "3",
+    "show": "Madrid"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1343,
+    "d": "H",
+    "key": "copenhagen",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2000 UEFA Cup final was played in Paris.",
+    "a": "false",
+    "show": "False: it was Copenhagen"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2451,
+    "from_qid": 2456,
     "d": "S",
-    "key": "hullcity",
+    "key": "swanseacity",
     "type": "letter",
     "label": "First letter",
-    "q": "Which club won the 2008 Championship play-off final? Tap the first letter.",
-    "a": "H",
-    "show": "Hull City"
+    "q": "Which club won the 2011 Championship play-off final? Tap the first letter.",
+    "a": "S",
+    "show": "Swansea City"
    },
    {
     "src": [
@@ -4844,14 +5323,14 @@
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2348,
+    "from_qid": 2339,
     "d": "S",
-    "key": "torontofc",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Toronto FC won the 2017 MLS Cup.",
-    "a": "true",
-    "show": "True"
+    "key": "coloradorapids",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2010 MLS Cup? Tap the first letter.",
+    "a": "C",
+    "show": "Colorado Rapids"
    }
   ]
  },
@@ -4860,31 +5339,31 @@
   "questions": [
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1344,
-    "d": "H",
-    "key": "liverpool",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 2001 UEFA Cup final? Tap the first letter.",
-    "a": "L",
-    "show": "Liverpool"
-   },
-   {
-    "src": [
      "List of FIFA World Cup finals",
      "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
     ],
-    "from_qid": 1486,
+    "from_qid": 1467,
     "d": "H",
-    "key": "netherlands",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Argentina beat Czechoslovakia in the 1978 World Cup final.",
-    "a": "false",
-    "show": "False: it was Netherlands"
+    "key": "uruguay",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country won the 1950 World Cup? Tap the first letter.",
+    "a": "U",
+    "show": "Uruguay"
+   },
+   {
+    "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1086,
+    "d": "H",
+    "key": "alexferguson",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who managed Manchester United to the 1996 FA Cup? Tap the first letter of his surname.",
+    "a": "F",
+    "show": "Alex Ferguson"
    },
    {
     "type": "letter",
@@ -4951,107 +5430,113 @@
    },
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
     ],
-    "from_qid": 1330,
+    "from_qid": 1497,
     "d": "H",
-    "key": "juventus",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Parma beat in the 1995 UEFA Cup final? Tap the first letter.",
-    "a": "J",
-    "show": "Juventus"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1301,
-    "d": "H",
-    "key": "milan",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 2016 Champions League final played? Tap the first letter.",
-    "a": "M",
-    "show": "Milan"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1293,
-    "d": "H",
-    "key": "munich",
+    "key": "yugoslavia",
     "type": "tf",
     "label": "True or false",
-    "q": "The 2012 Champions League final was played in Munich.",
-    "a": "true",
-    "show": "True"
+    "q": "Soviet Union beat Belgium in the 1960 Euro final.",
+    "a": "false",
+    "show": "False: it was Yugoslavia"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the match",
+    "q": "Who lost? Tap the first letter.",
+    "a": "M",
+    "show": "Tottenham Hotspur beat Manchester United",
+    "d": "H",
+    "src": [
+     "Stats Hub: Tottenham Hotspur v Manchester United",
+     "https://www.statshub.com/fixture/tottenham-hotspur-vs-manchester-united-mazg9p/27887"
+    ],
+    "key": "manchester united",
+    "card": {
+     "comp": "Europa League final",
+     "venue": "Bilbao · 2025",
+     "score": "1–0",
+     "note": "Full time",
+     "events": [
+      [
+       "42'",
+       "goal",
+       "Brennan Johnson"
+      ]
+     ]
+    }
    },
    {
     "src": [
      "List of EFL Cup finals",
      "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
-    "from_qid": 1184,
+    "from_qid": 1216,
     "d": "H",
     "key": "arsenal",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Chelsea beat in the 2007 League Cup final? Tap the first letter.",
+    "a": "A",
+    "show": "Arsenal"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1414,
+    "d": "H",
+    "key": "istanbul",
     "type": "tf",
     "label": "True or false",
-    "q": "Arsenal won the 1993 League Cup final.",
+    "q": "The 2026 Europa League final was played in Istanbul.",
     "a": "true",
     "show": "True"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1298,
+    "d": "H",
+    "key": "berlin",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2015 Champions League final played? Tap the first letter.",
+    "a": "B",
+    "show": "Berlin"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2339,
+    "from_qid": 2335,
     "d": "S",
-    "key": "coloradorapids",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which club won the 2010 MLS Cup?",
-    "opts": [
-     "Colorado Rapids",
-     "New York City FC",
-     "Columbus Crew",
-     "Los Angeles FC"
-    ],
-    "a": "0",
-    "show": "Colorado Rapids"
-   },
-   {
-    "src": [
-     "List of Africa Cup of Nations finals",
-     "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
-    ],
-    "from_qid": 2494,
-    "d": "S",
-    "key": "cameroon",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which country won the 2017 Africa Cup of Nations? Tap the first letter.",
-    "a": "C",
-    "show": "Cameroon"
+    "key": "houstondynamo",
+    "type": "tf",
+    "label": "True or false",
+    "q": "New York City FC won the 2007 MLS Cup.",
+    "a": "false",
+    "show": "False: it was Houston Dynamo"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2461,
+    "from_qid": 2440,
     "d": "S",
-    "key": "2014",
+    "key": "2001",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Queens Park Rangers win the second-tier play-off final?",
-    "a": "2014",
-    "show": "2014"
+    "q": "In which year since 2000 did Bolton Wanderers win the second-tier play-off final?",
+    "a": "2001",
+    "show": "2001"
    }
   ]
  },
@@ -5060,37 +5545,31 @@
   "questions": [
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1073,
-    "d": "H",
-    "key": "sunderland",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Liverpool beat in the 1992 FA Cup final? Tap the first letter.",
-    "a": "S",
-    "show": "Sunderland"
-   },
-   {
-    "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1339,
+    "from_qid": 1344,
     "d": "H",
-    "key": "marseille",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Parma beat in the 1999 UEFA Cup final?",
-    "opts": [
-     "Schalke 04",
-     "Liverpool",
-     "Lazio",
-     "Marseille"
+    "key": "liverpool",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Liverpool won the 2001 UEFA Cup final.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
     ],
-    "a": "3",
-    "show": "Marseille"
+    "from_qid": 1486,
+    "d": "H",
+    "key": "netherlands",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Argentina beat in the 1978 World Cup final? Tap the first letter.",
+    "a": "N",
+    "show": "Netherlands"
    },
    {
     "type": "letter",
@@ -5157,63 +5636,57 @@
    },
    {
     "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1296,
+    "from_qid": 1339,
     "d": "H",
-    "key": "lisbon",
+    "key": "marseille",
     "type": "tf",
     "label": "True or false",
-    "q": "The 2014 Champions League final was played in Lisbon.",
+    "q": "Parma beat Marseille in the 1999 UEFA Cup final.",
     "a": "true",
     "show": "True"
    },
    {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who lost? Tap the first letter.",
-    "a": "M",
-    "show": "Tottenham Hotspur beat Manchester United",
-    "d": "H",
-    "src": [
-     "Stats Hub: Tottenham Hotspur v Manchester United",
-     "https://www.statshub.com/fixture/tottenham-hotspur-vs-manchester-united-mazg9p/27887"
-    ],
-    "key": "manchester united",
-    "card": {
-     "comp": "Europa League final",
-     "venue": "Bilbao · 2025",
-     "score": "1–0",
-     "note": "Full time",
-     "events": [
-      [
-       "42'",
-       "goal",
-       "Brennan Johnson"
-      ]
-     ]
-    }
-   },
-   {
     "src": [
      "List of European Cup and UEFA Champions League finals",
      "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1318,
+    "from_qid": 1260,
     "d": "H",
-    "key": "budapest",
+    "key": "athens",
     "type": "pick",
     "label": "Pick one",
-    "q": "In which city was the 2026 Champions League final played?",
+    "q": "In which city was the 1994 Champions League final played?",
     "opts": [
-     "Paris",
      "Munich",
-     "Porto",
-     "Budapest"
+     "Rome",
+     "Vienna",
+     "Athens"
     ],
     "a": "3",
-    "show": "Budapest"
+    "show": "Athens"
+   },
+   {
+    "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1077,
+    "d": "H",
+    "key": "georgegraham",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who managed Arsenal to the 1993 FA Cup?",
+    "opts": [
+     "Joe Royle",
+     "George Graham",
+     "Ruud Gullit",
+     "Alex Ferguson"
+    ],
+    "a": "1",
+    "show": "George Graham"
    },
    {
     "src": [
@@ -5248,14 +5721,14 @@
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2460,
+    "from_qid": 2451,
     "d": "S",
-    "key": "queensparkrangers",
+    "key": "hullcity",
     "type": "letter",
     "label": "First letter",
-    "q": "Which club won the 2014 Championship play-off final? Tap the first letter.",
-    "a": "Q",
-    "show": "Queens Park Rangers"
+    "q": "Which club won the 2008 Championship play-off final? Tap the first letter.",
+    "a": "H",
+    "show": "Hull City"
    },
    {
     "src": [
@@ -5265,10 +5738,16 @@
     "from_qid": 2333,
     "d": "S",
     "key": "lagalaxy",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2005 MLS Cup? Tap the first letter.",
-    "a": "L",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club won the 2005 MLS Cup?",
+    "opts": [
+     "Inter Miami",
+     "D.C. United",
+     "LA Galaxy",
+     "Toronto FC"
+    ],
+    "a": "2",
     "show": "LA Galaxy"
    }
   ]
@@ -5278,31 +5757,17 @@
   "questions": [
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1113,
-    "d": "H",
-    "key": "alexferguson",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who managed Manchester United to the 2004 FA Cup? Tap the first letter of his surname.",
-    "a": "F",
-    "show": "Alex Ferguson"
-   },
-   {
-    "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1333,
+    "from_qid": 1326,
     "d": "H",
-    "key": "schalke04",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 1997 UEFA Cup final? Tap the first letter.",
-    "a": "S",
-    "show": "Schalke 04"
+    "key": "borussiadortmund",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Juventus beat Ajax in the 1993 UEFA Cup final.",
+    "a": "false",
+    "show": "False: it was Borussia Dortmund"
    },
    {
     "type": "letter",
@@ -5352,20 +5817,6 @@
    },
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1326,
-    "d": "H",
-    "key": "borussiadortmund",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Juventus beat Borussia Dortmund in the 1993 UEFA Cup final.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "src": [
      "List of EFL Cup finals",
      "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
@@ -5380,37 +5831,31 @@
    },
    {
     "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1285,
+    "from_qid": 1352,
     "d": "H",
-    "key": "moscow",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 2008 Champions League final was played in Moscow.",
-    "a": "true",
-    "show": "True"
+    "key": "seville",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2003 UEFA Cup final played? Tap the first letter.",
+    "a": "S",
+    "show": "Seville"
    },
    {
     "src": [
      "List of European Cup and UEFA Champions League finals",
      "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1292,
+    "from_qid": 1293,
     "d": "H",
-    "key": "london",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 2011 Champions League final played?",
-    "opts": [
-     "Lisbon",
-     "London",
-     "Rome",
-     "Munich"
-    ],
-    "a": "1",
-    "show": "London"
+    "key": "munich",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2012 Champions League final was played in Munich.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -5427,32 +5872,154 @@
     "show": "Aston Villa"
    },
    {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "C",
+    "show": "Dani Carvajal: Kroos takes the corner and he rises highest to head it in",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "London",
+     "year": 2024,
+     "min": "74'",
+     "score": "0–0",
+     "shoot": [
+      "Real Madrid",
+      "#FFFFFF",
+      "#FEBE10"
+     ],
+     "defend": [
+      "Borussia Dortmund",
+      "#FDE100",
+      "#000000"
+     ],
+     "keeper": "Kobel",
+     "passer": [
+      2,
+      2
+     ],
+     "s0": [
+      196,
+      60
+     ],
+     "s1": [
+      178,
+      22
+     ],
+     "target": [
+      150,
+      0
+     ],
+     "kp": [
+      172,
+      8
+     ],
+     "pass_": "cross",
+     "att": [
+      [
+       140,
+       30
+      ],
+      [
+       214,
+       36
+      ],
+      [
+       120,
+       64
+      ],
+      [
+       240,
+       80
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       22
+      ],
+      [
+       196,
+       26
+      ],
+      [
+       232,
+       30
+      ],
+      [
+       134,
+       46
+      ],
+      [
+       176,
+       46
+      ],
+      [
+       210,
+       54
+      ]
+     ],
+     "head": true,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "UEFA: Real Madrid win Champions League",
+     "https://www.uefa.com/uefachampionsleague/news/028e-1b07e18d875a-ba78e4b9d9fc-1000--report-madrid-win-champions-league/"
+    ],
+    "src2": [
+     "Stats Hub: Borussia Dortmund v Real Madrid",
+     "https://www.statshub.com/fixture/borussia-dortmund-vs-real-madrid-m6td1a/7364"
+    ],
+    "key": "danicarvajal"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1189,
+    "d": "H",
+    "key": "boltonwanderers",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Liverpool beat in the 1995 League Cup final? Tap the first letter.",
+    "a": "B",
+    "show": "Bolton Wanderers"
+   },
+   {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2335,
+    "from_qid": 2347,
     "d": "S",
-    "key": "houstondynamo",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2007 MLS Cup? Tap the first letter.",
-    "a": "H",
-    "show": "Houston Dynamo"
+    "key": "seattlesounders",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club won the 2016 MLS Cup?",
+    "opts": [
+     "Atlanta United",
+     "LA Galaxy",
+     "Seattle Sounders",
+     "Philadelphia Union"
+    ],
+    "a": "2",
+    "show": "Seattle Sounders"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2440,
+    "from_qid": 2444,
     "d": "S",
-    "key": "2001",
+    "key": "2003",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Bolton Wanderers win the second-tier play-off final?",
-    "a": "2001",
-    "show": "2001"
+    "q": "In which year since 2000 did Wolverhampton Wanderers win the second-tier play-off final?",
+    "a": "2003",
+    "show": "2003"
    }
   ]
  },
@@ -5464,28 +6031,28 @@
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1363,
+    "from_qid": 1333,
     "d": "H",
-    "key": "espanyol",
+    "key": "schalke04",
     "type": "letter",
     "label": "First letter",
-    "q": "Who did Sevilla beat in the 2007 UEFA Cup final? Tap the first letter.",
-    "a": "E",
-    "show": "Espanyol"
+    "q": "Who won the 1997 UEFA Cup final? Tap the first letter.",
+    "a": "S",
+    "show": "Schalke 04"
    },
    {
     "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1189,
+    "from_qid": 1269,
     "d": "H",
-    "key": "boltonwanderers",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Liverpool beat Bolton Wanderers in the 1995 League Cup final.",
-    "a": "true",
-    "show": "True"
+    "key": "juventus",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Real Madrid beat in the 1998 Champions League final? Tap the first letter.",
+    "a": "J",
+    "show": "Juventus"
    },
    {
     "type": "letter",
@@ -5555,40 +6122,42 @@
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1405,
+    "from_qid": 1363,
     "d": "H",
-    "key": "seville",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 2022 Europa League final played? Tap the first letter.",
-    "a": "S",
-    "show": "Seville"
+    "key": "espanyol",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Sevilla beat Shakhtar Donetsk in the 2007 UEFA Cup final.",
+    "a": "false",
+    "show": "False: it was Espanyol"
    },
    {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "L",
-    "show": "Leicester City beat Chelsea",
-    "d": "H",
     "src": [
-     "Stats Hub: Chelsea v Leicester City",
-     "https://www.statshub.com/fixture/chelsea-vs-leicester-city-mpdh5i/179325"
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "key": "leicester city",
-    "card": {
-     "comp": "FA Cup final",
-     "venue": "Wembley · 2021",
-     "score": "1–0",
-     "note": "Full time",
-     "events": [
-      [
-       "63'",
-       "goal",
-       "Tielemans"
-      ]
-     ]
-    }
+    "from_qid": 1296,
+    "d": "H",
+    "key": "lisbon",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2014 Champions League final played? Tap the first letter.",
+    "a": "L",
+    "show": "Lisbon"
+   },
+   {
+    "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1113,
+    "d": "H",
+    "key": "alexferguson",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who managed Manchester United to the 2004 FA Cup? Tap the first letter of his surname.",
+    "a": "F",
+    "show": "Alex Ferguson"
    },
    {
     "src": [
@@ -5598,59 +6167,45 @@
     "from_qid": 1102,
     "d": "H",
     "key": "millenniumstadium",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Where was the 2001 FA Cup final played? Tap the first letter.",
-    "a": "M",
-    "show": "Millennium Stadium"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1269,
-    "d": "H",
-    "key": "juventus",
     "type": "tf",
     "label": "True or false",
-    "q": "Real Madrid beat Valencia in the 1998 Champions League final.",
+    "q": "The 2001 FA Cup final was played at Wembley Stadium.",
     "a": "false",
-    "show": "False: it was Juventus"
+    "show": "False: it was Millennium Stadium"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2464,
+    "from_qid": 2446,
     "d": "S",
-    "key": "hullcity",
+    "key": "westhamunited",
     "type": "pick",
     "label": "Pick one",
-    "q": "Which club won the 2016 Championship play-off final?",
+    "q": "Which club won the 2005 Championship play-off final?",
     "opts": [
-     "Hull City",
-     "Cardiff City",
-     "Luton Town",
-     "Fulham"
+     "Crystal Palace",
+     "Fulham",
+     "Brentford",
+     "West Ham United"
     ],
-    "a": "0",
-    "show": "Hull City"
+    "a": "3",
+    "show": "West Ham United"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2347,
+    "from_qid": 2353,
     "d": "S",
-    "key": "seattlesounders",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2016 MLS Cup? Tap the first letter.",
-    "a": "S",
-    "show": "Seattle Sounders"
+    "key": "columbuscrew",
+    "type": "tf",
+    "label": "True or false",
+    "q": "D.C. United won the 2020 MLS Cup.",
+    "a": "false",
+    "show": "False: it was Columbus Crew"
    },
    {
     "src": [
@@ -5673,20 +6228,6 @@
   "questions": [
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1353,
-    "d": "H",
-    "key": "valencia",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 2004 UEFA Cup final? Tap the first letter.",
-    "a": "V",
-    "show": "Valencia"
-   },
-   {
-    "src": [
      "List of EFL Cup finals",
      "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
@@ -5698,6 +6239,20 @@
     "q": "Who did Birmingham City beat in the 2011 League Cup final? Tap the first letter.",
     "a": "A",
     "show": "Arsenal"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1196,
+    "d": "H",
+    "key": "leicestercity",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Tottenham Hotspur beat Liverpool in the 1999 League Cup final.",
+    "a": "false",
+    "show": "False: it was Leicester City"
    },
    {
     "type": "letter",
@@ -5740,51 +6295,51 @@
    },
    {
     "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1196,
+    "from_qid": 1373,
     "d": "H",
-    "key": "leicestercity",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Tottenham Hotspur beat Liverpool in the 1999 League Cup final.",
-    "a": "false",
-    "show": "False: it was Leicester City"
+    "key": "hamburg",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2010 Europa League final played? Tap the first letter.",
+    "a": "H",
+    "show": "Hamburg"
    },
    {
     "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1364,
+    "from_qid": 1346,
     "d": "H",
-    "key": "glasgow",
-    "type": "letter",
-    "label": "First letter",
-    "q": "In which city was the 2007 UEFA Cup final played? Tap the first letter.",
-    "a": "G",
-    "show": "Glasgow"
+    "key": "dortmund",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "In which city was the 2001 UEFA Cup final played?",
+    "opts": [
+     "Copenhagen",
+     "Dortmund",
+     "Moscow",
+     "Paris"
+    ],
+    "a": "1",
+    "show": "Dortmund"
    },
    {
     "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+     "List of winners of the EFL Championship and predecessors",
+     "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors"
     ],
-    "from_qid": 1257,
+    "from_qid": 2410,
     "d": "H",
-    "key": "munich",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "In which city was the 1993 Champions League final played?",
-    "opts": [
-     "Munich",
-     "Athens",
-     "London",
-     "Rome"
-    ],
-    "a": "0",
-    "show": "Munich"
+    "key": "sunderland",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the Championship in 2004–05? Tap the first letter.",
+    "a": "S",
+    "show": "Sunderland"
    },
    {
     "src": [
@@ -5805,42 +6360,42 @@
      "List of European Cup and UEFA Champions League finals",
      "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1250,
+    "from_qid": 1273,
     "d": "H",
-    "key": "benfica",
+    "key": "valencia",
     "type": "letter",
     "label": "First letter",
-    "q": "Who did AC Milan beat in the 1990 European Cup final? Tap the first letter.",
-    "a": "B",
-    "show": "Benfica"
+    "q": "Who did Bayern Munich beat in the 2001 Champions League final? Tap the first letter.",
+    "a": "V",
+    "show": "Valencia"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1257,
+    "d": "H",
+    "key": "munich",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 1993 Champions League final was played in Rome.",
+    "a": "false",
+    "show": "False: it was Munich"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2353,
+    "from_qid": 2332,
     "d": "S",
-    "key": "columbuscrew",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Columbus Crew won the 2020 MLS Cup.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "src": [
-     "EFL Championship play-offs",
-     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
-    ],
-    "from_qid": 2444,
-    "d": "S",
-    "key": "2003",
+    "key": "2004",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Wolverhampton Wanderers win the second-tier play-off final?",
-    "a": "2003",
-    "show": "2003"
+    "q": "In which year since 2000 did D.C. United win the MLS Cup?",
+    "a": "2004",
+    "show": "2004"
    }
   ]
  },
@@ -5849,31 +6404,17 @@
   "questions": [
    {
     "src": [
-     "List of most expensive association football transfers",
-     "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1888,
+    "from_qid": 1327,
     "d": "H",
-    "key": "manchesterunited",
+    "key": "intermilan",
     "type": "letter",
     "label": "First letter",
-    "q": "Which club sold Romelu Lukaku to Inter Milan in 2019? Tap the first letter.",
-    "a": "M",
-    "show": "Manchester United"
-   },
-   {
-    "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
-    ],
-    "from_qid": 1202,
-    "d": "H",
-    "key": "tottenhamhotspur",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Blackburn Rovers beat in the 2002 League Cup final? Tap the first letter.",
-    "a": "T",
-    "show": "Tottenham Hotspur"
+    "q": "Who won the 1994 UEFA Cup final? Tap the first letter.",
+    "a": "I",
+    "show": "Inter Milan"
    },
    {
     "type": "letter",
@@ -5928,105 +6469,218 @@
    },
    {
     "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1202,
+    "d": "H",
+    "key": "tottenhamhotspur",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Blackburn Rovers beat in the 2002 League Cup final? Tap the first letter.",
+    "a": "T",
+    "show": "Tottenham Hotspur"
+   },
+   {
+    "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
     "from_qid": 1372,
     "d": "H",
     "key": "fulham",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Atlético Madrid beat Shakhtar Donetsk in the 2010 Europa League final.",
-    "a": "false",
-    "show": "False: it was Fulham"
-   },
-   {
-    "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1384,
-    "d": "H",
-    "key": "turin",
     "type": "pick",
     "label": "Pick one",
-    "q": "In which city was the 2014 Europa League final played?",
+    "q": "Who did Atlético Madrid beat in the 2010 Europa League final?",
     "opts": [
-     "Dublin",
-     "Amsterdam",
-     "Warsaw",
-     "Turin"
+     "Shakhtar Donetsk",
+     "Porto",
+     "Rangers",
+     "Fulham"
     ],
     "a": "3",
-    "show": "Turin"
+    "show": "Fulham"
    },
    {
     "type": "letter",
     "label": "Guess the match",
     "q": "Who won? Tap the first letter.",
-    "a": "C",
-    "show": "Crystal Palace beat Manchester City",
+    "a": "M",
+    "show": "Manchester United",
     "d": "H",
     "src": [
-     "Stats Hub: Crystal Palace v Manchester City",
-     "https://www.statshub.com/fixture/crystal-palace-vs-manchester-city-mattgi/29575"
+     "UEFA: 2007/08 Manchester United 1-1 Chelsea (6-5 on pens)",
+     "https://uefa.com/uefachampionsleague/news/01e8-0e750333e183-06456a1441e7-1000--2007-08-manchester-united-fc-1-1-chelsea-fc-6-5-on-pens-r"
     ],
-    "key": "crystal palace",
     "card": {
-     "comp": "FA Cup final",
-     "venue": "Wembley · 2025",
-     "score": "1–0",
-     "note": "Full time",
+     "comp": "Champions League final",
+     "venue": "Moscow · 2008",
+     "score": "1–1",
+     "note": "After extra time · won 6–5 on penalties",
      "events": [
       [
-       "16'",
+       "26'",
        "goal",
-       "Eze"
+       "Ronaldo heads in"
+      ],
+      [
+       "45'",
+       "goal",
+       "Lampard on the stroke of half-time"
+      ],
+      [
+       "Pens",
+       "miss",
+       "Ronaldo's penalty kept out"
+      ],
+      [
+       "Pens",
+       "miss",
+       "Terry slips and hits the post"
+      ],
+      [
+       "Pens",
+       "miss",
+       "Van der Sar saves from Anelka"
       ]
      ]
     }
    },
    {
     "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
-    "from_qid": 1305,
+    "from_qid": 1201,
     "d": "H",
-    "key": "madrid",
+    "key": "millenniumstadium",
     "type": "letter",
     "label": "First letter",
-    "q": "In which city was the 2019 Champions League final played? Tap the first letter.",
+    "q": "Where was the 2001 League Cup final played? Tap the first letter.",
     "a": "M",
-    "show": "Madrid"
+    "show": "Millennium Stadium"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "V",
+    "show": "Vinícius Júnior: Valverde runs down the right and plays a low cross; he's unmarked at the back post and tucks it in",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "Paris",
+     "year": 2022,
+     "min": "59'",
+     "score": "0–0",
+     "shoot": [
+      "Real Madrid",
+      "#FFFFFF",
+      "#FEBE10"
+     ],
+     "defend": [
+      "Liverpool",
+      "#C8102E",
+      "#FFFFFF"
+     ],
+     "keeper": "Alisson",
+     "passer": [
+      272,
+      66
+     ],
+     "s0": [
+      96,
+      70
+     ],
+     "s1": [
+      110,
+      18
+     ],
+     "target": [
+      140,
+      0
+     ],
+     "kp": [
+      196,
+      14
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       176,
+       92
+      ],
+      [
+       230,
+       120
+      ],
+      [
+       150,
+       140
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       40
+      ],
+      [
+       186,
+       52
+      ],
+      [
+       226,
+       36
+      ],
+      [
+       250,
+       92
+      ],
+      [
+       130,
+       100
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Wikipedia: 2022 UEFA Champions League final",
+     "https://en.wikipedia.org/wiki/2022_UEFA_Champions_League_final"
+    ],
+    "src2": [
+     "Stats Hub: Liverpool v Real Madrid",
+     "https://www.statshub.com/fixture/liverpool-vs-real-madrid-mp9uxg/172492"
+    ],
+    "key": "vinciusjnior"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2446,
+    "from_qid": 2464,
     "d": "S",
-    "key": "westhamunited",
-    "type": "tf",
-    "label": "True or false",
-    "q": "West Ham United won the 2005 Championship play-off final.",
-    "a": "true",
-    "show": "True"
+    "key": "hullcity",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2016 Championship play-off final? Tap the first letter.",
+    "a": "H",
+    "show": "Hull City"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2330,
+    "from_qid": 2334,
     "d": "S",
-    "key": "sanjoseearthquakes",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2003 MLS Cup? Tap the first letter.",
-    "a": "S",
-    "show": "San Jose Earthquakes"
+    "key": "houstondynamo",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Houston Dynamo won the 2006 MLS Cup.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -6049,37 +6703,37 @@
   "questions": [
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+     "List of most expensive association football transfers",
+     "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
     ],
-    "from_qid": 1347,
+    "from_qid": 1888,
     "d": "H",
-    "key": "feyenoord",
+    "key": "manchesterunited",
     "type": "pick",
     "label": "Pick one",
-    "q": "Who won the 2002 UEFA Cup final?",
+    "q": "Which club sold Romelu Lukaku to Inter Milan in 2019?",
     "opts": [
-     "Galatasaray",
-     "Alavés",
-     "Feyenoord",
-     "Borussia Dortmund"
+     "Paris Saint-Germain",
+     "Juventus",
+     "Manchester United",
+     "Chelsea"
     ],
     "a": "2",
-    "show": "Feyenoord"
+    "show": "Manchester United"
    },
    {
     "src": [
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1354,
+    "from_qid": 1390,
     "d": "H",
-    "key": "marseille",
+    "key": "basel",
     "type": "letter",
     "label": "First letter",
-    "q": "Who did Valencia beat in the 2004 UEFA Cup final? Tap the first letter.",
-    "a": "M",
-    "show": "Marseille"
+    "q": "In which city was the 2016 Europa League final played? Tap the first letter.",
+    "a": "B",
+    "show": "Basel"
    },
    {
     "type": "letter",
@@ -6140,6 +6794,34 @@
    },
    {
     "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1318,
+    "d": "H",
+    "key": "budapest",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2026 Champions League final was played in Paris.",
+    "a": "false",
+    "show": "False: it was Budapest"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1354,
+    "d": "H",
+    "key": "marseille",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Valencia beat in the 2004 UEFA Cup final? Tap the first letter.",
+    "a": "M",
+    "show": "Marseille"
+   },
+   {
+    "src": [
      "List of EFL Cup finals",
      "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
@@ -6154,90 +6836,63 @@
    },
    {
     "src": [
+     "List of winners of the EFL Championship and predecessors",
+     "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors"
+    ],
+    "from_qid": 2420,
+    "d": "H",
+    "key": "cardiffcity",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the Championship in 2012–13? Tap the first letter.",
+    "a": "C",
+    "show": "Cardiff City"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1285,
+    "d": "H",
+    "key": "moscow",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2008 Champions League final played? Tap the first letter.",
+    "a": "M",
+    "show": "Moscow"
+   },
+   {
+    "src": [
      "List of EFL Cup finals",
      "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
-    "from_qid": 1201,
+    "from_qid": 1198,
     "d": "H",
-    "key": "millenniumstadium",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Where was the 2001 League Cup final played? Tap the first letter.",
-    "a": "M",
-    "show": "Millennium Stadium"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1273,
-    "d": "H",
-    "key": "valencia",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who did Bayern Munich beat in the 2001 Champions League final? Tap the first letter.",
-    "a": "V",
-    "show": "Valencia"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1259,
-    "d": "H",
-    "key": "barcelona",
+    "key": "tranmererovers",
     "type": "pick",
     "label": "Pick one",
-    "q": "Who did AC Milan beat in the 1994 Champions League final?",
+    "q": "Who did Leicester City beat in the 2000 League Cup final?",
     "opts": [
-     "Sampdoria",
-     "Barcelona",
-     "Juventus",
-     "Ajax"
+     "Chelsea",
+     "Middlesbrough",
+     "Tottenham Hotspur",
+     "Tranmere Rovers"
     ],
-    "a": "1",
-    "show": "Barcelona"
-   },
-   {
-    "type": "num",
-    "label": "Number",
-    "q": "How many Premier League goals did Erling Haaland score in the 2022–23 season?",
-    "a": "36",
-    "show": "36",
-    "d": "H",
-    "src": [
-     "Olympics.com: most goals in a Premier League season",
-     "https://olympics.com/en/news/most-goals-scored-in-a-premier-league-season-football"
-    ],
-    "key": "36"
+    "a": "3",
+    "show": "Tranmere Rovers"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2334,
-    "d": "S",
-    "key": "houstondynamo",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the 2006 MLS Cup? Tap the first letter.",
-    "a": "H",
-    "show": "Houston Dynamo"
-   },
-   {
-    "src": [
-     "EFL Championship play-offs",
-     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
-    ],
-    "from_qid": 2453,
+    "from_qid": 2338,
     "d": "S",
     "key": "2009",
     "type": "year",
     "label": "Year",
-    "q": "In which year since 2000 did Burnley win the second-tier play-off final?",
+    "q": "In which year since 2000 did Real Salt Lake win the MLS Cup?",
     "a": "2009",
     "show": "2009"
    }
@@ -6251,28 +6906,34 @@
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1414,
+    "from_qid": 1347,
     "d": "H",
-    "key": "istanbul",
+    "key": "feyenoord",
     "type": "letter",
     "label": "First letter",
-    "q": "In which city was the 2026 Europa League final played? Tap the first letter.",
-    "a": "I",
-    "show": "Istanbul"
+    "q": "Who won the 2002 UEFA Cup final? Tap the first letter.",
+    "a": "F",
+    "show": "Feyenoord"
    },
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
     ],
-    "from_qid": 1352,
+    "from_qid": 1250,
     "d": "H",
-    "key": "seville",
-    "type": "tf",
-    "label": "True or false",
-    "q": "The 2003 UEFA Cup final was played in Copenhagen.",
-    "a": "false",
-    "show": "False: it was Seville"
+    "key": "benfica",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did AC Milan beat in the 1990 European Cup final?",
+    "opts": [
+     "Juventus",
+     "Benfica",
+     "Barcelona",
+     "Marseille"
+    ],
+    "a": "1",
+    "show": "Benfica"
    },
    {
     "type": "letter",
@@ -6322,51 +6983,45 @@
    },
    {
     "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1198,
+    "from_qid": 1328,
     "d": "H",
-    "key": "tranmererovers",
+    "key": "austriasalzburg",
     "type": "letter",
     "label": "First letter",
-    "q": "Who did Leicester City beat in the 2000 League Cup final? Tap the first letter.",
-    "a": "T",
-    "show": "Tranmere Rovers"
-   },
-   {
-    "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
-    ],
-    "from_qid": 1070,
-    "d": "H",
-    "key": "nottinghamforest",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Tottenham Hotspur beat in the 1991 FA Cup final?",
-    "opts": [
-     "Sheffield Wednesday",
-     "Crystal Palace",
-     "Nottingham Forest",
-     "Manchester United"
-    ],
-    "a": "2",
-    "show": "Nottingham Forest"
+    "q": "Who did Inter Milan beat in the 1994 UEFA Cup final? Tap the first letter.",
+    "a": "A",
+    "show": "Austria Salzburg"
    },
    {
     "src": [
      "List of EFL Cup finals",
      "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
     ],
-    "from_qid": 1216,
+    "from_qid": 1184,
     "d": "H",
     "key": "arsenal",
     "type": "letter",
     "label": "First letter",
-    "q": "Who did Chelsea beat in the 2007 League Cup final? Tap the first letter.",
+    "q": "Who won the 1993 League Cup final? Tap the first letter.",
     "a": "A",
     "show": "Arsenal"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1214,
+    "d": "H",
+    "key": "millenniumstadium",
+    "type": "tf",
+    "label": "True or false",
+    "q": "The 2006 League Cup final was played at Millennium Stadium.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
@@ -6376,23 +7031,29 @@
     "from_qid": 1462,
     "d": "H",
     "key": "czechoslovakia",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Italy beat Uruguay in the 1934 World Cup final.",
-    "a": "false",
-    "show": "False: it was Czechoslovakia"
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Italy beat in the 1934 World Cup final?",
+    "opts": [
+     "Czechoslovakia",
+     "Hungary",
+     "Uruguay",
+     "West Germany"
+    ],
+    "a": "0",
+    "show": "Czechoslovakia"
    },
    {
     "src": [
      "EFL Championship play-offs",
      "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
     ],
-    "from_qid": 2468,
+    "from_qid": 2460,
     "d": "S",
-    "key": "astonvilla",
+    "key": "queensparkrangers",
     "type": "tf",
     "label": "True or false",
-    "q": "Aston Villa won the 2019 Championship play-off final.",
+    "q": "Queens Park Rangers won the 2014 Championship play-off final.",
     "a": "true",
     "show": "True"
    },
@@ -6401,20 +7062,14 @@
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2343,
+    "from_qid": 2330,
     "d": "S",
-    "key": "sportingkansascity",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which club won the 2013 MLS Cup?",
-    "opts": [
-     "Sporting Kansas City",
-     "Toronto FC",
-     "Portland Timbers",
-     "Inter Miami"
-    ],
-    "a": "0",
-    "show": "Sporting Kansas City"
+    "key": "sanjoseearthquakes",
+    "type": "tf",
+    "label": "True or false",
+    "q": "New York City FC won the 2003 MLS Cup.",
+    "a": "false",
+    "show": "False: it was San Jose Earthquakes"
    },
    {
     "src": [
@@ -6424,16 +7079,10 @@
     "from_qid": 2373,
     "d": "S",
     "key": "celtic",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Which club won the Scottish top flight in 2006–07?",
-    "opts": [
-     "Hibernian",
-     "Dundee United",
-     "Celtic",
-     "Motherwell"
-    ],
-    "a": "2",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the Scottish top flight in 2006–07? Tap the first letter.",
+    "a": "C",
     "show": "Celtic"
    }
   ]
@@ -6449,31 +7098,11 @@
     "from_qid": 1828,
     "d": "H",
     "key": "ronaldo",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Who won the 1997 Ballon d'Or? Tap the first letter of his surname.",
-    "a": "R",
-    "show": "Ronaldo"
-   },
-   {
-    "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
-    ],
-    "from_qid": 1327,
-    "d": "H",
-    "key": "intermilan",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who won the 1994 UEFA Cup final?",
-    "opts": [
-     "Inter Milan",
-     "Austria Salzburg",
-     "Borussia Dortmund",
-     "Ajax"
-    ],
-    "a": "0",
-    "show": "Inter Milan"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Ronaldo won the 1997 Ballon d'Or.",
+    "a": "true",
+    "show": "True"
    },
    {
     "type": "letter",
@@ -6537,59 +7166,34 @@
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1328,
+    "from_qid": 1382,
     "d": "H",
-    "key": "austriasalzburg",
+    "key": "amsterdam",
     "type": "letter",
     "label": "First letter",
-    "q": "Who did Inter Milan beat in the 1994 UEFA Cup final? Tap the first letter.",
+    "q": "In which city was the 2013 Europa League final played? Tap the first letter.",
     "a": "A",
-    "show": "Austria Salzburg"
+    "show": "Amsterdam"
    },
    {
-    "type": "letter",
-    "label": "Guess the match",
-    "q": "Who won? Tap the first letter.",
-    "a": "M",
-    "show": "Manchester United",
-    "d": "H",
     "src": [
-     "UEFA: 2007/08 Manchester United 1-1 Chelsea (6-5 on pens)",
-     "https://uefa.com/uefachampionsleague/news/01e8-0e750333e183-06456a1441e7-1000--2007-08-manchester-united-fc-1-1-chelsea-fc-6-5-on-pens-r"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "card": {
-     "comp": "Champions League final",
-     "venue": "Moscow · 2008",
-     "score": "1–1",
-     "note": "After extra time · won 6–5 on penalties",
-     "events": [
-      [
-       "26'",
-       "goal",
-       "Ronaldo heads in"
-      ],
-      [
-       "45'",
-       "goal",
-       "Lampard on the stroke of half-time"
-      ],
-      [
-       "Pens",
-       "miss",
-       "Ronaldo's penalty kept out"
-      ],
-      [
-       "Pens",
-       "miss",
-       "Terry slips and hits the post"
-      ],
-      [
-       "Pens",
-       "miss",
-       "Van der Sar saves from Anelka"
-      ]
-     ]
-    }
+    "from_qid": 1355,
+    "d": "H",
+    "key": "gothenburg",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "In which city was the 2004 UEFA Cup final played?",
+    "opts": [
+     "Dortmund",
+     "Gothenburg",
+     "Rotterdam",
+     "Seville"
+    ],
+    "a": "1",
+    "show": "Gothenburg"
    },
    {
     "src": [
@@ -6599,59 +7203,153 @@
     "from_qid": 1085,
     "d": "H",
     "key": "liverpool",
-    "type": "tf",
-    "label": "True or false",
-    "q": "Manchester United beat Everton in the 1996 FA Cup final.",
-    "a": "false",
-    "show": "False: it was Liverpool"
-   },
-   {
-    "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
-    ],
-    "from_qid": 1214,
-    "d": "H",
-    "key": "millenniumstadium",
     "type": "letter",
     "label": "First letter",
-    "q": "Where was the 2006 League Cup final played? Tap the first letter.",
-    "a": "M",
-    "show": "Millennium Stadium"
+    "q": "Who did Manchester United beat in the 1996 FA Cup final? Tap the first letter.",
+    "a": "L",
+    "show": "Liverpool"
    },
    {
     "src": [
      "List of FA Cup finals",
      "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
     ],
-    "from_qid": 1094,
+    "from_qid": 1070,
     "d": "H",
-    "key": "newcastleunited",
+    "key": "nottinghamforest",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Tottenham Hotspur beat Manchester United in the 1991 FA Cup final.",
+    "a": "false",
+    "show": "False: it was Nottingham Forest"
+   },
+   {
     "type": "letter",
-    "label": "First letter",
-    "q": "Who did Manchester United beat in the 1999 FA Cup final? Tap the first letter.",
-    "a": "N",
-    "show": "Newcastle United"
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "H",
+    "show": "Kai Havertz: Mount plays him through one-on-one; Ederson comes out and he rolls it into the empty net",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "Porto",
+     "year": 2021,
+     "min": "42'",
+     "score": "0–0",
+     "shoot": [
+      "Chelsea",
+      "#034694",
+      "#FFFFFF"
+     ],
+     "defend": [
+      "Manchester City",
+      "#6CABDD",
+      "#1C2C5B"
+     ],
+     "keeper": "Ederson",
+     "passer": [
+      214,
+      150
+     ],
+     "s0": [
+      176,
+      128
+     ],
+     "s1": [
+      150,
+      40
+     ],
+     "target": [
+      160,
+      0
+     ],
+     "kp": [
+      168,
+      44
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       90,
+       120
+      ],
+      [
+       260,
+       96
+      ],
+      [
+       300,
+       150
+      ]
+     ],
+     "dfn": [
+      [
+       120,
+       76
+      ],
+      [
+       226,
+       70
+      ],
+      [
+       190,
+       112
+      ],
+      [
+       70,
+       150
+      ],
+      [
+       280,
+       128
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Wikipedia: 2021 UEFA Champions League final",
+     "https://en.wikipedia.org/wiki/2021_UEFA_Champions_League_final"
+    ],
+    "src2": [
+     "Stats Hub: Manchester City v Chelsea",
+     "https://www.statshub.com/fixture/manchester-city-vs-chelsea-mp9v54/172677"
+    ],
+    "key": "kaihavertz"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1191,
+    "d": "H",
+    "key": "leedsunited",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Aston Villa beat Leeds United in the 1996 League Cup final.",
+    "a": "true",
+    "show": "True"
    },
    {
     "src": [
      "mls-cup-champions-complete-list-of-winners-by-year",
      "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
     ],
-    "from_qid": 2336,
+    "from_qid": 2343,
     "d": "S",
-    "key": "columbuscrew",
+    "key": "sportingkansascity",
     "type": "pick",
     "label": "Pick one",
-    "q": "Which club won the 2008 MLS Cup?",
+    "q": "Which club won the 2013 MLS Cup?",
     "opts": [
-     "Columbus Crew",
-     "Seattle Sounders",
-     "D.C. United",
-     "New York Red Bulls"
+     "Portland Timbers",
+     "Inter Miami",
+     "Sporting Kansas City",
+     "Toronto FC"
     ],
-    "a": "0",
-    "show": "Columbus Crew"
+    "a": "2",
+    "show": "Sporting Kansas City"
    },
    {
     "src": [
@@ -6677,28 +7375,28 @@
      "List of UEFA Cup and Europa League finals",
      "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1343,
+    "from_qid": 1353,
     "d": "H",
-    "key": "copenhagen",
+    "key": "valencia",
     "type": "letter",
     "label": "First letter",
-    "q": "In which city was the 2000 UEFA Cup final played? Tap the first letter.",
-    "a": "C|K",
-    "show": "Copenhagen"
+    "q": "Who won the 2004 UEFA Cup final? Tap the first letter.",
+    "a": "V",
+    "show": "Valencia"
    },
    {
     "src": [
-     "List of UEFA Cup and Europa League finals",
-     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
     ],
-    "from_qid": 1373,
+    "from_qid": 1079,
     "d": "H",
-    "key": "hamburg",
+    "key": "chelsea",
     "type": "tf",
     "label": "True or false",
-    "q": "The 2010 Europa League final was played in Manchester.",
+    "q": "Manchester United beat Liverpool in the 1994 FA Cup final.",
     "a": "false",
-    "show": "False: it was Hamburg"
+    "show": "False: it was Chelsea"
    },
    {
     "type": "letter",
@@ -6759,17 +7457,51 @@
    },
    {
     "src": [
-     "List of FA Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
     ],
-    "from_qid": 1079,
+    "from_qid": 1348,
     "d": "H",
-    "key": "chelsea",
+    "key": "borussiadortmund",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Feyenoord beat in the 2002 UEFA Cup final?",
+    "opts": [
+     "Borussia Dortmund",
+     "Liverpool",
+     "Arsenal",
+     "Alavés"
+    ],
+    "a": "0",
+    "show": "Borussia Dortmund"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1305,
+    "d": "H",
+    "key": "madrid",
     "type": "letter",
     "label": "First letter",
-    "q": "Who did Manchester United beat in the 1994 FA Cup final? Tap the first letter.",
-    "a": "C",
-    "show": "Chelsea"
+    "q": "In which city was the 2019 Champions League final played? Tap the first letter.",
+    "a": "M",
+    "show": "Madrid"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1211,
+    "d": "H",
+    "key": "millenniumstadium",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Where was the 2005 League Cup final played? Tap the first letter.",
+    "a": "M",
+    "show": "Millennium Stadium"
    },
    {
     "src": [
@@ -6779,70 +7511,11 @@
     "from_qid": 1088,
     "d": "H",
     "key": "middlesbrough",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Chelsea beat in the 1997 FA Cup final?",
-    "opts": [
-     "Middlesbrough",
-     "Arsenal",
-     "Aston Villa",
-     "Everton"
-    ],
-    "a": "0",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Chelsea beat in the 1997 FA Cup final? Tap the first letter.",
+    "a": "M",
     "show": "Middlesbrough"
-   },
-   {
-    "src": [
-     "List of European Cup and UEFA Champions League finals",
-     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
-    ],
-    "from_qid": 1277,
-    "d": "H",
-    "key": "juventus",
-    "type": "tf",
-    "label": "True or false",
-    "q": "AC Milan beat Juventus in the 2003 Champions League final.",
-    "a": "true",
-    "show": "True"
-   },
-   {
-    "src": [
-     "List of EFL Cup finals",
-     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
-    ],
-    "from_qid": 1191,
-    "d": "H",
-    "key": "leedsunited",
-    "type": "pick",
-    "label": "Pick one",
-    "q": "Who did Aston Villa beat in the 1996 League Cup final?",
-    "opts": [
-     "Liverpool",
-     "Leeds United",
-     "Middlesbrough",
-     "Chelsea"
-    ],
-    "a": "1",
-    "show": "Leeds United"
-   },
-   {
-    "type": "pick",
-    "label": "Pick the genuine one",
-    "q": "Only one of these goalkeepers has won the Ballon d'Or. Which one?",
-    "opts": [
-     "Gianluigi Buffon",
-     "Lev Yashin",
-     "Manuel Neuer",
-     "Iker Casillas"
-    ],
-    "a": "1",
-    "show": "Lev Yashin, 1963: still the only goalkeeper to win it",
-    "d": "H",
-    "src": [
-     "Wikipedia: 1963 Ballon d'Or",
-     "https://en.wikipedia.org/wiki/1963_Ballon_d%27Or"
-    ],
-    "key": "levyashin1963stilltheonlygoalkeepertowinit"
    },
    {
     "src": [
@@ -6860,17 +7533,37 @@
    },
    {
     "src": [
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+    ],
+    "from_qid": 2336,
+    "d": "S",
+    "key": "columbuscrew",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club won the 2008 MLS Cup?",
+    "opts": [
+     "Seattle Sounders",
+     "Columbus Crew",
+     "D.C. United",
+     "New York Red Bulls"
+    ],
+    "a": "1",
+    "show": "Columbus Crew"
+   },
+   {
+    "src": [
      "List of Scottish football champions",
      "https://en.wikipedia.org/wiki/List_of_Scottish_football_champions"
     ],
     "from_qid": 2370,
     "d": "S",
     "key": "celtic",
-    "type": "letter",
-    "label": "First letter",
-    "q": "Which club won the Scottish top flight in 2003–04? Tap the first letter.",
-    "a": "C",
-    "show": "Celtic"
+    "type": "tf",
+    "label": "True or false",
+    "q": "Aberdeen won the Scottish top flight in 2003–04.",
+    "a": "false",
+    "show": "False: it was Celtic"
    }
   ]
  }
