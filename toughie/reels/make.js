@@ -2,7 +2,7 @@
 // Time is faked and stepped one frame at a time. node make.js <leaderboards|counter-attack> <out.mp4>   (site served at http://localhost:8765)
 // Each reel follows its voiceover script (VO below, also in the Social Kit caption) so the words land on the right picture.
 const {chromium}=require('playwright'); const {spawn}=require('child_process'); const path=require('path');
-const [,,which,out]=process.argv, FPS=30, LEN=15, SITE='http://localhost:8765/', STAGE='file://'+path.join(__dirname,'stage.html');
+const [,,which,out]=process.argv, FPS=30, LEN=which==='counter-attack'?20:15, SITE='http://localhost:8765/', STAGE='file://'+path.join(__dirname,'stage.html');
 const NAMES=['Silky Regista 731','Clinical Number 9 482','Box-to-Box Engine 118','Calm Sweeper 904','Late Winner 377','Tidy Pivot 650','Wing Wizard 223','Back-Post Header 561','Rapid Overlap 809','Deep Playmaker 145'];
 const MOVES=[0,2,-1,'new',1,-2,0,3,-1,0];
 (async()=>{
@@ -15,9 +15,13 @@ const MOVES=[0,2,-1,'new',1,-2,0,3,-1,0];
       return J({min:all?10:3,players:all?2418:1032,signedIn:true,rows:NAMES.map((n,k)=>({rank:k+1,name:n,plays:all?60-k*3:3+((k*5)%9),value:all?(91.4-k*1.7).toFixed(1):(97-k*2.4).toFixed(1),mv:all?MOVES[k]:undefined})),me:null}); }
     return J({}); });
   if(which==='counter-attack') await ctx.route('**/counter-attack.html*',async r=>{ const res=await r.fetch(); let h=await res.text();
-    const a=h.indexOf('window.CA_DATA=')+15, z=h.indexOf(';</script>',a), D=JSON.parse(h.slice(a,z)), d27=D.days['27'].questions;
-    D.days['29'].questions=[d27[0], d27[2], ...D.days['29'].questions.filter(q=>!q.ff).slice(0,8)];   // a pick-one, then Guess the player (days 27-28 were Training Ground only)
-    r.fulfill({response:res, body:h.slice(0,a)+JSON.stringify(D)+h.slice(z)}); });
+    const a=h.indexOf('window.CA_DATA=')+15, z=h.indexOf(';</script>',a), D=JSON.parse(h.slice(a,z)), A=D.days['27'].questions, B=D.days['28'].questions;
+    // one of every kind, from days 27-28 (Training Ground only, so no spoilers) plus a Who scored? from Wed 13 Jan
+    D.days['29'].questions=[A[0], A[8], B[4], B[9], A[4], A[2], D.days['59'].questions.find(q=>q.ff), A[1], A[3], A[5]];
+    h=h.slice(0,a)+JSON.stringify(D)+h.slice(z);
+    h=h.replace('const CHAR = 66,','let CHAR = 66,').replace('const wait = i ? HOLD : 0;','const wait = i && !window.__reel ? HOLD : 0;')
+     .replace('function ask(){','window.__jump=(k,ms)=>{ cancelAnimationFrame(timer); cancelAnimationFrame(ffRaf); CHAR=ms; S=Array.from({length:k},()=>({ok:true,p:9})); i=k; ask(); };\nfunction ask(){');   // the reel can speed up the typing and skip the pause
+    r.fulfill({response:res, body:h}); });
   await p.goto(STAGE); await p.clock.runFor(50);
   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out]);
   const frame=()=>p.frames().find(f=>f!==p.mainFrame());
@@ -39,15 +43,25 @@ const MOVES=[0,2,-1,'new',1,-2,0,3,-1,0];
     await scene({extra:END('Leader','boards','Live Monday')}); await until(LEN);
   }
   if(which==='counter-attack'){
-    // VO 0.0  "Ten seconds. Ten questions. Can you handle it?"   2.6 "Counter Attack. Our toughest daily quiz yet."
-    //    5.6  "Read the question, then race the clock."   8.8 "Guess the player from his clubs."   12.6 "Counter Attack. Monday. tdko dot app."
-    await load(SITE+'counter-attack.html'); await click('#go'); await p.clock.runFor(3200);   // the kick-off countdown starts off camera
+    // VO 0.0  "Ten seconds. Ten questions. Can you handle it?"   2.4 "Counter Attack. Our toughest daily quiz yet."
+    //    5.4  "Read the question, then race the clock."   7.8 "True or false, first letters, years, famous matches."
+    //    12.6 "Guess the player from his clubs."   14.6 "Name who scored."   17.6 "Counter Attack. Monday. tdko dot app."
+    await load(SITE+'counter-attack.html');
+    await frame().evaluate(()=>{ window.__ids=[]; const st=window.setTimeout; window.setTimeout=(f,ms,...a)=>{ const id=st(f,ms,...a); __ids.push(id); return id; }; });   // so the reel can cancel a question's pending timers
+    await click('#go'); await p.clock.runFor(3200);   // the kick-off countdown runs off camera
     const ready=()=>frame().$eval('#ans',e=>!e.classList.contains('wait')).catch(()=>false);
-    await scene({mid:1,hl:[{t:'10'},{t:'seconds.'},{t:'Go.',a:1}],extra:'<div class="bar"><i data-drain="2.6"></i></div>'}); await until(2.6);
-    await scene({hl:[{t:'Counter'},{t:'Attack',a:1}],phone:1}); await until(5.6);
+    // jump the phone to question k (with a quick dip of the screen), typing at ms a letter
+    const jump=async(k,ms)=>{ await p.evaluate(()=>window.blink()); for(let j=0;j<4;j++) await shot();
+      await frame().evaluate(([k,ms])=>{ __ids.splice(0).forEach(clearTimeout); window.__reel=true; __jump(k,ms); },[k,ms]); };
+    await scene({mid:1,hl:[{t:'10'},{t:'seconds.'},{t:'Go.',a:1}],extra:'<div class="bar"><i data-drain="2.4"></i></div>'}); await until(2.4);
+    await frame().evaluate(()=>{ __ids.splice(0).forEach(clearTimeout); window.__reel=true; __jump(0,66); });
+    await scene({hl:[{t:'Counter'},{t:'Attack',a:1}],phone:1}); await until(5.4);
     await scene({hl:[{t:'Read fast.'},{t:'Answer faster.',a:1}],phone:1});
-    while(!(await ready())) await shot(); await until(Math.max(n/FPS+.8, 7.4)); await click('[data-v="1"]'); await until(8.8);
-    await scene({hl:[{t:'Guess the'},{t:'player.',a:1}],phone:1}); await until(12.6);
+    for(let g=0; g<240 && !(await ready()); g++) await shot(); await until(Math.max(n/FPS+.5, 6.8)); await click('[data-v="1"]'); await until(7.8);
+    await scene({hl:[{t:'Every kind'},{t:'of question.',a:1}],phone:1}); await jump(1,14); await until(9.0);
+    await jump(2,14); await until(10.2); await jump(3,14); await until(11.4); await jump(4,14); await until(12.6);
+    await scene({hl:[{t:'Guess the'},{t:'player.',a:1}],phone:1}); await jump(5,18); await until(14.6);
+    await scene({hl:[{t:'Who'},{t:'scored?',a:1}],phone:1}); await jump(6,18); await until(17.6);
     await scene({extra:END('Counter','Attack','New daily game<br>Monday')}); await until(LEN);
   }
   ff.stdin.end(); await new Promise(r=>ff.on('close',r));
