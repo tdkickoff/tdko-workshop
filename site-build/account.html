@@ -191,6 +191,13 @@ header.top .themebtn.in-head.floating,.wrap > .themebtn.floating{position:absolu
 .accbtn.in svg{fill:currentColor;stroke:none}
 .accbtn.in::after{content:'';position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
 .accbtn .tip{position:absolute;top:calc(100% + 8px);right:-6px;white-space:nowrap;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:5px 8px;pointer-events:none;opacity:0;transform:translateY(-3px);transition:opacity .15s,transform .15s;z-index:20}
+/* "Sign in free" note: on the home page, first visit of the day, signed out, from launch (owner, 13 Dec 2026); shows for 5 seconds */
+.accbtn .note{position:absolute;right:-6px;top:calc(100% + 14px);z-index:30;white-space:nowrap;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#06110B;padding:8px 11px;pointer-events:none;opacity:0;animation:accnote 5s ease forwards}
+.accbtn .note::after{content:'';position:absolute;bottom:100%;right:12px;border:6px solid transparent;border-bottom-color:var(--accent)}
+.accbtn.hint{animation:accring 1.2s ease-out 3}
+@keyframes accnote{0%{opacity:0;transform:translateY(-6px)}8%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes accring{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 10px transparent}}
+@media (prefers-reduced-motion:reduce){.accbtn.hint{animation:none}}
 .accbtn:hover .tip,.accbtn:focus-visible .tip{opacity:1;transform:none}
 .wrap > .accbtn{position:absolute;top:16px;right:34px;z-index:5;width:24px;height:24px}
 .wrap > .accbtn svg{width:13px;height:13px}
@@ -325,6 +332,9 @@ header.top{margin-bottom:-6px}
     var ab=document.createElement('a'); ab.href='account.html'; ab.className='accbtn'+(signed?' in':''); var lab=signed?'Your account':'Sign in';
     ab.setAttribute('aria-label',lab); ab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/></svg><span class="tip">'+lab+'</span>';
     if(!live) ab.addEventListener('click',function(e){ e.preventDefault(); tdkoSoon('Sign in', TDKO_SIGNIN_TXT); });
+    else if(!signed && /^\/(index\.html)?$/.test(location.pathname)) try{ var d=new Date(), dk=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+      if(localStorage.getItem('tdko-signhint')!==dk){ localStorage.setItem('tdko-signhint',dk); ab.classList.add('hint'); ab.insertAdjacentHTML('beforeend','<span class="note" aria-hidden="true">Sign in free</span>');
+        setTimeout(function(){ var n=ab.querySelector('.note'); if(n) n.remove(); ab.classList.remove('hint'); },5200); } }catch(e){}
     var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); }catch(e){}
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
   var TEST=!!window.TDKO_TEST;
