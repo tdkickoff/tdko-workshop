@@ -34,8 +34,9 @@ input[type=date],select{font:inherit;font-family:var(--f-mono);font-size:13px;pa
 .btn{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;height:36px;padding:0 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
 .btn.on{background:var(--ink);color:var(--bg)}
 .seg{display:flex}.seg .btn{flex:1;border-right-width:0}.seg .btn:last-child{border-right-width:1.5px}
+.filters .quick{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.filters .quick .btn{padding:0 4px}
 .filters .game{grid-column:1/3}.filters .view{grid-column:3/4}
-@media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters .all{grid-column:1/3}.filters .game,.filters .view{grid-column:1/3}}
+@media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters .quick{grid-template-columns:repeat(3,minmax(0,1fr))}.filters .quick [data-q=all]{grid-column:span 3}.filters .game,.filters .view{grid-column:1/3}}
 /* charts */
 .chart{background:var(--surface);border:1px solid var(--line);padding:14px 12px 10px;position:relative}
 .chart .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
@@ -162,7 +163,7 @@ body{margin-top:0}
 <div class="filters">
   <label><span class="eyebrow">From</span><input type="date" id="from"></label>
   <label><span class="eyebrow">To</span><input type="date" id="to"></label>
-  <button class="btn all" id="alld" type="button">All dates</button>
+  <div class="quick" id="quick"><button class="btn" data-q="today" type="button">Today</button><button class="btn" data-q="yday" type="button">Yesterday</button><button class="btn" data-q="tw" type="button">This week</button><button class="btn" data-q="lw" type="button">Last week</button><button class="btn" data-q="tm" type="button">This month</button><button class="btn" data-q="lm" type="button">Last month</button><button class="btn" data-q="all" type="button">All time</button></div>
   <label class="game"><span class="eyebrow">Game</span><select id="game"></select></label>
   <div class="view"><span class="eyebrow" style="display:block;margin-bottom:4px">View by</span><div class="seg" id="grain"><button class="btn on" data-g="day" type="button">Day</button><button class="btn" data-g="week" type="button">Week</button><button class="btn" data-g="month" type="button">Month</button></div></div>
 </div>
@@ -313,6 +314,11 @@ function periods(){ const out=[], d=parse(S.from), end=parse(S.to);
   while(d<=end){ const k=key(d), b=S.grain==='day'?k:S.grain==='month'?k.slice(0,7):(()=>{const m=new Date(d);m.setDate(m.getDate()-((m.getDay()+6)%7));return key(m);})();
     if(out[out.length-1]!==b) out.push(b); d.setDate(d.getDate()+1); } return out; }
 const pct=(a,b)=>b?Math.round(100*a/b):null;
+/* quick ranges: weeks start on Monday; nothing before the first day */
+function QUICK(){ const d=parse(today), off=(n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return key(x);}, mon=(d.getDay()+6)%7,
+    c=([f,e])=>[f<FIRST?FIRST:f, e<FIRST?FIRST:e], y=d.getFullYear(), m=d.getMonth();
+  return {today:[today,today], yday:c([off(-1),off(-1)]), tw:c([off(-mon),today]), lw:c([off(-mon-7),off(-mon-1)]),
+    tm:c([key(new Date(y,m,1)),today]), lm:c([key(new Date(y,m-1,1)),key(new Date(y,m,0))]), all:[FIRST,today]}; }
 
 function setup(){
   $('game').innerHTML='<option value="all">All games</option>'+G.map(([g,n])=>`<option value="${g}">${n}</option>`).join('');
@@ -320,11 +326,11 @@ function setup(){
   const sync=()=>{ $('from').value=S.from; $('to').value=S.to; $('game').value=S.game;
     document.querySelectorAll('#grain .btn').forEach(b=>b.classList.toggle('on',b.dataset.g===S.grain));
     document.querySelectorAll('#mode .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
-    $('alld').classList.toggle('on',S.from===FIRST&&S.to===today);
+    const q=QUICK(); document.querySelectorAll('#quick .btn').forEach(b=>{ const [f,e]=q[b.dataset.q]; b.classList.toggle('on',S.from===f&&S.to===e); });
     try{ sessionStorage.setItem('tdko-stats-f',JSON.stringify({from:S.from,to:S.to,game:S.game,grain:S.grain,mode:S.mode})); }catch(e){} };
   $('from').onchange=()=>{ S.from=$('from').value||FIRST; if(S.from>S.to) S.to=S.from; load(); sync(); };
   $('to').onchange=()=>{ S.to=$('to').value||today; if(S.to<S.from) S.from=S.to; load(); sync(); };
-  $('alld').onclick=()=>{ S.from=FIRST; S.to=today; load(); sync(); };
+  document.querySelectorAll('#quick .btn').forEach(b=>b.onclick=()=>{ [S.from,S.to]=QUICK()[b.dataset.q]; load(); sync(); });
   $('game').onchange=()=>{ S.game=$('game').value; load(); sync(); };
   document.querySelectorAll('#grain .btn').forEach(b=>b.onclick=()=>{ S.grain=b.dataset.g; load(); sync(); });
   document.querySelectorAll('#mode .btn').forEach(b=>b.onclick=()=>{ S.mode=b.dataset.m; draw(); sync(); });
