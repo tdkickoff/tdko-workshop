@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+/* Social profile covers in the site's dark pitch theme. ?f=x (1500x500), fb (1640x924, text kept in the middle 1640x624 band that desktop shows), tt (1080x1920). */
+:root{--bg:#0B110E;--ink:#EAF0EC;--mute:#8FA59A;--acc:#34D27F;--line:#1A2820}
+*{box-sizing:border-box;margin:0}
+html,body{overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+.pitch{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;display:flex}
+.logo{font-family:"Inter Display";font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.88}
+.logo i{font-style:normal;color:var(--acc);display:block}
+.tag{font-family:"Inter Display";font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+.tag b{color:var(--acc)}
+.url{font:700 1em "DejaVu Sans Mono",monospace;letter-spacing:.12em;color:var(--mute)}
+.tiles{display:grid;gap:14px}
+.t{position:relative;color:#fff;padding:.7em .8em 1em;box-shadow:inset 0 -.32em 0 rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.t b{font-family:"Inter Display";font-weight:900;text-transform:uppercase;line-height:.95;font-size:1.55em;letter-spacing:-.01em}
+.t small{font:600 .72em "DejaVu Sans Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.88;margin-top:.5em;display:block}
+.t svg{position:absolute;right:.7em;bottom:.95em;width:1.5em;height:1.5em}
+.g{background:#0E8A4B}.g svg{color:#B6F2CC}
+.b{background:#1D4ED8}.b svg{color:#C9D8FF}
+.n{background:linear-gradient(160deg,#22346A,#0F1B3D);box-shadow:inset 0 -.32em 0 #D7263D}.n svg{color:#D5DCE6}
+.c{background:#0891B2}.c svg{color:#BDEFF8}
+.o{background:#C2410C}.o svg{color:#FED7AA}
+/* layouts */
+body.x{width:1500px;height:500px} body.fb{width:1640px;height:924px} body.tt{width:1080px;height:1920px}
+.x .wrap{left:70px;right:70px;top:56px;bottom:56px;gap:56px;align-items:center}
+.x .l{width:520px;display:flex;flex-direction:column;gap:22px;align-self:flex-start}
+.x .logo{font-size:84px}.x .tag{font-size:38px}.x .url{font-size:24px}
+.x .tiles{flex:1;font-size:17px;align-self:stretch}
+.x .t{min-height:0}
+.fb .wrap{left:110px;right:110px;top:186px;bottom:186px;gap:70px;align-items:center}
+.fb .l{width:560px;display:flex;flex-direction:column;gap:28px}
+.fb .logo{font-size:100px}.fb .tag{font-size:46px}.fb .url{font-size:28px}
+.fb .tiles{flex:1;font-size:17px;align-self:stretch}
+/* wide covers: 13 daily puzzles is the big tile on the left, the other four sit two by two */
+.x .tiles,.fb .tiles{grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1fr 1fr}.x .t.g,.fb .t.g{grid-row:span 2}.x .t.g b,.fb .t.g b{font-size:2.1em}
+.tt .wrap{left:80px;right:80px;top:230px;bottom:260px;flex-direction:column;gap:70px}
+.tt .l{display:flex;flex-direction:column;gap:40px}
+.tt .logo{font-size:150px}.tt .tag{font-size:76px}.tt .url{font-size:40px}
+.tt .tiles{grid-template-columns:1fr 1fr;font-size:30px;flex:1;gap:22px}.tt .tiles .t:first-child{grid-column:span 2}
+.cta{font-family:"Inter Display";font-weight:900;text-transform:uppercase;background:var(--acc);color:#06110B;align-self:flex-start;padding:.35em .7em;font-size:52px}
+</style></head><body>
+<svg class="pitch" id="pitch" aria-hidden="true"></svg>
+<div class="wrap">
+  <div class="l">
+    <div class="logo">The Daily<i>Kick Off</i></div>
+    <div class="tag">Got ball knowledge?<br><b>Prove it.</b></div>
+    <div class="url">TDKO.APP</div>
+  </div>
+  <div class="tiles">
+    <div class="t g"><b>13 daily puzzles</b><small>New every midnight</small><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/><rect x="7" y="13" width="4" height="4" fill="currentColor"/></svg></div>
+    <div class="t b"><b>Multiplayer</b><small>Play your mates</small><svg viewBox="0 0 24 24"><rect x="2" y="5" width="9" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="9" height="15" rx="1.5" fill="currentColor"/><circle cx="6.5" cy="17" r="1" fill="currentColor"/></svg></div>
+    <div class="t n"><b>Cup Specials</b><small>Big moments</small><svg viewBox="0 0 32 40"><g fill="currentColor"><circle cx="16" cy="2.6" r="1.6"/><path d="M11.5 7.2Q16 2.8 20.5 7.2z"/><path d="M9 7.6h14l-.9 6.2Q21.3 19.2 16 20.2Q10.7 19.2 9.9 13.8z"/><rect x="14.6" y="20" width="2.8" height="4.6"/><rect x="12" y="24.4" width="8" height="2"/><path d="M10.4 27h11.2l1.4 5.6H9z"/><rect x="7" y="32.6" width="18" height="3.4"/></g></svg></div>
+    <div class="t c"><b>Leaderboards</b><small>Top the table</small><svg viewBox="0 0 24 24"><path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z" fill="currentColor"/><path d="M12 1.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg></div>
+    <div class="t o"><b>Streaks</b><small>Keep it going</small><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3 0-3-1-6 .5-9z" fill="currentColor"/></svg></div>
+  </div>
+</div>
+<script>
+const f=new URLSearchParams(location.search).get('f')||'x'; document.body.className=f;
+if(f==='tt'){ const w=document.querySelector('.wrap'), c=document.createElement('div'); c.className='cta'; c.textContent='Play free · tdko.app'; w.appendChild(c); document.querySelector('.url').remove(); }
+
+/* faint pitch markings, centred */
+const W=innerWidth,H=innerHeight,p=document.getElementById('pitch'); p.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const r=Math.min(W,H)*.32;
+p.innerHTML=`<g fill="none" stroke="#16231C" stroke-width="4"><path d="M${W/2} 0V${H}"/><circle cx="${W/2}" cy="${H/2}" r="${r}"/><circle cx="${W/2}" cy="${H/2}" r="6" fill="#16231C"/></g>`;
+if(f==='tt') p.innerHTML=`<g fill="none" stroke="#16231C" stroke-width="4"><path d="M0 ${H/2}H${W}"/><circle cx="${W/2}" cy="${H/2}" r="${W*.3}"/></g>`;
+</script></body></html>
