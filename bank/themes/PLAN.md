@@ -264,6 +264,10 @@ Weekly rotation (only the period changes week to week):
 - Thu: defending, PL, last gameweek: tackles, duels won, interceptions (no clearances / blocks in Stats Hub)
 - Fri / Sat / Sun: attacking / midfield / defending across England, France, Germany, Netherlands, Italy, Spain (each league's last completed round)
 - Mon: one of the three sets, rotating, Premier League season so far
+Squares from 15 Jan = one of the club's TOP TWO for that stat, ties count (owner, 13 Dec 2026: sort the clash with the no-dead-end rule).
+With a club's top one only, the same forward usually tops xG, G/A and shots on target and the grid can dead-end: 0 of 1,140 club trios
+worked on PL round 14; with the top two, 84 did (2-7 answers a square). make_grid.py sets att2 / mid2 / def2; it still picks only club
+trios that can always be finished, and refuses the grid otherwise. Columns read "Top 2 xG" etc., with a tap-for-definition.
 Rules: only ever use a gameweek that is COMPLETE (usually Sunday evening, sometimes Monday night). Every figure from Stats Hub, never memory.
 Goes live automatically each night (owner, 7 Dec 2026): a scheduled task builds tomorrow's grid in the evening and pushes it live.
 International breaks (no new gameweek): a mix of season-so-far stat grids and classic database grids (owner, 7 Dec 2026).
