@@ -56,7 +56,7 @@ function draw(){ const t=(performance.now()-t0)/1000, out=ease(t/OUT), p=ease((t
   document.querySelectorAll('#extra [data-rise]').forEach((e,k)=>{ e.style.height=(+e.dataset.rise)*ease((t-OUT-k*.12)/.6)+'%'; });
   const ph=$('phone'), was=!!(P&&P.phone), now=!!S.phone;
   ph.style.opacity = now===was ? (now?1:0) : (now?p:1-out);   // leaving: goes with the old words; arriving: comes with the new
-  const bk=(performance.now()-bt)/1000; ph.querySelector('.scr').style.opacity = bk<.3 ? Math.min(1,Math.abs(bk-.15)/.15) : 1;
+  const bk=(performance.now()-bt)/1000; ph.querySelector('.scr').style.opacity = S.swap && now && was ? (t<OUT ? 1-out : p) : bk<.3 ? Math.min(1,Math.abs(bk-.15)/.15) : 1;   // swap: the screen dips with the words, and its page changes while both are out
   ph.style.transform = now&&!was ? `translateY(${(1-p)*60}px)` : 'none'; }
 function tick(){ requestAnimationFrame(tick); draw(); }
 tick();
