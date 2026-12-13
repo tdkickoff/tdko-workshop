@@ -2,14 +2,14 @@
 // Time is faked and stepped one frame at a time. node make.js <leaderboards|counter-attack> <out.mp4>   (site served at http://localhost:8765)
 // Each reel follows its voiceover script (VO below, also in the Social Kit caption) so the words land on the right picture.
 const {chromium}=require('playwright'); const {spawn}=require('child_process'); const path=require('path');
-const [,,which,out]=process.argv, FPS=30, LEN=which==='counter-attack'?20:15, SITE='http://localhost:8765/', STAGE='file://'+path.join(__dirname,'stage.html');
+const [,,which,out]=process.argv, FPS=30, LEN=which==='leaderboards'?15:20, SITE='http://localhost:8765/', STAGE='file://'+path.join(__dirname,'stage.html');
 const NAMES=['Silky Regista 731','Clinical Number 9 482','Box-to-Box Engine 118','Calm Sweeper 904','Late Winner 377','Tidy Pivot 650','Wing Wizard 223','Back-Post Header 561','Rapid Overlap 809','Deep Playmaker 145'];
 const MOVES=[0,2,-1,'new',1,-2,0,3,-1,0];
 (async()=>{
   const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1080,height:1920},deviceScaleFactor:1});
   const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.clock.install({time:new Date('2026-12-14T10:00:00')}); await p.clock.pauseAt(new Date('2026-12-14T10:00:00'));
-  await ctx.addInitScript(()=>{ try{ localStorage.setItem('tdko-theme','dark'); localStorage.setItem('tdko-nocount','1'); }catch(e){} });
+  await ctx.addInitScript(()=>{ try{ localStorage.setItem('tdko-theme','dark'); localStorage.setItem('tdko-nocount','1'); localStorage.setItem('tdko-signhint','2026-12-14'); }catch(e){} });
   await ctx.route('**/api/**',r=>{ const u=new URL(r.request().url()), J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});   // example data, sent nowhere
     if(u.pathname==='/api/boards'){ const all=u.searchParams.get('span')==='all';
       return J({min:all?10:3,players:all?2418:1032,signedIn:true,rows:NAMES.map((n,k)=>({rank:k+1,name:n,plays:all?60-k*3:3+((k*5)%9),value:all?(91.4-k*1.7).toFixed(1):(97-k*2.4).toFixed(1),mv:all?MOVES[k]:undefined})),me:null}); }
@@ -22,13 +22,18 @@ const MOVES=[0,2,-1,'new',1,-2,0,3,-1,0];
     h=h.replace('const CHAR = 66,','let CHAR = 66,').replace('const wait = i ? HOLD : 0;','const wait = i && !window.__reel ? HOLD : 0;')
      .replace('function ask(){','window.__jump=(k,ms)=>{ cancelAnimationFrame(timer); cancelAnimationFrame(ffRaf); CHAR=ms; S=Array.from({length:k},()=>({ok:true,p:9})); i=k; ask(); };\nfunction ask(){');   // the reel can speed up the typing and skip the pause
     r.fulfill({response:res, body:h}); });
+  if(which==='overview'){   // a Multiplayer room with four mates in it, drawn by the real room engine (example names)
+    const E=await import(path.join(__dirname,'../../../../tdko-site/functions/api/mp/_engine.js')), room=E.newRoom('KICK','host-pid','Number 9',Date.now(),'1.1.1.1');
+    ['Playmaker','Super Sub','Target Man'].forEach((n,k)=>room.players.push({...room.players[0],pid:'p'+k,name:n}));
+    await ctx.addInitScript(()=>{ try{ localStorage.setItem('tdko-mp-pid','host-pid'); localStorage.setItem('tdko-mp-code','KICK'); }catch(e){} });
+    await ctx.route('**/api/mp/**',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,view:E.view(room,Date.now(),'host-pid')})})); }
   await p.goto(STAGE); await p.clock.runFor(50);
   const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',out]);
   const frame=()=>p.frames().find(f=>f!==p.mainFrame());
   let n=0; const shot=async()=>{ const buf=await p.screenshot({type:'jpeg',quality:92}); if(!ff.stdin.write(buf)) await new Promise(r=>ff.stdin.once('drain',r)); await p.clock.runFor(1000/FPS); n++; };
   const until=async s=>{ while(n<Math.round(s*FPS)) await shot(); };   // record up to s seconds into the reel
   const scene=s=>p.evaluate(s=>window.scene(s),s), click=sel=>frame().$eval(sel,e=>e.click());
-  const load=async u=>{ await p.evaluate(u=>window.frameSrc(u),u); await p.waitForTimeout(1500); await p.clock.runFor(300); };
+  const load=async u=>{ await p.evaluate(u=>new Promise(res=>{ const f=document.getElementById('f'); f.onload=()=>res(); window.frameSrc(u); }),u); await p.waitForTimeout(800); await p.clock.runFor(300); await p.evaluate(()=>window.hold(300)); };
   const END=(a,b,line)=>`<div class="layer end"><div class="logo">${a}<i>${b}</i></div><div class="big">${line}</div><div class="btn">TDKO.APP</div></div>`;
   if(which==='leaderboards'){
     // VO 0.0  "Think you know more football than your mates?"   2.4 "Now you can prove it."   4.6 "Free leaderboards for every game, every day."
@@ -63,6 +68,24 @@ const MOVES=[0,2,-1,'new',1,-2,0,3,-1,0];
     await scene({hl:[{t:'Guess the'},{t:'player.',a:1}],phone:1}); await jump(5,18); await until(14.6);
     await scene({hl:[{t:'Who'},{t:'scored?',a:1}],phone:1}); await jump(6,18); await until(17.6);
     await scene({extra:END('Counter','Attack','New daily game<br>Monday')}); await until(LEN);
+  }
+  if(which==='overview'){
+    // VO 0.0  "Reckon you've got ball knowledge?"   2.4 "This is The Daily Kick Off. Thirteen new football puzzles, every single day."
+    //    6.2  "Take on your mates from anywhere in Multiplayer, from our huge bank of questions."
+    //    10.0 "Cup Specials for football's big moments, like the 12 Days of Christmas and the FA Cup."
+    //    13.6 "Climb the leaderboards"   15.2 "and keep your streak going."   17.4 "Ball knowledge? Prove it. tdko dot app."
+    await load(SITE); await click('#dpBtn'); await p.clock.runFor(400); await frame().evaluate(()=>{ const d=document.getElementById('daily'); scrollTo(0,(d?d.getBoundingClientRect().top+scrollY:300)-90); });
+    await scene({mid:1,fs:128,hl:[{t:'Got'},{t:'ball'},{t:'knowledge?',a:1}],extra:'<div class="pod"><div data-rise="70">2</div><div class="one" data-rise="100">1</div><div data-rise="50">3</div></div>'}); await until(2.4);
+    await scene({hl:[{t:'13 puzzles.'},{t:'Every day.',a:1}],phone:1}); await until(4.6);
+    await frame().evaluate(()=>scrollBy({top:420,behavior:'instant'})); await until(6.2);
+    await scene({hl:[{t:'Play your'},{t:'mates.',a:1}],phone:1}); await p.evaluate(()=>window.blink()); for(let j=0;j<4;j++) await shot(); await load(SITE+'multiplayer.html');
+    await frame().evaluate(()=>{ const h=[...document.querySelectorAll('button,summary')].find(e=>/^players/i.test(e.textContent.trim())); if(h) h.click(); }); await p.clock.runFor(100); await p.evaluate(()=>window.hold(100)); await until(10.0);
+    await scene({hl:[{t:'Cup'},{t:'Specials.',a:1}],phone:1}); await p.evaluate(()=>window.blink()); for(let j=0;j<4;j++) await shot(); await load(SITE);
+    await frame().evaluate(()=>{ const d=document.getElementById('dpBtn'); if(d && d.getAttribute('aria-expanded')==='true') d.click(); });
+    await p.clock.runFor(100); await p.evaluate(()=>window.hold(100)); await frame().evaluate(()=>{ const g=document.querySelector('.modes'); scrollTo(0,(g?g.getBoundingClientRect().top+scrollY:300)-24); }); await until(13.6);
+    await scene({hl:[{t:'Top the'},{t:'table.',a:1}],phone:1}); await p.evaluate(()=>window.blink()); for(let j=0;j<4;j++) await shot(); await load(SITE+'leaderboards.html'); await frame().evaluate(()=>scrollTo(0,250)); await until(15.2);
+    await scene({hl:[{t:'Keep your'},{t:'streak.',a:1}],extra:'<div class="card"><div class="row"><div class="cell"><div class="k">Streak</div><div class="n on">12<small>DAYS</small></div></div><div class="cell"><div class="k">Best</div><div class="n">31<small>DAYS</small></div></div></div><div class="foot">Brag to <b>your mates</b>.</div></div>'}); await until(17.4);
+    await scene({extra:END('The Daily','Kick Off','Ball knowledge?<br>Prove it.')}); await until(LEN);
   }
   ff.stdin.end(); await new Promise(r=>ff.on('close',r));
   console.log(which, (n/FPS).toFixed(1)+'s', errs.length?errs:'no page errors'); await b.close();
