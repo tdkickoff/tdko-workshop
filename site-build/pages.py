@@ -109,6 +109,7 @@ open('/home/claude/site-build/privacy.html','w').write(page('Privacy', 'Your <i>
 open('/home/claude/site-build/training-ground.html','w').write(page('Training Ground', 'Training <i>Ground</i>', open('/home/claude/site-build/training_body.html').read()))
 # FAQ: one page, two tabs (Daily Puzzles / Multiplayer); #daily or #multiplayer picks the tab. The old Multiplayer FAQ address forwards here.
 FAQ_TABS = '''<style>
+.faqpanel details a{color:var(--ink);text-underline-offset:3px}
 .faqtabs{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);margin:0 0 14px}
 .faqtabs button{all:unset;box-sizing:border-box;text-align:center;padding:12px 8px;cursor:pointer;font:800 16px/1 var(--f-display);font-stretch:80%;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);background:var(--surface)}
 .faqtabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
@@ -128,7 +129,7 @@ FAQ_TABS = '''<style>
   addEventListener('hashchange',fromHash); fromHash();
 })();
 </script>'''
-open('/home/claude/site-build/faq.html','w').write(page('FAQ', 'The <i>FAQ</i>', FAQ_TABS))
+open('/home/claude/site-build/faq.html','w').write(page('FAQ', 'The <i>FAQ</i>', PV_SWITCH + FAQ_TABS))   # sign-in answers switch on with the launch, like the privacy notice
 open('/home/claude/site-build/multiplayer-faq.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=faq.html#multiplayer"><link rel="canonical" href="faq.html"><title>FAQ</title><script>location.replace("faq.html#multiplayer")</script></head><body><a href="faq.html#multiplayer">Multiplayer FAQ</a></body></html>')
 open('/home/claude/site-build/how-to-host.html','w').write(page('How to host', 'How to <i>host</i>', open('/home/claude/site-build/host_body.html').read()))
 open('/home/claude/site-build/tester.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=training-ground.html"><link rel="canonical" href="training-ground.html"><title>Training Ground</title></head><body><a href="training-ground.html">Training Ground</a></body></html>')
