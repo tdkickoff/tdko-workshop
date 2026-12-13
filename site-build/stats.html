@@ -32,7 +32,7 @@ input[type=date],select{font:inherit;font-family:var(--f-mono);font-size:13px;pa
 .btn.on{background:var(--ink);color:var(--bg)}
 .seg{display:flex}.seg .btn{flex:1;border-right-width:0}.seg .btn:last-child{border-right-width:1.5px}
 .filters .quick{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.filters .quick .btn{padding:0 4px}
-.filters .game{grid-column:1/3}.filters .view{grid-column:3/4}
+.filters .game{grid-column:1/-1}.filters .view{grid-column:3/4}
 @media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters .quick{grid-template-columns:repeat(3,minmax(0,1fr))}.filters .quick [data-q=all]{grid-column:span 3}.filters .game,.filters .view{grid-column:1/3}}
 /* charts */
 .chart{background:var(--surface);border:1px solid var(--line);padding:14px 12px 10px;position:relative}
@@ -71,9 +71,9 @@ td.na{color:var(--muted)}
 <div class="filters">
   <label><span class="eyebrow">From</span><input type="date" id="from"></label>
   <label><span class="eyebrow">To</span><input type="date" id="to"></label>
+  <div class="view"><span class="eyebrow" style="display:block;margin-bottom:4px">View by</span><div class="seg" id="grain"><button class="btn on" data-g="day" type="button">Day</button><button class="btn" data-g="week" type="button">Week</button><button class="btn" data-g="month" type="button">Month</button></div></div>
   <div class="quick" id="quick"><button class="btn" data-q="today" type="button">Today</button><button class="btn" data-q="yday" type="button">Yesterday</button><button class="btn" data-q="tw" type="button">This week</button><button class="btn" data-q="lw" type="button">Last week</button><button class="btn" data-q="tm" type="button">This month</button><button class="btn" data-q="lm" type="button">Last month</button><button class="btn" data-q="all" type="button">All time</button></div>
   <label class="game"><span class="eyebrow">Game</span><select id="game"></select></label>
-  <div class="view"><span class="eyebrow" style="display:block;margin-bottom:4px">View by</span><div class="seg" id="grain"><button class="btn on" data-g="day" type="button">Day</button><button class="btn" data-g="week" type="button">Week</button><button class="btn" data-g="month" type="button">Month</button></div></div>
 </div>
 
 <p class="note outage" id="outage" hidden></p>
