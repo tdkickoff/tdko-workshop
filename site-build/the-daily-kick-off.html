@@ -1051,7 +1051,9 @@ header.top{margin-bottom:-6px}
     try{ new MutationObserver(function(m,o){ o.disconnect(); hfit(); o.observe(mt,{childList:true,characterData:true,subtree:true}); }).observe(mt,{childList:true,characterData:true,subtree:true}); }catch(e){} }
   else { var tb2=bar.querySelector('.themebtn'); tb2.classList.add('in-head','floating'); w.style.position='relative'; var f0=w.firstElementChild; w.insertBefore(tb2, f0);
     /* line it up with the first line of the page (the back link) */
-    var pos=function(){ if(!f0) return; tb2.style.top=Math.max(0, f0.offsetTop + f0.offsetHeight/2 - 12)+'px'; }; pos(); addEventListener('resize',pos); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pos); }
+    /* the account button sits beside it on the same line (both 24px, centred on the back link) */
+    var pos=function(){ if(!f0) return; var lk=f0.querySelector('a')||f0, wr=w.getBoundingClientRect(), lr=lk.getBoundingClientRect(); var top=Math.max(0, lr.top-wr.top + lr.height/2 - 12)+'px'; tb2.style.top=top; var ab=w.querySelector(':scope > .accbtn'); if(ab) ab.style.top=top; }; window.tdkoHeadPos=pos;
+    pos(); addEventListener('resize',pos); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pos); }
   /* no black strip on public pages (owner, 6 Dec 2026): the counts live on the performance page only.
      Testers get Exit Training Ground on its own line under the header instead. */
   bar.hidden=true;
@@ -1073,7 +1075,7 @@ header.top{margin-bottom:-6px}
     else if(!signed && /^\/(index\.html)?$/.test(location.pathname)) try{ var d=new Date(), dk=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
       if(localStorage.getItem('tdko-signhint')!==dk){ localStorage.setItem('tdko-signhint',dk); ab.classList.add('hint'); ab.insertAdjacentHTML('beforeend','<span class="note" aria-hidden="true">Sign in free</span>');
         setTimeout(function(){ var n=ab.querySelector('.note'); if(n) n.remove(); ab.classList.remove('hint'); },5200); } }catch(e){}
-    var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); }catch(e){}
+    var hb=document.querySelector('.themebtn.in-head'); if(hb) hb.parentNode.insertBefore(ab, hb); if(window.tdkoHeadPos) tdkoHeadPos(); }catch(e){}
   /* testers only ever see Test day; the Exit tag locks this device again (holding page before launch, the real game after) */
   var TEST=!!window.TDKO_TEST;
   if(TEST) try{ var right=bar.querySelector('.sb-right');

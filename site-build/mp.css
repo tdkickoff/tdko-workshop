@@ -316,3 +316,6 @@ button.chatopt.locked .lk{margin:0;flex:none}
 .game input{flex:none}
 .game.soon{opacity:.5}.game .lkbox{flex:none;width:20px;height:20px;display:inline-grid;place-items:center;border:1.5px solid currentColor}
 .game .lk{flex:none;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+/* even 12px steps down the page: no gap for an empty message line, and the Support card follows the last button like any other block (owner, 13 Dec 2026) */
+.err:empty{display:none}
+body:not([data-mp="tv"]) main{padding-bottom:4px !important}
