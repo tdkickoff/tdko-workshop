@@ -36,23 +36,25 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:
 <div class="layer" id="extra"></div>
 <script>
 const $=id=>document.getElementById(id), ease=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
-const FADE=.35;   // every change crossfades over this many seconds
+const OUT=.22, IN=.32;   // old words fade out first, then the new ones fade in: never two on screen at once
 let S={}, P=null, t0=0;
 window.frameSrc=u=>{ $('f').src=u; };
-/* scene({hl:[{t,a}], phone:bool, extra:html}): the old headline and layer fade out while the new ones fade in; the phone fades only when it comes or goes */
-window.scene=s=>{ P=S; S=s; t0=performance.now();
-  const old=$('hl').cloneNode(true); old.id=''; old.className='hl old'; document.body.appendChild(old);
-  const oldX=$('extra').cloneNode(true); oldX.id=''; oldX.className='layer old'; document.body.appendChild(oldX);
+/* scene({hl:[{t,a}], phone:bool, extra:html}): old headline and layer fade out, then the new ones fade in; the phone fades only when it comes or goes */
+window.scene=s=>{ P=S; S=s; t0=performance.now()-(P.hl||P.extra||P.phone?0:OUT*1000);   // the opening scene skips the fade-out, so the hook is up straight away
+  document.querySelectorAll('.old').forEach(e=>e.remove());
+  const old=$('hl').cloneNode(true); old.id=''; old.classList.add('old'); document.body.appendChild(old);
+  const oldX=$('extra').cloneNode(true); oldX.id=''; oldX.classList.add('old'); document.body.appendChild(oldX);
   $('hl').className='hl'+(s.mid?' mid':'');
   $('hl').innerHTML=(s.hl||[]).map(l=>`<span class="${l.a?'a':''}">${l.t}</span>`).join('');
-  $('extra').innerHTML=s.extra||''; };
-/* the old words fade out first, then the new ones come in, so two lines never sit on top of each other */
-function tick(){ requestAnimationFrame(tick); const t=(performance.now()-t0)/1000, out=ease(t/(FADE*.5)), p=ease((t-FADE*.4)/(FADE*.6));
+  $('extra').innerHTML=s.extra||''; draw(); };   // draw at once, so the first frame never shows the new words at full strength
+function draw(){ const t=(performance.now()-t0)/1000, out=ease(t/OUT), p=ease((t-OUT)/IN);
   document.querySelectorAll('.old').forEach(e=>{ e.style.opacity=1-out; if(out>=1) e.remove(); });
-  [$('hl'),$('extra')].forEach(e=>{ e.style.opacity=p; e.style.transform=`translateY(${(1-p)*24}px)`; });
-  document.querySelectorAll('[data-drain]').forEach(e=>{ e.style.width=Math.max(0,100-100*t/(+e.dataset.drain))+'%'; });
-  document.querySelectorAll('[data-rise]').forEach((e,k)=>{ e.style.height=(+e.dataset.rise)*ease((t-.2-k*.15)/.6)+'%'; });
-  const ph=$('phone'), was=!!(P&&P.phone), now=!!S.phone; ph.style.opacity = now===was ? (now?1:0) : (now?p:1-p);
-  ph.style.transform = now&&!was ? `translateY(${(1-p)*80}px)` : 'none'; }
+  [$('hl'),$('extra')].forEach(e=>{ e.style.opacity=p; e.style.transform=`translateY(${(1-p)*20}px)`; });
+  document.querySelectorAll('#extra [data-drain]').forEach(e=>{ e.style.width=Math.max(0,100-100*t/(+e.dataset.drain))+'%'; });
+  document.querySelectorAll('#extra [data-rise]').forEach((e,k)=>{ e.style.height=(+e.dataset.rise)*ease((t-OUT-k*.12)/.6)+'%'; });
+  const ph=$('phone'), was=!!(P&&P.phone), now=!!S.phone;
+  ph.style.opacity = now===was ? (now?1:0) : (now?p:1-out);   // leaving: goes with the old words; arriving: comes with the new
+  ph.style.transform = now&&!was ? `translateY(${(1-p)*60}px)` : 'none'; }
+function tick(){ requestAnimationFrame(tick); draw(); }
 tick();
 </script></body></html>
