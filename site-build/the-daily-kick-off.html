@@ -418,6 +418,7 @@ var TDKO_PRO = (function(){
 .cupsp .baubles i{width:8px;height:8px}
 .cupsp .baubles{gap:3px}
 .cupsp .baubles{margin:0}
+.cupsp .livenow{padding-top:6px}
 .cupsp{margin-bottom:0}   /* sits under Daily Puzzles and Multiplayer (and their menus), 8px gaps via .wrap > .cupsp (owner, 8 Dec 2026) */
 </style>
 <div class="cupsp" id="cupsp"></div>
@@ -479,13 +480,12 @@ var TDKO_PRO = (function(){
   var CUP='<svg viewBox="0 0 32 40" width="20" height="25" aria-hidden="true"><g fill="#D5DCE6"><circle cx="16" cy="2.6" r="1.6"/><path d="M11.5 7.2Q16 2.8 20.5 7.2z"/><path d="M9 7.6h14l-.9 6.2Q21.3 19.2 16 20.2Q10.7 19.2 9.9 13.8z"/><rect x="14.6" y="20" width="2.8" height="4.6"/><rect x="12" y="24.4" width="8" height="2"/><path d="M10.4 27h11.2l1.4 5.6H9z"/><rect x="7" y="32.6" width="18" height="3.4" rx=".5"/></g><g fill="none" stroke="#D5DCE6" stroke-width="2.2" stroke-linecap="round"><path d="M9.6 8.6C2.6 6.4 1.4 15.6 10.6 15.4"/><path d="M22.4 8.6C29.4 6.4 30.6 15.6 21.4 15.4"/></g></svg>';
   var html='';
   if(xm && isLive(xm)){ var day=dayDiff(xm.start,today)+1;
-    html+='<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k"><span class="baubles" aria-hidden="true">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span>Day '+day+' of 12</span><b>12 Days of <i>Christmas</i></b></span>'
-      +'<span class="go">Play ›</span></a>';
+    html+='<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Day '+day+' of 12</span><span class="baubles" aria-hidden="true">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span><b>12 Days of <i>Christmas</i></b><span class="livenow"><i aria-hidden="true"></i>Live now</span></span></a>';
   } else if(xm){ var n=dayDiff(today,xm.start);
     html+='<a class="slim xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">'+n+' day'+(n===1?'':'s')+' to go</span><b>12 Days of <i>Christmas</i></b></span><span class="when">'+nice(xm.start)+'</span></a>';
   }
   if(other){ var cl=FAC(other)?' fac':'', ic=FAC(other)?CUP:'', nm=FAC(other)?other.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':other.name;
-    if(isLive(other)) html+='<a class="live'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">Cup Special · '+other.n+' puzzles</span><b>'+nm+'</b></span><span class="go">Play ›</span></a>';
+    if(isLive(other)) html+='<a class="live'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+other.n+' puzzles</span><b>'+nm+'</b><span class="livenow"><i aria-hidden="true"></i>Live now</span></span></a>';
     else if(other.tbc) html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">Date to come</span><b>'+nm+'</b></span><span class="when">Coming soon</span></a>';
     else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
   }
