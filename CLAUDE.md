@@ -126,11 +126,12 @@ git clone https://github.com/tdkickoff/tdko-site && cd tdko-site && git checkout
 Then run the full build and check `git status` in `tdko-site` shows no unexpected changes. Playwright and Chromium are pre-installed (don't reinstall).
 
 ## Scheduled tasks (account-level)
-Every scheduled task starts by reading this file (from the backup repo). Any new task must do the same, and must be added to this list. Active tasks as of 8 Dec 2026 (five):
+Every scheduled task starts by reading this file (from the backup repo). Any new task must do the same, and must be added to this list. Active tasks as of 13 Dec 2026 (six):
 - Daily live-stat check, 06:53: re-checks tomorrow's live puzzles (`functions/api/_live.js`).
 - Weekly Toughies, Sun 18:39: three cards added to the Social Kit.
 - Cup Special reminder, daily 08:34: emails/pushes a week before each event starts.
 - Mon 4 Jan 08:00: builds 12 Days Day 12 from Premier League gameweek 19 and goes live (pre-approved).
+- TDKO January build, one-off Sat 2 Jan 2027 10:17: drafts the daily puzzles for 15–31 Jan, the full Tiki-Taka-Toe stats rotation and the Champions League MD7/MD8 and FA Cup R4 Cup Specials, all to preview with sign-off pages.
 - Tiki-Taka-Toe stats grid, Mon and Thu 22:41: builds tomorrow's (Tue / Fri) stats grid from the last complete Premier League round. Draft to Training Ground until `bank/stats/APPROVED` exists, then live via `bank/stats/publish.sh` (grid data files only, never other preview work).
 
 ## Coming up
