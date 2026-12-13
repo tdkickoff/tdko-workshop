@@ -278,7 +278,11 @@ function tdkoSyncToday(){ try{ if(!localStorage.getItem('tdko-signed')) return;
   window.tdkoSynced = fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); }catch(e){} }
 function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) tdkoSyncToday();
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
-  const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>` : '';
+  const merged = TDKO_PCT_LIVE || window.TDKO_TEST;   // one card from Mon 14 Dec (Training Ground now); until then players keep the old streak messages
+  const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
+    : merged ? '' : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
+    : s.cur===1 ? '<div class="note">Day one. Come back tomorrow to make it two.</div>'
+    : '<div class="note">Play to full time tomorrow to start a streak.</div>';
   return `<section class="card streakcard"><div class="inner">
     <div class="sk${s.cur?' on':''}"><span class="eyebrow">Streak</span><b>${s.cur}<small>${day(s.cur)}</small></b></div>
     <div class="sk"><span class="eyebrow">Best</span><b>${s.best}<small>${day(s.best)}</small></b></div>
