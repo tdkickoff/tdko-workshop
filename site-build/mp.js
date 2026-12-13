@@ -10,6 +10,9 @@
   // game titles styled as on the Daily Puzzles page: condensed capitals, second word in the accent colour
   const TT = { fb: ['Fast', 'Break'], wtb: ["Who's That", 'Baller'], cs: ['Clean', 'Sweep'], rh: ['Ranked', 'Highly'] };
   const GT = g => `<span class="gt">${TT[g][0]} <i>${TT[g][1]}</i></span>`;
+  /* the other daily games, shown locked so hosts can see what's coming (owner, 13 Dec 2026) */
+  const SOON = [['Counter','Attack'],['Squad','Goals'],['Link Up','Play'],['In The','Mixer'],['Offside',''],['Top','Four'],['Tiki-Taka','-Toe'],['Shirt','Swap'],['Cup','Run']];
+  const LOCKED = () => SOON.map(([a, b]) => `<div class="game soon" aria-disabled="true"><div class="gh"><label><span class="lkbox">${LOCK}</span><span class="gt">${a}${b.startsWith('-') ? '' : ' '}<i>${b}</i></span></label><span class="lk">Soon</span></div></div>`).join('');
   const LAUNCH = Date.UTC(2026, 10, 30);  // Multiplayer opens to everyone at UK midnight on 30 Nov 2026 (the server checks too)
   const DESC = { fb: "You all get the same question and the same 10-second clock. A right answer scores 100, plus up to 50 more the quicker you are. When the clock hits zero, the next question starts.",
     wtb: "A new clue about the mystery player appears every 10 seconds. Name him on the first clue for 1,000, with 100 less for each clue after. Guess as often as you like; his surname is enough, his first name isn't.",
@@ -232,7 +235,7 @@
         ${V.mode === 'teams' ? '<button class="mini" data-a="shuffle">Shuffle teams</button>' : ''}${players}
         <label class="chatopt"><input type="checkbox" data-a="chat" ${V.chatOn !== false ? 'checked' : ''}> <span><b>Quick chat</b><small>Tap-to-send messages and emoji during the quiz</small></span></label>`)}
       ${sec('quiz', 'The quiz', `${Object.keys(GAMES).map(g => { const x = on(g); return `<div class="game ${x ? 'on' : ''}"><div class="gh"><label><input type="checkbox" data-a="g" data-g="${g}" ${x ? 'checked' : ''}> ${GT(g)}</label>${infoBtn(g)}</div>${infoBox(g)}
-        <div class="seg">${['s', 'm', 'l'].map(l => `<button data-a="len" data-g="${g}" data-l="${l}" class="${x && x.len === l ? 'on' : ''}" ${x ? '' : 'disabled'}>${LN[l]}<small>${LENS[g][l]} ${LENS[g][l] === 1 ? LENS[g].u.slice(0, -1) : LENS[g].u}</small><small class="t">about ${MIN(EST(g, l, np))}</small></button>`).join('')}</div></div>`; }).join('')}`, len)}`
+        <div class="seg">${['s', 'm', 'l'].map(l => `<button data-a="len" data-g="${g}" data-l="${l}" class="${x && x.len === l ? 'on' : ''}" ${x ? '' : 'disabled'}>${LN[l]}<small>${LENS[g][l]} ${LENS[g][l] === 1 ? LENS[g].u.slice(0, -1) : LENS[g].u}</small><small class="t">about ${MIN(EST(g, l, np))}</small></button>`).join('')}</div></div>`; }).join('')}${LOCKED()}`, len)}`
       : `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, players)}${sec('quiz', 'The quiz', `<ol class="plan">${games.map(x => `<li><div class="gh"><span>${GT(x.g)}<small class="pm">${LN[x.len]}, ${LENS[x.g][x.len]} ${LENS[x.g][x.len] === 1 ? LENS[x.g].u.slice(0, -1) : LENS[x.g].u} · about ${MIN(EST(x.g, x.len, np))}</small></span>${infoBtn(x.g)}</div>${infoBox(x.g)}</li>`).join('')}</ol>`, len)}<p class="note wait">Waiting for the host to kick off.</p>`;
     app.innerHTML = `<section class="codebox"><span class="eb">Room code</span><strong>${esc(V.code)}</strong>
         <button class="btn ghost" id="share">Share invite</button><p class="note">Others join at <b>${esc(link)}</b>. TV: open <b>tdko.app/tv</b>${V.tv ? ' · <span class="ok">TV connected</span>' : ''}</p></section>

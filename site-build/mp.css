@@ -313,3 +313,6 @@ button.chatopt.locked .lk{margin:0;flex:none}
 .sech button small{line-height:1;align-self:center}
 
 .busy .note a{color:var(--accent);font-weight:600}
+.game input{flex:none}
+.game.soon{opacity:.5}.game .lkbox{flex:none;width:20px;height:20px;display:inline-grid;place-items:center;border:1.5px solid currentColor}
+.game .lk{flex:none;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
