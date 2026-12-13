@@ -34,7 +34,8 @@ const MOVES=[0,2,-1,'new',1,-2,0,3,-1,0];
   const until=async s=>{ while(n<Math.round(s*FPS)) await shot(); };   // record up to s seconds into the reel
   const scene=s=>p.evaluate(s=>window.scene(s),s), click=sel=>frame().$eval(sel,e=>e.click());
   const load=async u=>{ await p.evaluate(u=>new Promise(res=>{ const f=document.getElementById('f'); f.onload=()=>res(); window.frameSrc(u); }),u); await p.waitForTimeout(800); await p.clock.runFor(300); await p.evaluate(()=>window.hold(300)); };
-  const swap=async(s,go)=>{ await scene({...s,swap:1}); for(let j=0;j<Math.round(.22*FPS);j++) await shot(); await go(); };   // go() runs while the screen is dark
+  const swap=async(s,go)=>{ const img=(await (await p.$('#phone .scr')).screenshot({type:'jpeg',quality:92})).toString('base64'); await p.evaluate(u=>window.cover(u),'data:image/jpeg;base64,'+img); await scene({...s,swap:1}); for(let j=0;j<Math.round(.22*FPS);j++) await shot(); await go(); };   // go() changes the page under a still of the old one, which then fades
+  const xfade=async go=>{ const img=(await (await p.$('#phone .scr')).screenshot({type:'jpeg',quality:92})).toString('base64'); await p.evaluate(u=>window.cover(u),'data:image/jpeg;base64,'+img); await go(); await p.evaluate(()=>window.fade()); };   // same headline, the page crossfades
   const glide=async(dy,sec)=>{ const k=Math.round(sec*FPS); for(let j=1;j<=k;j++){ const e=j/k, prev=(j-1)/k, ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; await frame().evaluate(d=>scrollBy(0,d),Math.round(dy*(ez(e)-ez(prev)))); await shot(); } };
   const END=(a,b,line)=>`<div class="layer end"><div class="logo">${a}<i>${b}</i></div><div class="big">${line}</div><div class="btn">TDKO.APP</div></div>`;
   if(which==='leaderboards'){
@@ -73,20 +74,22 @@ const MOVES=[0,2,-1,'new',1,-2,0,3,-1,0];
     await scene({extra:END('Counter','Attack','New daily game<br>Monday')}); await until(LEN);
   }
   if(which==='overview'){
-    // VO 0.0  "Reckon you've got ball knowledge?"   2.4 "This is The Daily Kick Off. Thirteen new football puzzles, every single day."
-    //    6.2  "Take on your mates from anywhere in Multiplayer, from our huge bank of questions."
-    //    10.0 "Cup Specials for football's big moments, like the 12 Days of Christmas and the FA Cup."
-    //    13.6 "Climb the leaderboards"   15.2 "and keep your streak going."   17.4 "Ball knowledge? Prove it. tdko dot app."
-    await load(SITE); await click('#dpBtn'); await p.clock.runFor(400); await frame().evaluate(()=>{ const d=document.getElementById('daily'); scrollTo(0,(d?d.getBoundingClientRect().top+scrollY:300)-90); });
-    await scene({mid:1,fs:128,hl:[{t:'Got'},{t:'ball'},{t:'knowledge?',a:1}],extra:'<div class="pod"><div data-rise="70">2</div><div class="one" data-rise="100">1</div><div data-rise="50">3</div></div>'}); await until(2.4);
-    await scene({hl:[{t:'13 puzzles.'},{t:'Every day.',a:1}],phone:1}); await until(3.6); await glide(520,1.8); await until(6.2);
+    // VO 0.0  "Reckon you've got ball knowledge?"          2.5  "Thirteen new football puzzles, every day."
+    //    5.3  "Take on your mates in Multiplayer."           8.1  "Cup Specials for the big moments."
+    //    10.9 "Climb the leaderboards."                      13.7 "And keep your streak alive."
+    //    16.5 "The Daily Kick Off. Prove it at tdko dot app."
+    await load(SITE); await click('#dpBtn'); await p.clock.runFor(400); await p.evaluate(()=>window.hold(400)); await frame().evaluate(()=>{ const d=document.getElementById('daily'); scrollTo(0,(d?d.getBoundingClientRect().top+scrollY:300)-90); });
+    await scene({mid:1,fs:128,hl:[{t:'Got'},{t:'ball'},{t:'knowledge?',a:1}],extra:'<div class="pod"><div data-rise="70">2</div><div class="one" data-rise="100">1</div><div data-rise="50">3</div></div>'}); await until(2.5);
+    await scene({hl:[{t:'13 puzzles.'},{t:'Every day.',a:1}],phone:1}); await glide(380,.8);   // the list, then a peek at three of the games
+    for(const [g,at] of [['tiki-taka-toe',3.3],['whos-that-baller',4.0],['cup-run',4.65]]){ await until(at); await xfade(async()=>{ await load(SITE+g+'.html'); await click('#go'); await p.clock.runFor(600); await p.evaluate(()=>window.hold(600)); }); }
+    await until(5.3);
     await swap({hl:[{t:'Play your'},{t:'mates.',a:1}],phone:1}, async()=>{ await load(SITE+'multiplayer.html');
-      await frame().evaluate(()=>{ const h=[...document.querySelectorAll('button,summary')].find(e=>/^players/i.test(e.textContent.trim())); if(h) h.click(); }); await p.clock.runFor(100); await p.evaluate(()=>window.hold(100)); }); await until(10.0);
-    await swap({hl:[{t:'Cup'},{t:'Specials.',a:1}],phone:1}, async()=>{ await load(SITE);
-      await frame().evaluate(()=>{ const d=document.getElementById('dpBtn'); if(d && d.getAttribute('aria-expanded')==='true') d.click(); }); await p.clock.runFor(100); await p.evaluate(()=>window.hold(100));
-      await frame().evaluate(()=>{ const g=document.querySelector('.modes'); scrollTo(0,(g?g.getBoundingClientRect().top+scrollY:300)-24); }); }); await until(13.6);
-    await swap({hl:[{t:'Top the'},{t:'table.',a:1}],phone:1}, async()=>{ await load(SITE+'leaderboards.html'); await frame().evaluate(()=>scrollTo(0,250)); }); await until(15.2);
-    await scene({hl:[{t:'Keep your'},{t:'streak.',a:1}],extra:'<div class="card"><div class="row"><div class="cell"><div class="k">Streak</div><div class="n on">12<small>DAYS</small></div></div><div class="cell"><div class="k">Best</div><div class="n">31<small>DAYS</small></div></div></div><div class="foot">Brag to <b>your mates</b>.</div></div>'}); await until(17.4);
+      await frame().evaluate(()=>{ const h=[...document.querySelectorAll('button,summary')].find(e=>/^players/i.test(e.textContent.trim())); if(h) h.click(); }); await p.clock.runFor(100); await p.evaluate(()=>window.hold(100)); }); await until(8.1);
+    // the FA Cup Third Round page itself (it opens to players on Fri 8 Jan; the reel opens it early, as the Training Ground can, with its tester bar hidden)
+    await swap({hl:[{t:'Cup'},{t:'Specials.',a:1}],phone:1}, async()=>{ await frame().evaluate(()=>localStorage.setItem('tdko-tester','4')); await load(SITE+'fa-cup.html');
+      await frame().evaluate(()=>{ localStorage.removeItem('tdko-tester'); const s=document.createElement('style'); s.textContent='#tg,#reset,.testerrow,.testertag{display:none!important}'; document.head.appendChild(s); }); }); await until(9.0); await glide(300,1.2); await until(10.9);
+    await swap({hl:[{t:'Top the'},{t:'table.',a:1}],phone:1}, async()=>{ await load(SITE+'leaderboards.html'); await frame().evaluate(()=>scrollTo(0,250)); }); await until(13.7);
+    await scene({hl:[{t:'Keep your'},{t:'streak.',a:1}],extra:'<div class="card"><div class="row"><div class="cell"><div class="k">Streak</div><div class="n on">12<small>DAYS</small></div></div><div class="cell"><div class="k">Best</div><div class="n">31<small>DAYS</small></div></div></div><div class="foot">Brag to <b>your mates</b>.</div></div>'}); await until(16.5);
     await scene({extra:END('The Daily','Kick Off','Ball knowledge?<br>Prove it.')}); await until(LEN);
   }
   ff.stdin.end(); await new Promise(r=>ff.on('close',r));
