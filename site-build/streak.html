@@ -2,6 +2,7 @@
 /* streaks: kept on this device only, read from the daily status the games already save */
 .streakcard .inner{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
 .pctcard .tdko-pct{padding:14px 20px;font-size:15px;color:var(--muted)}.pctcard .tdko-pct b{color:var(--ink);font-family:var(--f-display);font-weight:900;font-size:19px}
+.pctcard .tdko-lb{margin-top:8px}.pctcard .tdko-lb a{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);text-underline-offset:3px;white-space:nowrap}
 .streakcard .sk{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
 .streakcard .sk+.sk{border-left:1px solid var(--line)}
 .streakcard .sk b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:52px;line-height:.85;font-variant-numeric:tabular-nums}
@@ -51,16 +52,24 @@ function tdkoPctFill(gid, day, score){
   const send = !window.TDKO_TEST && vid && !(typeof REPLAY!=='undefined' && REPLAY) && localStorage.getItem('tdko-nocount')!=='1';
   const req = send ? fetch('/api/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game:gid,score})})
                    : fetch(`/api/score?day=${day}&game=${gid}&score=${score}`);
-  req.then(r=>r.json()).then(o=>{ el.innerHTML = o.beat==null ? `Check back later to see how you compare (${o.n||0} of 20 players so far today).`
-      : `You beat <b>${o.beat}%</b> of today's players.`; }).catch(()=>{ el.remove(); });
+  req.then(r=>r.json()).then(o=>{ el.innerHTML = o.beat==null ? 'How you compare shows once 20 have played today.'
+      : `You beat <b>${o.beat}%</b> of today's players.`; tdkoBoardLine(el, gid, day); }).catch(()=>{ el.remove(); });
 }
+/* under the percentile: signed in, your place on today's leaderboard if you're in the top 100, and a link to it; signed out, a link to sign in */
+function tdkoBoardLine(el, gid, day){ let signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  const add=html=>el.insertAdjacentHTML('beforeend', `<div class="tdko-lb">${html}</div>`), link=`?game=${gid}`;
+  if(!signed) return add(`<a href="account.html${link}">Sign in for the leaderboard ▸</a>`);
+  const nth=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+  (window.tdkoSynced||Promise.resolve()).then(()=>fetch(`/api/boards?game=${gid}&span=today&day=${day}`,{credentials:'same-origin'})).then(r=>r.json())
+    .then(o=>add((o.me && o.me.rank<=100 ? `You're <b>${nth(o.me.rank)}</b> on today's leaderboard. ` : '')+`<a href="leaderboards.html${link}">Leaderboard ▸</a>`))
+    .catch(()=>add(`<a href="leaderboards.html${link}">Leaderboard ▸</a>`)); }
 /* signed-in players: send today's result to their account so it follows them to other devices and counts on the leaderboards */
 function tdkoSyncToday(){ try{ if(!localStorage.getItem('tdko-signed')) return;
   const today=tdkoDateKey(new Date()), plays={};
   for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i)||''; if(!k.startsWith('tdko:'+today+'#')) continue;
     const o=JSON.parse(localStorage.getItem(k)||'{}'); for(const g in o){ const r=o[g]; if(r && (r.status==='done'||r.status==='open')) (plays[today]=plays[today]||{})[g]={status:r.status,score:r.score,gaveUp:!!r.gaveUp}; } }
-  fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); }catch(e){} }
-function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) setTimeout(tdkoSyncToday, 0);
+  window.tdkoSynced = fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); }catch(e){} }
+function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) tdkoSyncToday();
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
   const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
     : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`

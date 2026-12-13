@@ -265,7 +265,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .procard{background:var(--surface);border:1.5px solid var(--gold);box-shadow:inset 0 -4px 0 var(--gold);margin:14px 0 0}
 .procard.fold{margin:-10px 0 0}   /* the menu column has an 18px gap; -10 makes it sit 8px under the mode buttons, like a third button */
 .procard .phd i,.procard .phd b i{color:var(--gold)}
-.procard.fold .phd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 16px;min-height:77px}
+.procard.fold .phd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 16px;min-height:77px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28)}
 .procard.fold .phd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .procard.fold .phd .pl{display:flex;flex-direction:column;gap:2px}
 .procard.fold .phd b{font-size:clamp(18px,5.2vw,22px)}
@@ -302,7 +302,7 @@ var TDKO_PRO = (function(){
     var body='<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
       + (title?'<div class="pfoot">'+title+'</div>':'');
     if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon" data-keys="'+keys.join(',')+'"><button type="button" class="phd" aria-haspopup="dialog" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, archive &amp; more <span class="chev" aria-hidden="true">▸</span></small></span><span class="prosoon">Coming soon</span></button></section>';
-    return '<section class="procard" aria-label="TDKO Pro, coming soon"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
+    return '<section class="procard" aria-label="TDKO Pro, coming soon" data-born="'+Date.now()+'"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
   function sheet(k){ var f=F[k]; if(!f) return; var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
     m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>'+f[0]+'</h2><p>'+f[2]+'</p><ul>'+f[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
     document.body.appendChild(m); var close=function(){ m.remove(); };
@@ -316,7 +316,10 @@ var TDKO_PRO = (function(){
     document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
   document.addEventListener('click',function(e){ var f=e.target.closest && e.target.closest('[data-profold]');
     if(f){ overview((f.closest('.procard').getAttribute('data-keys')||'').split(',')); return; }
-    var t=e.target.closest && e.target.closest('[data-pro]'); if(t){ e.preventDefault(); sheet(t.getAttribute('data-pro')); } });
+    var t=e.target.closest && e.target.closest('[data-pro]'); if(!t) return; e.preventDefault();
+    /* a tap that finished a game can land on the card as it appears under the finger: ignore taps in its first second */
+    var c=t.closest('[data-born]'); if(c && Date.now()-(+c.getAttribute('data-born'))<1000) return;
+    sheet(t.getAttribute('data-pro')); });
   return {card:card, sheet:sheet};
 })();
 </script>

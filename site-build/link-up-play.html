@@ -224,6 +224,7 @@ textarea.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font
 /* streaks: kept on this device only, read from the daily status the games already save */
 .streakcard .inner{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
 .pctcard .tdko-pct{padding:14px 20px;font-size:15px;color:var(--muted)}.pctcard .tdko-pct b{color:var(--ink);font-family:var(--f-display);font-weight:900;font-size:19px}
+.pctcard .tdko-lb{margin-top:8px}.pctcard .tdko-lb a{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);text-underline-offset:3px;white-space:nowrap}
 .streakcard .sk{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
 .streakcard .sk+.sk{border-left:1px solid var(--line)}
 .streakcard .sk b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:52px;line-height:.85;font-variant-numeric:tabular-nums}
@@ -273,16 +274,24 @@ function tdkoPctFill(gid, day, score){
   const send = !window.TDKO_TEST && vid && !(typeof REPLAY!=='undefined' && REPLAY) && localStorage.getItem('tdko-nocount')!=='1';
   const req = send ? fetch('/api/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game:gid,score})})
                    : fetch(`/api/score?day=${day}&game=${gid}&score=${score}`);
-  req.then(r=>r.json()).then(o=>{ el.innerHTML = o.beat==null ? `Check back later to see how you compare (${o.n||0} of 20 players so far today).`
-      : `You beat <b>${o.beat}%</b> of today's players.`; }).catch(()=>{ el.remove(); });
+  req.then(r=>r.json()).then(o=>{ el.innerHTML = o.beat==null ? 'How you compare shows once 20 have played today.'
+      : `You beat <b>${o.beat}%</b> of today's players.`; tdkoBoardLine(el, gid, day); }).catch(()=>{ el.remove(); });
 }
+/* under the percentile: signed in, your place on today's leaderboard if you're in the top 100, and a link to it; signed out, a link to sign in */
+function tdkoBoardLine(el, gid, day){ let signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  const add=html=>el.insertAdjacentHTML('beforeend', `<div class="tdko-lb">${html}</div>`), link=`?game=${gid}`;
+  if(!signed) return add(`<a href="account.html${link}">Sign in for the leaderboard ▸</a>`);
+  const nth=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+  (window.tdkoSynced||Promise.resolve()).then(()=>fetch(`/api/boards?game=${gid}&span=today&day=${day}`,{credentials:'same-origin'})).then(r=>r.json())
+    .then(o=>add((o.me && o.me.rank<=100 ? `You're <b>${nth(o.me.rank)}</b> on today's leaderboard. ` : '')+`<a href="leaderboards.html${link}">Leaderboard ▸</a>`))
+    .catch(()=>add(`<a href="leaderboards.html${link}">Leaderboard ▸</a>`)); }
 /* signed-in players: send today's result to their account so it follows them to other devices and counts on the leaderboards */
 function tdkoSyncToday(){ try{ if(!localStorage.getItem('tdko-signed')) return;
   const today=tdkoDateKey(new Date()), plays={};
   for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i)||''; if(!k.startsWith('tdko:'+today+'#')) continue;
     const o=JSON.parse(localStorage.getItem(k)||'{}'); for(const g in o){ const r=o[g]; if(r && (r.status==='done'||r.status==='open')) (plays[today]=plays[today]||{})[g]={status:r.status,score:r.score,gaveUp:!!r.gaveUp}; } }
-  fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); }catch(e){} }
-function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) setTimeout(tdkoSyncToday, 0);
+  window.tdkoSynced = fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); }catch(e){} }
+function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) tdkoSyncToday();
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
   const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
     : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
@@ -325,7 +334,7 @@ function tdkoPlay(day, game, event, gaveUp){ try{ if(window.TDKO_TEST || !day ||
 .procard{background:var(--surface);border:1.5px solid var(--gold);box-shadow:inset 0 -4px 0 var(--gold);margin:14px 0 0}
 .procard.fold{margin:-10px 0 0}   /* the menu column has an 18px gap; -10 makes it sit 8px under the mode buttons, like a third button */
 .procard .phd i,.procard .phd b i{color:var(--gold)}
-.procard.fold .phd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 16px;min-height:77px}
+.procard.fold .phd{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 16px;min-height:77px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28)}
 .procard.fold .phd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .procard.fold .phd .pl{display:flex;flex-direction:column;gap:2px}
 .procard.fold .phd b{font-size:clamp(18px,5.2vw,22px)}
@@ -362,7 +371,7 @@ var TDKO_PRO = (function(){
     var body='<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
       + (title?'<div class="pfoot">'+title+'</div>':'');
     if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon" data-keys="'+keys.join(',')+'"><button type="button" class="phd" aria-haspopup="dialog" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, archive &amp; more <span class="chev" aria-hidden="true">▸</span></small></span><span class="prosoon">Coming soon</span></button></section>';
-    return '<section class="procard" aria-label="TDKO Pro, coming soon"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
+    return '<section class="procard" aria-label="TDKO Pro, coming soon" data-born="'+Date.now()+'"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
   function sheet(k){ var f=F[k]; if(!f) return; var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
     m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>'+f[0]+'</h2><p>'+f[2]+'</p><ul>'+f[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
     document.body.appendChild(m); var close=function(){ m.remove(); };
@@ -376,7 +385,10 @@ var TDKO_PRO = (function(){
     document.addEventListener('keydown',function esc(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',esc); } }); }
   document.addEventListener('click',function(e){ var f=e.target.closest && e.target.closest('[data-profold]');
     if(f){ overview((f.closest('.procard').getAttribute('data-keys')||'').split(',')); return; }
-    var t=e.target.closest && e.target.closest('[data-pro]'); if(t){ e.preventDefault(); sheet(t.getAttribute('data-pro')); } });
+    var t=e.target.closest && e.target.closest('[data-pro]'); if(!t) return; e.preventDefault();
+    /* a tap that finished a game can land on the card as it appears under the finger: ignore taps in its first second */
+    var c=t.closest('[data-born]'); if(c && Date.now()-(+c.getAttribute('data-born'))<1000) return;
+    sheet(t.getAttribute('data-pro')); });
   return {card:card, sheet:sheet};
 })();
 </script>
