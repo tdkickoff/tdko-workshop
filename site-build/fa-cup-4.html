@@ -225,8 +225,11 @@ textarea.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font
 <style>
 /* streaks: kept on this device only, read from the daily status the games already save */
 .streakcard .inner{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
-.pctcard .tdko-pct{padding:14px 20px;font-size:15px;color:var(--muted)}.pctcard .tdko-pct b{color:var(--ink);font-family:var(--f-display);font-weight:900;font-size:19px}
-.pctcard .tdko-lb{margin-top:8px}.pctcard .tdko-lb a{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+.streakcard .tdko-pct{grid-column:1/-1;border-top:1px solid var(--line);padding:14px 20px 12px;font-size:15px;color:var(--muted)}
+.streakcard .tdko-pct b,.streakcard .tdko-lb b{color:var(--ink);font-family:var(--f-display);font-weight:900;font-size:19px;font-stretch:normal;letter-spacing:0;text-transform:none}
+.streakcard .tdko-bar{height:8px;background:var(--line);margin-top:10px;position:relative}.streakcard .tdko-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.streakcard .tdko-lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.streakcard .tdko-lb a{margin-left:auto;font-weight:600;color:var(--ink);text-underline-offset:3px;white-space:nowrap}
 .streakcard .sk{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
 .streakcard .sk+.sk{border-left:1px solid var(--line)}
 .streakcard .sk b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:52px;line-height:.85;font-variant-numeric:tabular-nums}
@@ -268,7 +271,7 @@ function tdkoPctSlot(gid){
       const r=JSON.parse(localStorage.getItem(k)||'{}')[gid]; if(r && r.status==='done' && !r.gaveUp && Number.isInteger(r.score)){ day=today; score=r.score; } } }catch(e){}
   if(score===null) return '';
   setTimeout(()=>tdkoPctFill(gid, day, score), 0);
-  return `<section class="card pctcard"><div class="tdko-pct" id="tdko-pct-${gid}">Comparing with today's players…</div></section>`;
+  return `<div class="tdko-pct" id="tdko-pct-${gid}">Comparing with today's players…</div>`;
 }
 function tdkoPctFill(gid, day, score){
   const el=document.getElementById('tdko-pct-'+gid); if(!el) return;
@@ -277,15 +280,15 @@ function tdkoPctFill(gid, day, score){
   const req = send ? fetch('/api/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game:gid,score})})
                    : fetch(`/api/score?day=${day}&game=${gid}&score=${score}`);
   req.then(r=>r.json()).then(o=>{ el.innerHTML = o.beat==null ? 'How you compare shows once 20 have played today.'
-      : `You beat <b>${o.beat}%</b> of today's players.`; tdkoBoardLine(el, gid, day); }).catch(()=>{ el.remove(); });
+      : `You beat <b>${o.beat}%</b> of today's players.<div class="tdko-bar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,o.beat))}%"></i></div>`; tdkoBoardLine(el, gid, day); }).catch(()=>{ el.remove(); });
 }
-/* under the percentile: signed in, your place on today's leaderboard if you're in the top 100, and a link to it; signed out, a link to sign in */
+/* last line of the card: signed in, your place on today's leaderboard if you're in the top 100 and a link to it; signed out, a link to sign in */
 function tdkoBoardLine(el, gid, day){ let signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
   const add=html=>el.insertAdjacentHTML('beforeend', `<div class="tdko-lb">${html}</div>`), link=`?game=${gid}`;
   if(!signed) return add(`<a href="account.html${link}">Sign in for the leaderboard ▸</a>`);
   const nth=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
   (window.tdkoSynced||Promise.resolve()).then(()=>fetch(`/api/boards?game=${gid}&span=today&day=${day}`,{credentials:'same-origin'})).then(r=>r.json())
-    .then(o=>add((o.me && o.me.rank<=100 ? `You're <b>${nth(o.me.rank)}</b> on today's leaderboard. ` : '')+`<a href="leaderboards.html${link}">Leaderboard ▸</a>`))
+    .then(o=>add((o.me && o.me.rank<=100 ? `<span><b>${nth(o.me.rank)}</b> on today's board</span>` : '')+`<a href="leaderboards.html${link}">Leaderboard ▸</a>`))
     .catch(()=>add(`<a href="leaderboards.html${link}">Leaderboard ▸</a>`)); }
 /* signed-in players: send today's result to their account so it follows them to other devices and counts on the leaderboards */
 function tdkoSyncToday(){ try{ if(!localStorage.getItem('tdko-signed')) return;
@@ -295,14 +298,11 @@ function tdkoSyncToday(){ try{ if(!localStorage.getItem('tdko-signed')) return;
   window.tdkoSynced = fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); }catch(e){} }
 function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) tdkoSyncToday();
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
-  const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
-    : s.cur>=2 ? `<div class="note">${s.cur} in a row. Come back tomorrow to keep it going.</div>`
-    : s.cur===1 ? '<div class="note">Day one. Come back tomorrow to make it two.</div>'
-    : '<div class="note">Play to full time tomorrow to start a streak.</div>';
+  const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>` : '';
   return `<section class="card streakcard"><div class="inner">
     <div class="sk${s.cur?' on':''}"><span class="eyebrow">Streak</span><b>${s.cur}<small>${day(s.cur)}</small></b></div>
     <div class="sk"><span class="eyebrow">Best</span><b>${s.best}<small>${day(s.best)}</small></b></div>
-    ${note}</div></section>` + tdkoPctSlot(gid) + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','archive','extra'], '', {stats:'Your stats'}) : '');
+    ${note}${tdkoPctSlot(gid)}</div></section>` + (typeof TDKO_PRO!=='undefined' ? TDKO_PRO.card(['stats','archive','extra'], '', {stats:'Your stats'}) : '');
 }
 </script>
 <script>
