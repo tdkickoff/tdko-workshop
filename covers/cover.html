@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>
-/* Social profile covers in the site's dark pitch theme. ?f=x (1500x500), fb (1640x924, text kept in the middle 1640x624 band that desktop shows), tt (1080x1920). */
+/* Social profile covers in the site's dark pitch theme. ?f=x (1500x500), fb (1640x924, text kept in the middle 1640x624 band that desktop shows), tt (1080x1920 pinned post), tb (TikTok profile background 1920x1080: only a middle strip about 2.8:1 shows, round buttons at its left and right ends). */
 :root{--bg:#0B110E;--ink:#EAF0EC;--mute:#8FA59A;--acc:#34D27F;--line:#1A2820}
 *{box-sizing:border-box;margin:0}
 html,body{overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
@@ -22,7 +22,7 @@ html,body{overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inte
 .c{background:#0891B2}.c svg{color:#BDEFF8}
 .o{background:#C2410C}.o svg{color:#FED7AA}
 /* layouts */
-body.x{width:1500px;height:500px} body.fb{width:1640px;height:924px} body.tt{width:1080px;height:1920px}
+body.x{width:1500px;height:500px} body.tb{width:1920px;height:1080px} body.fb{width:1640px;height:924px} body.tt{width:1080px;height:1920px}
 .x .wrap{left:70px;right:70px;top:56px;bottom:56px;gap:56px;align-items:center}
 .x .l{width:520px;display:flex;flex-direction:column;gap:22px;align-self:flex-start}
 .x .logo{font-size:84px}.x .tag{font-size:38px}.x .url{font-size:24px}
@@ -38,6 +38,10 @@ body.x{width:1500px;height:500px} body.fb{width:1640px;height:924px} body.tt{wid
 .tt .l{display:flex;flex-direction:column;gap:40px}
 .tt .logo{font-size:150px}.tt .tag{font-size:76px}.tt .url{font-size:40px}
 .tt .tiles{grid-template-columns:1fr 1fr;font-size:30px;flex:1;gap:22px}.tt .tiles .t:first-child{grid-column:span 2}
+.tb .wrap{left:230px;right:230px;top:300px;bottom:300px;justify-content:center;flex-direction:column;align-items:center;gap:30px;text-align:center}
+.tb .l{display:flex;flex-direction:column;align-items:center;gap:14px}
+.tb .logo{font-size:100px;white-space:nowrap}.tb .logo i{display:inline}.tb .logo i::before,.tb .tag b::before{content:' '}.tb .tag{font-size:46px}.tb .tag br{display:none}.tb .url{display:none}
+.tb .tiles{width:100%;grid-template-columns:repeat(5,1fr);font-size:19px;height:190px;flex:none}.tb .t{text-align:left}
 .cta{font-family:"Inter Display";font-weight:900;text-transform:uppercase;background:var(--acc);color:#06110B;align-self:flex-start;padding:.35em .7em;font-size:52px}
 </style></head><body>
 <svg class="pitch" id="pitch" aria-hidden="true"></svg>
