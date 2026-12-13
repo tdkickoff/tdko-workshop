@@ -255,7 +255,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
     <p class="lede"><span class="dpl"><span id="ng">Nine</span> puzzles on today's fixture list. Get them all to full time before the next round drops at midnight.</span><span class="mpl"><span class="ngw">Twelve</span> football puzzles. New every midnight.</span></p>
   </section>
 
-  <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small><span class="livenow"><i aria-hidden="true"></i>Live now</span></a><a class="mpmode" id="mpBtn" href="#mpmenu" aria-controls="mpmenu" aria-expanded="false"><b>Multiplayer</b><small>Play with friends <span class="chev" aria-hidden="true">▾</span></small><span class="livenow"><i aria-hidden="true"></i>Live now</span></a></nav>
+  <script>if(Date.now()>=Date.UTC(2026,10,30))document.documentElement.classList.add('mp-live');</script><nav class="modes" aria-label="Choose how to play"><a class="dpmode" id="dpBtn" href="#daily" aria-controls="daily" aria-expanded="false"><b>Daily Puzzles</b><small>New every midnight <span class="chev" aria-hidden="true">▾</span></small><svg class="tic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/><rect x="7" y="13" width="4" height="4" fill="currentColor"/></svg><span class="livenow"><i aria-hidden="true"></i>Live now</span></a><a class="mpmode" id="mpBtn" href="#mpmenu" aria-controls="mpmenu" aria-expanded="false"><b>Multiplayer</b><small>Play with friends <span class="chev" aria-hidden="true">▾</span></small><svg class="tic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5" width="9" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="9" height="15" rx="1.5" fill="currentColor"/><circle cx="6.5" cy="17" r="1" fill="currentColor"/></svg><span class="livenow"><i aria-hidden="true"></i>Live now</span></a></nav>
 <!--tdko-pro-->
 <style>
 /* TDKO Pro "coming soon" previews. Locked, faded, badged; a tap explains the feature */
@@ -302,7 +302,7 @@ var TDKO_PRO = (function(){
   function card(keys, title, labels, fold){ labels=labels||{};
     var body='<div class="pgrid">'+keys.map(function(k,i){ return tile(k,labels[k], keys.length%2===1 && i===keys.length-1); }).join('')+'</div>'
       + (title?'<div class="pfoot">'+title+'</div>':'');
-    if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon" data-keys="'+keys.join(',')+'"><button type="button" class="phd" aria-haspopup="dialog" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, archive &amp; more <span class="chev" aria-hidden="true">▸</span></small></span><span class="prosoon">Coming soon</span></button></section>';
+    if(fold) return '<section class="procard fold" aria-label="TDKO Pro, coming soon" data-keys="'+keys.join(',')+'"><button type="button" class="phd" aria-haspopup="dialog" data-profold><span class="pl"><b>TDKO <i>Pro</i></b><small>Stats, archive &amp; more <span class="chev" aria-hidden="true">▸</span></small></span><span class="prosoon">Coming soon</span><svg class="tic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/></svg></button></section>';
     return '<section class="procard" aria-label="TDKO Pro, coming soon" data-born="'+Date.now()+'"><div class="phd"><b>TDKO <i>Pro</i></b><span class="prosoon">Coming soon</span></div>'+body+'</section>'; }
   function sheet(k){ var f=F[k]; if(!f) return; var m=document.createElement('div'); m.className='prosheet'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
     m.innerHTML='<div class="box"><span class="eb">'+LOCK+' TDKO Pro <span class="prosoon">Coming soon</span></span><h2>'+f[0]+'</h2><p>'+f[2]+'</p><ul>'+f[3].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><button type="button" id="proOk">Got it</button></div>';
@@ -551,7 +551,7 @@ async function tdkoCupCard(o){
 </script>
 <!--/tdko-cupsp-->
 <div class="duo"><script>document.write(TDKO_PRO.card(["archive","stats","extra","mp"],"",null,true));</script>
-<a class="lbtile" href="leaderboards.html" id="lbTile"><span class="pl"><b>Leaderboards</b><small>Today &amp; all-time ▸</small></span><span class="livenow acc"><i aria-hidden="true"></i>Live now</span><span class="prosoon">Coming soon</span></a></div>
+<a class="lbtile" href="leaderboards.html" id="lbTile"><span class="pl"><b>Leaderboards</b><small>Today &amp; all-time ▸</small></span><svg class="tic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z" fill="currentColor"/><path d="M12 1.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg><span class="livenow acc"><i aria-hidden="true"></i>Live now</span><span class="prosoon">Coming soon</span></a></div>
 <style>
 /* bottom row of the home grid (owner, 11 Dec 2026): TDKO Pro beside the free Leaderboards; Pro opens across the full width */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:-10px 0 0}
@@ -561,6 +561,11 @@ async function tdkoCupCard(o){
 .lbtile{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:10px 14px 12px;text-decoration:none;color:#fff;
   background:var(--lbc);border:1.5px solid var(--ink);box-shadow:inset 0 -4px 0 rgba(0,0,0,.28)}   /* deep cyan: Leaderboards' own colour (owner, 11 Dec 2026), apart from Daily green, Multiplayer blue, Pro gold and Cup Special purple */
 .lbtile{--lbc:#0891B2}
+/* small icon bottom right of every home tile, as on the Cup Special tiles */
+.modes a .tic,.lbtile .tic,.duo .procard.fold .phd .tic{position:absolute;right:12px;bottom:14px}
+.modes a.dpmode .tic{color:#B6F2CC}.modes a.mpmode .tic{color:#C9D8FF}   /* a pale tint of each tile's own colour, like the Cup Special icons */
+.lbtile{position:relative}.lbtile .tic{color:#BDEFF8}
+.duo .procard.fold .phd{position:relative}.duo .procard.fold .phd .tic{color:#F6D77A}
 .lbtile .pl{display:flex;flex-direction:column;gap:2px}
 .lbtile b,.duo .procard.fold .phd b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:clamp(15px,4.3vw,19px);text-transform:uppercase;line-height:1}
 .lbtile small{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.85)}
