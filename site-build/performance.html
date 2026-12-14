@@ -47,7 +47,7 @@ input[type=date],select{font:inherit;font-family:var(--f-mono);font-size:13px;pa
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--accent)}
 :root{--stack2:#B7C3BB}:root[data-tdko="dark"]{--stack2:#3C4B43}
 .legend i.lo{background:var(--stack2)}
-.chart text.vl{font:600 9.5px var(--f-mono);fill:var(--ink)}.chart text.vl.in{fill:var(--surface)}
+.chart text.vl{font:600 9.5px var(--f-mono);fill:var(--ink)}.chart text.vl.in{fill:var(--surface)}.chart text.vl:not(.in){paint-order:stroke;stroke:var(--surface);stroke-width:3px}
 .legend i.ln{width:16px;height:2px;border-radius:0;background:var(--ink);position:relative}
 .legend i.ln::after{content:'';position:absolute;left:4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
 .chart svg{display:block;overflow:visible}
@@ -188,7 +188,7 @@ body{margin-top:0}
 
 <details class="sec" id="sec-reach" open><summary><h2>Visitors who finished</h2></summary>
 <div class="chart" id="c6">
-  <div class="legend"><span><i></i>Finished at least one</span><span><i class="lo"></i>Didn't finish one</span></div>
+  <div class="legend"><span><i></i>Finished at least one</span><span><i class="lo"></i>Didn't finish one</span><span><i class="ln"></i>Finished %</span></div>
   <div class="plot"></div><div class="tip"></div></div>
 </details>
 
@@ -386,7 +386,7 @@ function draw(){ const j=S.data; if(!j) return;
   const DS=periods().map(k=>{ const s=SI[k]; return {k, si:before(k)?null:(s?s.si:0), na:before(k)?null:(s?s.na:0)}; });
   combo('c5',DS,{bar:x=>x.si,line:x=>x.na,barName:'Sign-ins',lineName:'New accounts',tip:x=>[['Sign-ins',x.si==null?'–':fmt(x.si)],['New accounts',x.na==null?'–':fmt(x.na)]]});
   /* chart: unique visitors split by whether they reached full time (finished or gave up) in at least one game that day (owner, 14 Dec 2026) */
-  combo('c6',D,{labels:true,stack:[x=>x.vf||0,x=>Math.max(0,(x.vu||0)-(x.vf||0))],barName:'Unique visits',
+  combo('c6',D,{labels:true,pct:true,line:x=>pct(x.vf||0,x.vu||0),lineName:'Finished %',stack:[x=>x.vf||0,x=>Math.max(0,(x.vu||0)-(x.vf||0))],barName:'Unique visits',
     tip:x=>{ const f=x.vf||0, u=x.vu||0, r=pct(f,u); return [['Unique visits',fmt(u)],['Finished at least one',fmt(f)+(r===null?'':' ('+r+'%)')],["Didn't finish one",fmt(Math.max(0,u-f))]]; }});
   /* Fri 20 Nov outage note, shown when the dates include that day. Times come from the gap in new-device records. */
   const o=j.outage, on=o&&o.hours>=1&&S.from<='2026-11-20'&&S.to>='2026-11-20', hm=t=>t.slice(11,16), dd=t=>dm(t.slice(0,10));
