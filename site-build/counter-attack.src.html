@@ -136,6 +136,12 @@ main{display:flex;flex-direction:column;gap:14px}
 .share.share-top{margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .share.share-top .btn{margin:0 0 2px;width:100%;padding-top:12px;padding-bottom:12px}
 .share.share-top p.storyline{margin:0;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.sendto{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.targets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tgt{display:block;text-align:center;padding:13px 8px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;touch-action:manipulation}
+.tgt:hover{border-color:var(--ink)}
+.linkbtn{all:unset;cursor:pointer;align-self:center;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px}
+.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font-size:13px;background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:10px;min-height:130px}
 .replay-mini{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;line-height:1}
 .replay-mini svg{width:14px;height:14px}
 </style>
@@ -161,7 +167,8 @@ const KEY = 'tdko:'+DAY.date+'#'+todayNo, LOG = 'tdko-ca:'+DAY.date, TODAY = !DA
 const rec = () => { try{ return JSON.parse(localStorage.getItem(KEY)||'{}')['counter-attack']||null; }catch(e){ return null; } };
 const save = r => { try{ const all=JSON.parse(localStorage.getItem(KEY)||'{}'); all['counter-attack']=r; localStorage.setItem(KEY, JSON.stringify(all)); if(typeof tdkoStamp==='function') tdkoStamp(KEY,'counter-attack',r); }catch(e){} };
 window.REPLAY = !TODAY || TG;   // the shared streak and percentile code reads this
-document.getElementById('meta').textContent = TG ? 'Training Ground' : 'No. '+pick;
+const caNo = Math.max(1, pick - 28);   /* Counter Attack counts its own days: No. 1 = Mon 14 Dec 2026 (site day 29) (owner, 14 Dec 2026) */
+document.getElementById('meta').textContent = TG ? 'Training Ground' : 'No. '+caNo;
 const Q = DAY.questions;
 const dayLabel = new Date(DAY.date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -324,15 +331,63 @@ function done(again){
   const total = S.reduce((n,s)=>n+s.p,0);
   /* today's set, first go: keep the result, then the shared streak card sends it to a signed-in player's account and the percentile tally */
   if(!again && !window.REPLAY){ save({status:'done', gaveUp:false, score:total, zero:total===0}); try{ localStorage.setItem(LOG, JSON.stringify(S)); }catch(e){} }
-  const share = `⚽ Counter Attack ${DAY.demo ? '· every question type' : 'No. ' + pick} · ${total}/100\n${S.map(s=>s.ok?'🟩':'⬛').join('')}\nThink you're quicker? https://tdko.app/`;
+  const url = DAY.demo ? 'https://tdko.app/' : `https://tdko.app/#counter-attack-c${pick}-${total}`;
+  const share = `⚡ Counter Attack No. ${caNo}: I scored ${total}/100\n${S.map(s=>!s.ok?'🟥':s.p>=8?'🟩':'🟨').join('')}\n\nThink you're quicker? 10 hard football questions, 10 seconds each, one go a day.\nBeat my score: ${url}`;
   app.innerHTML = `<section class="card"><div class="inner">
     <span class="eyebrow">Full time${window.REPLAY && !again ? ' · Replay, not counted' : ''}</span>
     <div class="big"><b>${total}</b><span>/ 100</span></div>
-    <div class="share share-top"><button class="replay-mini" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>${window.REPLAY ? 'Replay again' : 'Replay today\u2019s puzzle'}</button><button class="btn" id="share" type="button">Share my score</button><p class="storyline">Challenge a friend to beat it, or post it to your story and tag The Daily Kick Off for a shot at our Hall of Fame.</p></div>
+    <div class="share share-top"><button class="replay-mini" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>${window.REPLAY ? 'Replay again' : 'Replay today\u2019s puzzle'}</button><button class="btn" id="share" type="button">Share my score</button><p class="storyline">Challenge a friend to beat it, or post it to your story and tag The Daily Kick Off for a shot at our Hall of Fame.</p>
+      <div class="sendto" id="sendto" hidden><span class="eyebrow">Send with</span><div class="targets"><a class="tgt" id="t-wa" target="_blank" rel="noopener">WhatsApp</a><a class="tgt" id="t-x" target="_blank" rel="noopener">X</a><a class="tgt" id="t-tg" target="_blank" rel="noopener">Telegram</a><a class="tgt" id="t-fb" target="_blank" rel="noopener">Facebook</a></div><button class="linkbtn" id="copyInvite" type="button">Or copy the invite</button></div></div>
     <details class="answers"><summary>See all 10 answers</summary><ul class="recap">${Q.map((q,k)=>{ const r=S[k]; return `<li><span class="n">${k+1}</span><span>${esc(q.q)}<small>${esc(q.show)}${r.ok?` · ${r.s.toFixed(1)}s`:r.v==null?' · no answer':` · you said ${esc(q.type==='pick'?q.opts[r.v]:String(r.v).replace(/^true$/,'True').replace(/^false$/,'False'))}`} · <a href="${esc(q.src[1])}" target="_blank" rel="noopener">source</a></small></span><span class="p${r.ok?'':' no'}">${r.ok?'+'+r.p:'0'}</span></li>`; }).join('')}</ul></details>
   </div></section>${typeof tdkoStreakCard==='function' ? tdkoStreakCard('counter-attack') : ''}`;
   document.getElementById('again').onclick = () => { window.REPLAY = true; i = 0; S = []; countdown(); };
-  document.getElementById('share').onclick = e => { const b=e.currentTarget; (navigator.share ? navigator.share({text:share}) : navigator.clipboard.writeText(share).then(()=>{ b.textContent='Copied'; setTimeout(()=>b.textContent='Share my score',1500); })).catch(()=>{}); };
+  /* share: the same as Fast Break: a 1080 card picture plus the invite, through the phone's share sheet; otherwise one-tap send-with links */
+  let cardBlob = null; drawCard(total).then(b=>{ cardBlob=b; });
+  const E = encodeURIComponent, noUrl = share.replace(/\nBeat my score: .*$/,'\nBeat my score:');
+  document.getElementById('t-wa').href = `https://wa.me/?text=${E(share)}`;
+  document.getElementById('t-x').href  = `https://x.com/intent/post?text=${E(noUrl)}&url=${E(url)}`;
+  document.getElementById('t-tg').href = `https://t.me/share/url?url=${E(url)}&text=${E(noUrl)}`;
+  document.getElementById('t-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${E(url)}`;
+  const showTargets = () => { const s=document.getElementById('sendto'); s.hidden=false; s.scrollIntoView({block:'nearest'}); };
+  document.getElementById('share').onclick = async () => {
+    if(!navigator.share) return showTargets();
+    const data = {title:'Counter Attack', text:share};
+    try{ const file = cardBlob && new File([cardBlob], `counter-attack-${pick}.png`, {type:'image/png'}); if(file && navigator.canShare && navigator.canShare({files:[file]})) data.files=[file]; }catch(e){}
+    try{ await navigator.share(data); }catch(e){ if(!(e && e.name==='AbortError')) showTargets(); }
+  };
+  document.getElementById('copyInvite').onclick = () => { const b=document.getElementById('copyInvite');
+    const fb = () => { const ta=document.createElement('textarea'); ta.className='copybox'; ta.readOnly=true; ta.value=share; b.replaceWith(ta); ta.focus(); ta.select(); };
+    try{ navigator.clipboard.writeText(share).then(()=>{ b.textContent='Invite copied'; }, fb); }catch(e){ fb(); } };
+}
+/* share card (1080×1080 PNG), the same design as Fast Break's */
+async function drawCard(total){
+  try{ await Promise.all([document.fonts.load('900 100px Archivo'),document.fonts.load('800 40px Archivo'),document.fonts.load('600 30px "IBM Plex Mono"')]); }catch(e){}
+  const W=1080, c=document.createElement('canvas'); c.width=c.height=W; const x=c.getContext('2d'); if(!x) return null;
+  const C={bg:'#0B110E',ink:'#EAF0EC',muted:'#8A988F',line:'#24302A',acc:'#34D27F',accInk:'#06120B',bad:'#FF6B5A'};
+  const cond = v => { if('fontStretch' in x) x.fontStretch = v; }, P=80, right=S.filter(s=>s.ok).length;
+  x.fillStyle=C.bg; x.fillRect(0,0,W,W);
+  x.strokeStyle=C.line; x.lineWidth=4; x.beginPath(); x.arc(W+40,W*0.42,300,0,Math.PI*2); x.stroke();
+  x.beginPath(); x.moveTo(W-260,0); x.lineTo(W-260,W); x.stroke();
+  x.textBaseline='alphabetic';
+  cond('condensed'); x.font='900 64px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink;
+  x.fillText('COUNTER',P,P+52); const fw=x.measureText('COUNTER ').width; x.fillStyle=C.acc; x.fillText('ATTACK',P+fw,P+52);
+  cond('normal'); x.font='600 26px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.textAlign='right';
+  x.fillText(`NO. ${caNo} · ${dayLabel.toUpperCase()}`, W-P, P+48); x.textAlign='left';
+  x.fillStyle=C.ink; x.fillRect(P,P+80,W-2*P,4);
+  x.font='600 28px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('I SCORED',P,P+170);
+  cond('condensed'); x.font='900 340px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink;
+  const sw=x.measureText(String(total)).width; x.fillText(String(total),P-8,P+460);
+  cond('normal'); x.font='600 48px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('/100',P+sw+10,P+460);
+  cond('condensed'); x.font='800 52px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.acc;
+  x.fillText(`${right} OF 10 RIGHT`,P,P+540);
+  const gap=10, cell=(W-2*P-9*gap)/10, gy=P+590, fill=p=>p===0?C.bad:p>=10?C.acc:p>=8?'#2A9E62':'#1E5B3D';
+  S.forEach((r,k)=>{ const cx=P+k*(cell+gap); x.fillStyle=fill(r.p); x.fillRect(cx,gy,cell,cell);
+    cond('normal'); x.font='600 30px "IBM Plex Mono",monospace'; x.textAlign='center';
+    x.fillStyle=r.p>=10?C.accInk:r.p===0?C.bg:C.ink; x.fillText(String(r.p),cx+cell/2,gy+cell/2+11); x.textAlign='left'; });
+  const by=W-P-20;
+  cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink; x.fillText('THINK YOU’RE QUICKER? BEAT MY SCORE.',P,by-46);
+  cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('10 HARD QUESTIONS · 10 SECONDS EACH · ONE GO A DAY',P,by);
+  return new Promise(res=>c.toBlob(b=>res(b),'image/png'));
 }
 /* played today already: straight to the full-time screen, like every other game (owner, 14 Dec 2026); the intro only if this device has no answers saved */
 (function(){ const r0=rec(); if(r0 && r0.status==='done' && TODAY){ try{ const s=JSON.parse(localStorage.getItem(LOG)||'null'); if(s && s.length===Q.length){ S=s; done(true); return; } }catch(e){} } intro(); })();

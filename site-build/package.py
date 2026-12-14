@@ -6,7 +6,7 @@ HEAD=('<!doctype html><html lang="en"><head><meta charset="utf-8">'
       '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+ICONS+
       '<meta name="description" content="Free football puzzles every day, new at midnight. Play solo, or take on your mates live in Multiplayer.">'
       '<meta property="og:title" content="The Daily Kick Off"><meta property="og:description" content="Free football puzzles every day, new at midnight. Play solo, or take on your mates live in Multiplayer.">'
-      '<meta property="og:image" content="https://tdko.app/og-image-v2.png"><meta property="og:url" content="https://tdko.app/"><meta name="twitter:card" content="summary_large_image">')
+      '<meta property="og:image" content="https://tdko.app/og-image-v3.png"><meta property="og:url" content="https://tdko.app/"><meta name="twitter:card" content="summary_large_image">')
 import subprocess; subprocess.run(['python3',R+'make_xmas.py'],check=True); subprocess.run(['python3',R+'make_facup.py'],check=True)
 h=open(R+'the-daily-kick-off.html').read()
 open(OUT+'index.html','w').write(HEAD+'</head><body>'+h+'</body></html>')
