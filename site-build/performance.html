@@ -45,6 +45,8 @@ input[type=date],select{font:inherit;font-family:var(--f-mono);font-size:13px;pa
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;color:var(--muted);margin:6px 0 4px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--accent)}
+:root{--stack2:#B7C3BB}:root[data-tdko="dark"]{--stack2:#3C4B43}
+.legend i.lo{background:var(--stack2)}
 .legend i.ln{width:16px;height:2px;border-radius:0;background:var(--ink);position:relative}
 .legend i.ln::after{content:'';position:absolute;left:4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
 .chart svg{display:block;overflow:visible}
@@ -180,6 +182,12 @@ body{margin-top:0}
 <details class="sec" id="sec-signins" open><summary><h2>Sign-ins</h2></summary>
 <div class="chart" id="c5">
   <div class="legend"><span><i></i>Sign-ins</span><span><i class="ln"></i>New accounts</span></div>
+  <div class="plot"></div><div class="tip"></div></div>
+</details>
+
+<details class="sec" id="sec-reach" open><summary><h2>Visitors who finished</h2></summary>
+<div class="chart" id="c6">
+  <div class="legend"><span><i></i>Finished at least one</span><span><i class="lo"></i>Didn't finish one</span></div>
   <div class="plot"></div><div class="tip"></div></div>
 </details>
 
@@ -376,6 +384,9 @@ function draw(){ const j=S.data; if(!j) return;
   const SI=j.signins||{}, before=k=>k<(j.signinsFrom||'2026-12-14')&&!(S.grain==='week'&&k>='2026-12-08')&&!(S.grain==='month'&&k>='2026-12');
   const DS=periods().map(k=>{ const s=SI[k]; return {k, si:before(k)?null:(s?s.si:0), na:before(k)?null:(s?s.na:0)}; });
   combo('c5',DS,{bar:x=>x.si,line:x=>x.na,barName:'Sign-ins',lineName:'New accounts',tip:x=>[['Sign-ins',x.si==null?'–':fmt(x.si)],['New accounts',x.na==null?'–':fmt(x.na)]]});
+  /* chart: unique visitors split by whether they reached full time (finished or gave up) in at least one game that day (owner, 14 Dec 2026) */
+  combo('c6',D,{stack:[x=>x.vf||0,x=>Math.max(0,(x.vu||0)-(x.vf||0))],barName:'Unique visits',
+    tip:x=>{ const f=x.vf||0, u=x.vu||0, r=pct(f,u); return [['Unique visits',fmt(u)],['Finished at least one',fmt(f)+(r===null?'':' ('+r+'%)')],["Didn't finish one",fmt(Math.max(0,u-f))]]; }});
   /* Fri 20 Nov outage note, shown when the dates include that day. Times come from the gap in new-device records. */
   const o=j.outage, on=o&&o.hours>=1&&S.from<='2026-11-20'&&S.to>='2026-11-20', hm=t=>t.slice(11,16), dd=t=>dm(t.slice(0,10));
   $('outage').hidden=!on;
@@ -402,6 +413,7 @@ function draw(){ const j=S.data; if(!j) return;
 function combo(id,D,o){
   const box=$(id), plot=box.querySelector('.plot'), tip=box.querySelector('.tip');
   const W=Math.max(280,Math.round(plot.clientWidth||700)), H=W<480?220:260, L=40, R=o.pct?40:10, T=12, B=28, iw=W-L-R, ih=H-T-B, n=Math.max(D.length,1);
+  if(o.stack){ o.bar=x=>o.stack.reduce((a,f)=>a+(f(x)||0),0); o.line=o.line||(()=>null); o.lineName=o.lineName||''; }
   const vals=D.flatMap(x=>[o.bar(x)||0].concat(o.pct?[]:[o.line(x)||0]));
   // left axis fits the data: the smallest round step (1, 2, 2.5 or 5 × 10ⁿ) that covers the top in at most 6 gridlines, e.g. 215 → 0–250 in 50s
   const top=Math.max(4,...vals), mag=Math.pow(10,Math.floor(Math.log10(top))), nice=[0.1,0.2,0.25,0.5,1,2,2.5,5,10].map(m=>m*mag).find(t=>Number.isInteger(t)&&Math.ceil(top/t)<=6), ticks=Math.ceil(top/nice), ymax=nice*ticks;
@@ -412,7 +424,10 @@ function combo(id,D,o){
   if(o.pct) for(let t=0;t<=4;t++) g+=`<text class="ax" x="${W-R+6}" y="${yp(25*t)+3}">${25*t}%</text>`;
   const every=Math.max(1,Math.ceil(44/slot));
   D.forEach((x,i)=>{ const v=o.bar(x)||0, h=ih*v/ymax, X=cx(i)-bw/2, Y=T+ih-h, r=Math.min(4,h,bw/2);
-    if(h>0) g+=`<path d="M${X},${T+ih}V${Y+r}Q${X},${Y} ${X+r},${Y}H${X+bw-r}Q${X+bw},${Y} ${X+bw},${Y+r}V${T+ih}Z" fill="var(--accent)"/>`;
+    if(o.stack){ let base=T+ih; o.stack.forEach((f,si)=>{ const hv=ih*(f(x)||0)/ymax; if(hv<=0) return; const top=base-hv, last=si===o.stack.length-1||!o.stack.slice(si+1).some(ff=>(ff(x)||0)>0), rr=last?Math.min(4,hv,bw/2):0;
+        g+=`<path d="M${X},${base}V${top+rr}Q${X},${top} ${X+rr},${top}H${X+bw-rr}Q${X+bw},${top} ${X+bw},${top+rr}V${base}Z" fill="${si?'var(--stack2)':'var(--accent)'}"/>`;
+        if(!last) g+=`<line x1="${X}" x2="${X+bw}" y1="${top}" y2="${top}" stroke="var(--surface)" stroke-width="2"/>`; base=top; }); }
+    else if(h>0) g+=`<path d="M${X},${T+ih}V${Y+r}Q${X},${Y} ${X+r},${Y}H${X+bw-r}Q${X+bw},${Y} ${X+bw},${Y+r}V${T+ih}Z" fill="var(--accent)"/>`;
     if(i%every===0) g+=`<text class="ax" x="${cx(i)}" y="${H-10}" text-anchor="middle">${label(x.k)}</text>`; });
   const pts=D.map((x,i)=>{ const v=o.line(x); return v===null||v===undefined?null:[cx(i),ly(v)]; });
   let seg=[]; const flush=()=>{ if(seg.length>1) g+=`<polyline points="${seg.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`; seg=[]; };
