@@ -47,6 +47,12 @@ input[type=date],select{font:inherit;font-family:var(--f-mono);font-size:13px;pa
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--accent)}
 :root{--stack2:#B7C3BB}:root[data-tdko="dark"]{--stack2:#3C4B43}
 .legend i.lo{background:var(--stack2)}
+.funnel{border:1px solid var(--line);background:var(--surface);padding:14px 14px 10px;margin-bottom:10px}
+.funnel h3{margin:0 0 10px;font:600 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.funnel .fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:9px}
+.funnel .fl{font-weight:600;font-size:14px}.funnel .fn{font:600 13px var(--f-mono);text-align:right;white-space:nowrap}
+.funnel .fb{grid-column:1/-1;height:12px;background:var(--soft);border-radius:2px;overflow:hidden}.funnel .fb i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.funnel .fd{grid-column:1/-1;font:500 11px var(--f-mono);color:var(--muted)}
 .chart text.vl{font:600 9.5px var(--f-mono);fill:var(--ink)}.chart text.vl.in{fill:var(--surface)}.chart text.vl:not(.in){paint-order:stroke;stroke:var(--surface);stroke-width:3px}
 .legend i.ln{width:16px;height:2px;border-radius:0;background:var(--ink);position:relative}
 .legend i.ln::after{content:'';position:absolute;left:4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
@@ -187,6 +193,7 @@ body{margin-top:0}
 </details>
 
 <details class="sec" id="sec-reach" open><summary><h2>Played</h2></summary>
+<div class="funnel" id="funnel" aria-label="Where visitors drop off"></div>
 <div class="chart" id="c6">
   <div class="legend"><span><i></i>Played</span><span><i class="lo"></i>Didn't play</span><span><i class="ln"></i>Played %</span></div>
   <div class="plot"></div><div class="tip"></div></div>
@@ -385,6 +392,11 @@ function draw(){ const j=S.data; if(!j) return;
   const SI=j.signins||{}, before=k=>k<(j.signinsFrom||'2026-12-14')&&!(S.grain==='week'&&k>='2026-12-08')&&!(S.grain==='month'&&k>='2026-12');
   const DS=periods().map(k=>{ const s=SI[k]; return {k, si:before(k)?null:(s?s.si:0), na:before(k)?null:(s?s.na:0)}; });
   combo('c5',DS,{bar:x=>x.si,line:x=>x.na,barName:'Sign-ins',lineName:'New accounts',tip:x=>[['Sign-ins',x.si==null?'–':fmt(x.si)],['New accounts',x.na==null?'–':fmt(x.na)]]});
+  /* funnel: of the unique visitors in the dates picked, how many opened a game, started one and played one to full time (owner, 14 Dec 2026) */
+  { const f=j.funnel||{}, u=f.vu||0, steps=[['Visited',u],['Opened a game',f.vo||0],['Started a game',f.vs||0],['Played',f.vf||0]];
+    const gname=S.game==='all'?'All games':(G.find(([g])=>g===S.game)||[,''])[1];
+    $('funnel').innerHTML=`<h3>Where visitors drop off · ${gname}</h3>`+steps.map(([lab,n],i)=>{ const p=pct(n,u), prev=i?steps[i-1][1]:0, lost=i?prev-n:0;
+      return `<div class="fr"><span class="fl">${lab}</span><span class="fn">${fmt(n)}${i&&p!==null?' · '+p+'%':''}</span><span class="fb"><i style="width:${u?Math.max(n?1:0,100*n/u):0}%"></i></span>${i?`<span class="fd">${lost>0?'−'+fmt(lost)+' dropped ('+(pct(lost,prev)??0)+'%)':'no drop'}</span>`:''}</div>`; }).join(''); }
   /* chart: unique visitors split by whether they reached full time (finished or gave up) in at least one game that day (owner, 14 Dec 2026) */
   combo('c6',D,{pct:true,line:x=>pct(x.vf||0,x.vu||0),lineName:'Played %',stack:[x=>x.vf||0,x=>Math.max(0,(x.vu||0)-(x.vf||0))],barName:'Unique visits',
     tip:x=>{ const f=x.vf||0, u=x.vu||0, r=pct(f,u); return [['Unique visits',fmt(u)],['Played',fmt(f)],["Didn't play",fmt(Math.max(0,u-f))],['Played %',r===null?'–':r+'%']]; }});
