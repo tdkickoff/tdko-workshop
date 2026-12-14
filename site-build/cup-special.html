@@ -140,6 +140,15 @@
     else if(other.tbc) html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">Date to come</span><b>'+nm+'</b></span><span class="when">Coming soon</span></a>';
     else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
   }
+  /* Training Ground: the home tab bar lists every Cup Special as its own row, in date order (owner, 14 Dec 2026) */
+  if(window.TDKO_TEST && !demo){ el.classList.add('rows');
+    html=EVENTS.slice().sort(byStart).map(function(e){ var cl=e.xmas?' xmas':FAC(e)?' fac':'', ic=e.xmas?TREE:FAC(e)?CUP:'';
+      var nm=e.xmas?'12 Days of <i>Christmas</i>':FAC(e)?e.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':e.name, live=isLive(e), k, when;
+      if(live){ k=e.xmas?'Day '+(dayDiff(e.start,today)+1)+' of 12':e.n+' puzzles'; when='<span class="livenow"><i aria-hidden="true"></i>Live now</span>'; }
+      else if(e.end<today){ k='Finished'; when=nice(e.start); }
+      else { var n=dayDiff(today,e.start); k=n+' day'+(n===1?'':'s')+' to go'; when=nice(e.start); }
+      return '<a class="'+(live?'live':'slim')+cl+'" href="#cupsp" data-cs="'+e.id+'"><span class="tx"><span class="k">'+k+'</span><b>'+nm+'</b></span><span class="when">'+when+'</span>'+ic+'</a>'; }).join('');
+  }
   el.innerHTML=html;
   /* lock the Cup Special, TDKO Pro and Support us buttons to the Daily Puzzles button's height (owner, 8 Dec 2026) */
   /* every tile in the home grid (2 x 3: Daily | Multiplayer, Cup Specials, Pro | Leaderboards) is the same height: the tallest sets it (owner, 11 Dec 2026). Support keeps the Daily button's natural height. */
