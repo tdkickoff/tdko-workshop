@@ -491,13 +491,22 @@ var TDKO_PRO = (function(){
     else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
   }
   /* Training Ground: the home tab bar lists every Cup Special as its own row, in date order (owner, 14 Dec 2026) */
+  /* Training Ground: the home tab bar lists the Cup Specials that are set up, one row each in date order, then "Events coming up" opens the rest, dimmed (owner, 14 Dec 2026).
+     TDKO_CUPS_TODO: how many set-up events are open with something still to play on this device (the Cups tab's badge). */
+  var DONE={xmas26:'xmas12:done:d', 'facup-r3-27':'fa27r3:done:g'};
+  var todo=function(e){ var pre=DONE[e.id]; if(!pre || !(isLive(e) || (e.xmas && today>e.end))) return false;   /* 12 Days catch-up stays open */ var upto=e.xmas?Math.min(12,dayDiff(e.start,today)+1):e.n;
+    try{ for(var j=1;j<=upto;j++) if(!localStorage.getItem(pre+j)) return true; }catch(x){} return false; };
+  window.TDKO_CUPS_TODO=EVENTS.filter(todo).length;
   if(window.TDKO_TEST && !demo){ el.classList.add('rows');
-    html=EVENTS.slice().sort(byStart).map(function(e){ var cl=e.xmas?' xmas':FAC(e)?' fac':'', ic=e.xmas?TREE:FAC(e)?CUP:'';
+    var row=function(e){ var cl=e.xmas?' xmas':FAC(e)?' fac':'', ic=e.xmas?TREE:FAC(e)?CUP:'';
       var nm=e.xmas?'12 Days of <i>Christmas</i>':FAC(e)?e.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':e.name, live=isLive(e), k, when;
       if(live){ k=e.xmas?'Day '+(dayDiff(e.start,today)+1)+' of 12':e.n+' puzzles'; when='<span class="livenow"><i aria-hidden="true"></i>Live now</span>'; }
-      else if(e.end<today){ k='Finished'; when=nice(e.start); }
+      else if(e.end<today){ k=e.xmas?'Catch up':'Finished'; when=nice(e.start); }
       else { var n=dayDiff(today,e.start); k=n+' day'+(n===1?'':'s')+' to go'; when=nice(e.start); }
-      return '<a class="'+(live?'live':'slim')+cl+'" href="#cupsp" data-cs="'+e.id+'"><span class="tx"><span class="k">'+k+'</span><b>'+nm+'</b></span><span class="when">'+when+'</span>'+ic+'</a>'; }).join('');
+      return '<a class="'+(live?'live':'slim')+cl+'" href="#cupsp" data-cs="'+e.id+'"><span class="tx"><span class="k">'+k+'</span><b>'+nm+'</b></span><span class="when">'+when+'</span>'+ic+'</a>'; };
+    var ready=EVENTS.filter(function(e){ return e.page && (e.xmas || e.end>=today); }).sort(byStart);
+    var later=EVENTS.filter(function(e){ return !e.page && e.end>=today; }).sort(byStart);
+    html=ready.map(row).join('')+(later.length?'<button type="button" class="csmore" aria-expanded="false">Events coming up <span aria-hidden="true">▾</span></button><div class="cslater" hidden>'+later.map(row).join('')+'</div>':'');
   }
   el.innerHTML=html;
   /* lock the Cup Special, TDKO Pro and Support us buttons to the Daily Puzzles button's height (owner, 8 Dec 2026) */
@@ -512,6 +521,7 @@ var TDKO_PRO = (function(){
   addEventListener('load',fit); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   var GN={'fast-break':'Fast Break','whos-that-baller':'Who’s That Baller','squad-goals':'Squad Goals','ranked-highly':'Ranked Highly','shirt-swap':'Shirt Swap','in-the-mixer':'In The Mixer'};
   var list=function(g){ var a=g.map(function(k){ return GN[k]||k; }); return a.slice(0,-1).join(', ')+' and '+a[a.length-1]; };
+  el.addEventListener('click',function(e){ var m=e.target.closest('.csmore'); if(m){ var L=el.querySelector('.cslater'), o=L.hidden; L.hidden=!o; m.setAttribute('aria-expanded',o?'true':'false'); m.querySelector('span').textContent=o?'▴':'▾'; return; } });
   el.addEventListener('click',function(e){ var a=e.target.closest('a'); if(!a) return; e.preventDefault();
     var ev=EVENTS.filter(function(x){ return x.id===a.getAttribute('data-cs'); })[0]; if(!ev) return;
     if(isLive(ev) && ev.page){ location.href=ev.page; return; }   /* while it's on, the button opens the event (owner, 8 Dec 2026) */
@@ -622,11 +632,16 @@ document.getElementById('lbTile').addEventListener('click',function(e){ if(windo
 .hpanel .ph .prosoon{margin:0;color:#fff;border-color:#fff}
 /* Cup Specials: one row each, in date order */
 .cupsp.rows{display:flex;flex-direction:column;gap:8px;margin:0}
-.cupsp.rows > a{flex-direction:row !important;align-items:center;gap:12px;height:auto !important;min-height:66px !important;padding:10px 14px !important}
-.cupsp.rows > a .tx{flex:1 1 0 !important;min-width:0}
-.cupsp.rows > a > svg{position:static;flex:none}
+.cupsp.rows a{position:relative;justify-content:space-between;flex-direction:row !important;align-items:center;gap:12px;height:auto !important;min-height:66px !important;padding:10px 14px !important}
+.cupsp.rows a .tx{flex:1 1 0 !important;min-width:0}
+.cupsp.rows a > svg{position:static;flex:none}
 .cupsp.rows .when{padding:0 !important;margin:0 !important;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;white-space:nowrap;text-align:right}
 .cupsp.rows .livenow{margin:0}
+.cupsp.rows .csmore{display:flex;justify-content:center;gap:8px;width:100%;padding:12px;background:none;border:1px dashed var(--line);color:var(--muted);font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.cupsp.rows .cslater{display:flex;flex-direction:column;gap:8px}
+.cupsp.rows .cslater[hidden]{display:none}
+.cupsp.rows a b{font-size:clamp(16px,4.6vw,20px);line-height:1;white-space:normal}
+.cupsp.rows .cslater > a{opacity:.45;filter:saturate(.35)}
 /* Leaderboards: today's top five overall, then the full boards */
 .hboard{list-style:none;margin:0;padding:0}
 .hboard li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--line)}
@@ -691,7 +706,7 @@ document.getElementById('lbTile').addEventListener('click',function(e){ if(windo
   /* badges: games still to play today; Cup Specials on now; New on Leaderboards until first opened */
   function badges(){ var set=function(k,v){ var i=bar.querySelector('[data-k="'+k+'"] .bd'); if(!i) return; i.hidden=!v; i.textContent=v||''; };
     var m=/(\d+) of (\d+)/.exec((document.getElementById('count')||{}).textContent||''); set('daily', m && (+m[2]-m[1])>0 ? String(+m[2]-m[1]) : '');
-    set('cups', String(document.querySelectorAll('#cupsp > a.live').length||'').replace(/^0$/,''));
+    set('cups', window.TDKO_CUPS_TODO ? String(window.TDKO_CUPS_TODO) : '');
     var seen=false; try{ seen=localStorage.getItem('tdko-seen-boards')==='1'; }catch(e){} set('boards', seen?'':'New'); }
   var cnt=document.getElementById('count'); if(cnt) new MutationObserver(badges).observe(cnt,{childList:true,subtree:true,characterData:true});
   var start='daily'; try{ start=sessionStorage.getItem('tdko-tab')||'daily'; }catch(e){}

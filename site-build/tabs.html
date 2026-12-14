@@ -27,11 +27,16 @@
 .hpanel .ph .prosoon{margin:0;color:#fff;border-color:#fff}
 /* Cup Specials: one row each, in date order */
 .cupsp.rows{display:flex;flex-direction:column;gap:8px;margin:0}
-.cupsp.rows > a{flex-direction:row !important;align-items:center;gap:12px;height:auto !important;min-height:66px !important;padding:10px 14px !important}
-.cupsp.rows > a .tx{flex:1 1 0 !important;min-width:0}
-.cupsp.rows > a > svg{position:static;flex:none}
+.cupsp.rows a{position:relative;justify-content:space-between;flex-direction:row !important;align-items:center;gap:12px;height:auto !important;min-height:66px !important;padding:10px 14px !important}
+.cupsp.rows a .tx{flex:1 1 0 !important;min-width:0}
+.cupsp.rows a > svg{position:static;flex:none}
 .cupsp.rows .when{padding:0 !important;margin:0 !important;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;white-space:nowrap;text-align:right}
 .cupsp.rows .livenow{margin:0}
+.cupsp.rows .csmore{display:flex;justify-content:center;gap:8px;width:100%;padding:12px;background:none;border:1px dashed var(--line);color:var(--muted);font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.cupsp.rows .cslater{display:flex;flex-direction:column;gap:8px}
+.cupsp.rows .cslater[hidden]{display:none}
+.cupsp.rows a b{font-size:clamp(16px,4.6vw,20px);line-height:1;white-space:normal}
+.cupsp.rows .cslater > a{opacity:.45;filter:saturate(.35)}
 /* Leaderboards: today's top five overall, then the full boards */
 .hboard{list-style:none;margin:0;padding:0}
 .hboard li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:10px 4px;border-bottom:1px solid var(--line)}
@@ -96,7 +101,7 @@
   /* badges: games still to play today; Cup Specials on now; New on Leaderboards until first opened */
   function badges(){ var set=function(k,v){ var i=bar.querySelector('[data-k="'+k+'"] .bd'); if(!i) return; i.hidden=!v; i.textContent=v||''; };
     var m=/(\d+) of (\d+)/.exec((document.getElementById('count')||{}).textContent||''); set('daily', m && (+m[2]-m[1])>0 ? String(+m[2]-m[1]) : '');
-    set('cups', String(document.querySelectorAll('#cupsp > a.live').length||'').replace(/^0$/,''));
+    set('cups', window.TDKO_CUPS_TODO ? String(window.TDKO_CUPS_TODO) : '');
     var seen=false; try{ seen=localStorage.getItem('tdko-seen-boards')==='1'; }catch(e){} set('boards', seen?'':'New'); }
   var cnt=document.getElementById('count'); if(cnt) new MutationObserver(badges).observe(cnt,{childList:true,subtree:true,characterData:true});
   var start='daily'; try{ start=sessionStorage.getItem('tdko-tab')||'daily'; }catch(e){}
