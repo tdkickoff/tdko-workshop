@@ -1,1 +1,1 @@
-window.TIKI_STAT_DAYS = ["2026-12-11"];
+window.TIKI_STAT_DAYS = ["2026-12-11", "2026-12-15"];
