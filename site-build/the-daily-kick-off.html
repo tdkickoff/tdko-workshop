@@ -43,7 +43,7 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:560px;margin:0 auto;padding-block:16px 32px;display:flex;flex-direction:column;gap:12px;min-height:100%;box-sizing:border-box}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:18px;min-height:100%;box-sizing:border-box}
 
 .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -116,13 +116,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .mpslim a{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .mpslim a:hover{border-color:var(--mpb)}
 .mpslim a span{color:var(--mpb)}
-.daily:not(.open) .fixtures > .fx:not(.flag),.daily:not(.open) .progress,.daily:not(.open) #alldone{display:none}
-.seemore{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;margin-top:8px;border:1.5px solid var(--line);font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+html:not(.tdko-test).mp-live .daily:not(.open),.seemore{display:none}
+.tdko-test .daily:not(.open) .fixtures > .fx:not(.flag),.tdko-test .daily:not(.open) .progress,.tdko-test .daily:not(.open) #alldone{display:none}
+.tdko-test .seemore{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;margin-top:8px;border:1.5px solid var(--line);font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .seemore:hover{border-color:var(--ink)}.seemore:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.hero{display:flex;flex-direction:column;gap:8px;padding-block:2px 0}
-.hero h1{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(50px,15vw,88px);line-height:.84;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.hero{display:flex;flex-direction:column;gap:12px;padding-block:6px 2px}
+.hero h1{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:clamp(58px,18vw,104px);line-height:.84;margin:0;text-transform:uppercase;letter-spacing:-.01em}
 .hero h1 i{font-style:normal;color:var(--accent)}
-.lede{font-size:15px;color:var(--muted);margin:0;max-width:38ch}
+.lede{font-size:17px;color:var(--muted);margin:0;max-width:38ch}
 
 .progress{display:flex;flex-direction:column;gap:8px}
 .bar{display:flex;gap:4px}
@@ -227,11 +228,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .tghost{display:none}html.tdko-test .tghost{display:block;margin:12px 0 0;font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* one spacing for the whole menu column (owner, 6 Dec 2026): 8px between every button, the intro above and the footer below,
    the same as the gap between Daily Puzzles and Multiplayer. The column's own gap is 18px, so each of these pulls up 10px. */
-.wrap > .cupsp{margin-top:-4px}
-.wrap > details.support{margin-top:-4px}
-.wrap > .legal{margin-top:-4px}
-.wrap > .procard{margin-top:-4px}
-.wrap > .daily,.wrap > .mpmenu{margin-top:-4px}
+.wrap > .cupsp{margin-top:-10px}
+.wrap > details.support{margin-top:-10px}
+.wrap > .legal{margin-top:-10px}
+.wrap > .procard{margin-top:-10px}
 /* one title size for every menu button, small enough that DAILY PUZZLES fits on one line like MULTIPLAYER (owner, 6 Dec 2026) */
 :root{--btn-title:clamp(12px,calc(6.25vw - 7.5px),22px)}   /* = (half the column minus padding) / 8, so the longest title, DAILY PUZZLES, always fits */
 .modes a b{font-size:var(--btn-title) !important;white-space:nowrap}
@@ -392,7 +392,8 @@ var TDKO_PRO = (function(){
 /* FA Cup Cup Specials: dark blue, red, silver, white and light blue, with a floodlit glow and the trophy (owner's 2027 schedule; 8 Dec 2026) */
 .cupsp{display:flex;flex-direction:column;gap:8px}
 /* home grid (owner, 11 Dec 2026): Cup Specials sit side by side as the middle row of a 2 x 3 grid of equal tiles; one alone spans the row */
-.cupsp{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.cupsp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tdko-test .cupsp{grid-template-columns:minmax(0,1fr)}
 .cupsp > a:only-child{grid-column:1/-1}
 .cupsp > a{position:relative;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px}
 .cupsp > a > svg:first-child{position:absolute;right:12px;bottom:14px}
@@ -424,11 +425,12 @@ var TDKO_PRO = (function(){
 .cupsp .baubles{gap:3px}
 .cupsp .baubles{margin:0}
 /* one full-width tile in a row (owner, 14 Dec 2026): words left, date or Live now right, the icon at the far right, centred */
-.cupsp > a{flex-direction:row;align-items:center}
-.cupsp > a.slim,.cupsp > a.live{padding-right:52px !important}
-.cupsp > a > svg:first-child{top:50%;bottom:auto;right:16px;transform:translateY(-50%)}
-.cupsp > a .tx{flex:1;align-self:center}
-.cupsp > a .when{padding-right:0;text-align:right}
+.tdko-test .cupsp > a{flex-direction:row;align-items:center}
+.tdko-test .cupsp > a.slim,.tdko-test .cupsp > a.live{padding-right:52px !important}
+.tdko-test .cupsp > a > svg:first-child{top:50%;bottom:auto;right:16px;transform:translateY(-50%)}
+.tdko-test .cupsp > a .tx{flex:1;align-self:center}
+.tdko-test .cupsp > a .when{padding-right:0;text-align:right}
+.cupsp .livenow{padding-top:6px}.tdko-test .cupsp .livenow{padding-top:0}
 .cupsp .csr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}   /* right-hand side of a full-width live tile */
 .cupsp{margin-bottom:0}   /* sits under Daily Puzzles and Multiplayer (and their menus), 8px gaps via .wrap > .cupsp (owner, 8 Dec 2026) */
 </style>
@@ -490,15 +492,16 @@ var TDKO_PRO = (function(){
   var FAC=function(e){ return e && e.group==='FA Cup'; };
   var CUP='<svg viewBox="0 0 32 40" width="20" height="25" aria-hidden="true"><g fill="#D5DCE6"><circle cx="16" cy="2.6" r="1.6"/><path d="M11.5 7.2Q16 2.8 20.5 7.2z"/><path d="M9 7.6h14l-.9 6.2Q21.3 19.2 16 20.2Q10.7 19.2 9.9 13.8z"/><rect x="14.6" y="20" width="2.8" height="4.6"/><rect x="12" y="24.4" width="8" height="2"/><path d="M10.4 27h11.2l1.4 5.6H9z"/><rect x="7" y="32.6" width="18" height="3.4" rx=".5"/></g><g fill="none" stroke="#D5DCE6" stroke-width="2.2" stroke-linecap="round"><path d="M9.6 8.6C2.6 6.4 1.4 15.6 10.6 15.4"/><path d="M22.4 8.6C29.4 6.4 30.6 15.6 21.4 15.4"/></g></svg>';
   var one = other && isLive(other) ? other : xm && isLive(xm) ? xm : [xm, other].filter(Boolean).sort(function(a,b){ return a.tbc?1:b.tbc?-1:(a.start<b.start?-1:1); })[0];
-  if(one!==xm) xm=null; else other=null;
+  if(window.TDKO_TEST){ if(one!==xm) xm=null; else other=null; }   // Training Ground first: one Cup Special, full width
   var html='';
   if(xm && isLive(xm)){ var day=dayDiff(xm.start,today)+1;
-    html+='<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Day '+day+' of 12</span><b>12 Days of <i>Christmas</i></b></span><span class="csr"><span class="baubles" aria-hidden="true">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span><span class="livenow"><i aria-hidden="true"></i>Live now</span></span></a>';
+    html+= window.TDKO_TEST ? '<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Day '+day+' of 12</span><b>12 Days of <i>Christmas</i></b></span><span class="csr">'+'<span class="baubles" aria-hidden="true">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span>'+'<span class="livenow"><i aria-hidden="true"></i>Live now</span>'+'</span></a>'
+      : '<a class="live xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">Day '+day+' of 12</span>'+'<span class="baubles" aria-hidden="true">'+Array.from({length:12},function(_,i){ return '<i class="'+(i<day-1?'on':i===day-1?'today':'')+'"></i>'; }).join('')+'</span>'+'<b>12 Days of <i>Christmas</i></b>'+'<span class="livenow"><i aria-hidden="true"></i>Live now</span>'+'</span></a>';
   } else if(xm){ var n=dayDiff(today,xm.start);
     html+='<a class="slim xmas" href="#cupsp" data-cs="'+xm.id+'">'+TREE+'<span class="tx" style="flex:1"><span class="k">'+n+' day'+(n===1?'':'s')+' to go</span><b>12 Days of <i>Christmas</i></b></span><span class="when">'+nice(xm.start)+'</span></a>';
   }
   if(other){ var cl=FAC(other)?' fac':'', ic=FAC(other)?CUP:'', nm=FAC(other)?other.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':other.name;
-    if(isLive(other)) html+='<a class="live'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+other.n+' puzzles</span><b>'+nm+'</b></span><span class="csr"><span class="livenow"><i aria-hidden="true"></i>Live now</span></span></a>';
+    if(isLive(other)) html+='<a class="live'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+other.n+' puzzles</span><b>'+nm+'</b>'+(window.TDKO_TEST?'</span><span class="csr">':'')+'<span class="livenow"><i aria-hidden="true"></i>Live now</span></span></a>';
     else if(other.tbc) html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">Date to come</span><b>'+nm+'</b></span><span class="when">Coming soon</span></a>';
     else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
   }
@@ -506,12 +509,12 @@ var TDKO_PRO = (function(){
   /* lock the Cup Special, TDKO Pro and Support us buttons to the Daily Puzzles button's height (owner, 8 Dec 2026) */
   /* every tile in the home grid (2 x 3: Daily | Multiplayer, Cup Specials, Pro | Leaderboards) is the same height: the tallest sets it (owner, 11 Dec 2026). Support keeps the Daily button's natural height. */
   var fit=function(){ var d=document.querySelector('.modes a.dpmode'); if(!d) return;
-    var tiles=[].slice.call(document.querySelectorAll('.modes a, .duo .procard.fold .phd, .lbtile'));
+    var tiles=[].slice.call(document.querySelectorAll(window.TDKO_TEST?'.modes a, .duo .procard.fold .phd, .lbtile':'.modes a, #cupsp > a, .duo .procard.fold .phd, .lbtile'));
     tiles.forEach(function(a){ a.style.boxSizing='border-box'; a.style.minHeight='0'; a.style.height='auto'; if(!a.closest('#cupsp') && !a.closest('.modes')){ a.style.paddingTop='10px'; a.style.paddingBottom='12px'; } });
     var h=Math.max.apply(null, tiles.map(function(a){ return Math.ceil(a.getBoundingClientRect().height); })), base=Math.ceil(d.getBoundingClientRect().height);
     if(h>0) tiles.forEach(function(a){ var c=a.closest('.procard'); a.style.height=(c ? h-(c.offsetHeight-a.offsetHeight) : h)+'px'; });   // Pro's border sits on its card, not its header
     [].forEach.call(document.querySelectorAll('.support summary'),function(a){ a.style.boxSizing='border-box'; a.style.minHeight='0'; a.style.height=(window.TDKO_SUPPORT_H=window.TDKO_SUPPORT_H||base)+'px'; a.style.paddingTop='10px'; a.style.paddingBottom='12px'; });
-    [].forEach.call(document.querySelectorAll('#cupsp > a'),function(a){ a.style.boxSizing='border-box'; a.style.minHeight='0'; a.style.height=window.TDKO_SUPPORT_H+'px'; a.style.paddingTop='8px'; a.style.paddingBottom='10px'; }); };
+    if(window.TDKO_TEST) [].forEach.call(document.querySelectorAll('#cupsp > a'),function(a){ a.style.boxSizing='border-box'; a.style.minHeight='0'; a.style.height=window.TDKO_SUPPORT_H+'px'; a.style.paddingTop='8px'; a.style.paddingBottom='10px'; }); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fit); else fit();
   addEventListener('load',fit); addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
   var GN={'fast-break':'Fast Break','whos-that-baller':'Who’s That Baller','squad-goals':'Squad Goals','ranked-highly':'Ranked Highly','shirt-swap':'Shirt Swap','in-the-mixer':'In The Mixer'};
@@ -567,7 +570,10 @@ async function tdkoCupCard(o){
 <a class="lbtile" href="leaderboards.html" id="lbTile"><span class="pl"><b>Leaderboards</b><small>Today &amp; all-time ▸</small></span><svg class="tic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z" fill="currentColor"/><path d="M12 1.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg><span class="livenow acc"><i aria-hidden="true"></i>Live now</span><span class="prosoon">Coming soon</span></a></div>
 <style>
 /* bottom row of the home grid (owner, 11 Dec 2026): TDKO Pro beside the free Leaderboards; Pro opens across the full width */
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:-4px 0 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:-10px 0 0}
+/* compact home (owner, 14 Dec 2026), Training Ground first: tighter page, 8px between every tile and list */
+.tdko-test .wrap{padding-block:16px 32px;gap:12px}.tdko-test .hero{gap:8px;padding-block:2px 0}.tdko-test .hero h1{font-size:clamp(50px,15vw,88px)}.tdko-test .lede{font-size:15px}
+.tdko-test .wrap > .cupsp,.tdko-test .wrap > details.support,.tdko-test .wrap > .legal,.tdko-test .wrap > .procard,.tdko-test .wrap > .daily,.tdko-test .wrap > .mpmenu,.tdko-test .duo{margin-top:-4px}
 .duo .procard.fold{margin:0;background:#A8790F}   /* the card behind the header is the same gold, so no hairline shows at any zoom */
 .duo .procard.fold .phd{flex-direction:column;align-items:flex-start;justify-content:space-between}
 .duo .procard.fold .phd small,.lbtile small{font-size:10px;white-space:normal;line-height:1.35}
