@@ -732,37 +732,49 @@
       "code": "NOB",
       "c1": "#E30613",
       "c2": "#000000",
-      "n": "Newell's Old Boys"
+      "n": "Newell's Old Boys",
+      "a": 24,
+      "g": 7
      },
      {
       "code": "RIV",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "River Plate"
+      "n": "River Plate",
+      "a": 21,
+      "g": 4
      },
      {
       "code": "BOC",
       "c1": "#003F87",
       "c2": "#FFD100",
-      "n": "Boca Juniors"
+      "n": "Boca Juniors",
+      "a": 34,
+      "g": 13
      },
      {
       "code": "FIO",
       "c1": "#5B2B82",
       "c2": "#FFFFFF",
-      "n": "Fiorentina"
+      "n": "Fiorentina",
+      "a": 269,
+      "g": 168
      },
      {
       "code": "ROM",
       "c1": "#8E1F2F",
       "c2": "#F0BC42",
-      "n": "Roma"
+      "n": "Roma",
+      "a": 63,
+      "g": 30
      },
      {
       "code": "ARB",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
-      "n": "Al-Arabi"
+      "n": "Al-Arabi",
+      "a": 21,
+      "g": 25
      }
     ],
     "d": "H",
@@ -926,31 +938,41 @@
       "code": "LEI",
       "c1": "#003090",
       "c2": "#FDBE11",
-      "n": "Leicester City"
+      "n": "Leicester City",
+      "a": 194,
+      "g": 95
      },
      {
       "code": "EVE",
       "c1": "#003399",
       "c2": "#FFFFFF",
-      "n": "Everton"
+      "n": "Everton",
+      "a": 41,
+      "g": 30
      },
      {
       "code": "BAR",
       "c1": "#A50044",
       "c2": "#004D98",
-      "n": "Barcelona"
+      "n": "Barcelona",
+      "a": 103,
+      "g": 42
      },
      {
       "code": "TOT",
       "c1": "#FFFFFF",
       "c2": "#132257",
-      "n": "Tottenham Hotspur"
+      "n": "Tottenham Hotspur",
+      "a": 105,
+      "g": 67
      },
      {
       "code": "NAG",
       "c1": "#E30613",
       "c2": "#F7A800",
-      "n": "Nagoya Grampus"
+      "n": "Nagoya Grampus",
+      "a": 18,
+      "g": 4
      }
     ],
     "d": "H",
@@ -1100,37 +1122,49 @@
       "code": "AJX",
       "c1": "#D2122E",
       "c2": "#FFFFFF",
-      "n": "Ajax"
+      "n": "Ajax",
+      "a": 65,
+      "g": 11
      },
      {
       "code": "SAM",
       "c1": "#1B5CB5",
       "c2": "#FFFFFF",
-      "n": "Sampdoria"
+      "n": "Sampdoria",
+      "a": 32,
+      "g": 3
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 121,
+      "g": 15
      },
      {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
-      "n": "Inter"
+      "n": "Inter",
+      "a": 64,
+      "g": 8
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 300,
+      "g": 47
      },
      {
       "code": "BOT",
       "c1": "#000000",
       "c2": "#FFFFFF",
-      "n": "Botafogo"
+      "n": "Botafogo",
+      "a": 58,
+      "g": 16
      }
     ],
     "d": "H",
@@ -1403,37 +1437,49 @@
       "code": "ATM",
       "c1": "#CB3524",
       "c2": "#FFFFFF",
-      "n": "Atlético Madrid"
+      "n": "Atlético Madrid",
+      "a": 214,
+      "g": 82
      },
      {
       "code": "LIV",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
-      "n": "Liverpool"
+      "n": "Liverpool",
+      "a": 102,
+      "g": 65
      },
      {
       "code": "CHE",
       "c1": "#034694",
       "c2": "#FFFFFF",
-      "n": "Chelsea"
+      "n": "Chelsea",
+      "a": 110,
+      "g": 20
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 10,
+      "g": 1
      },
      {
       "code": "ATM",
       "c1": "#CB3524",
       "c2": "#FFFFFF",
-      "n": "Atlético Madrid"
+      "n": "Atlético Madrid",
+      "a": 107,
+      "g": 27
      },
      {
       "code": "SAG",
       "c1": "#6CACE4",
       "c2": "#E4007F",
-      "n": "Sagan Tosu"
+      "n": "Sagan Tosu",
+      "a": 35,
+      "g": 5
      }
     ],
     "d": "H",
@@ -1591,37 +1637,49 @@
       "code": "CAN",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Cannes"
+      "n": "Cannes",
+      "a": 49,
+      "g": 2
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 2,
+      "g": 0
      },
      {
       "code": "ARS",
       "c1": "#EF0107",
       "c2": "#FFFFFF",
-      "n": "Arsenal"
+      "n": "Arsenal",
+      "a": 279,
+      "g": 29
      },
      {
       "code": "JUV",
       "c1": "#000000",
       "c2": "#FFFFFF",
-      "n": "Juventus"
+      "n": "Juventus",
+      "a": 31,
+      "g": 5
      },
      {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
-      "n": "Inter"
+      "n": "Inter",
+      "a": 67,
+      "g": 6
      },
      {
       "code": "MCI",
       "c1": "#6CABDD",
       "c2": "#FFFFFF",
-      "n": "Manchester City"
+      "n": "Manchester City",
+      "a": 28,
+      "g": 3
      }
     ],
     "d": "H",
@@ -1765,49 +1823,65 @@
       "code": "RIV",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "River Plate"
+      "n": "River Plate",
+      "a": 64,
+      "g": 24
      },
      {
       "code": "PAR",
       "c1": "#FFE500",
       "c2": "#0033A0",
-      "n": "Parma"
+      "n": "Parma",
+      "a": 116,
+      "g": 62
      },
      {
       "code": "LAZ",
       "c1": "#87D8F7",
       "c2": "#FFFFFF",
-      "n": "Lazio"
+      "n": "Lazio",
+      "a": 54,
+      "g": 39
      },
      {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
-      "n": "Inter"
+      "n": "Inter",
+      "a": 18,
+      "g": 7
      },
      {
       "code": "CHE",
       "c1": "#034694",
       "c2": "#FFFFFF",
-      "n": "Chelsea"
+      "n": "Chelsea",
+      "a": 49,
+      "g": 20
      },
      {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
-      "n": "Inter"
+      "n": "Inter",
+      "a": 63,
+      "g": 20
      },
      {
       "code": "GEN",
       "c1": "#A6192E",
       "c2": "#002B5C",
-      "n": "Genoa"
+      "n": "Genoa",
+      "a": 16,
+      "g": 5
      },
      {
       "code": "PAR",
       "c1": "#FFE500",
       "c2": "#0033A0",
-      "n": "Parma"
+      "n": "Parma",
+      "a": 46,
+      "g": 10
      }
     ],
     "d": "H",
@@ -2061,37 +2135,49 @@
       "code": "FCN",
       "c1": "#FFE500",
       "c2": "#007A33",
-      "n": "Nantes"
+      "n": "Nantes",
+      "a": 162,
+      "g": 5
      },
      {
       "code": "OM",
       "c1": "#FFFFFF",
       "c2": "#2FAEE0",
-      "n": "Marseille"
+      "n": "Marseille",
+      "a": 47,
+      "g": 1
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 137,
+      "g": 5
      },
      {
       "code": "CHE",
       "c1": "#034694",
       "c2": "#FFFFFF",
-      "n": "Chelsea"
+      "n": "Chelsea",
+      "a": 158,
+      "g": 6
      },
      {
       "code": "GHA",
       "c1": "#FFD100",
       "c2": "#0033A0",
-      "n": "Al-Gharafa"
+      "n": "Al-Gharafa",
+      "a": 28,
+      "g": 6
      },
      {
       "code": "QSC",
       "c1": "#FFD100",
       "c2": "#4B2A84",
-      "n": "Qatar SC"
+      "n": "Qatar SC",
+      "a": 7,
+      "g": 0
      }
     ],
     "d": "H",
@@ -2249,39 +2335,51 @@
       "code": "MUN",
       "c1": "#DA291C",
       "c2": "#FFFFFF",
-      "n": "Manchester United"
+      "n": "Manchester United",
+      "a": 265,
+      "g": 62
      },
      {
       "code": "PNE",
       "c1": "#FFFFFF",
       "c2": "#0A2240",
       "n": "Preston North End",
-      "loan": 1
+      "loan": 1,
+      "a": 5,
+      "g": 2
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 116,
+      "g": 13
      },
      {
       "code": "LAG",
       "c1": "#00245D",
       "c2": "#FFD200",
-      "n": "LA Galaxy"
+      "n": "LA Galaxy",
+      "a": 98,
+      "g": 18
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
       "n": "AC Milan",
-      "loan": 1
+      "loan": 1,
+      "a": 29,
+      "g": 2
      },
      {
       "code": "PSG",
       "c1": "#004170",
       "c2": "#DA291C",
-      "n": "Paris Saint-Germain"
+      "n": "Paris Saint-Germain",
+      "a": 10,
+      "g": 0
      }
     ],
     "d": "H",
@@ -2450,31 +2548,41 @@
       "code": "AJA",
       "c1": "#FFFFFF",
       "c2": "#0055A4",
-      "n": "Auxerre"
+      "n": "Auxerre",
+      "a": 82,
+      "g": 23
      },
      {
       "code": "OM",
       "c1": "#FFFFFF",
       "c2": "#2FAEE0",
-      "n": "Marseille"
+      "n": "Marseille",
+      "a": 40,
+      "g": 13
      },
      {
       "code": "NIM",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Nîmes"
+      "n": "Nîmes",
+      "a": 16,
+      "g": 2
      },
      {
       "code": "LEE",
       "c1": "#FFFFFF",
       "c2": "#1D428A",
-      "n": "Leeds United"
+      "n": "Leeds United",
+      "a": 28,
+      "g": 9
      },
      {
       "code": "MUN",
       "c1": "#DA291C",
       "c2": "#FFFFFF",
-      "n": "Manchester United"
+      "n": "Manchester United",
+      "a": 143,
+      "g": 64
      }
     ],
     "d": "H",
@@ -2624,31 +2732,41 @@
       "code": "LIV",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
-      "n": "Liverpool"
+      "n": "Liverpool",
+      "a": 216,
+      "g": 118
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 36,
+      "g": 13
      },
      {
       "code": "NEW",
       "c1": "#241F20",
       "c2": "#FFFFFF",
-      "n": "Newcastle United"
+      "n": "Newcastle United",
+      "a": 71,
+      "g": 26
      },
      {
       "code": "MUN",
       "c1": "#DA291C",
       "c2": "#FFFFFF",
-      "n": "Manchester United"
+      "n": "Manchester United",
+      "a": 31,
+      "g": 5
      },
      {
       "code": "STK",
       "c1": "#E03A3E",
       "c2": "#FFFFFF",
-      "n": "Stoke City"
+      "n": "Stoke City",
+      "a": 8,
+      "g": 1
      }
     ],
     "d": "H",
@@ -2900,49 +3018,65 @@
       "code": "RIV",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "River Plate"
+      "n": "River Plate",
+      "a": 86,
+      "g": 45
      },
      {
       "code": "BAR",
       "c1": "#A50044",
       "c2": "#004D98",
-      "n": "Barcelona"
+      "n": "Barcelona",
+      "a": 123,
+      "g": 49
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 17,
+      "g": 4
      },
      {
       "code": "SLB",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Benfica"
+      "n": "Benfica",
+      "a": 69,
+      "g": 24
      },
      {
       "code": "MAL",
       "c1": "#0055A4",
       "c2": "#FFFFFF",
-      "n": "Málaga"
+      "n": "Málaga",
+      "a": 27,
+      "g": 8
      },
      {
       "code": "OLY",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Olympiacos"
+      "n": "Olympiacos",
+      "a": 26,
+      "g": 12
      },
      {
       "code": "VER",
       "c1": "#0033A0",
       "c2": "#FFE500",
-      "n": "Verona"
+      "n": "Verona",
+      "a": 15,
+      "g": 1
      },
      {
       "code": "RIV",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "River Plate"
+      "n": "River Plate",
+      "a": 14,
+      "g": 0
      }
     ],
     "d": "H",
@@ -3118,37 +3252,49 @@
       "code": "HFC",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Haarlem"
+      "n": "Haarlem",
+      "a": 91,
+      "g": 32
      },
      {
       "code": "FEY",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Feyenoord"
+      "n": "Feyenoord",
+      "a": 85,
+      "g": 30
      },
      {
       "code": "PSV",
       "c1": "#ED1C24",
       "c2": "#FFFFFF",
-      "n": "PSV"
+      "n": "PSV",
+      "a": 68,
+      "g": 46
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 125,
+      "g": 38
      },
      {
       "code": "SAM",
       "c1": "#1B5CB5",
       "c2": "#FFFFFF",
-      "n": "Sampdoria"
+      "n": "Sampdoria",
+      "a": 53,
+      "g": 24
      },
      {
       "code": "CHE",
       "c1": "#034694",
       "c2": "#FFFFFF",
-      "n": "Chelsea"
+      "n": "Chelsea",
+      "a": 48,
+      "g": 4
      }
     ],
     "d": "H",
@@ -3298,43 +3444,57 @@
       "code": "WAN",
       "c1": "#000000",
       "c2": "#FFFFFF",
-      "n": "Wanderers"
+      "n": "Wanderers",
+      "a": 74,
+      "g": 20
      },
      {
       "code": "RIV",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "River Plate"
+      "n": "River Plate",
+      "a": 113,
+      "g": 68
      },
      {
       "code": "RCP",
       "c1": "#6CACE4",
       "c2": "#FFFFFF",
-      "n": "RC Paris"
+      "n": "RC Paris",
+      "a": 89,
+      "g": 32
      },
      {
       "code": "OM",
       "c1": "#FFFFFF",
       "c2": "#2FAEE0",
-      "n": "Marseille"
+      "n": "Marseille",
+      "a": 28,
+      "g": 11
      },
      {
       "code": "CAG",
       "c1": "#A6192E",
       "c2": "#002B5C",
-      "n": "Cagliari"
+      "n": "Cagliari",
+      "a": 98,
+      "g": 17
      },
      {
       "code": "TOR",
       "c1": "#8A1E03",
       "c2": "#FFFFFF",
-      "n": "Torino"
+      "n": "Torino",
+      "a": 24,
+      "g": 3
      },
      {
       "code": "RIV",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "River Plate"
+      "n": "River Plate",
+      "a": 84,
+      "g": 47
      }
     ],
     "d": "S",
@@ -3601,37 +3761,49 @@
       "code": "CFC",
       "c1": "#6CACE4",
       "c2": "#FFFFFF",
-      "n": "Chemnitzer FC"
+      "n": "Chemnitzer FC",
+      "a": 49,
+      "g": 10
      },
      {
       "code": "FCK",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
-      "n": "1. FC Kaiserslautern"
+      "n": "1. FC Kaiserslautern",
+      "a": 46,
+      "g": 4
      },
      {
       "code": "B04",
       "c1": "#E32221",
       "c2": "#000000",
-      "n": "Bayer Leverkusen"
+      "n": "Bayer Leverkusen",
+      "a": 79,
+      "g": 27
      },
      {
       "code": "FCB",
       "c1": "#DC052D",
       "c2": "#FFFFFF",
-      "n": "Bayern Munich"
+      "n": "Bayern Munich",
+      "a": 107,
+      "g": 44
      },
      {
       "code": "CHE",
       "c1": "#034694",
       "c2": "#FFFFFF",
-      "n": "Chelsea"
+      "n": "Chelsea",
+      "a": 105,
+      "g": 17
      },
      {
       "code": "B04",
       "c1": "#E32221",
       "c2": "#000000",
-      "n": "Bayer Leverkusen"
+      "n": "Bayer Leverkusen",
+      "a": 35,
+      "g": 2
      }
     ],
     "d": "H",
@@ -3795,49 +3967,65 @@
       "code": "KB",
       "c1": "#FFFFFF",
       "c2": "#000000",
-      "n": "KB"
+      "n": "KB",
+      "a": 14,
+      "g": 3
      },
      {
       "code": "BIF",
       "c1": "#FFD100",
       "c2": "#003F87",
-      "n": "Brøndby"
+      "n": "Brøndby",
+      "a": 38,
+      "g": 24
      },
      {
       "code": "LAZ",
       "c1": "#87D8F7",
       "c2": "#FFFFFF",
-      "n": "Lazio"
+      "n": "Lazio",
+      "a": 60,
+      "g": 9
      },
      {
       "code": "JUV",
       "c1": "#000000",
       "c2": "#FFFFFF",
-      "n": "Juventus"
+      "n": "Juventus",
+      "a": 103,
+      "g": 16
      },
      {
       "code": "BAR",
       "c1": "#A50044",
       "c2": "#004D98",
-      "n": "Barcelona"
+      "n": "Barcelona",
+      "a": 166,
+      "g": 41
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 62,
+      "g": 12
      },
      {
       "code": "VIS",
       "c1": "#8E1F2F",
       "c2": "#000000",
-      "n": "Vissel Kobe"
+      "n": "Vissel Kobe",
+      "a": 15,
+      "g": 5
      },
      {
       "code": "AJX",
       "c1": "#D2122E",
       "c2": "#FFFFFF",
-      "n": "Ajax"
+      "n": "Ajax",
+      "a": 21,
+      "g": 11
      }
     ],
     "d": "S",
@@ -4013,49 +4201,65 @@
       "code": "AJX",
       "c1": "#D2122E",
       "c2": "#FFFFFF",
-      "n": "Ajax"
+      "n": "Ajax",
+      "a": 106,
+      "g": 20
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 19,
+      "g": 1
      },
      {
       "code": "JUV",
       "c1": "#000000",
       "c2": "#FFFFFF",
-      "n": "Juventus"
+      "n": "Juventus",
+      "a": 159,
+      "g": 9
      },
      {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
-      "n": "Inter"
+      "n": "Inter",
+      "a": 14,
+      "g": 0
      },
      {
       "code": "TOT",
       "c1": "#FFFFFF",
       "c2": "#132257",
-      "n": "Tottenham Hotspur"
+      "n": "Tottenham Hotspur",
+      "a": 40,
+      "g": 1
      },
      {
       "code": "AJX",
       "c1": "#D2122E",
       "c2": "#FFFFFF",
-      "n": "Ajax"
+      "n": "Ajax",
+      "a": 25,
+      "g": 1
      },
      {
       "code": "CRY",
       "c1": "#1B458F",
       "c2": "#C4122E",
-      "n": "Crystal Palace"
+      "n": "Crystal Palace",
+      "a": 6,
+      "g": 0
      },
      {
       "code": "BAR",
       "c1": "#F7A800",
       "c2": "#000000",
-      "n": "Barnet"
+      "n": "Barnet",
+      "a": 36,
+      "g": 1
      }
     ],
     "d": "H",
@@ -4193,43 +4397,57 @@
       "code": "GLA",
       "c1": "#FFFFFF",
       "c2": "#0033A0",
-      "n": "Gladsaxe-Hero"
+      "n": "Gladsaxe-Hero",
+      "a": 46,
+      "g": 0
      },
      {
       "code": "HIF",
       "c1": "#E30613",
       "c2": "#0033A0",
-      "n": "Hvidovre"
+      "n": "Hvidovre",
+      "a": 78,
+      "g": 6
      },
      {
       "code": "BIF",
       "c1": "#FFD100",
       "c2": "#003F87",
-      "n": "Brøndby"
+      "n": "Brøndby",
+      "a": 119,
+      "g": 2
      },
      {
       "code": "MUN",
       "c1": "#DA291C",
       "c2": "#FFFFFF",
-      "n": "Manchester United"
+      "n": "Manchester United",
+      "a": 292,
+      "g": 0
      },
      {
       "code": "SCP",
       "c1": "#008057",
       "c2": "#FFFFFF",
-      "n": "Sporting CP"
+      "n": "Sporting CP",
+      "a": 55,
+      "g": 0
      },
      {
       "code": "AVL",
       "c1": "#670E36",
       "c2": "#95BFE5",
-      "n": "Aston Villa"
+      "n": "Aston Villa",
+      "a": 29,
+      "g": 1
      },
      {
       "code": "MCI",
       "c1": "#6CABDD",
       "c2": "#FFFFFF",
-      "n": "Manchester City"
+      "n": "Manchester City",
+      "a": 29,
+      "g": 0
      }
     ],
     "d": "H",
@@ -4509,43 +4727,57 @@
       "code": "CON",
       "c1": "#0055A4",
       "c2": "#FFFFFF",
-      "n": "FC Constanța"
+      "n": "FC Constanța",
+      "a": 18,
+      "g": 7
      },
      {
       "code": "SPO",
       "c1": "#000000",
       "c2": "#FFFFFF",
-      "n": "Sportul Studențesc"
+      "n": "Sportul Studențesc",
+      "a": 108,
+      "g": 58
      },
      {
       "code": "STE",
       "c1": "#E30613",
       "c2": "#0033A0",
-      "n": "Steaua București"
+      "n": "Steaua București",
+      "a": 97,
+      "g": 76
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 64,
+      "g": 16
      },
      {
       "code": "BRE",
       "c1": "#0055A4",
       "c2": "#FFFFFF",
-      "n": "Brescia"
+      "n": "Brescia",
+      "a": 61,
+      "g": 14
      },
      {
       "code": "BAR",
       "c1": "#A50044",
       "c2": "#004D98",
-      "n": "Barcelona"
+      "n": "Barcelona",
+      "a": 36,
+      "g": 7
      },
      {
       "code": "GAL",
       "c1": "#A90432",
       "c2": "#FDB912",
-      "n": "Galatasaray"
+      "n": "Galatasaray",
+      "a": 132,
+      "g": 59
      }
     ],
     "d": "S",
@@ -4703,32 +4935,42 @@
       "code": "DYN",
       "c1": "#FFFFFF",
       "c2": "#0057B8",
-      "n": "Dynamo Kyiv"
-     },
-     {
-      "code": "MIL",
-      "c1": "#C8102E",
-      "c2": "#000000",
-      "n": "AC Milan"
-     },
-     {
-      "code": "CHE",
-      "c1": "#034694",
-      "c2": "#FFFFFF",
-      "n": "Chelsea"
+      "n": "Dynamo Kyiv",
+      "a": 117,
+      "g": 60
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
       "n": "AC Milan",
-      "loan": 1
+      "a": 208,
+      "g": 127
+     },
+     {
+      "code": "CHE",
+      "c1": "#034694",
+      "c2": "#FFFFFF",
+      "n": "Chelsea",
+      "a": 48,
+      "g": 9
+     },
+     {
+      "code": "MIL",
+      "c1": "#C8102E",
+      "c2": "#000000",
+      "n": "AC Milan",
+      "loan": 1,
+      "a": 18,
+      "g": 0
      },
      {
       "code": "DYN",
       "c1": "#FFFFFF",
       "c2": "#0057B8",
-      "n": "Dynamo Kyiv"
+      "n": "Dynamo Kyiv",
+      "a": 55,
+      "g": 23
      }
     ],
     "d": "H",
@@ -4890,37 +5132,49 @@
       "code": "FCN",
       "c1": "#FFE500",
       "c2": "#007A33",
-      "n": "Nantes"
+      "n": "Nantes",
+      "a": 169,
+      "g": 9
      },
      {
       "code": "OM",
       "c1": "#FFFFFF",
       "c2": "#2FAEE0",
-      "n": "Marseille"
+      "n": "Marseille",
+      "a": 32,
+      "g": 2
      },
      {
       "code": "CEL",
       "c1": "#8AC3EE",
       "c2": "#FFFFFF",
-      "n": "Celta Vigo"
+      "n": "Celta Vigo",
+      "a": 70,
+      "g": 3
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 94,
+      "g": 1
      },
      {
       "code": "CHE",
       "c1": "#034694",
       "c2": "#FFFFFF",
-      "n": "Chelsea"
+      "n": "Chelsea",
+      "a": 144,
+      "g": 2
      },
      {
       "code": "PSG",
       "c1": "#004170",
       "c2": "#DA291C",
-      "n": "Paris Saint-Germain"
+      "n": "Paris Saint-Germain",
+      "a": 98,
+      "g": 1
      }
     ],
     "d": "H",
@@ -5176,43 +5430,57 @@
       "code": "RIV",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "River Plate"
+      "n": "River Plate",
+      "a": 46,
+      "g": 0
      },
      {
       "code": "COR",
       "c1": "#FFFFFF",
       "c2": "#000000",
-      "n": "Corinthians"
+      "n": "Corinthians",
+      "a": 25,
+      "g": 0
      },
      {
       "code": "WHU",
       "c1": "#7A263A",
       "c2": "#1BB1E7",
-      "n": "West Ham United"
+      "n": "West Ham United",
+      "a": 5,
+      "g": 0
      },
      {
       "code": "LIV",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
-      "n": "Liverpool"
+      "n": "Liverpool",
+      "a": 94,
+      "g": 1
      },
      {
       "code": "BAR",
       "c1": "#A50044",
       "c2": "#004D98",
-      "n": "Barcelona"
+      "n": "Barcelona",
+      "a": 203,
+      "g": 1
      },
      {
       "code": "HEB",
       "c1": "#C8102E",
       "c2": "#FFD100",
-      "n": "Hebei China Fortune"
+      "n": "Hebei China Fortune",
+      "a": 53,
+      "g": 1
      },
      {
       "code": "EST",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "Estudiantes"
+      "n": "Estudiantes",
+      "a": 10,
+      "g": 0
      }
     ],
     "d": "H",
@@ -5376,49 +5644,65 @@
       "code": "SVK",
       "c1": "#0033A0",
       "c2": "#FFFFFF",
-      "n": "Stuttgarter Kickers"
+      "n": "Stuttgarter Kickers",
+      "a": 61,
+      "g": 22
      },
      {
       "code": "VFB",
       "c1": "#FFFFFF",
       "c2": "#E32219",
-      "n": "VfB Stuttgart"
+      "n": "VfB Stuttgart",
+      "a": 156,
+      "g": 79
      },
      {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
-      "n": "Inter"
+      "n": "Inter",
+      "a": 95,
+      "g": 34
      },
      {
       "code": "ASM",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Monaco"
+      "n": "Monaco",
+      "a": 65,
+      "g": 29
      },
      {
       "code": "TOT",
       "c1": "#FFFFFF",
       "c2": "#132257",
-      "n": "Tottenham Hotspur"
+      "n": "Tottenham Hotspur",
+      "a": 41,
+      "g": 20
      },
      {
       "code": "FCB",
       "c1": "#DC052D",
       "c2": "#FFFFFF",
-      "n": "Bayern Munich"
+      "n": "Bayern Munich",
+      "a": 65,
+      "g": 31
      },
      {
       "code": "SAM",
       "c1": "#1B5CB5",
       "c2": "#FFFFFF",
-      "n": "Sampdoria"
+      "n": "Sampdoria",
+      "a": 8,
+      "g": 2
      },
      {
       "code": "OCB",
       "c1": "#0033A0",
       "c2": "#FFFFFF",
-      "n": "Orange County Blue Star"
+      "n": "Orange County Blue Star",
+      "a": 8,
+      "g": 5
      }
     ],
     "d": "H",
@@ -5582,49 +5866,65 @@
       "code": "KOE",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "1. FC Köln"
+      "n": "1. FC Köln",
+      "a": 81,
+      "g": 46
      },
      {
       "code": "FCB",
       "c1": "#DC052D",
       "c2": "#FFFFFF",
-      "n": "Bayern Munich"
+      "n": "Bayern Munich",
+      "a": 71,
+      "g": 15
      },
      {
       "code": "KOE",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "1. FC Köln"
+      "n": "1. FC Köln",
+      "a": 88,
+      "g": 33
      },
      {
       "code": "ARS",
       "c1": "#EF0107",
       "c2": "#FFFFFF",
-      "n": "Arsenal"
+      "n": "Arsenal",
+      "a": 60,
+      "g": 19
      },
      {
       "code": "GAL",
       "c1": "#A90432",
       "c2": "#FDB912",
-      "n": "Galatasaray"
+      "n": "Galatasaray",
+      "a": 56,
+      "g": 20
      },
      {
       "code": "VIS",
       "c1": "#8E1F2F",
       "c2": "#000000",
-      "n": "Vissel Kobe"
+      "n": "Vissel Kobe",
+      "a": 52,
+      "g": 15
      },
      {
       "code": "ANT",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Antalyaspor"
+      "n": "Antalyaspor",
+      "a": 40,
+      "g": 6
      },
      {
       "code": "GOR",
       "c1": "#0033A0",
       "c2": "#E30613",
-      "n": "Górnik Zabrze"
+      "n": "Górnik Zabrze",
+      "a": 125,
+      "g": 23
      }
     ],
     "d": "H",
@@ -5780,32 +6080,42 @@
       "code": "RSO",
       "c1": "#0067B1",
       "c2": "#FFFFFF",
-      "n": "Real Sociedad"
+      "n": "Real Sociedad",
+      "a": 114,
+      "g": 9
      },
      {
       "code": "EIB",
       "c1": "#0033A0",
       "c2": "#A50044",
       "n": "Eibar",
-      "loan": 1
+      "loan": 1,
+      "a": 14,
+      "g": 0
      },
      {
       "code": "LIV",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
-      "n": "Liverpool"
+      "n": "Liverpool",
+      "a": 143,
+      "g": 15
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 158,
+      "g": 4
      },
      {
       "code": "FCB",
       "c1": "#DC052D",
       "c2": "#FFFFFF",
-      "n": "Bayern Munich"
+      "n": "Bayern Munich",
+      "a": 79,
+      "g": 5
      }
     ],
     "d": "H",
@@ -6065,49 +6375,65 @@
       "code": "PLA",
       "c1": "#FFFFFF",
       "c2": "#5C3A21",
-      "n": "Platense"
+      "n": "Platense",
+      "a": 5,
+      "g": 0
      },
      {
       "code": "ASM",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Monaco"
+      "n": "Monaco",
+      "a": 93,
+      "g": 52
      },
      {
       "code": "JUV",
       "c1": "#000000",
       "c2": "#FFFFFF",
-      "n": "Juventus"
+      "n": "Juventus",
+      "a": 245,
+      "g": 138
      },
      {
       "code": "HER",
       "c1": "#0055A4",
       "c2": "#FFFFFF",
-      "n": "Hércules"
+      "n": "Hércules",
+      "a": 31,
+      "g": 12
      },
      {
       "code": "BNY",
       "c1": "#FFFFFF",
       "c2": "#000000",
-      "n": "Baniyas"
+      "n": "Baniyas",
+      "a": 3,
+      "g": 0
      },
      {
       "code": "RIV",
       "c1": "#FFFFFF",
       "c2": "#E30613",
-      "n": "River Plate"
+      "n": "River Plate",
+      "a": 35,
+      "g": 16
      },
      {
       "code": "NOB",
       "c1": "#E30613",
       "c2": "#000000",
-      "n": "Newell's Old Boys"
+      "n": "Newell's Old Boys",
+      "a": 24,
+      "g": 7
      },
      {
       "code": "PUN",
       "c1": "#F26722",
       "c2": "#4B2A84",
-      "n": "Pune City"
+      "n": "Pune City",
+      "a": 9,
+      "g": 2
      }
     ],
     "d": "H",
@@ -6265,25 +6591,33 @@
       "code": "SCP",
       "c1": "#008057",
       "c2": "#FFFFFF",
-      "n": "Sporting CP"
+      "n": "Sporting CP",
+      "a": 129,
+      "g": 16
      },
      {
       "code": "BAR",
       "c1": "#A50044",
       "c2": "#004D98",
-      "n": "Barcelona"
+      "n": "Barcelona",
+      "a": 172,
+      "g": 30
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 164,
+      "g": 38
      },
      {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
-      "n": "Inter"
+      "n": "Inter",
+      "a": 105,
+      "g": 9
      }
     ],
     "d": "H",
@@ -6427,37 +6761,49 @@
       "code": "SCU",
       "c1": "#7A263A",
       "c2": "#9DC3E6",
-      "n": "Scunthorpe United"
+      "n": "Scunthorpe United",
+      "a": 124,
+      "g": 18
      },
      {
       "code": "LIV",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
-      "n": "Liverpool"
+      "n": "Liverpool",
+      "a": 230,
+      "g": 68
      },
      {
       "code": "HSV",
       "c1": "#FFFFFF",
       "c2": "#0A3D91",
-      "n": "Hamburger SV"
+      "n": "Hamburger SV",
+      "a": 90,
+      "g": 32
      },
      {
       "code": "SOU",
       "c1": "#D71920",
       "c2": "#FFFFFF",
-      "n": "Southampton"
+      "n": "Southampton",
+      "a": 68,
+      "g": 37
      },
      {
       "code": "NEW",
       "c1": "#241F20",
       "c2": "#FFFFFF",
-      "n": "Newcastle United"
+      "n": "Newcastle United",
+      "a": 78,
+      "g": 48
      },
      {
       "code": "BLA",
       "c1": "#E30613",
       "c2": "#000000",
-      "n": "Blacktown City"
+      "n": "Blacktown City",
+      "a": 2,
+      "g": 1
      }
     ],
     "d": "S",
@@ -6746,43 +7092,57 @@
       "code": "VIC",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Vicenza"
+      "n": "Vicenza",
+      "a": 36,
+      "g": 13
      },
      {
       "code": "FIO",
       "c1": "#5B2B82",
       "c2": "#FFFFFF",
-      "n": "Fiorentina"
+      "n": "Fiorentina",
+      "a": 94,
+      "g": 39
      },
      {
       "code": "JUV",
       "c1": "#000000",
       "c2": "#FFFFFF",
-      "n": "Juventus"
+      "n": "Juventus",
+      "a": 141,
+      "g": 78
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 51,
+      "g": 12
      },
      {
       "code": "BOL",
       "c1": "#A21C26",
       "c2": "#1A2F48",
-      "n": "Bologna"
+      "n": "Bologna",
+      "a": 30,
+      "g": 22
      },
      {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
-      "n": "Inter"
+      "n": "Inter",
+      "a": 41,
+      "g": 9
      },
      {
       "code": "BRE",
       "c1": "#0055A4",
       "c2": "#FFFFFF",
-      "n": "Brescia"
+      "n": "Brescia",
+      "a": 95,
+      "g": 45
      }
     ],
     "d": "H",
@@ -6946,32 +7306,42 @@
       "code": "SLB",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Benfica"
+      "n": "Benfica",
+      "a": 78,
+      "g": 13
      },
      {
       "code": "FAF",
       "c1": "#E30613",
       "c2": "#FFFFFF",
       "n": "Fafe",
-      "loan": 1
+      "loan": 1,
+      "a": 38,
+      "g": 6
      },
      {
       "code": "FIO",
       "c1": "#5B2B82",
       "c2": "#FFFFFF",
-      "n": "Fiorentina"
+      "n": "Fiorentina",
+      "a": 215,
+      "g": 38
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 124,
+      "g": 4
      },
      {
       "code": "SLB",
       "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Benfica"
+      "n": "Benfica",
+      "a": 43,
+      "g": 5
      }
     ],
     "d": "H",
@@ -7115,43 +7485,57 @@
       "code": "AJX",
       "c1": "#D2122E",
       "c2": "#FFFFFF",
-      "n": "Ajax"
+      "n": "Ajax",
+      "a": 70,
+      "g": 39
      },
      {
       "code": "MIL",
       "c1": "#C8102E",
       "c2": "#000000",
-      "n": "AC Milan"
+      "n": "AC Milan",
+      "a": 27,
+      "g": 6
      },
      {
       "code": "BAR",
       "c1": "#A50044",
       "c2": "#004D98",
-      "n": "Barcelona"
+      "n": "Barcelona",
+      "a": 182,
+      "g": 90
      },
      {
       "code": "NEW",
       "c1": "#241F20",
       "c2": "#FFFFFF",
-      "n": "Newcastle United"
+      "n": "Newcastle United",
+      "a": 25,
+      "g": 6
      },
      {
       "code": "VAL",
       "c1": "#FFFFFF",
       "c2": "#000000",
-      "n": "Valencia"
+      "n": "Valencia",
+      "a": 10,
+      "g": 1
      },
      {
       "code": "PSV",
       "c1": "#ED1C24",
       "c2": "#FFFFFF",
-      "n": "PSV"
+      "n": "PSV",
+      "a": 16,
+      "g": 3
      },
      {
       "code": "LIL",
       "c1": "#E01E13",
       "c2": "#20325F",
-      "n": "Lille"
+      "n": "Lille",
+      "a": 14,
+      "g": 4
      }
     ],
     "d": "H",
@@ -7409,43 +7793,57 @@
       "code": "OSI",
       "c1": "#0033A0",
       "c2": "#FFFFFF",
-      "n": "Osijek"
+      "n": "Osijek",
+      "a": 91,
+      "g": 40
      },
      {
       "code": "DIN",
       "c1": "#0033A0",
       "c2": "#FFFFFF",
-      "n": "Dinamo Zagreb"
+      "n": "Dinamo Zagreb",
+      "a": 60,
+      "g": 34
      },
      {
       "code": "SEV",
       "c1": "#FFFFFF",
       "c2": "#D71920",
-      "n": "Sevilla"
+      "n": "Sevilla",
+      "a": 153,
+      "g": 76
      },
      {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
-      "n": "Real Madrid"
+      "n": "Real Madrid",
+      "a": 86,
+      "g": 38
      },
      {
       "code": "ARS",
       "c1": "#EF0107",
       "c2": "#FFFFFF",
-      "n": "Arsenal"
+      "n": "Arsenal",
+      "a": 22,
+      "g": 8
      },
      {
       "code": "WHU",
       "c1": "#7A263A",
       "c2": "#1BB1E7",
-      "n": "West Ham United"
+      "n": "West Ham United",
+      "a": 11,
+      "g": 2
      },
      {
       "code": "TSV",
       "c1": "#6CACE4",
       "c2": "#FFFFFF",
-      "n": "1860 Munich"
+      "n": "1860 Munich",
+      "a": 25,
+      "g": 5
      }
     ],
     "d": "H",
