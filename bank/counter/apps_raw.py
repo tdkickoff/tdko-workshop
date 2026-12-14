@@ -1,5 +1,5 @@
 """Counter Attack 'Guess the player': league apps and goals per club spell, from each player's Wikipedia infobox
-(Senior career; league only, as the infobox gives). Fetched 14 Dec 2026. Rows: (years, club, apps, goals, loan)."""
+(Senior career; league only, as the infobox gives; reserve sides left out). Fetched 14 Dec 2026. Each row is shown on the card in order, loans in brackets (owner, 14 Dec 2026). Rows: (years, club, apps, goals, loan)."""
 W='https://en.wikipedia.org/wiki/'
 RAW = {
  "Gabriel Batistuta": ("Gabriel_Batistuta", [("1988–1989","Newell's Old Boys",24,7,0),("1989–1990","River Plate",21,4,0),("1990–1991","Boca Juniors",34,13,0),("1991–2000","Fiorentina",269,168,0),("2000–2003","Roma",63,30,0),("2003","Inter",12,2,1),("2003–2005","Al-Arabi",21,25,0)]),
@@ -33,4 +33,9 @@ RAW = {
  "Patrick Kluivert": ("Patrick_Kluivert", [("1994–1997","Ajax",70,39,0),("1997–1998","AC Milan",27,6,0),("1998–2004","Barcelona",182,90,0),("2004–2005","Newcastle United",25,6,0),("2005–2006","Valencia",10,1,0),("2006–2007","PSV",16,3,0),("2007–2008","Lille",14,4,0)]),
  "Davor Šuker": ("Davor_%C5%A0uker", [("1984–1989","Osijek",91,40,0),("1989–1991","Dinamo Zagreb",60,34,0),("1991–1996","Sevilla",153,76,0),("1996–1999","Real Madrid",86,38,0),("1999–2000","Arsenal",22,8,0),("2000–2001","West Ham United",11,2,0),("2001–2003","1860 Munich",25,5,0)]),
  "Andriy Shevchenko": ("Andriy_Shevchenko", [("1993–1999","Dynamo Kyiv",117,60,0),("1999–2006","AC Milan",208,127,0),("2006–2009","Chelsea",48,9,0),("2008–2009","AC Milan",18,0,1),("2009–2012","Dynamo Kyiv",55,23,0)]),
+ "Gareth Barry": ("Gareth_Barry", [("1998–2009","Aston Villa",365,41,0),("2009–2014","Manchester City",132,6,0),("2013–2014","Everton",32,3,1),("2014–2017","Everton",99,2,0),("2017–2020","West Bromwich Albion",52,2,0),("2024–2025","Hurstpierpoint",2,1,0)]),
+ "Mats Hummels": ("Mats_Hummels", [("2007–2009","Bayern Munich",1,0,0),("2008–2009","Borussia Dortmund",13,1,1),("2009–2016","Borussia Dortmund",212,18,0),("2016–2019","Bayern Munich",74,3,0),("2019–2024","Borussia Dortmund",142,11,0),("2024–2025","Roma",14,0,0)]),
+ "Jan Vertonghen": ("Jan_Vertonghen", [("2006–2012","Ajax",155,23,0),("2006–2007","RKC Waalwijk",12,3,1),("2012–2020","Tottenham Hotspur",232,6,0),("2020–2022","Benfica",57,0,0),("2022–2025","Anderlecht",64,4,0)]),
+ "Adam Lallana": ("Adam_Lallana", [("2006–2014","Southampton",235,48,0),("2007","Bournemouth",3,0,1),("2014–2020","Liverpool",128,18,0),("2020–2024","Brighton & Hove Albion",95,3,0),("2024–2025","Southampton",14,0,0)]),
+ "Dries Mertens": ("Dries_Mertens", [("2005–2007","Gent",0,0,0),("2005–2006","Eendracht Aalst",14,4,1),("2006–2007","AGOVV",35,2,1),("2007–2009","AGOVV",73,28,0),("2009–2011","Utrecht",69,17,0),("2011–2013","PSV",62,37,0),("2013–2022","Napoli",295,113,0),("2022–2025","Galatasaray",100,20,0)]),
 }

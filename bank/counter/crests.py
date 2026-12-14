@@ -4,6 +4,10 @@ import json, os
 D = os.path.dirname(os.path.abspath(__file__))
 CRESTS = json.load(open(D + '/crests_known.json'))
 CRESTS.update({
+ 'AGOVV': ['AGO', '#0047AB', '#FFFFFF'], 'Bordeaux': ['FCG', '#001C50', '#FFFFFF'], 'Borussia Dortmund': ['BVB', '#FDE100', '#000000'],
+ 'Bournemouth': ['BOU', '#DA291C', '#000000'], 'Eendracht Aalst': ['EEN', '#D7192D', '#000000'], 'Hurstpierpoint': ['HUR', '#8A988F', '#FFFFFF'],
+ 'Martigues': ['MAR', '#8A988F', '#FFFFFF'], 'Montpellier': ['MHS', '#F58220', '#003C71'], 'Napoli': ['NAP', '#12A0D7', '#FFFFFF'],
+ 'RKC Waalwijk': ['RKC', '#FFD100', '#0033A0'], 'Utrecht': ['UTR', '#E3000F', '#FFFFFF'],
  '1. FC Kaiserslautern': ['FCK', '#C8102E', '#FFFFFF'], '1. FC Köln': ['KOE', '#FFFFFF', '#E30613'], '1860 Munich': ['TSV', '#6CACE4', '#FFFFFF'],
  'AC Milan': ['MIL', '#C8102E', '#000000'], 'Al-Arabi': ['ARB', '#C8102E', '#FFFFFF'], 'Al-Gharafa': ['GHA', '#FFD100', '#0033A0'],
  'América': ['AME', '#FFD100', '#002D72'], 'Antalyaspor': ['ANT', '#E30613', '#FFFFFF'], 'Aston Villa': ['AVL', '#670E36', '#95BFE5'],

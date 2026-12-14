@@ -97,6 +97,8 @@ main{display:flex;flex-direction:column;gap:14px}
 .cc span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc b{margin-left:auto;padding-left:8px;font-family:var(--f-mono);font-size:11.5px;font-weight:500;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cc li.cch{counter-increment:none;justify-content:flex-end}.cc li.cch::before{content:none}.cc li.cch b{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cc li.ln span{color:var(--muted)}
+.cc li.cpart{counter-increment:none;justify-content:flex-end;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}.cc li.cpart::before{content:none}
 .cc small{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-transform:uppercase}
 .npv{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:40px;line-height:1;text-align:center;padding:4px 0 10px;min-height:40px;font-variant-numeric:tabular-nums}
 .flash{padding:22px 18px;display:flex;flex-direction:column;gap:6px}
@@ -226,7 +228,7 @@ function ask(){
       <div class="dots" aria-hidden="true">${Q.map((_,k)=>`<i class="${k<i?(S[k].p?'ok':'no'):k===i?'now':''}"></i>`).join('')}</div>
       <div class="tot"><b>${S.reduce((n,s)=>n+s.p,0)}</b><span class="eyebrow">pts</span></div></div>
     <div class="q"><span class="tag ${q.d==='S'?'s':''}">${esc(q.label)} · ${q.d==='S'?'Super hard':'Hard'}</span>
-      ${q.card?matchCard(q.card):''}${q.clubs?clubCard(q.clubs):''}${q.ff?ffCard(q.ff):''}<p class="sub" id="sub" aria-label="${esc(q.q)}">${words.map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>
+      ${q.card?matchCard(q.card):''}${q.clubs?clubCard(q.clubs,q.part):''}${q.ff?ffCard(q.ff):''}<p class="sub" id="sub" aria-label="${esc(q.q)}">${words.map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>
     <div class="secs" id="secs">Get ready</div><div class="clock" aria-hidden="true"><i id="bar"></i></div>
     <div class="ans wait" id="ans">${keys(q)}</div>
   </section>`;
@@ -240,9 +242,9 @@ function ask(){
 function crest(t){ const a=t.c1, b=t.c2, light=(h=>{ const n=parseInt(h.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150; })(a);
   return `<svg class="crest" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2h22v12c0 7-5 11-11 14C7 25 2 21 2 14z" fill="${a}" stroke="${b}" stroke-width="2"/><path d="M2 20c3 0 8-1 22-6v0c0 6-5 10-11 14C8 26 3 23 2 20z" fill="${b}" opacity=".35"/>
     <text x="13" y="15" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="7" fill="${light?'#0E1712':'#fff'}">${esc(t.code)}</text></svg>`; }
-function clubCard(cs){
+function clubCard(cs,part){
   const ag=cs.some(c=>c.a!=null);   /* league apps (goals) on the right, from the Wikipedia infobox (owner, 14 Dec 2026) */
-  return `<ol class="cc${ag?' ag':''}">${ag?'<li class="cch"><span></span><b>Apps (Gls)</b></li>':''}${cs.map((c,k)=>`<li>${crest(c)}<span>${esc(c.n)}${c.loan?' <small>loan</small>':''}</span>${ag?`<b>${c.a!=null?c.a+' ('+c.g+')':''}</b>`:''}</li>`).join('')}</ol>`;
+  return `<ol class="cc${ag?' ag':''}">${ag?'<li class="cch"><span></span><b>Apps (Gls)</b></li>':''}${cs.map((c,k)=>`<li${c.loan?' class="ln"':''}>${crest(c)}<span>${c.loan?'('+esc(c.n)+')':esc(c.n)}</span>${ag?`<b>${c.a!=null?c.a+' ('+c.g+')':''}</b>`:''}</li>`).join('')}${part?'<li class="cpart">First 8 clubs of his career</li>':''}</ol>`;
 }
 /* who scored? an illustrated freeze frame that plays the last pass and the finish, then holds. The dots are our drawing
    (the card says so); the match, minute, score, teams, keeper and how the goal went in are sourced. */

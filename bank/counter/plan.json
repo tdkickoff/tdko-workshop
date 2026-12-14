@@ -769,6 +769,15 @@
       "g": 30
      },
      {
+      "code": "INT",
+      "c1": "#0068A8",
+      "c2": "#000000",
+      "n": "Inter",
+      "a": 12,
+      "g": 2,
+      "loan": 1
+     },
+     {
       "code": "ARB",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
@@ -1429,65 +1438,58 @@
    {
     "type": "letter",
     "label": "Guess the player",
-    "q": "Who is this Spanish striker who won the World Cup? Tap the first letter of his surname.",
-    "a": "T",
-    "show": "Fernando Torres",
+    "q": "Who is this English attacking midfielder who won the Champions League? Tap the first letter of his surname.",
+    "a": "L",
+    "show": "Adam Lallana",
     "clubs": [
      {
-      "code": "ATM",
-      "c1": "#CB3524",
+      "code": "SOU",
+      "c1": "#D71920",
       "c2": "#FFFFFF",
-      "n": "Atlético Madrid",
-      "a": 214,
-      "g": 82
+      "n": "Southampton",
+      "a": 235,
+      "g": 48
+     },
+     {
+      "code": "BOU",
+      "c1": "#DA291C",
+      "c2": "#000000",
+      "n": "Bournemouth",
+      "a": 3,
+      "g": 0,
+      "loan": 1
      },
      {
       "code": "LIV",
       "c1": "#C8102E",
       "c2": "#FFFFFF",
       "n": "Liverpool",
-      "a": 102,
-      "g": 65
+      "a": 128,
+      "g": 18
      },
      {
-      "code": "CHE",
-      "c1": "#034694",
+      "code": "BHA",
+      "c1": "#0057B8",
       "c2": "#FFFFFF",
-      "n": "Chelsea",
-      "a": 110,
-      "g": 20
+      "n": "Brighton & Hove Albion",
+      "a": 95,
+      "g": 3
      },
      {
-      "code": "MIL",
-      "c1": "#C8102E",
-      "c2": "#000000",
-      "n": "AC Milan",
-      "a": 10,
-      "g": 1
-     },
-     {
-      "code": "ATM",
-      "c1": "#CB3524",
+      "code": "SOU",
+      "c1": "#D71920",
       "c2": "#FFFFFF",
-      "n": "Atlético Madrid",
-      "a": 107,
-      "g": 27
-     },
-     {
-      "code": "SAG",
-      "c1": "#6CACE4",
-      "c2": "#E4007F",
-      "n": "Sagan Tosu",
-      "a": 35,
-      "g": 5
+      "n": "Southampton",
+      "a": 14,
+      "g": 0
      }
     ],
     "d": "H",
     "src": [
-     "Wikipedia: Fernando Torres",
-     "https://en.wikipedia.org/wiki/Fernando_Torres"
+     "Wikipedia: Adam Lallana",
+     "https://en.wikipedia.org/wiki/Adam_Lallana"
     ],
-    "key": "fernandotorres"
+    "key": "adamlallana"
    },
    {
     "src": [
@@ -1860,28 +1862,30 @@
       "g": 20
      },
      {
+      "code": "MIL",
+      "c1": "#C8102E",
+      "c2": "#000000",
+      "n": "AC Milan",
+      "a": 28,
+      "g": 10,
+      "loan": 1
+     },
+     {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
       "n": "Inter",
-      "a": 63,
-      "g": 20
+      "a": 49,
+      "g": 18,
+      "loan": 1
      },
      {
-      "code": "GEN",
-      "c1": "#A6192E",
-      "c2": "#002B5C",
-      "n": "Genoa",
-      "a": 16,
-      "g": 5
-     },
-     {
-      "code": "PAR",
-      "c1": "#FFE500",
-      "c2": "#0033A0",
-      "n": "Parma",
-      "a": 46,
-      "g": 10
+      "code": "INT",
+      "c1": "#0068A8",
+      "c2": "#000000",
+      "n": "Inter",
+      "a": 14,
+      "g": 2
      }
     ],
     "d": "H",
@@ -1889,7 +1893,8 @@
      "Wikipedia: Hernán Crespo",
      "https://en.wikipedia.org/wiki/Hern%C3%A1n_Crespo"
     ],
-    "key": "hernncrespo"
+    "key": "hernncrespo",
+    "part": 1
    },
    {
     "src": [
@@ -2344,9 +2349,9 @@
       "c1": "#FFFFFF",
       "c2": "#0A2240",
       "n": "Preston North End",
-      "loan": 1,
       "a": 5,
-      "g": 2
+      "g": 2,
+      "loan": 1
      },
      {
       "code": "RMA",
@@ -2369,9 +2374,18 @@
       "c1": "#C8102E",
       "c2": "#000000",
       "n": "AC Milan",
-      "loan": 1,
-      "a": 29,
-      "g": 2
+      "a": 18,
+      "g": 2,
+      "loan": 1
+     },
+     {
+      "code": "MIL",
+      "c1": "#C8102E",
+      "c2": "#000000",
+      "n": "AC Milan",
+      "a": 11,
+      "g": 0,
+      "loan": 1
      },
      {
       "code": "PSG",
@@ -2553,12 +2567,39 @@
       "g": 23
      },
      {
+      "code": "MAR",
+      "c1": "#8A988F",
+      "c2": "#FFFFFF",
+      "n": "Martigues",
+      "a": 15,
+      "g": 4,
+      "loan": 1
+     },
+     {
       "code": "OM",
       "c1": "#FFFFFF",
       "c2": "#2FAEE0",
       "n": "Marseille",
       "a": 40,
       "g": 13
+     },
+     {
+      "code": "FCG",
+      "c1": "#001C50",
+      "c2": "#FFFFFF",
+      "n": "Bordeaux",
+      "a": 11,
+      "g": 6,
+      "loan": 1
+     },
+     {
+      "code": "MHS",
+      "c1": "#F58220",
+      "c2": "#003C71",
+      "n": "Montpellier",
+      "a": 33,
+      "g": 10,
+      "loan": 1
      },
      {
       "code": "NIM",
@@ -2573,16 +2614,17 @@
       "c1": "#FFFFFF",
       "c2": "#1D428A",
       "n": "Leeds United",
-      "a": 28,
-      "g": 9
+      "a": 11,
+      "g": 3,
+      "loan": 1
      },
      {
-      "code": "MUN",
-      "c1": "#DA291C",
-      "c2": "#FFFFFF",
-      "n": "Manchester United",
-      "a": 143,
-      "g": 64
+      "code": "LEE",
+      "c1": "#FFFFFF",
+      "c2": "#1D428A",
+      "n": "Leeds United",
+      "a": 17,
+      "g": 6
      }
     ],
     "d": "H",
@@ -2590,7 +2632,8 @@
      "Wikipedia: Eric Cantona",
      "https://en.wikipedia.org/wiki/Eric_Cantona"
     ],
-    "key": "ericcantona"
+    "key": "ericcantona",
+    "part": 1
    },
    {
     "src": [
@@ -3031,6 +3074,24 @@
       "g": 49
      },
      {
+      "code": "ASM",
+      "c1": "#E30613",
+      "c2": "#FFFFFF",
+      "n": "Monaco",
+      "a": 29,
+      "g": 7,
+      "loan": 1
+     },
+     {
+      "code": "SEV",
+      "c1": "#FFFFFF",
+      "c2": "#D71920",
+      "n": "Sevilla",
+      "a": 29,
+      "g": 9,
+      "loan": 1
+     },
+     {
       "code": "RMA",
       "c1": "#FFFFFF",
       "c2": "#FEBE10",
@@ -3061,22 +3122,6 @@
       "n": "Olympiacos",
       "a": 26,
       "g": 12
-     },
-     {
-      "code": "VER",
-      "c1": "#0033A0",
-      "c2": "#FFE500",
-      "n": "Verona",
-      "a": 15,
-      "g": 1
-     },
-     {
-      "code": "RIV",
-      "c1": "#FFFFFF",
-      "c2": "#E30613",
-      "n": "River Plate",
-      "a": 14,
-      "g": 0
      }
     ],
     "d": "H",
@@ -3084,7 +3129,8 @@
      "Wikipedia: Javier Saviola",
      "https://en.wikipedia.org/wiki/Javier_Saviola"
     ],
-    "key": "javiersaviola"
+    "key": "javiersaviola",
+    "part": 1
    },
    {
     "src": [
@@ -3244,65 +3290,83 @@
    {
     "type": "letter",
     "label": "Guess the player",
-    "q": "Who is this Dutch midfielder who won the Ballon d'Or? Tap the first letter of his surname.",
-    "a": "G",
-    "show": "Ruud Gullit",
+    "q": "Who is this Belgian forward? Tap the first letter of his surname.",
+    "a": "M",
+    "show": "Dries Mertens",
     "clubs": [
      {
-      "code": "HFC",
-      "c1": "#E30613",
+      "code": "GNT",
+      "c1": "#003F87",
       "c2": "#FFFFFF",
-      "n": "Haarlem",
-      "a": 91,
-      "g": 32
+      "n": "Gent",
+      "a": 0,
+      "g": 0
      },
      {
-      "code": "FEY",
-      "c1": "#E30613",
+      "code": "EEN",
+      "c1": "#D7192D",
+      "c2": "#000000",
+      "n": "Eendracht Aalst",
+      "a": 14,
+      "g": 4,
+      "loan": 1
+     },
+     {
+      "code": "AGO",
+      "c1": "#0047AB",
       "c2": "#FFFFFF",
-      "n": "Feyenoord",
-      "a": 85,
-      "g": 30
+      "n": "AGOVV",
+      "a": 35,
+      "g": 2,
+      "loan": 1
+     },
+     {
+      "code": "AGO",
+      "c1": "#0047AB",
+      "c2": "#FFFFFF",
+      "n": "AGOVV",
+      "a": 73,
+      "g": 28
+     },
+     {
+      "code": "UTR",
+      "c1": "#E3000F",
+      "c2": "#FFFFFF",
+      "n": "Utrecht",
+      "a": 69,
+      "g": 17
      },
      {
       "code": "PSV",
       "c1": "#ED1C24",
       "c2": "#FFFFFF",
       "n": "PSV",
-      "a": 68,
-      "g": 46
+      "a": 62,
+      "g": 37
      },
      {
-      "code": "MIL",
-      "c1": "#C8102E",
-      "c2": "#000000",
-      "n": "AC Milan",
-      "a": 125,
-      "g": 38
-     },
-     {
-      "code": "SAM",
-      "c1": "#1B5CB5",
+      "code": "NAP",
+      "c1": "#12A0D7",
       "c2": "#FFFFFF",
-      "n": "Sampdoria",
-      "a": 53,
-      "g": 24
+      "n": "Napoli",
+      "a": 295,
+      "g": 113
      },
      {
-      "code": "CHE",
-      "c1": "#034694",
-      "c2": "#FFFFFF",
-      "n": "Chelsea",
-      "a": 48,
-      "g": 4
+      "code": "GAL",
+      "c1": "#A90432",
+      "c2": "#FDB912",
+      "n": "Galatasaray",
+      "a": 100,
+      "g": 20
      }
     ],
     "d": "H",
     "src": [
-     "Wikipedia: Ruud Gullit",
-     "https://en.wikipedia.org/wiki/Ruud_Gullit"
+     "Wikipedia: Dries Mertens",
+     "https://en.wikipedia.org/wiki/Dries_Mertens"
     ],
-    "key": "ruudgullit"
+    "key": "driesmertens"
    },
    {
     "src": [
@@ -3436,73 +3500,66 @@
    {
     "type": "letter",
     "label": "Guess the player",
-    "q": "Who is this Uruguayan attacking midfielder? Tap the first letter of his surname.",
-    "a": "F",
-    "show": "Enzo Francescoli",
+    "q": "Who is this English midfielder who won the Premier League? Tap the first letter of his surname.",
+    "a": "B",
+    "show": "Gareth Barry",
     "clubs": [
      {
-      "code": "WAN",
-      "c1": "#000000",
+      "code": "AVL",
+      "c1": "#670E36",
+      "c2": "#95BFE5",
+      "n": "Aston Villa",
+      "a": 365,
+      "g": 41
+     },
+     {
+      "code": "MCI",
+      "c1": "#6CABDD",
       "c2": "#FFFFFF",
-      "n": "Wanderers",
-      "a": 74,
-      "g": 20
+      "n": "Manchester City",
+      "a": 132,
+      "g": 6
      },
      {
-      "code": "RIV",
-      "c1": "#FFFFFF",
-      "c2": "#E30613",
-      "n": "River Plate",
-      "a": 113,
-      "g": 68
-     },
-     {
-      "code": "RCP",
-      "c1": "#6CACE4",
+      "code": "EVE",
+      "c1": "#003399",
       "c2": "#FFFFFF",
-      "n": "RC Paris",
-      "a": 89,
-      "g": 32
+      "n": "Everton",
+      "a": 32,
+      "g": 3,
+      "loan": 1
      },
      {
-      "code": "OM",
-      "c1": "#FFFFFF",
-      "c2": "#2FAEE0",
-      "n": "Marseille",
-      "a": 28,
-      "g": 11
-     },
-     {
-      "code": "CAG",
-      "c1": "#A6192E",
-      "c2": "#002B5C",
-      "n": "Cagliari",
-      "a": 98,
-      "g": 17
-     },
-     {
-      "code": "TOR",
-      "c1": "#8A1E03",
+      "code": "EVE",
+      "c1": "#003399",
       "c2": "#FFFFFF",
-      "n": "Torino",
-      "a": 24,
-      "g": 3
+      "n": "Everton",
+      "a": 99,
+      "g": 2
      },
      {
-      "code": "RIV",
-      "c1": "#FFFFFF",
-      "c2": "#E30613",
-      "n": "River Plate",
-      "a": 84,
-      "g": 47
+      "code": "WBA",
+      "c1": "#122F67",
+      "c2": "#FFFFFF",
+      "n": "West Bromwich Albion",
+      "a": 52,
+      "g": 2
+     },
+     {
+      "code": "HUR",
+      "c1": "#8A988F",
+      "c2": "#FFFFFF",
+      "n": "Hurstpierpoint",
+      "a": 2,
+      "g": 1
      }
     ],
-    "d": "S",
+    "d": "H",
     "src": [
-     "Wikipedia: Enzo Francescoli",
-     "https://en.wikipedia.org/wiki/Enzo_Francescoli"
+     "Wikipedia: Gareth Barry",
+     "https://en.wikipedia.org/wiki/Gareth_Barry"
     ],
-    "key": "enzofrancescoli"
+    "key": "garethbarry"
    },
    {
     "src": [
@@ -4222,6 +4279,15 @@
       "g": 9
      },
      {
+      "code": "BAR",
+      "c1": "#A50044",
+      "c2": "#004D98",
+      "n": "Barcelona",
+      "a": 18,
+      "g": 1,
+      "loan": 1
+     },
+     {
       "code": "INT",
       "c1": "#0068A8",
       "c2": "#000000",
@@ -4252,14 +4318,6 @@
       "n": "Crystal Palace",
       "a": 6,
       "g": 0
-     },
-     {
-      "code": "BAR",
-      "c1": "#F7A800",
-      "c2": "#000000",
-      "n": "Barnet",
-      "a": 36,
-      "g": 1
      }
     ],
     "d": "H",
@@ -4267,7 +4325,8 @@
      "Wikipedia: Edgar Davids",
      "https://en.wikipedia.org/wiki/Edgar_Davids"
     ],
-    "key": "edgardavids"
+    "key": "edgardavids",
+    "part": 1
    },
    {
     "src": [
@@ -4719,73 +4778,66 @@
    {
     "type": "letter",
     "label": "Guess the player",
-    "q": "Who is this Romanian attacking midfielder? Tap the first letter of his surname.",
+    "q": "Who is this German centre-back who won the World Cup? Tap the first letter of his surname.",
     "a": "H",
-    "show": "Gheorghe Hagi",
+    "show": "Mats Hummels",
     "clubs": [
      {
-      "code": "CON",
-      "c1": "#0055A4",
+      "code": "FCB",
+      "c1": "#DC052D",
       "c2": "#FFFFFF",
-      "n": "FC Constanța",
-      "a": 18,
-      "g": 7
+      "n": "Bayern Munich",
+      "a": 1,
+      "g": 0
      },
      {
-      "code": "SPO",
-      "c1": "#000000",
+      "code": "BVB",
+      "c1": "#FDE100",
+      "c2": "#000000",
+      "n": "Borussia Dortmund",
+      "a": 13,
+      "g": 1,
+      "loan": 1
+     },
+     {
+      "code": "BVB",
+      "c1": "#FDE100",
+      "c2": "#000000",
+      "n": "Borussia Dortmund",
+      "a": 212,
+      "g": 18
+     },
+     {
+      "code": "FCB",
+      "c1": "#DC052D",
       "c2": "#FFFFFF",
-      "n": "Sportul Studențesc",
-      "a": 108,
-      "g": 58
+      "n": "Bayern Munich",
+      "a": 74,
+      "g": 3
      },
      {
-      "code": "STE",
-      "c1": "#E30613",
-      "c2": "#0033A0",
-      "n": "Steaua București",
-      "a": 97,
-      "g": 76
+      "code": "BVB",
+      "c1": "#FDE100",
+      "c2": "#000000",
+      "n": "Borussia Dortmund",
+      "a": 142,
+      "g": 11
      },
      {
-      "code": "RMA",
-      "c1": "#FFFFFF",
-      "c2": "#FEBE10",
-      "n": "Real Madrid",
-      "a": 64,
-      "g": 16
-     },
-     {
-      "code": "BRE",
-      "c1": "#0055A4",
-      "c2": "#FFFFFF",
-      "n": "Brescia",
-      "a": 61,
-      "g": 14
-     },
-     {
-      "code": "BAR",
-      "c1": "#A50044",
-      "c2": "#004D98",
-      "n": "Barcelona",
-      "a": 36,
-      "g": 7
-     },
-     {
-      "code": "GAL",
-      "c1": "#A90432",
-      "c2": "#FDB912",
-      "n": "Galatasaray",
-      "a": 132,
-      "g": 59
+      "code": "ROM",
+      "c1": "#8E1F2F",
+      "c2": "#F0BC42",
+      "n": "Roma",
+      "a": 14,
+      "g": 0
      }
     ],
-    "d": "S",
+    "d": "H",
     "src": [
-     "Wikipedia: Gheorghe Hagi",
-     "https://en.wikipedia.org/wiki/Gheorghe_Hagi"
+     "Wikipedia: Mats Hummels",
+     "https://en.wikipedia.org/wiki/Mats_Hummels"
     ],
-    "key": "gheorghehagi"
+    "key": "matshummels"
    },
    {
     "src": [
@@ -4960,9 +5012,9 @@
       "c1": "#C8102E",
       "c2": "#000000",
       "n": "AC Milan",
-      "loan": 1,
       "a": 18,
-      "g": 0
+      "g": 0,
+      "loan": 1
      },
      {
       "code": "DYN",
@@ -5636,81 +5688,58 @@
    {
     "type": "letter",
     "label": "Guess the player",
-    "q": "Who is this German striker who won the World Cup? Tap the first letter of his surname.",
-    "a": "K",
-    "show": "Jürgen Klinsmann",
+    "q": "Who is this Belgian defender? Tap the first letter of his surname.",
+    "a": "V",
+    "show": "Jan Vertonghen",
     "clubs": [
      {
-      "code": "SVK",
-      "c1": "#0033A0",
+      "code": "AJX",
+      "c1": "#D2122E",
       "c2": "#FFFFFF",
-      "n": "Stuttgarter Kickers",
-      "a": 61,
-      "g": 22
+      "n": "Ajax",
+      "a": 155,
+      "g": 23
      },
      {
-      "code": "VFB",
-      "c1": "#FFFFFF",
-      "c2": "#E32219",
-      "n": "VfB Stuttgart",
-      "a": 156,
-      "g": 79
-     },
-     {
-      "code": "INT",
-      "c1": "#0068A8",
-      "c2": "#000000",
-      "n": "Inter",
-      "a": 95,
-      "g": 34
-     },
-     {
-      "code": "ASM",
-      "c1": "#E30613",
-      "c2": "#FFFFFF",
-      "n": "Monaco",
-      "a": 65,
-      "g": 29
+      "code": "RKC",
+      "c1": "#FFD100",
+      "c2": "#0033A0",
+      "n": "RKC Waalwijk",
+      "a": 12,
+      "g": 3,
+      "loan": 1
      },
      {
       "code": "TOT",
       "c1": "#FFFFFF",
       "c2": "#132257",
       "n": "Tottenham Hotspur",
-      "a": 41,
-      "g": 20
+      "a": 232,
+      "g": 6
      },
      {
-      "code": "FCB",
-      "c1": "#DC052D",
+      "code": "SLB",
+      "c1": "#E30613",
       "c2": "#FFFFFF",
-      "n": "Bayern Munich",
-      "a": 65,
-      "g": 31
+      "n": "Benfica",
+      "a": 57,
+      "g": 0
      },
      {
-      "code": "SAM",
-      "c1": "#1B5CB5",
+      "code": "AND",
+      "c1": "#4C2C92",
       "c2": "#FFFFFF",
-      "n": "Sampdoria",
-      "a": 8,
-      "g": 2
-     },
-     {
-      "code": "OCB",
-      "c1": "#0033A0",
-      "c2": "#FFFFFF",
-      "n": "Orange County Blue Star",
-      "a": 8,
-      "g": 5
+      "n": "Anderlecht",
+      "a": 64,
+      "g": 4
      }
     ],
     "d": "H",
     "src": [
-     "Wikipedia: Jürgen Klinsmann",
-     "https://en.wikipedia.org/wiki/J%C3%BCrgen_Klinsmann"
+     "Wikipedia: Jan Vertonghen",
+     "https://en.wikipedia.org/wiki/Jan_Vertonghen"
     ],
-    "key": "jrgenklinsmann"
+    "key": "janvertonghen"
    },
    {
     "src": [
@@ -5895,6 +5924,15 @@
       "g": 19
      },
      {
+      "code": "INT",
+      "c1": "#0068A8",
+      "c2": "#000000",
+      "n": "Inter",
+      "a": 17,
+      "g": 1,
+      "loan": 1
+     },
+     {
       "code": "GAL",
       "c1": "#A90432",
       "c2": "#FDB912",
@@ -5917,14 +5955,6 @@
       "n": "Antalyaspor",
       "a": 40,
       "g": 6
-     },
-     {
-      "code": "GOR",
-      "c1": "#0033A0",
-      "c2": "#E30613",
-      "n": "Górnik Zabrze",
-      "a": 125,
-      "g": 23
      }
     ],
     "d": "H",
@@ -5932,7 +5962,8 @@
      "Wikipedia: Lukas Podolski",
      "https://en.wikipedia.org/wiki/Lukas_Podolski"
     ],
-    "key": "lukaspodolski"
+    "key": "lukaspodolski",
+    "part": 1
    },
    {
     "src": [
@@ -6089,9 +6120,9 @@
       "c1": "#0033A0",
       "c2": "#A50044",
       "n": "Eibar",
-      "loan": 1,
       "a": 14,
-      "g": 0
+      "g": 0,
+      "loan": 1
      },
      {
       "code": "LIV",
@@ -7315,9 +7346,9 @@
       "c1": "#E30613",
       "c2": "#FFFFFF",
       "n": "Fafe",
-      "loan": 1,
       "a": 38,
-      "g": 6
+      "g": 6,
+      "loan": 1
      },
      {
       "code": "FIO",

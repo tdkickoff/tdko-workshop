@@ -41,3 +41,7 @@ PLAYERS = [
  ("Arjen Robben", "R", "Dutch winger, Champions League winner", ["Groningen","PSV","Chelsea","Real Madrid","Bayern Munich","Groningen"], "Arjen_Robben"),
  ("Xabi Alonso", "A|X", "Spanish midfielder, World Cup winner", ["Real Sociedad",("Eibar",1),"Liverpool","Real Madrid","Bayern Munich"], "Xabi_Alonso"),
 ]
+
+# Parked by the owner on 14 Dec 2026 (shown too often on the site, or too old and hard): not used before 15 Jan 2027; careers.py swapped in
+# Lallana, Mertens, Barry, Hummels and Vertonghen (apps_raw.py) on their days.
+PARKED = ['Fernando Torres', 'Ruud Gullit', 'Gheorghe Hagi', 'Jürgen Klinsmann', 'Enzo Francescoli']
