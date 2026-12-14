@@ -13,6 +13,11 @@
 .htab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .htab .bd{position:absolute;top:-7px;right:-5px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--bad);color:#fff;font-family:var(--f-mono);font-size:10px;font-weight:600;line-height:14px;text-align:center;border:2px solid var(--bg)}
 .htab.on .bd{display:none}
+.htab .notetip{position:absolute;top:calc(100% + 10px);right:-4px;z-index:60;white-space:nowrap;background:#0D1712;color:#fff;border:1px solid #3A453F;padding:6px 9px;font:600 11px var(--f-mono);letter-spacing:.03em;text-transform:none;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.htab .notetip::before{content:"";position:absolute;top:-6px;right:14px;width:10px;height:10px;background:#0D1712;border-left:1px solid #3A453F;border-top:1px solid #3A453F;transform:rotate(45deg)}
+.htab.hasnote.peek .notetip{opacity:1;transform:none}
+@media (hover:hover){.htab.hasnote:hover .notetip{opacity:1;transform:none}}
+.htab.on .notetip{display:none}
 .hpanel .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 12px;background:var(--pc);color:#fff}
 .hpanel .ph b{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:clamp(20px,6vw,26px);text-transform:uppercase;line-height:1}
 .hpanel .ph .livenow{margin:0}
@@ -185,15 +190,23 @@
     var h1=document.querySelector('.hero h1'); if(h1){ h1.style.setProperty('--kc',t.c); h1.classList.toggle('tc',t.k!=='daily'); }   /* Kick Off takes the open tab's colour (owner, 14 Dec 2026) */
     panel.style.setProperty('--pc',t.c); document.getElementById('hptitle').textContent=t.t; document.getElementById('hplive').innerHTML=t.live?LIVE:(t.tag||'');
     [].forEach.call(body.children,function(e){ e.classList.toggle('shown', e.getAttribute('data-tab')===t.k); });
-    try{ sessionStorage.setItem('tdko-tab',t.k); if(t.k==='boards') localStorage.setItem('tdko-seen-boards','1'); }catch(e){}
+    if(t.k==='pro' && proNew()){ var cbx=body.querySelector('.moregames[data-tab="pro"]'); if(cbx && cbx.getAttribute('aria-expanded')!=='true') cbx.click(); }   /* first visit after the notification: open the plans */
+    try{ sessionStorage.setItem('tdko-tab',t.k); if(t.k==='boards') localStorage.setItem('tdko-seen-boards','1'); if(t.k==='pro') localStorage.setItem('tdko-seen-plans','1'); }catch(e){}
     badges(); }
   bar.addEventListener('click',function(e){ var b=e.target.closest('.htab'); if(b) show(b.getAttribute('data-k')); });
   /* badges: games still to play today; Cup Specials on now; New on Leaderboards until first opened */
   function badges(){ var set=function(k,v){ var i=bar.querySelector('[data-k="'+k+'"] .bd'); if(!i) return; i.hidden=!v; i.textContent=v||''; };
     var m=/(\d+) of (\d+)/.exec((document.getElementById('count')||{}).textContent||''); set('daily', m && (+m[2]-m[1])>0 ? String(+m[2]-m[1]) : '');
     set('cups', window.TDKO_CUPS_TODO ? String(window.TDKO_CUPS_TODO) : '');
-    var seen=false; try{ seen=localStorage.getItem('tdko-seen-boards')==='1'; }catch(e){} set('boards', seen?'':'New'); }
+    var seen=false; try{ seen=localStorage.getItem('tdko-seen-boards')==='1'; }catch(e){} set('boards', seen?'':'New');
+    var pn=proNew(); set('pro', pn?'New':''); var pt=bar.querySelector('[data-k="pro"]'); if(pt) pt.classList.toggle('hasnote', pn); }
+  /* Pro notification (owner, 14 Dec 2026): 'New' plus a 'Check out account plans' tooltip from Tue 15 Dec (Training Ground now) until the Pro tab is opened */
+  function proNew(){ var on=window.TDKO_TEST || document.documentElement.classList.contains('tdko-test') || Date.now()>=new Date(2026,11,15).getTime();
+    var seen=false; try{ seen=localStorage.getItem('tdko-seen-plans')==='1'; }catch(e){} return on && !seen; }
   var cnt=document.getElementById('count'); if(cnt) new MutationObserver(badges).observe(cnt,{childList:true,subtree:true,characterData:true});
+  (function(){ var pt=bar.querySelector('[data-k="pro"]'); if(!pt) return; var tip=document.createElement('span'); tip.className='notetip'; tip.setAttribute('aria-hidden','true'); tip.textContent='Check out account plans'; pt.appendChild(tip);
+    pt.setAttribute('title','TDKO Pro: check out account plans');
+    setTimeout(function(){ if(pt.classList.contains('hasnote') && !pt.classList.contains('on')){ pt.classList.add('peek'); setTimeout(function(){ pt.classList.remove('peek'); },5000); } },900); })();   /* shows for 5 seconds on load, like the sign-in note */
   var start='daily'; try{ start=sessionStorage.getItem('tdko-tab')||'daily'; }catch(e){}
   if(location.hash==='#mpmenu') start='mp'; else if(location.hash==='#daily') start='daily'; else if(location.hash==='#cupsp') start='cups';
   var go=function(){ show(start); };
