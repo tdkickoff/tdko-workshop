@@ -178,12 +178,11 @@ function intro(){
       <li><span>Points</span>10 for a right answer inside 3 seconds, sliding to 5 at the buzzer. Up to 100.</li>
       <li><span>Rank</span>At full time, see where you finished against today's players.</li>
     </ul>
-    ${played ? `<p class="note">You've played today: <b>${played.score}/100</b>. Play again for fun; only your first go counts.</p><button class="btn go" id="res" type="button">See your result</button><button class="btn ghost" id="go" type="button">Play again</button>`
+    ${played ? `<p class="note">You've played today: <b>${played.score}/100</b>. Play again for fun; only your first go counts.</p><button class="btn go" id="go" type="button">Play again</button>`
       : '<button class="btn go" id="go" type="button">Kick off</button>'}
     ${TG && !DAY.demo ? '<a class="btn ghost" href="?day=demo">Try every question type</a>' : ''}
   </section>`;
   document.getElementById('go').onclick = () => { if(!played && TODAY && !TG){ window.REPLAY=false; save({status:'open', gaveUp:false}); } i = 0; S = []; countdown(); };
-  if(played) document.getElementById('res').onclick = () => { try{ S = JSON.parse(localStorage.getItem(LOG)||'null'); }catch(e){ S = null; } S && S.length===Q.length ? done(true) : intro(); };
 }
 
 /* ---------- 5-second countdown, the same as Fast Break's ---------- */
@@ -328,6 +327,7 @@ function done(again){
   document.getElementById('again').onclick = () => { window.REPLAY = true; i = 0; S = []; countdown(); };
   document.getElementById('share').onclick = e => { const b=e.currentTarget; (navigator.share ? navigator.share({text:share}) : navigator.clipboard.writeText(share).then(()=>{ b.textContent='Copied'; setTimeout(()=>b.textContent='Share my score',1500); })).catch(()=>{}); };
 }
-intro();
+/* played today already: straight to the full-time screen, like every other game (owner, 14 Dec 2026); the intro only if this device has no answers saved */
+(function(){ const r0=rec(); if(r0 && r0.status==='done' && TODAY){ try{ const s=JSON.parse(localStorage.getItem(LOG)||'null'); if(s && s.length===Q.length){ S=s; done(true); return; } }catch(e){} } intro(); })();
 }
 </script>
