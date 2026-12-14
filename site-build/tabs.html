@@ -27,11 +27,11 @@
 .hpanel .mpmenu{margin:0}
 .hpanel .mpintro{display:none}
 .procmp{margin-top:8px;border:1px solid var(--line);background:var(--surface)}
-.procmp table{width:100%;border-collapse:collapse;font-size:13px}
+.procmp table{width:100%;border-collapse:collapse;font-size:12px}
 .procmp th,.procmp td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}
 .procmp tbody tr:last-child>*{border-bottom:0}
 .procmp tbody th{text-align:left;font-weight:600;padding-left:12px;white-space:nowrap}
-.procmp thead th{white-space:nowrap;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;width:13%}
+.procmp thead th{white-space:nowrap;font-family:var(--f-mono);font-size:10px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-weight:600;width:1%}
 .procmp thead th:first-child{width:auto}
 .procmp .pc{background:color-mix(in oklab,var(--gold) 10%,transparent)}
 .procmp thead th.pc{color:var(--gold)}
@@ -45,7 +45,8 @@
 .procmp .ptip.on::after{opacity:1}
 @media (hover:hover){.procmp .ptip:hover::after{opacity:1}}
 .procmp .ptip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media (max-width:420px){.procmp table{font-size:12px}.procmp th,.procmp td{padding:8px 3px}.procmp tbody th{padding-left:10px}.procmp thead th{font-size:9.5px;letter-spacing:0}}
+@media (max-width:420px){.procmp table{font-size:11px}.procmp th,.procmp td{padding:8px 7px}.procmp tbody th{padding-left:8px}.procmp thead th{font-size:8.5px;letter-spacing:0}}
+@media (max-width:380px){.procmp table{font-size:10.5px}.procmp th,.procmp td{padding:8px 3px}}
 .hpanel{--hrow:74px}   /* one row height for Cup Special and Multiplayer rows (owner, 14 Dec 2026) */
 .hpanel .mpfx{display:flex;flex-direction:column;gap:8px;border:0 !important;background:none !important;box-shadow:none !important;padding:0 !important}
 .hpanel .mpfx .fx{border:1px solid var(--line) !important;display:flex;align-items:center;gap:12px;min-height:var(--hrow);padding:10px 14px;box-sizing:border-box}
@@ -138,7 +139,7 @@
           document.body.appendChild(w); var c=function(){ w.remove(); }; w.addEventListener('click',function(e){ if(e.target===w) c(); }); w.querySelector('.ok').addEventListener('click',c); w.querySelector('.ok').focus(); }); } }
     if(k==='cups'){ var c=document.getElementById('cupsp'); c.classList.add('inpanel'); put('cups', c); }
     if(k==='pro'){ var p=document.createElement('div'); p.innerHTML=TDKO_PRO.card(['archive','stats','extra','mp'],''); put('pro', p.firstChild);
-      /* Free / Sign up / Pro comparison (owner, 14 Dec 2026): 1 = included, 0 = not, text = a number; last item = tooltip */
+      /* Guest / Free account / Pro comparison (owner, 14 Dec 2026): 1 = included, 0 = not, text = a number; last item = tooltip */
       var Y=1, N=0, ROWS=[['Daily puzzles','13','13','13','New football puzzles every midnight.'],
         ['Multiplayer games','4','4','13','Games you can pick for a quiz with mates.'],
         ['Multiplayer players','6','6','20','Players in one room, each on their own phone.'],
@@ -156,7 +157,7 @@
         ['Early access to new features',N,N,Y,'Try new games and features first.']];
       var cell=function(v){ return v===1?'<td><span class="ok" aria-label="Yes">✓</span></td>':v===0?'<td><span class="no" aria-label="No">–</span></td>':'<td><b>'+v+'</b></td>'; };
       var tb=document.createElement('div'); tb.className='procmp';
-      tb.innerHTML='<table><thead><tr><th></th><th>Free</th><th>Sign up</th><th class="pc">Pro</th></tr></thead><tbody>'+
+      tb.innerHTML='<table><thead><tr><th></th><th>Guest</th><th>Free account</th><th class="pc">Pro</th></tr></thead><tbody>'+
         ROWS.map(function(r){ return '<tr><th scope="row"><button type="button" class="ptip" data-tip="'+r[4].replace(/"/g,'&quot;')+'">'+r[0]+'</button></th>'+cell(r[1])+cell(r[2])+cell(r[3]).replace('<td>','<td class="pc">')+'</tr>'; }).join('')+'</tbody></table>';
       /* tooltips: hover on a computer, tap on a phone (one open at a time) */
       tb.addEventListener('click',function(e){ var b=e.target.closest('.ptip'); tb.querySelectorAll('.ptip.on').forEach(function(x){ if(x!==b) x.classList.remove('on'); }); if(b) b.classList.toggle('on'); });
