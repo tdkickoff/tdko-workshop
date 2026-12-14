@@ -46,7 +46,7 @@ Last full review: 9 Dec 2026.
 - Pick the quickest reliable source for the job: Stats Hub for anything recent, Wikipedia/RSSSF for all-time. Where two sources disagree, say so on the sign-off page and pick the one with the clearer method.
 
 ## Flagship games (owner, 11 Dec 2026)
-**Fast Break and Counter Attack are TDKO's two flagship puzzles.** Protect their quality first. Counter Attack in Multiplayer is paused (owner, 13 Dec 2026). Later it should come to signed-up (free account) players too (owner, 14 Dec 2026). Pro plan as shown in the TDKO Pro tab's Free / Sign up / Pro table (`tabs.html`): Multiplayer games 4 / 4 / 13, players per room 6 / 6 / 20 (Pro host can also just watch), Pro-only multiplayer settings (number of questions, difficulty, question types), personalised stats, private leagues, make your own quiz, the Archive, Extra Time, no ads, early access to new features; leaderboards need sign-up.
+**Fast Break and Counter Attack are TDKO's two flagship puzzles.** Protect their quality first. Counter Attack in Multiplayer is paused (owner, 13 Dec 2026). Later it should come to signed-up (free account) players too (owner, 14 Dec 2026). Pro plan as shown in the TDKO Pro tab's Free / Sign up / Pro table (`tabs.html`): Multiplayer games 4 / 4 / 13, players per quiz 6 / 6 / 20 (Pro host can also just watch), Pro-only multiplayer settings (number of questions, difficulty, question types), personalised stats, private leagues, make your own quiz, the Archive, Extra Time, no ads, early access to new features; leaderboards need sign-up.
 
 ## Fast Break: the main game (our USP)
 Fast Break is the staple: the game we test people on and the one we want them to come back to every day. Protect its quality above everything else.
