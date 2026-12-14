@@ -47,6 +47,11 @@ for line in open(D+'/wc_raw.txt'):
 for line in open(D+'/awards_raw.txt'):
     if line.startswith('#') or not line.strip(): continue
     h,n,nat,club,yrs=line.rstrip('\n').split('|'); p=get(n,nat.split(';')); add(p[h],club); add(p['clubs'],club)
+# players added by hand (added.json): new to the pool, full careers from Wikipedia
+ADD=json.load(open(D+'/added.json')) if os.path.exists(D+'/added.json') else {}
+for n,v in ADD.items():
+    if n.startswith('_'): continue
+    p=get(n,v['nat']); p['clubs']=list(v['clubs']); p['partial']=False
 # full careers checked one by one (careers.json): replace partial club lists
 CAR=json.load(open(D+'/careers.json')) if os.path.exists(D+'/careers.json') else {}
 for n,v in CAR.items():

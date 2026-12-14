@@ -1,0 +1,159 @@
+{
+ "_about": "Players added to the pool by hand (14 Dec 2026, owner: Arsenal x Man City was missing players). Full senior careers from each player's Wikipedia infobox, loans included, B/reserve teams left out. Club names use the game's spelling.",
+ "Samir Nasri": {
+  "nat": [
+   "France"
+  ],
+  "clubs": [
+   "Marseille",
+   "Arsenal",
+   "Manchester City",
+   "Sevilla",
+   "Antalyaspor",
+   "West Ham",
+   "Anderlecht"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Samir_Nasri",
+  "checked": "2026-12-14"
+ },
+ "Kolo Touré": {
+  "nat": [
+   "Ivory Coast"
+  ],
+  "clubs": [
+   "ASEC Mimosas",
+   "Arsenal",
+   "Manchester City",
+   "Liverpool",
+   "Celtic"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Kolo_Tour%C3%A9",
+  "checked": "2026-12-14"
+ },
+ "Gaël Clichy": {
+  "nat": [
+   "France"
+  ],
+  "clubs": [
+   "Cannes",
+   "Arsenal",
+   "Manchester City",
+   "Başakşehir",
+   "Servette"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Ga%C3%ABl_Clichy",
+  "checked": "2026-12-14"
+ },
+ "Emmanuel Adebayor": {
+  "nat": [
+   "Togo"
+  ],
+  "clubs": [
+   "Metz",
+   "Monaco",
+   "Arsenal",
+   "Manchester City",
+   "Real Madrid",
+   "Tottenham",
+   "Crystal Palace",
+   "Başakşehir",
+   "Kayserispor",
+   "Olimpia",
+   "Semassi"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Emmanuel_Adebayor",
+  "checked": "2026-12-14"
+ },
+ "Bacary Sagna": {
+  "nat": [
+   "France"
+  ],
+  "clubs": [
+   "Auxerre",
+   "Arsenal",
+   "Manchester City",
+   "Benevento",
+   "Montreal Impact"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Bacary_Sagna",
+  "checked": "2026-12-14"
+ },
+ "David Seaman": {
+  "nat": [
+   "England"
+  ],
+  "clubs": [
+   "Peterborough United",
+   "Birmingham City",
+   "QPR",
+   "Arsenal",
+   "Manchester City"
+  ],
+  "src": "https://en.wikipedia.org/wiki/David_Seaman",
+  "checked": "2026-12-14"
+ },
+ "Paul Dickov": {
+  "nat": [
+   "Scotland"
+  ],
+  "clubs": [
+   "Arsenal",
+   "Luton Town",
+   "Brighton",
+   "Manchester City",
+   "Leicester City",
+   "Blackburn Rovers",
+   "Crystal Palace",
+   "Blackpool",
+   "Derby County",
+   "Leeds United",
+   "Oldham Athletic"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Paul_Dickov",
+  "checked": "2026-12-14"
+ },
+ "Niall Quinn": {
+  "nat": [
+   "Republic of Ireland"
+  ],
+  "clubs": [
+   "Arsenal",
+   "Manchester City",
+   "Sunderland"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Niall_Quinn",
+  "checked": "2026-12-14"
+ },
+ "David Rocastle": {
+  "nat": [
+   "England"
+  ],
+  "clubs": [
+   "Arsenal",
+   "Leeds United",
+   "Manchester City",
+   "Chelsea",
+   "Norwich City",
+   "Hull City",
+   "Sabah"
+  ],
+  "src": "https://en.wikipedia.org/wiki/David_Rocastle",
+  "checked": "2026-12-14"
+ },
+ "Oleksandr Zinchenko": {
+  "nat": [
+   "Ukraine"
+  ],
+  "clubs": [
+   "Ufa",
+   "Manchester City",
+   "PSV",
+   "Arsenal",
+   "Nottingham Forest",
+   "Ajax"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Oleksandr_Zinchenko_(footballer)",
+  "live": true,
+  "checked": "2026-12-14"
+ }
+}
