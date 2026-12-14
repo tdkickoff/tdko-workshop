@@ -21,7 +21,7 @@
 </style>
 <script>
 (function(){
-  const NAMES={all:'Overall',time:'Fastest (all 13)','fast-break':'Fast Break','counter-attack':'Counter Attack','whos-that-baller':"Who's That Baller",'clean-sweep':'Clean Sweep','cup-run':'Cup Run','squad-goals':'Squad Goals',
+  const NAMES={all:'Overall',time:'Time (All 13)','fast-break':'Fast Break','counter-attack':'Counter Attack','whos-that-baller':"Who's That Baller",'clean-sweep':'Clean Sweep','cup-run':'Cup Run','squad-goals':'Squad Goals',
     'link-up-play':'Link Up Play','in-the-mixer':'In The Mixer','offside':'Offside','top-four':'Top Four','tiki-taka-toe':'Tiki-Taka-Toe','shirt-swap':'Shirt Swap','ranked-highly':'Ranked Highly'};
   const sel=document.getElementById('bg'), tabs=[...document.querySelectorAll('.seg button')], list=document.getElementById('board'), note=document.getElementById('bnote'), me=document.getElementById('bme');
   sel.innerHTML=Object.entries(NAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
