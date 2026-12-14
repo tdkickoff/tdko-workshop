@@ -150,4 +150,5 @@ for n in GAMES:   # theme colours in the head as well, so the plain page never f
     t=t.replace("Open today's file",'Open the file').replace("OPEN TODAY'S FILE",'OPEN THE FILE')
     open(f,'w').write(t.replace('</head>',FACUP.replace('id="facup"','id="facup-early"')+'</head>'))
 HUB=open(R+'fa-cup-hub.tpl').read().replace('/*FACUP*/',FACUP).replace('/*FLOOD*/',FLOOD).replace('/*GAMES*/',json.dumps(GAMES,ensure_ascii=False)).replace('/*PAGE*/',json.dumps(PAGE)).replace('/*TROPHY*/',json.dumps(TROPHY))
+_f=open('/home/claude/site-build/footer.html').read(); HUB=HUB.replace('</body>', _f[_f.index('<!--tdko-snow-->'):_f.index('<!--/tdko-snow-->')+17]+'</body>',1)   # holiday snow, one source in footer.html
 open(R+'fa-cup.html','w').write(HUB); print('built fa-cup.html (hub)')

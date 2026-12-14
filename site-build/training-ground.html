@@ -417,5 +417,40 @@ header.top{margin-bottom:-6px}
   new MutationObserver(lift).observe(document.body,{childList:true,subtree:true}); lift();
 })();
 </script>
+<!--tdko-snow--><!-- Holiday snow (owner, 14 Dec 2026): every page, until midnight going into Fri 1 Jan 2027. Training Ground only for now
+     (TDKO_SNOW_ALL turns it on for everyone). Snow falls behind the page content; caps on the home tabs and panel header.
+     Falling snow is off for reduced motion (caps stay). Counter Attack takes this block from footer.html (make_concepts.py). -->
+<style>
+.tdko-snow #tdkoSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.tdko-snow body > .wrap{position:relative;z-index:1}
+.tdko-snow .htab::before,.tdko-snow .hpanel .ph::before{content:"";position:absolute;left:-3px;right:-3px;top:-8px;height:11px;pointer-events:none;z-index:1;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 12V6c4-5 9-6 14-2 4-4 9-4 13 0 5-5 11-5 16-1 5-3 11-3 17 1v8z'/%3E%3C/svg%3E") 0 0/60px 11px repeat-x;filter:drop-shadow(0 1px 1px rgba(20,40,60,.25))}
+.tdko-snow .htab .bd{z-index:2}
+.tdko-snow .hpanel .ph{position:relative}
+</style>
+<script>
+(function(){ function go(){   /* runs once the page has set its Training Ground flag */
+  var h=document.documentElement;
+  if (!(Date.now()<new Date(2027,0,1).getTime() && (window.TDKO_SNOW_ALL || window.TDKO_TEST || h.classList.contains('tdko-test') || (function(){ try{ return !!localStorage.getItem('tdko-tester'); }catch(e){ return false; } })()))) return;
+  h.classList.add('tdko-snow');
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.createElement('canvas'); c.id='tdkoSnow'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
+  var x=c.getContext('2d'), W, H, R=Math.min(window.devicePixelRatio||1,2), F=[];
+  function size(){ W=innerWidth; H=innerHeight; c.width=W*R; c.height=H*R; x.setTransform(R,0,0,R,0,0); }
+  size(); addEventListener('resize',size);
+  var n=Math.round(Math.min(70, W*H/6000));
+  for(var i=0;i<n;i++) F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,d:Math.random()*6.28});
+  function col(){ return document.documentElement.getAttribute('data-tdko')==='dark' ? 'rgba(255,255,255,.8)' : 'rgba(160,185,205,.8)'; }
+  var last=0;
+  function tick(t){ requestAnimationFrame(tick); if(document.hidden) return; var dt=Math.min(50,t-(last||t))/16.7; last=t;
+    x.clearRect(0,0,W,H); x.fillStyle=col(); x.beginPath();
+    for(var i=0;i<F.length;i++){ var f=F[i]; f.d+=.01*dt; f.y+=f.s*dt; f.x+=Math.sin(f.d)*.35*dt;
+      if(f.y>H+4){ f.y=-4; f.x=Math.random()*W; } if(f.x>W+4) f.x=-4; if(f.x<-4) f.x=W+4;
+      x.moveTo(f.x+f.r,f.y); x.arc(f.x,f.y,f.r,0,6.283); }
+    x.fill(); }
+  requestAnimationFrame(tick); }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+</script><!--/tdko-snow-->
 <!--/tdko-chrome-->
 </body></html>

@@ -12,7 +12,9 @@ def page(name, data):
     body = body.replace('<header class="top">', '<a class="back" href="./">← The Daily Kick Off</a>\n  <header class="top">', 1)
     js = '<script>' + ''.join(f'window.{k}={j(v)};' for k, v in data.items()) + '</script>\n'
     js = open('/home/claude/site-build/streak.html').read() + open('/home/claude/site-build/pro-soon.html').read() + js   # streaks, percentile and the Pro card, the same as every daily game
-    open(f'{SITE}/{name}.html', 'w').write(head + js + body + '</body></html>')
+    foot = open('/home/claude/site-build/footer.html').read()
+    snow = foot[foot.index('<!--tdko-snow-->'):foot.index('<!--/tdko-snow-->')+17]   # holiday snow, one source in footer.html
+    open(f'{SITE}/{name}.html', 'w').write(head + js + body + snow + '</body></html>')
     print(f'{name}.html')
 
 import sys; sys.path.insert(0,'/home/claude/db'); from export import export

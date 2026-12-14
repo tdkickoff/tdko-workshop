@@ -95,4 +95,5 @@ for _n in BUILT:   # a Christmas cracker before every day's game
     # the copy at the end of the body still wins any rule the page itself sets later
     assert _t.count('</head>')==1; _t=_t.replace('</head>',FESTIVE.replace('id="xmas"','id="xmas-early"')+'</head>')
     open(_f,'w').write(_t)
+_f=open('/home/claude/site-build/footer.html').read(); HUB=HUB.replace('</body>', _f[_f.index('<!--tdko-snow-->'):_f.index('<!--/tdko-snow-->')+17]+'</body>',1)   # holiday snow, one source in footer.html
 open(R+'twelve-days.html','w').write(HUB); print('built twelve-days.html (hub)')
