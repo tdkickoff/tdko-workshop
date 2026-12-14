@@ -18,6 +18,10 @@
 .hpanel .pb > [data-tab]:not(.shown){display:none !important}
 .hpanel .daily{margin:0}
 .hpanel .daily #fixtures{margin-top:12px}
+/* Daily: Fast Break and Counter Attack, then More games opens the rest; once opened it stays open until midnight (owner, 14 Dec 2026) */
+.hpanel .daily:not(.more) #fixtures > li:nth-child(n+3){display:none}
+.moregames{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:12px;border:1px dashed var(--line);color:var(--muted);font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.moregames:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hpanel .mpmenu{margin:0}
 .hpanel .mpintro{display:none}
 .hpanel .mpslim{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -82,7 +86,13 @@
   var LIVE='<span class="livenow"><i aria-hidden="true"></i>Live now</span>';
   var built={}, lede=document.querySelector('.hero .lede'), ledeHome=null;
   function fill(k){ if(built[k]) return; built[k]=1;
-    if(k==='daily'){ var d=document.getElementById('daily'); d.classList.add('open'); put('daily', d); }
+    if(k==='daily'){ var d=document.getElementById('daily'); d.classList.add('open'); put('daily', d);
+      var fx=document.getElementById('fixtures'), mb=document.createElement('button'); mb.type='button'; mb.className='moregames';
+      var dk=function(){ var x=new Date(); return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate(); };
+      var setMore=function(o){ d.classList.toggle('more',o); mb.setAttribute('aria-expanded',o?'true':'false'); mb.innerHTML=o?'Fewer games <span aria-hidden="true">▴</span>':'More games <span aria-hidden="true">▾</span>';
+        try{ if(o) localStorage.setItem('tdko-moregames',dk()); else localStorage.removeItem('tdko-moregames'); }catch(e){} };
+      var was=false; try{ was=localStorage.getItem('tdko-moregames')===dk(); }catch(e){}
+      if(fx){ fx.parentNode.insertBefore(mb, fx.nextSibling); setMore(was); mb.addEventListener('click',function(){ setMore(!d.classList.contains('more')); }); } }
     if(k==='mp'){ var m=document.getElementById('mpmenu'); m.classList.add('open'); put('mp', m);
       /* How to host, FAQ and Info sit above Host and Join; Info opens the intro as a prompt (owner, 14 Dec 2026) */
       var sl=m.querySelector('.mpslim'), fx=m.querySelector('.mpfx'), intro=m.querySelector('.mpintro');
