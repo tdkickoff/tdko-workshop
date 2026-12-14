@@ -161,7 +161,11 @@
         ROWS.map(function(r){ return '<tr><th scope="row"><button type="button" class="ptip" data-tip="'+r[4].replace(/"/g,'&quot;')+'">'+r[0]+'</button></th>'+cell(r[1])+cell(r[2])+cell(r[3]).replace('<td>','<td class="pc">')+'</tr>'; }).join('')+'</tbody></table>';
       /* tooltips: hover on a computer, tap on a phone (one open at a time) */
       tb.addEventListener('click',function(e){ var b=e.target.closest('.ptip'); tb.querySelectorAll('.ptip.on').forEach(function(x){ if(x!==b) x.classList.remove('on'); }); if(b) b.classList.toggle('on'); });
-      put('pro', tb); }
+      /* folded under a 'Compare plans' bar, the same as 'More games' (owner, 14 Dec 2026) */
+      var cb=document.createElement('button'); cb.type='button'; cb.className='moregames';
+      var setCmp=function(o){ tb.hidden=!o; cb.setAttribute('aria-expanded',o?'true':'false'); cb.innerHTML=o?'Hide plans <span aria-hidden="true">▴</span>':'Compare plans <span aria-hidden="true">▾</span>'; };
+      setCmp(false); cb.addEventListener('click',function(){ setCmp(tb.hidden); });
+      put('pro', cb); put('pro', tb); }
     if(k==='sup'){ var s=document.querySelector('.wrap > .support') || document.querySelector('details.support'); if(s){ s.open=true; put('sup', s); } }
     if(k==='boards'){ var w=document.createElement('div');
       w.innerHTML='<div class="hsub">Overall · today</div><ol class="hboard" id="hboard"><li><span class="none">Loading…</span></li></ol><a class="hlink" href="leaderboards.html">All leaderboards ▸</a>';
