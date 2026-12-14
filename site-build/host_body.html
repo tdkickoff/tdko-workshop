@@ -1,3 +1,6 @@
+<script>try{if(localStorage.getItem('tdko-tester')==='4')document.documentElement.classList.add('tdko-test')}catch(e){}</script>
+<style>/* tab bar (Training Ground): its own step 1 text and pictures until it goes live for everyone */
+.tg-only{display:none !important}.tdko-test .tg-only{display:block !important}.tdko-test .pl-only{display:none !important}</style>
 <style>
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s}
 .steps>li{counter-increment:s}
@@ -13,13 +16,16 @@
 <section class="card"><p class="lede">Host a Multiplayer quiz for up to 6 players, each on their own phone. It's free, and it takes about a minute to set up.</p></section>
 <ol class="steps">
 <li class="card"><h2>Open Multiplayer</h2>
-<p>Go to <b>tdko.app</b> and tap <b>Multiplayer</b>. The Multiplayer menu opens below.</p>
-<img src="img/host/1-home.jpg" alt="The home page with the Daily Puzzles and Multiplayer buttons" loading="lazy"></li>
+<p class="pl-only">Go to <b>tdko.app</b> and tap <b>Multiplayer</b>. The Multiplayer menu opens below.</p>
+<p class="tg-only">Go to <b>tdko.app</b> and tap the <b>Multiplayer</b> tab (the two phones).</p>
+<img class="pl-only" src="img/host/1-home.jpg" alt="The home page with the Daily Puzzles and Multiplayer buttons" loading="lazy">
+<img class="tg-only" src="img/host/1-home-tabs.jpg" alt="The home page tabs with Multiplayer open" loading="lazy"></li>
 <li class="card"><h2>Host a quiz</h2>
 <p>In the menu, tap <b>Host</b> on <b>Host a quiz</b>. You get a four-letter room code. You can host up to 3 quizzes a day; anyone can join as many as they like.</p>
-<img src="img/host/2-multiplayer.jpg" alt="The Multiplayer menu on the home page with Host a quiz, Join a quiz, How to host and FAQ" loading="lazy"></li>
+<img class="pl-only" src="img/host/2-multiplayer.jpg" alt="The Multiplayer menu on the home page with Host a quiz, Join a quiz, How to host and FAQ" loading="lazy">
+<img class="tg-only" src="img/host/2-multiplayer-tabs.jpg" alt="The Multiplayer tab with Info, How to host, FAQ, Host a quiz and Join a quiz" loading="lazy"></li>
 <li class="card"><h2>Get your players in</h2>
-<p>Tap <b>Share invite</b> to send the link, or give out the code. Friends open the link, or tap <b>Multiplayer</b> on tdko.app, type the code into <b>Join a quiz</b> and tap <b>Join</b>.</p>
+<p>Tap <b>Share invite</b> to send the link, or give out the code. Friends open the link, or open <b>Multiplayer</b> on tdko.app, type the code into <b>Join a quiz</b> and tap <b>Join</b>.</p>
 <p>Tap <b>Change</b> to pick your own name. Got a TV? Make it a watch party: open <b>tdko.app/tv</b> on it and enter the room code.</p>
 <img src="img/host/3-room.jpg" alt="The room code, Share invite button and your name" loading="lazy"></li>
 <li class="card"><h2>Set up the quiz</h2>

@@ -69,25 +69,25 @@
     sup:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="currentColor"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2.5c-1 1.2 1 1.8 0 3.2M12 2.5c-1 1.2 1 1.8 0 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>'};
   var dark=function(){ var t=document.documentElement.getAttribute('data-theme'); return t ? t==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
   var TABS=[
-    {k:'daily', t:'Daily puzzles', c:'#0A8A4A', live:true},
-    {k:'mp', t:'Multiplayer', c:'#1D4ED8', live:true},
-    {k:'cups', t:'Cup Specials', c:'#6D28D9'},
-    {k:'boards', t:'Leaderboards', c:'#0891B2', live:true},
-    {k:'pro', t:'TDKO Pro', c:'#A97C14', tag:'<span class="prosoon">Coming soon</span>'},
-    {k:'sup', t:'Support us', c:'#5D6A62'}];
+    {k:'daily', t:'Daily puzzles', c:'#0A8A4A', live:true},   /* lede: the line under the title for each tab (owner, 14 Dec 2026); Daily keeps the page's own */
+    {k:'mp', t:'Multiplayer', c:'#1D4ED8', live:true, lede:'Got ball knowledge? Prove it with your mates.'},
+    {k:'cups', t:'Cup Specials', c:'#6D28D9', lede:'Cup Specials for all the big moments.'},
+    {k:'boards', t:'Leaderboards', c:'#0891B2', live:true, lede:'Better than your mates? Prove it.'},
+    {k:'pro', t:'TDKO Pro', c:'#A97C14', lede:'New features coming soon.', tag:'<span class="prosoon">Coming soon</span>'},
+    {k:'sup', t:'Support us', c:'#5D6A62', lede:'Like what you see? Support us now.'}];
   var bar=document.getElementById('htabs'), panel=document.getElementById('hpanel'), body=document.getElementById('hpbody');
   var modes=document.querySelector('.wrap .modes'); if(!bar||!modes) return;
   modes.parentNode.insertBefore(bar, modes); modes.parentNode.insertBefore(panel, modes);
   bar.innerHTML=TABS.map(function(t){ return '<button type="button" class="htab" role="tab" data-k="'+t.k+'" aria-label="'+t.t+'" style="--tc:'+t.c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[t.k]+'</svg><i class="bd" hidden></i></button>'; }).join('');
   var put=function(k, el){ if(!el) return; el.setAttribute('data-tab',k); body.appendChild(el); };
   var LIVE='<span class="livenow"><i aria-hidden="true"></i>Live now</span>';
-  var built={};
+  var built={}, lede=document.querySelector('.hero .lede'), ledeHome=null;
   function fill(k){ if(built[k]) return; built[k]=1;
     if(k==='daily'){ var d=document.getElementById('daily'); d.classList.add('open'); put('daily', d); }
     if(k==='mp'){ var m=document.getElementById('mpmenu'); m.classList.add('open'); put('mp', m);
       /* How to host, FAQ and Info sit above Host and Join; Info opens the intro as a prompt (owner, 14 Dec 2026) */
       var sl=m.querySelector('.mpslim'), fx=m.querySelector('.mpfx'), intro=m.querySelector('.mpintro');
-      if(sl && fx){ m.insertBefore(sl, fx); var ib=document.createElement('button'); ib.type='button'; ib.innerHTML='Info <span aria-hidden="true">ⓘ</span>'; sl.appendChild(ib);
+      if(sl && fx){ m.insertBefore(sl, fx); var ib=document.createElement('button'); ib.type='button'; ib.innerHTML='Info <span aria-hidden="true">ⓘ</span>'; sl.insertBefore(ib, sl.firstChild);
         ib.addEventListener('click',function(){ var w=document.createElement('div'); w.className='prosheet'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true');
           w.innerHTML='<div class="box"><span class="eb">Multiplayer</span><h2>How it works</h2><p>'+(intro?intro.innerHTML:'')+'</p><button type="button" class="ok">Got it</button></div>';
           document.body.appendChild(w); var c=function(){ w.remove(); }; w.addEventListener('click',function(e){ if(e.target===w) c(); }); w.querySelector('.ok').addEventListener('click',c); w.querySelector('.ok').focus(); }); } }
@@ -107,6 +107,8 @@
   }
   function show(k){ var t=TABS.filter(function(x){ return x.k===k; })[0]||TABS[0]; fill(t.k);
     [].forEach.call(bar.children,function(b){ var on=b.getAttribute('data-k')===t.k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
+    if(lede && ledeHome===null) ledeHome=lede.innerHTML;
+    if(lede){ if(t.lede) lede.textContent=t.lede; else lede.innerHTML=ledeHome; }
     panel.style.setProperty('--pc',t.c); document.getElementById('hptitle').textContent=t.t; document.getElementById('hplive').innerHTML=t.live?LIVE:(t.tag||'');
     [].forEach.call(body.children,function(e){ e.classList.toggle('shown', e.getAttribute('data-tab')===t.k); });
     try{ sessionStorage.setItem('tdko-tab',t.k); if(t.k==='boards') localStorage.setItem('tdko-seen-boards','1'); }catch(e){}
