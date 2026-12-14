@@ -74,7 +74,7 @@ td.na{color:var(--muted)}
 <div class="filters">
   <label><span class="eyebrow">From</span><input type="date" id="from"></label>
   <label><span class="eyebrow">To</span><input type="date" id="to"></label>
-  <div class="view"><span class="eyebrow" style="display:block;margin-bottom:4px">View by</span><div class="seg" id="grain"><button class="btn on" data-g="day" type="button">Day</button><button class="btn" data-g="week" type="button">Week</button><button class="btn" data-g="month" type="button">Month</button></div></div>
+  <div class="view"><span class="eyebrow" style="display:block;margin-bottom:4px">View by</span><div class="seg" id="grain"><button class="btn on" data-g="day" type="button">Day</button><button class="btn" data-g="week" type="button">Week</button><button class="btn" data-g="month" type="button">Month</button><button class="btn" data-g="all" type="button">All</button></div></div>
   <div class="quick" id="quick"><button class="btn" data-q="today" type="button">Today</button><button class="btn" data-q="yday" type="button">Yesterday</button><button class="btn" data-q="tw" type="button">This week</button><button class="btn" data-q="lw" type="button">Last week</button><button class="btn" data-q="tm" type="button">This month</button><button class="btn" data-q="lm" type="button">Last month</button><button class="btn" data-q="all" type="button">All time</button></div>
   <label class="game"><span class="eyebrow">Game</span><select id="game"></select></label>
 </div>
@@ -150,10 +150,10 @@ const S={from:FIRST,to:today,game:'all',grain:'day',mode:'t',data:null};
 try{ Object.assign(S, JSON.parse(sessionStorage.getItem('tdko-stats-f')||'{}'), {data:null}); }catch(e){}
 /* labels: day dd/mm, week = its Monday dd/mm, month mmm */
 const dm=k=>{const d=parse(k);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');};
-const label=k=>S.grain==='month'?MON[+k.slice(5,7)-1]:dm(k);
-const longLabel=k=>S.grain==='month'?MON[+k.slice(5,7)-1]+' '+k.slice(0,4):S.grain==='week'?'Week of '+dm(k):parse(k).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'2-digit'});
+const label=k=>S.grain==='all'?'All':S.grain==='month'?MON[+k.slice(5,7)-1]:dm(k);
+const longLabel=k=>S.grain==='all'?(S.from===FIRST?'Since day one':dm(S.from))+' to '+dm(S.to):S.grain==='month'?MON[+k.slice(5,7)-1]+' '+k.slice(0,4):S.grain==='week'?'Week of '+dm(k):parse(k).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'2-digit'});
 /* every period between from and to, so empty days still show */
-function periods(){ const out=[], d=parse(S.from), end=parse(S.to);
+function periods(){ if(S.grain==='all') return ['all']; const out=[], d=parse(S.from), end=parse(S.to);
   while(d<=end){ const k=key(d), b=S.grain==='day'?k:S.grain==='month'?k.slice(0,7):(()=>{const m=new Date(d);m.setDate(m.getDate()-((m.getDay()+6)%7));return key(m);})();
     if(out[out.length-1]!==b) out.push(b); d.setDate(d.getDate()+1); } return out; }
 const pct=(a,b)=>b?Math.round(100*a/b):null;
@@ -175,7 +175,7 @@ function setup(){
   $('to').onchange=()=>{ S.to=$('to').value||today; if(S.to<S.from) S.from=S.to; load(); sync(); };
   document.querySelectorAll('#quick .btn').forEach(b=>b.onclick=()=>{ [S.from,S.to]=QUICK()[b.dataset.q]; load(); sync(); });
   $('game').onchange=()=>{ S.game=$('game').value; load(); sync(); };
-  document.querySelectorAll('#grain .btn').forEach(b=>b.onclick=()=>{ S.grain=b.dataset.g; load(); sync(); });
+  document.querySelectorAll('#grain .btn').forEach(b=>b.onclick=()=>{ S.grain=b.dataset.g; if(S.grain==='all') [S.from,S.to]=QUICK().all; load(); sync(); });   /* All: one bar, from day one (dates can still be narrowed) */
   document.querySelectorAll('#mode .btn').forEach(b=>b.onclick=()=>{ S.mode=b.dataset.m; draw(); sync(); });
   sync();
 }
