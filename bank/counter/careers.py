@@ -1,5 +1,5 @@
 """Counter Attack 'Guess the player' cards (owner, 14 Dec 2026): every senior spell from the player's Wikipedia infobox, in order,
-with league apps (goals); loans are their own rows, shown in brackets. More than 8 spells: the first 8 show and the card says so.
+with league apps (goals); loans are their own rows marked (loan). More than 8 spells: the first 8 show and the card gives their years.
 Source rows: apps_raw.py. Also swaps in new players where the owner asked (SWAP: day -> player; the old ones are parked in players.PARKED).
 Updates plan.json and the bank (prompt, answer, source, payload). Safe to re-run."""
 import json, sys, re, unicodedata
@@ -19,7 +19,9 @@ norm = lambda s: re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', s).encode('a
 def card(name):
     rows = apps_raw.RAW[name][1]
     cl = [dict(code=CRESTS[c][0], c1=CRESTS[c][1], c2=CRESTS[c][2], n=c, a=a, g=g, **({'loan': 1} if l else {})) for _, c, a, g, l in rows]
-    return cl[:8], len(cl) > 8
+    if len(cl) <= 8: return cl, None
+    shown = rows[:8]   # a long career shows its first 8 spells and says which years (owner, 14 Dec 2026)
+    return cl[:8], shown[0][0].split('–')[0] + '–' + max(y.split('–')[-1] for y, *_ in shown)
 def apply(no, q):
     if not q.get('clubs') or int(no) < FROM_DAY: return False
     if int(no) in SWAP:
@@ -27,7 +29,7 @@ def apply(no, q):
         q.update(a=letters, show=name, key=norm(name), d='H', q=f'Who is this {clue}? Tap the first letter of his surname.',
                  src=[f'Wikipedia: {name}', apps_raw.W + apps_raw.RAW[name][0]])
     q['clubs'], part = card(q['show'])
-    if part: q['part'] = 1
+    if part: q['part'] = part
     else: q.pop('part', None)
     return True
 P = json.load(open('/home/claude/bank/counter/plan.json'))
