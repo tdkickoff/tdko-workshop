@@ -188,7 +188,7 @@ body{margin-top:0}
 
 <details class="sec" id="sec-reach" open><summary><h2>Visitors who finished</h2></summary>
 <div class="chart" id="c6">
-  <div class="legend"><span><i></i>Finished at least one</span><span><i class="lo"></i>Didn't finish one</span><span><i class="ln"></i>Finished %</span></div>
+  <div class="legend"><span><i></i>Played</span><span><i class="lo"></i>Didn't play</span><span><i class="ln"></i>Played %</span></div>
   <div class="plot"></div><div class="tip"></div></div>
 </details>
 
@@ -386,8 +386,8 @@ function draw(){ const j=S.data; if(!j) return;
   const DS=periods().map(k=>{ const s=SI[k]; return {k, si:before(k)?null:(s?s.si:0), na:before(k)?null:(s?s.na:0)}; });
   combo('c5',DS,{bar:x=>x.si,line:x=>x.na,barName:'Sign-ins',lineName:'New accounts',tip:x=>[['Sign-ins',x.si==null?'–':fmt(x.si)],['New accounts',x.na==null?'–':fmt(x.na)]]});
   /* chart: unique visitors split by whether they reached full time (finished or gave up) in at least one game that day (owner, 14 Dec 2026) */
-  combo('c6',D,{pct:true,line:x=>pct(x.vf||0,x.vu||0),lineName:'Finished %',stack:[x=>x.vf||0,x=>Math.max(0,(x.vu||0)-(x.vf||0))],barName:'Unique visits',
-    tip:x=>{ const f=x.vf||0, u=x.vu||0, r=pct(f,u); return [['Unique visits',fmt(u)],['Finished at least one',fmt(f)],["Didn't finish one",fmt(Math.max(0,u-f))],['Finished %',r===null?'–':r+'%']]; }});
+  combo('c6',D,{pct:true,line:x=>pct(x.vf||0,x.vu||0),lineName:'Played %',stack:[x=>x.vf||0,x=>Math.max(0,(x.vu||0)-(x.vf||0))],barName:'Unique visits',
+    tip:x=>{ const f=x.vf||0, u=x.vu||0, r=pct(f,u); return [['Unique visits',fmt(u)],['Played',fmt(f)],["Didn't play",fmt(Math.max(0,u-f))],['Played %',r===null?'–':r+'%']]; }});
   /* Fri 20 Nov outage note, shown when the dates include that day. Times come from the gap in new-device records. */
   const o=j.outage, on=o&&o.hours>=1&&S.from<='2026-11-20'&&S.to>='2026-11-20', hm=t=>t.slice(11,16), dd=t=>dm(t.slice(0,10));
   $('outage').hidden=!on;
