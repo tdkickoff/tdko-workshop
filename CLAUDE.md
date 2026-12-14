@@ -25,6 +25,7 @@ Last full review: 9 Dec 2026.
 - **Multiplayer plays from the FULL bank.** While an event is being built or is running, event work must not touch the daily puzzles. Once an event has finished, its puzzles can drop into the bank and be used again in the future.
 - Update the **Scheduler** whenever the bank changes. Keep the **Social Kit** artifact updated with weekly Toughies and promos.
 - Sign-off before anything new goes into the bank: publish a sign-off page (artifact), wait for approval, then load.
+- **Task emails go to tdkickoff@gmail.com (owner, 14 Dec 2026):** scheduled-task emails go to the Claude account's address, which Claude can't change; the owner forwards them to the tdko Gmail with a Gmail filter. Never put any other address in a task.
 - **Sign-off emails (owner, 13 Dec 2026):** when anything is ready to sign off or approve, email the owner (via the scheduled task's email notification, or ask the owner to check); the owner reviews the same day.
 - **Keep the documentation up to date after every major update** (a new game or feature, a rule or scoring change, a new Cup Special, a data or privacy change, a new scheduled task, anything that goes live): update this file and the **TDKO Internal Record** (Claude Docs: https://claude.ai/artifact/HJpqenRNnQSEFWVjj2PYsj), including a dated line in its Decisions log and its as-of date. The Record is the owner's private account of how the site works and why (for the owner, any helper and a solicitor's review); this file is Claude's working guide.
 
@@ -129,7 +130,7 @@ Then run the full build and check `git status` in `tdko-site` shows no unexpecte
 ## Scheduled tasks (account-level)
 Every scheduled task starts by reading this file (from the backup repo). Any new task must do the same, and must be added to this list. Active tasks as of 13 Dec 2026 (six):
 - Daily live-stat check, 06:53: re-checks tomorrow's live puzzles (`functions/api/_live.js`).
-- Weekly Toughies, Sun 18:39: three cards added to the Social Kit.
+- Weekly Toughies, Sun 18:39: three cards added to the Social Kit; emails a 'done' note (recreated 14 Dec 2026 to add email).
 - Cup Special reminder, daily 08:34: emails/pushes a week before each event starts.
 - Mon 4 Jan 08:00: builds 12 Days Day 12 from Premier League gameweek 19 and goes live (pre-approved).
 - TDKO January build, one-off Sat 2 Jan 2027 10:17: drafts the daily puzzles for 15–31 Jan, the full Tiki-Taka-Toe stats rotation and the Champions League MD7/MD8 and FA Cup R4 Cup Specials, all to preview with sign-off pages.
