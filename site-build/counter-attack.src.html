@@ -52,8 +52,7 @@ main{display:flex;flex-direction:column;gap:14px}
 .dots i{flex:1;height:6px;background:var(--line)}
 .dots i.ok{background:var(--accent)} .dots i.no{background:var(--bad)} .dots i.now{background:var(--ink)}
 .q{padding:12px 18px 0;display:flex;flex-direction:column;gap:10px;min-height:178px}
-.tag{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;background:var(--soft)}
-.tag.s{background:var(--ink);color:var(--bg)}
+.tag{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;background:var(--ink);color:var(--bg)}   /* one style for every question type (owner, 14 Dec 2026) */
 .tag.pulse{animation:tagpulse 1s ease-in-out 2;transform-origin:left center}
 @keyframes tagpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12);background:var(--accent);color:#fff}}
 @media (prefers-reduced-motion:reduce){.tag.pulse{animation:none}}
@@ -229,7 +228,7 @@ function ask(){
     <div class="status"><div class="qn"><b>${i+1}</b><span class="eyebrow">of ${Q.length}</span></div>
       <div class="dots" aria-hidden="true">${Q.map((_,k)=>`<i class="${k<i?(S[k].p?'ok':'no'):k===i?'now':''}"></i>`).join('')}</div>
       <div class="tot"><b>${S.reduce((n,s)=>n+s.p,0)}</b><span class="eyebrow">pts</span></div></div>
-    <div class="q"><span class="tag ${q.d==='S'?'s':''}">${esc(q.label)} · ${q.d==='S'?'Super hard':'Hard'}</span>
+    <div class="q"><span class="tag">${esc(q.label)} · ${q.d==='S'?'Super hard':'Hard'}</span>
       ${q.card?matchCard(q.card):''}${q.clubs?clubCard(q.clubs,q.part):''}${q.ff?ffCard(q.ff):''}<p class="sub" id="sub" aria-label="${esc(q.q)}">${words.map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p></div>
     <div class="secs" id="secs">Get ready</div><div class="clock" aria-hidden="true"><i id="bar"></i></div>
     <div class="ans wait" id="ans">${keys(q)}</div>
