@@ -26,6 +26,20 @@
 .moregames:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hpanel .mpmenu{margin:0}
 .hpanel .mpintro{display:none}
+.hpanel{--hrow:74px}   /* one row height for Cup Special and Multiplayer rows (owner, 14 Dec 2026) */
+.hpanel .mpfx{display:flex;flex-direction:column;gap:8px;border:0 !important;background:none !important;box-shadow:none !important;padding:0 !important}
+.hpanel .mpfx .fx{border:1px solid var(--line) !important;display:flex;align-items:center;gap:12px;min-height:var(--hrow);padding:10px 14px;box-sizing:border-box}
+.hpanel .mpfx .fx .info{flex:1 1 0;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.hpanel .mpfx .fx .info > p,.hpanel .mpfx .fx .fmt{display:none}
+.hpanel .mpfx .fx .title{gap:10px}
+.hpanel .mpfx .fx .logo{width:36px;height:36px;flex:none}
+.hpanel .mpfx .fx .logo svg{width:20px;height:20px}
+.hpanel .mpfx .fx h2{font-size:clamp(16px,4.6vw,20px);line-height:1}
+.hpanel .mpfx .fx .side{flex:none}
+.hpanel .mpfx .fx .btn{min-width:76px;padding:10px 12px;font-size:15px}
+.hpanel .mpfx .mpjoin{display:flex;gap:6px;flex:none;margin:0}
+.hpanel .mpfx .mpjoin input{width:74px;padding:10px 8px;font-size:15px;letter-spacing:.2em;text-align:center}
+.hpanel .mpfx .mperr:empty{display:none}
 .hpanel .mpslim{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hpanel .mpslim button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .hpanel .mpslim button span{color:var(--mpb)}
@@ -39,7 +53,7 @@
 .hpanel .ph .prosoon{display:inline-block !important;margin:0;color:#fff !important;border-color:#fff !important;background:transparent !important}
 /* Cup Specials: one row each, in date order */
 .cupsp.rows{display:flex;flex-direction:column;gap:8px;margin:0}
-.cupsp.rows a{position:relative;justify-content:space-between;flex-direction:row !important;align-items:center;gap:12px;height:auto !important;min-height:66px !important;padding:10px 14px !important}
+.cupsp.rows a{position:relative;justify-content:space-between;flex-direction:row !important;align-items:center;gap:12px;height:auto !important;min-height:var(--hrow) !important;padding:10px 14px !important}
 .cupsp.rows a .tx{flex:1 1 0 !important;min-width:0}
 .cupsp.rows a > svg{position:static;flex:none}
 .cupsp.rows .when{padding:0 !important;margin:0 !important;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;white-space:nowrap;text-align:right}
