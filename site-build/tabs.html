@@ -26,6 +26,19 @@
 .moregames:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hpanel .mpmenu{margin:0}
 .hpanel .mpintro{display:none}
+.procmp{margin-top:8px;border:1px solid var(--line);background:var(--surface)}
+.procmp table{width:100%;border-collapse:collapse;font-size:13.5px}
+.procmp th,.procmp td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}
+.procmp tbody tr:last-child>*{border-bottom:0}
+.procmp tbody th{text-align:left;font-weight:600;padding-left:12px}
+.procmp thead th{white-space:nowrap;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;width:17%}
+.procmp thead th:first-child{width:auto}
+.procmp .pc{background:color-mix(in oklab,var(--gold) 10%,transparent)}
+.procmp thead th.pc{color:var(--gold)}
+.procmp .ok{color:var(--accent);font-weight:800}
+.procmp .pc .ok{color:var(--gold)}
+.procmp .no{color:var(--muted);opacity:.6}
+.procmp b{font-weight:800}
 .hpanel{--hrow:74px}   /* one row height for Cup Special and Multiplayer rows (owner, 14 Dec 2026) */
 .hpanel .mpfx{display:flex;flex-direction:column;gap:8px;border:0 !important;background:none !important;box-shadow:none !important;padding:0 !important}
 .hpanel .mpfx .fx{border:1px solid var(--line) !important;display:flex;align-items:center;gap:12px;min-height:var(--hrow);padding:10px 14px;box-sizing:border-box}
@@ -117,7 +130,15 @@
           w.innerHTML='<div class="box"><span class="eb">Multiplayer</span><h2>How it works</h2><p>'+(intro?intro.innerHTML:'')+'</p><button type="button" class="ok">Got it</button></div>';
           document.body.appendChild(w); var c=function(){ w.remove(); }; w.addEventListener('click',function(e){ if(e.target===w) c(); }); w.querySelector('.ok').addEventListener('click',c); w.querySelector('.ok').focus(); }); } }
     if(k==='cups'){ var c=document.getElementById('cupsp'); c.classList.add('inpanel'); put('cups', c); }
-    if(k==='pro'){ var p=document.createElement('div'); p.innerHTML=TDKO_PRO.card(['archive','stats','extra','mp'],''); put('pro', p.firstChild); }
+    if(k==='pro'){ var p=document.createElement('div'); p.innerHTML=TDKO_PRO.card(['archive','stats','extra','mp'],''); put('pro', p.firstChild);
+      /* Free / Sign up / Pro comparison (owner, 14 Dec 2026): 1 = included, 0 = not, text = a number */
+      var Y=1, N=0, ROWS=[['13 daily puzzles',Y,Y,Y],['Multiplayer games','4','5','13'],['Multiplayer game settings',N,N,Y],['Multiplayer players per room','6','10','21'],
+        ['Cup Specials',Y,Y,Y],['Streaks',Y,Y,Y],['Percentiles',Y,Y,Y],['Leaderboards',N,Y,Y],['Personalised stats',N,N,Y],['The Archive',N,N,Y],['Extra Time',N,N,Y]];
+      var cell=function(v){ return v===1?'<td><span class="ok" aria-label="Yes">✓</span></td>':v===0?'<td><span class="no" aria-label="No">–</span></td>':'<td><b>'+v+'</b></td>'; };
+      var tb=document.createElement('div'); tb.className='procmp';
+      tb.innerHTML='<table><thead><tr><th></th><th>Free</th><th>Sign up</th><th class="pc">Pro</th></tr></thead><tbody>'+
+        ROWS.map(function(r){ return '<tr><th scope="row">'+r[0]+'</th>'+cell(r[1])+cell(r[2])+cell(r[3]).replace('<td>','<td class="pc">')+'</tr>'; }).join('')+'</tbody></table>';
+      put('pro', tb); }
     if(k==='sup'){ var s=document.querySelector('.wrap > .support') || document.querySelector('details.support'); if(s){ s.open=true; put('sup', s); } }
     if(k==='boards'){ var w=document.createElement('div');
       w.innerHTML='<div class="hsub">Overall · today</div><ol class="hboard" id="hboard"><li><span class="none">Loading…</span></li></ol><a class="hlink" href="leaderboards.html">All leaderboards ▸</a>';
