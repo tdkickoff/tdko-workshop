@@ -177,6 +177,12 @@ body{margin-top:0}
   <div class="plot"></div><div class="tip"></div></div>
 </details>
 
+<details class="sec" id="sec-signins" open><summary><h2>Sign-ins</h2></summary>
+<div class="chart" id="c5">
+  <div class="legend"><span><i></i>Sign-ins</span><span><i class="ln"></i>New accounts</span></div>
+  <div class="plot"></div><div class="tip"></div></div>
+</details>
+
 <details class="sec" id="sec-finished" open><summary><h2>Finished</h2></summary>
 <div class="chart" id="c2"><div class="head"><div class="seg" id="mode"><button class="btn on" data-m="t" type="button">Total</button><button class="btn" data-m="u" type="button">Unique</button></div></div>
   <div class="legend"><span><i></i><span><span class="mlab">Total</span> finished</span></span><span><i class="ln"></i>Finished %</span></div>
@@ -210,6 +216,7 @@ body{margin-top:0}
 <details class="sec" id="sec-about"><summary><h2>About these numbers</h2></summary>
 <p class="note"><b>Multiplayer</b> counts from launch on 30 Nov 2026; testers' quizzes are left out. <b>Quizzes</b>: a quiz starts at kick-off, finishes when every game is played, and is given up when the host ends it early (unique = host devices). <b>Players</b>: everyone in the room at kick-off, counted as finished if still there at the end (unique = devices).</p>
 <p class="note"><b>Total</b> counts every time it happened, replays included. <b>Unique</b> counts each device once in the period shown (once per day, week or month, and once for the whole range in the table).
+<b>Sign-ins</b> = times someone signed in with Google; <b>New accounts</b> = first sign-ins. Both from Mon 14 Dec, when sign-in opened.
 <b>Finished</b> = played to full time without giving up; <b>Gave up</b> is counted separately. <b>Finished %</b> = finished ÷ started.
 <b>Visits</b> for all games = visits to the site (a new tab or session); for a game = times its page was opened. Site visit totals start on 18 Nov and game page counts on 23 Nov; unique visits before then count the devices that played. Replays started and replays given up are counted from 23 Nov. Test puzzles are never counted.</p>
 </details>
@@ -365,6 +372,10 @@ function draw(){ const j=S.data; if(!j) return;
   const D=periods().map(k=>({k,...z,...(by[k]||{})}));
   /* chart 1: visits */
   combo('c1',D,{bar:x=>x.vt,line:x=>x.vu,barName:'Total visits',lineName:'Unique visits',tip:x=>[['Total visits',fmt(x.vt)],['Unique visits',fmt(x.vu)]]});
+  /* chart: sign-ins and new accounts, from Mon 14 Dec 2026 when sign-in opened (blank before) */
+  const SI=j.signins||{}, before=k=>k<(j.signinsFrom||'2026-12-14')&&!(S.grain==='week'&&k>='2026-12-08')&&!(S.grain==='month'&&k>='2026-12');
+  const DS=periods().map(k=>{ const s=SI[k]; return {k, si:before(k)?null:(s?s.si:0), na:before(k)?null:(s?s.na:0)}; });
+  combo('c5',DS,{bar:x=>x.si,line:x=>x.na,barName:'Sign-ins',lineName:'New accounts',tip:x=>[['Sign-ins',x.si==null?'–':fmt(x.si)],['New accounts',x.na==null?'–':fmt(x.na)]]});
   /* Fri 20 Nov outage note, shown when the dates include that day. Times come from the gap in new-device records. */
   const o=j.outage, on=o&&o.hours>=1&&S.from<='2026-11-20'&&S.to>='2026-11-20', hm=t=>t.slice(11,16), dd=t=>dm(t.slice(0,10));
   $('outage').hidden=!on;

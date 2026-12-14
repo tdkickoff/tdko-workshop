@@ -141,13 +141,13 @@
     else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
   }
   /* Training Ground: the home tab bar lists every Cup Special as its own row, in date order (owner, 14 Dec 2026) */
-  /* Training Ground: the home tab bar lists the Cup Specials that are set up, one row each in date order, then "Events coming up" opens the rest, dimmed (owner, 14 Dec 2026).
+  /* The home tab bar lists the Cup Specials that are set up, one row each in date order, then "Events coming up" opens the rest, dimmed (owner, 14 Dec 2026).
      TDKO_CUPS_TODO: how many set-up events are open with something still to play on this device (the Cups tab's badge). */
   var DONE={xmas26:'xmas12:done:d', 'facup-r3-27':'fa27r3:done:g'};
   var todo=function(e){ var pre=DONE[e.id]; if(!pre || !(isLive(e) || (e.xmas && today>e.end))) return false;   /* 12 Days catch-up stays open */ var upto=e.xmas?Math.min(12,dayDiff(e.start,today)+1):e.n;
     try{ for(var j=1;j<=upto;j++) if(!localStorage.getItem(pre+j)) return true; }catch(x){} return false; };
   window.TDKO_CUPS_TODO=EVENTS.filter(todo).length;
-  if(window.TDKO_TEST && !demo){ el.classList.add('rows');
+  if(!demo){ el.classList.add('rows');
     var row=function(e){ var cl=e.xmas?' xmas':FAC(e)?' fac':'', ic=e.xmas?TREE:FAC(e)?CUP:'';
       var nm=e.xmas?'12 Days of <i>Christmas</i>':FAC(e)?e.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':e.name, live=isLive(e), k, when;
       if(live){ k=e.xmas?'Day '+(dayDiff(e.start,today)+1)+' of 12':e.n+' puzzles'; when='<span class="livenow"><i aria-hidden="true"></i>Live now</span>'; }

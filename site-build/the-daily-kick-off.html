@@ -491,13 +491,13 @@ var TDKO_PRO = (function(){
     else { var n2=dayDiff(today,other.start); html+='<a class="slim'+cl+'" href="#cupsp" data-cs="'+other.id+'">'+ic+'<span class="tx" style="flex:1"><span class="k">'+n2+' day'+(n2===1?'':'s')+' to go</span><b>'+nm+'</b></span><span class="when">'+nice(other.start)+'</span></a>'; }
   }
   /* Training Ground: the home tab bar lists every Cup Special as its own row, in date order (owner, 14 Dec 2026) */
-  /* Training Ground: the home tab bar lists the Cup Specials that are set up, one row each in date order, then "Events coming up" opens the rest, dimmed (owner, 14 Dec 2026).
+  /* The home tab bar lists the Cup Specials that are set up, one row each in date order, then "Events coming up" opens the rest, dimmed (owner, 14 Dec 2026).
      TDKO_CUPS_TODO: how many set-up events are open with something still to play on this device (the Cups tab's badge). */
   var DONE={xmas26:'xmas12:done:d', 'facup-r3-27':'fa27r3:done:g'};
   var todo=function(e){ var pre=DONE[e.id]; if(!pre || !(isLive(e) || (e.xmas && today>e.end))) return false;   /* 12 Days catch-up stays open */ var upto=e.xmas?Math.min(12,dayDiff(e.start,today)+1):e.n;
     try{ for(var j=1;j<=upto;j++) if(!localStorage.getItem(pre+j)) return true; }catch(x){} return false; };
   window.TDKO_CUPS_TODO=EVENTS.filter(todo).length;
-  if(window.TDKO_TEST && !demo){ el.classList.add('rows');
+  if(!demo){ el.classList.add('rows');
     var row=function(e){ var cl=e.xmas?' xmas':FAC(e)?' fac':'', ic=e.xmas?TREE:FAC(e)?CUP:'';
       var nm=e.xmas?'12 Days of <i>Christmas</i>':FAC(e)?e.name.replace(/^FA Cup /,'FA Cup <i>')+'</i>':e.name, live=isLive(e), k, when;
       if(live){ k=e.xmas?'Day '+(dayDiff(e.start,today)+1)+' of 12':e.n+' puzzles'; when='<span class="livenow"><i aria-hidden="true"></i>Live now</span>'; }
@@ -605,12 +605,11 @@ window.TDKO_SOON_TXT = {   // coming-soon notes until Mon 14 Dec (tdkoSoon is in
 document.getElementById('lbTile').addEventListener('click',function(e){ if(window.TDKO_ACC) return; e.preventDefault(); tdkoSoon.apply(null, TDKO_SOON_TXT.lb); });</script>
 <!--tdko-tabs-->
 <style>
-/* Home tab bar (owner, 14 Dec 2026; Training Ground first): six icon tabs, the open one runs into its panel like a folder.
-   Daily, Multiplayer, Cup Specials, Leaderboards, TDKO Pro, Support. Badges flag something to check out. Players keep the tiles until it goes live. */
-.htabs,.hpanel{display:none}
-.tdko-test .htabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin:0;position:relative;z-index:2}
-.tdko-test .hpanel{display:block;border:2px solid var(--pc);background:var(--surface);margin-top:-2px;position:relative;z-index:1}
-.tdko-test .modes,.tdko-test #cupsp:not(.inpanel),.tdko-test .duo,.tdko-test details.support:not([data-tab]){display:none !important}
+/* Home tab bar (owner, 14 Dec 2026; everyone from 14 Dec): six icon tabs, the open one runs into its panel like a folder.
+   Daily, Multiplayer, Cup Specials, Leaderboards, TDKO Pro, Support. Badges flag something to check out. */
+.htabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin:0;position:relative;z-index:2}
+.hpanel{display:block;border:2px solid var(--pc);background:var(--surface);margin-top:-2px;position:relative;z-index:1}
+.modes,#cupsp:not(.inpanel),.duo,details.support:not([data-tab]){display:none !important}
 .htab{position:relative;display:flex;align-items:center;justify-content:center;height:52px;padding:0;background:var(--surface);border:1px solid var(--line);color:var(--tc);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .htab svg{width:24px;height:24px}
 .htab.on{height:62px;background:var(--tc);border-color:var(--tc);color:#fff;border-bottom:0;padding-bottom:2px;margin-bottom:-2px}
@@ -664,7 +663,7 @@ document.getElementById('lbTile').addEventListener('click',function(e){ if(windo
 <div class="htabs" id="htabs" role="tablist" aria-label="TDKO"></div>
 <div class="hpanel" id="hpanel"><div class="ph"><b id="hptitle"></b><span id="hplive"></span></div><div class="pb" id="hpbody"></div></div>
 <script>
-(function(){ if(!window.TDKO_TEST) return;
+(function(){
   var I={
     daily:'<rect x="3" y="5" width="18" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/><rect x="7" y="13" width="4" height="4" fill="currentColor"/>',
     mp:'<rect x="2" y="5" width="9" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="9" height="15" rx="1.5" fill="currentColor"/><circle cx="6.5" cy="17" r="1" fill="currentColor"/>',
@@ -726,7 +725,7 @@ document.getElementById('lbTile').addEventListener('click',function(e){ if(windo
     var seen=false; try{ seen=localStorage.getItem('tdko-seen-boards')==='1'; }catch(e){} set('boards', seen?'':'New'); }
   var cnt=document.getElementById('count'); if(cnt) new MutationObserver(badges).observe(cnt,{childList:true,subtree:true,characterData:true});
   var start='daily'; try{ start=sessionStorage.getItem('tdko-tab')||'daily'; }catch(e){}
-  if(location.hash==='#mpmenu') start='mp';
+  if(location.hash==='#mpmenu') start='mp'; else if(location.hash==='#daily') start='daily'; else if(location.hash==='#cupsp') start='cups';
   var go=function(){ show(start); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
