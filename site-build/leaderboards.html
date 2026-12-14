@@ -53,7 +53,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
 </style>
 <script>
 (function(){
-  const NAMES={all:'Overall','fast-break':'Fast Break','counter-attack':'Counter Attack','whos-that-baller':"Who's That Baller",'clean-sweep':'Clean Sweep','cup-run':'Cup Run','squad-goals':'Squad Goals',
+  const NAMES={all:'Overall',time:'Fastest (all 13)','fast-break':'Fast Break','counter-attack':'Counter Attack','whos-that-baller':"Who's That Baller",'clean-sweep':'Clean Sweep','cup-run':'Cup Run','squad-goals':'Squad Goals',
     'link-up-play':'Link Up Play','in-the-mixer':'In The Mixer','offside':'Offside','top-four':'Top Four','tiki-taka-toe':'Tiki-Taka-Toe','shirt-swap':'Shirt Swap','ranked-highly':'Ranked Highly'};
   const sel=document.getElementById('bg'), tabs=[...document.querySelectorAll('.seg button')], list=document.getElementById('board'), note=document.getElementById('bnote'), me=document.getElementById('bme');
   sel.innerHTML=Object.entries(NAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
@@ -64,13 +64,17 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
   function load(){
     const g=sel.value; list.innerHTML=''; me.textContent=''; note.textContent='Loading…';
     fetch(`/api/boards?game=${g}&span=${span}&day=${day}`,{credentials:'same-origin'}).then(r=>r.json()).then(o=>{
-      note.textContent = span==='today' ? (g==='all' ? `Average score across the games you played today. At least ${o.min} games to appear.` : `Today's score.`)
+      const T=g==='time';
+      note.textContent = T ? (span==='today' ? `Total time for all ${o.min} games today.` : `Average total time for a full day. At least ${o.min} full days to appear.`)
+        : span==='today' ? (g==='all' ? `Average score across the games you played today. At least ${o.min} games to appear.` : `Today's score.`)
         : `Average score across every day played. At least ${o.min} plays to appear.`;
+      const val = v => !T ? v : (v>=3600 ? `${Math.floor(v/3600)}:${String(Math.floor(v%3600/60)).padStart(2,'0')}` : Math.floor(v/60)) + ':' + String(v%60).padStart(2,'0');
+      const sub = n => T ? (span==='today' ? '' : `${n} ${n===1?'day':'days'}`) : `${n} ${n===1?'play':'plays'}`;
       /* all-time boards: the move since yesterday, green up, red down, orange level */
       const mv = m => m===undefined ? '' : m==='new' || m>0 ? `<i class="mv up" title="${m==='new'?'New':'Up '+m}">▲</i>` : m<0 ? `<i class="mv down" title="Down ${-m}">▼</i>` : '<i class="mv same" title="Same place">▬</i>';
-      list.innerHTML = o.rows.length ? o.rows.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="r">${r.rank}${mv(r.mv)}</span><span>${esc(r.name)}<small>${r.plays} ${r.plays===1?'play':'plays'}</small></span><span class="v">${r.value}</span></li>`).join('')
+      list.innerHTML = o.rows.length ? o.rows.map(r=>`<li class="${r.rank<=3?'top':''}"><span class="r">${r.rank}${mv(r.mv)}</span><span>${esc(r.name)}<small>${sub(r.plays)}</small></span><span class="v">${val(r.value)}</span></li>`).join('')
         : '<li><span></span><span class="note">No one here yet.</span><span></span></li>';
-      me.innerHTML = o.me ? `You: ${o.me.rank}${o.players?` of ${o.players}`:''} · ${o.me.value}${mv(o.me.mv)}` : '';
+      me.innerHTML = o.me ? `You: ${o.me.rank}${o.players?` of ${o.players}`:''} · ${val(o.me.value)}${mv(o.me.mv)}` : '';
     }).catch(()=>{ note.textContent='Couldn’t load the leaderboard. Please try again.'; });
   }
   sel.onchange=load;

@@ -322,12 +322,20 @@ function tdkoBoardLine(el, gid, day){ let signed=false; try{ signed=!!localStora
     .then(o=>add((o.me && o.me.rank<=100 ? `<span><b>${nth(o.me.rank)}</b> on today's board</span>` : '')+`<a href="leaderboards.html${link}">Leaderboard ▸</a>`))
     .catch(()=>add(`<a href="leaderboards.html${link}">Leaderboard ▸</a>`)); }
 /* signed-in players: send today's result to their account so it follows them to other devices and counts on the leaderboards */
+/* Time taken (owner, 14 Dec 2026): seconds from tapping the start button (#go) to full time, kept on this device per game per day
+   and sent with signed-in results for the Fastest leaderboard. The first start counts; resuming later keeps the clock running. */
+function tdkoT0Key(){ return 'tdko-t0:'+tdkoDateKey(new Date())+':'+location.pathname; }
+['pointerdown','click','keydown'].forEach(t=>document.addEventListener(t,e=>{ if(e.target && e.target.closest && e.target.closest('#go')){ try{ const k=tdkoT0Key(); if(!localStorage.getItem(k)) localStorage.setItem(k,String(Date.now())); }catch(_){} } },true));   // some games start on pointerdown
+function tdkoStampTime(gid){ try{ const today=tdkoDateKey(new Date()), k='tdko-secs:'+today+':'+gid; if(localStorage.getItem(k)) return;
+  const t0=+localStorage.getItem(tdkoT0Key()); if(t0>0) localStorage.setItem(k,String(Math.max(1,Math.min(86400,Math.round((Date.now()-t0)/1000)))));
+  const old=tdkoDateKey(new Date(Date.now()-3*864e5));   // tidy up: keep three days
+  for(let i=localStorage.length-1;i>=0;i--){ const m=/^tdko-(?:t0|secs):(\d{4}-\d\d-\d\d):/.exec(localStorage.key(i)||''); if(m && m[1]<old) localStorage.removeItem(localStorage.key(i)); } }catch(e){} }
 function tdkoSyncToday(){ try{ if(!localStorage.getItem('tdko-signed')) return;
   const today=tdkoDateKey(new Date()), plays={};
   for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i)||''; if(!k.startsWith('tdko:'+today+'#')) continue;
-    const o=JSON.parse(localStorage.getItem(k)||'{}'); for(const g in o){ const r=o[g]; if(r && (r.status==='done'||r.status==='open')) (plays[today]=plays[today]||{})[g]={status:r.status,score:r.score,gaveUp:!!r.gaveUp}; } }
+    const o=JSON.parse(localStorage.getItem(k)||'{}'); for(const g in o){ const r=o[g]; if(r && (r.status==='done'||r.status==='open')) { const secs=+localStorage.getItem('tdko-secs:'+today+':'+g)||undefined; (plays[today]=plays[today]||{})[g]={status:r.status,score:r.score,gaveUp:!!r.gaveUp,secs}; } } }
   window.tdkoSynced = fetch('/api/me',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plays})}).then(r=>{ if(r.status===401) localStorage.removeItem('tdko-signed'); }).catch(()=>{}); }catch(e){} }
-function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)) tdkoSyncToday();
+function tdkoStreakCard(gid){ if(!(typeof REPLAY!=='undefined' && REPLAY)){ tdkoStampTime(gid); tdkoSyncToday(); }
   const s=tdkoStreak(gid), day=n=>n===1?'day':'days';
   const merged = TDKO_PCT_LIVE || window.TDKO_TEST;   // one card from Mon 14 Dec (Training Ground now); until then players keep the old streak messages
   const note = s.gaveToday ? `<div class="note bad">${tdkoNewPts()?'Giving up or finishing on 0':'Giving up'} resets your streak. Play to full time tomorrow to start a new one.</div>`
