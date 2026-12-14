@@ -290,7 +290,7 @@ League Cup: the final only is an event (28 Feb 2027); the semi-final days (11 an
 Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup Specials calendar reads it).
 - 31 events from 9 Jan to 25 Jul 2027. Every set releases all at once on the event's first day.
 - 6-puzzle sets: Fast Break, Who's That Baller, Squad Goals, Ranked Highly, Shirt Swap (7-letter words), In The Mixer.
-- All 12 games: FA Cup Final (15 May), Champions League Final (5 Jun), International Break (7–15 Jun), Gold Cup Final (11 Jul), AFCON Final (17 Jul), Women's World Cup Final (25 Jul).
+- All 12 games: FA Cup Final (15 May), Champions League Final (5 Jun), June Internationals (7–15 Jun), Gold Cup Final (11 Jul), AFCON Final (17 Jul), Women's World Cup Final (25 Jul).
 - Now IN (reverses 19 Nov): Gold Cup final, Women's FA Cup final (16 May), Women's World Cup final.
 - FA Cup Third Round is now Sat 9 – Sun 10 Jan, 6 puzzles (was 8–11 Jan, all 12). League Cup Final 28 Feb: 6 puzzles. No League Cup semi-final events.
 - Theme colours per event are in EVENTS (colours).
