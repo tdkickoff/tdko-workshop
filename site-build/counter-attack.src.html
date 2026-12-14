@@ -54,6 +54,9 @@ main{display:flex;flex-direction:column;gap:14px}
 .q{padding:12px 18px 0;display:flex;flex-direction:column;gap:10px;min-height:178px}
 .tag{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;background:var(--soft)}
 .tag.s{background:var(--ink);color:var(--bg)}
+.tag.pulse{animation:tagpulse 1s ease-in-out 2;transform-origin:left center}
+@keyframes tagpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.tag.pulse{animation:none}}
 .sub{margin:0;font-family:var(--f-display);font-weight:700;font-stretch:88%;font-size:23px;line-height:1.22}
 .sub .w{white-space:nowrap}
 .sub .c{opacity:.14}
@@ -234,6 +237,7 @@ function ask(){
   wire(q); if(q.ff) playFF(q.ff);
   const cs = [...document.querySelectorAll('#sub .c')];
   const wait = i ? HOLD : 0;   // a breather between questions (the first follows the kick-off countdown)
+  if(wait){ const tg=document.querySelector('.q .tag'); if(tg){ tg.classList.add('pulse'); setTimeout(()=>tg.classList.remove('pulse'), wait); } }   /* the question type pulses gently during the pause (owner, 14 Dec 2026) */
   cs.forEach((s,k)=>setTimeout(()=>s.classList.add('on'), wait + k*CHAR));
   setTimeout(go, wait + cs.length*CHAR + 250);
 }
