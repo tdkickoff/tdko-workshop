@@ -4,7 +4,7 @@
    Daily, Multiplayer, Cup Specials, Leaderboards, TDKO Pro, Support. Badges flag something to check out. */
 .htabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin:0;position:relative;z-index:2}
 .hpanel{display:block;border:2px solid var(--pc);background:var(--surface);margin-top:-2px;position:relative;z-index:1}
-.modes,#cupsp:not(.inpanel),.duo,details.support:not([data-tab]){display:none !important}
+.modes,#cupsp:not(.inpanel),#mpmenu:not([data-tab]),.duo,details.support:not([data-tab]){display:none !important}
 .htab{position:relative;display:flex;align-items:center;justify-content:center;height:52px;padding:0;background:var(--surface);border:1px solid var(--line);color:var(--tc);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .htab svg{width:24px;height:24px}
 .hero h1 i{transition:color .25s}.hero h1.tc i{color:var(--kc)}
@@ -208,9 +208,10 @@
   (function(){ var pt=bar.querySelector('[data-k="pro"]'); if(!pt) return; var tip=document.createElement('span'); tip.className='notetip'; tip.setAttribute('aria-hidden','true'); tip.textContent='Check out account plans'; pt.appendChild(tip);
     pt.setAttribute('title','TDKO Pro: check out account plans');
     setTimeout(function(){ if(pt.classList.contains('hasnote') && !pt.classList.contains('on')){ pt.classList.add('peek'); setTimeout(function(){ pt.classList.remove('peek'); },5000); } },900); })();   /* shows for 5 seconds on load, like the sign-in note */
-  var start='daily'; try{ start=sessionStorage.getItem('tdko-tab')||'daily'; }catch(e){}
-  if(location.hash==='#mpmenu') start='mp'; else if(location.hash==='#daily') start='daily'; else if(location.hash==='#cupsp') start='cups';
-  var go=function(){ show(start); };
+  var hash=location.hash;   /* read now: the Multiplayer script below clears #mpmenu */
+  var go=function(){ var start='daily'; try{ start=sessionStorage.getItem('tdko-tab')||'daily'; }catch(e){}   /* read at start-up, after the Multiplayer script may have asked for its tab */
+    if(hash==='#mpmenu') start='mp'; else if(hash==='#daily') start='daily'; else if(hash==='#cupsp') start='cups';
+    show(start); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
