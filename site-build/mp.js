@@ -11,9 +11,8 @@
   const TT = { fb: ['Fast', 'Break'], ca: ['Counter', 'Attack'], wtb: ["Who's That", 'Baller'], cs: ['Clean', 'Sweep'], rh: ['Ranked', 'Highly'] };
   const GT = g => `<span class="gt">${TT[g][0]} <i>${TT[g][1]}</i></span>`;
   /* the other daily games, shown locked so hosts can see what's coming (owner, 13 Dec 2026) */
-  const TGON = () => !!store.get('tdko-tester');   // Counter Attack and 10-player rooms: Training Ground only until go live (owner, 15 Dec 2026)
   const SOON = [['Squad','Goals'],['Link Up','Play'],['In The','Mixer'],['Offside',''],['Top','Four'],['Tiki-Taka','-Toe'],['Shirt','Swap'],['Cup','Run']];
-  const LOCKED = () => (TGON() ? SOON : [['Counter','Attack'], ...SOON]).map(([a, b]) => `<div class="game soon" aria-disabled="true"><div class="gh"><label><span class="lkbox">${LOCK}</span><span class="gt">${a}${b.startsWith('-') ? '' : ' '}<i>${b}</i></span></label><span class="lk">Soon</span></div></div>`).join('');
+  const LOCKED = () => SOON.map(([a, b]) => `<div class="game soon" aria-disabled="true"><div class="gh"><label><span class="lkbox">${LOCK}</span><span class="gt">${a}${b.startsWith('-') ? '' : ' '}<i>${b}</i></span></label><span class="lk">Soon</span></div></div>`).join('');
   const LAUNCH = Date.UTC(2026, 10, 30);  // Multiplayer opens to everyone at UK midnight on 30 Nov 2026 (the server checks too)
   const DESC = { fb: "You all get the same question and the same 10-second clock. A right answer scores 100, plus up to 50 more the quicker you are. When the clock hits zero, the next question starts.",
     ca: "Hard questions, typed out letter by letter on every phone at once. When it finishes you have 10 seconds: true or false, pick one, the first letter, or a year. A right answer scores 100, plus up to 50 more the quicker you are.",
@@ -246,12 +245,11 @@
     const more = V.pro ? [4, 5, 6].map(tb).join('') : !PRO_UI() ? '' : `<button class="locked" data-a="locked" data-f="teams6">${LOCK} 4–6 teams</button>`;
     const playOpt = !PRO_UI() && !V.pro ? '' : V.pro ? `<label class="chatopt"><input type="checkbox" data-a="play" ${(me() || {}).w ? '' : 'checked'}> <span><b>I'm playing too</b><small>Untick to run the quiz as quiz master. Up to 20 players can then join.</small></span></label>`
       : `<button class="chatopt locked" data-a="locked" data-f="host20">${LOCK} <span><b>Host only, up to 20 players</b><small>Run the quiz without playing. TDKO Pro</small></span></button>`;
-    const acctOpt = V.acct || V.pro || !TGON() ? '' : `<button class="chatopt locked" data-a="acct" data-f="host10">${LOCK} <span><b>Up to 10 players</b><small>Free account</small></span></button>`;
+    const acctOpt = V.acct || V.pro ? '' : `<button class="chatopt locked" data-a="acct" data-f="host10">${LOCK} <span><b>Up to 10 players</b><small>Free account</small></span></button>`;
     const cfg = host ? `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, `${acctOpt}${playOpt}<div class="seg wide"><button data-a="mode" data-m="solo" class="${V.mode === 'solo' ? 'on' : ''}">Everyone for themselves</button>${tb(2)}${tb(3)}${more}</div>
         ${V.mode === 'teams' ? '<button class="mini" data-a="shuffle">Shuffle teams</button>' : ''}${players}
         <label class="chatopt"><input type="checkbox" data-a="chat" ${V.chatOn !== false ? 'checked' : ''}> <span><b>Quick chat</b><small>Tap-to-send messages and emoji during the quiz</small></span></label>`)}
       ${sec('quiz', qt, `${Object.keys(GAMES).map(g => { const x = on(g);
-        if (g === 'ca' && !TGON()) return '';
         if (g === 'ca' && !ACCT_OK()) return `<button class="game soon acct" type="button" data-a="acct" data-f="ca"><div class="gh"><span class="lbl"><span class="lkbox">${LOCK}</span>${GT(g)}</span><span class="lk">Sign in</span></div></button>`;
         return `<div class="game ${x ? 'on' : ''}"><div class="gh"><label><input type="checkbox" data-a="g" data-g="${g}" ${x ? 'checked' : ''}> ${GT(g)}</label>${infoBtn(g)}</div>${infoBox(g)}
         <div class="seg">${['s', 'm', 'l'].map(l => `<button data-a="len" data-g="${g}" data-l="${l}" class="${x && x.len === l ? 'on' : ''}" ${x ? '' : 'disabled'}>${LN[l]}<small>${LENS[g][l]} ${LENS[g][l] === 1 ? LENS[g].u.slice(0, -1) : LENS[g].u}</small><small class="t">about ${MIN(EST(g, l, np))}</small></button>`).join('')}</div></div>`; }).join('')}${LOCKED()}`)}`
