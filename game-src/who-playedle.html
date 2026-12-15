@@ -106,6 +106,11 @@ main{display:flex;flex-direction:column;gap:14px}
 .cap{position:absolute;top:-7px;right:-7px;width:17px;height:17px;display:grid;place-items:center;background:var(--warn);color:#111;font-family:var(--f-display);font-weight:900;font-size:11px}
 .pl .nm{font-weight:800;font-size:12.5px;line-height:1.15;min-height:15px;overflow-wrap:anywhere}
 .pl.tap{cursor:pointer}.pl.tap:hover .shirt,.pl.tap:focus-visible .shirt{border-color:var(--ink)}
+/* Nudge (owner, 15 Dec 2026): after 20 seconds with nothing named or revealed, a ring pulses round the hints and the shirts
+   you can tap, then every 20 seconds after; a steady ring instead of a pulse for reduce-motion. */
+@keyframes nudge{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--accent) 70%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.nudge .hb:not(.on),.nudge .pl.tap .shirt{animation:nudge 1s ease-out 2;outline:2px solid var(--accent);outline-offset:1px}
+@media (prefers-reduced-motion: reduce){.nudge .hb:not(.on),.nudge .pl.tap .shirt{animation:none}}
 .pl .nm .ini{font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.02em}
 .initnote{margin:0;padding:8px 16px 12px;font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:center}
 .pl .nm i{display:inline-block;width:34px;height:8px;background:color-mix(in oklab,var(--ink) 12%,transparent);vertical-align:middle}
@@ -375,7 +380,7 @@ ${INIT ? `<li><span>Start</span>You start on 100 points. Name all eleven to fini
     <div class="ladder" aria-label="Hint costs">${HINTS.map(h=>`<div><b>−${h.cost}</b><span>${h.label}</span></div>`).join('')}${INIT?`<div><b>−${INITC}</b><span>Initials</span></div>`:NEWPTS?`<div><b>−${WRONGC}</b><span>Wrong</span></div>`:''}</div>
     <button class="btn" id="go">See the team sheet</button>
   </div></section>`;
-  onPress(document.getElementById('go'), ()=>{ S.started=true; save(); game(); });
+  onPress(document.getElementById('go'), ()=>{ S.started=true; save(); moved(); game(); });
 }
 
 /* ---------- game ---------- */
@@ -413,7 +418,7 @@ function game(finalBoard){
   if(INIT && score()>=INITC) app.querySelectorAll('.pl.tap').forEach(el=>{ const go=()=>{ pendingHint='ini:'+el.dataset.p; game(); };
     onPress(el, go); el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
   if(pendingHint){
-    onPress(document.getElementById('hyes'), ()=>{ const ph=pendingHint; pendingHint=null;
+    onPress(document.getElementById('hyes'), ()=>{ const ph=pendingHint; pendingHint=null; moved();
       if(ph.startsWith('ini:')){ const n=ph.slice(4); if(score()>=INITC && !S.found.includes(n)) S.init[n]=(S.init[n]||0)+1; save(); game(); return; }
       S.hints.push(ph); if(NEWPTS && !INIT && score()<=0){ S.over=true; save(); result(); return; } save(); game(); });
     onPress(document.getElementById('hno'), ()=>{ pendingHint=null; game(); });
@@ -427,6 +432,11 @@ function game(finalBoard){
   if(gi) gi.addEventListener('input', ()=>{ clearTimeout(ft); if(autoTake(2)) return; const v=gi.value; ft=setTimeout(()=>{ if(gi.isConnected && gi.value===v) autoTake(1); }, 650); });
   drawGiveUp();
 }
+let lastMove=Date.now(), lastNudge=0;
+const moved = () => { lastMove=Date.now(); const c=app.querySelector('section.card'); if(c) c.classList.remove('nudge'); };
+setInterval(()=>{ const c=app.querySelector('section.card'); if(!c || S.over || !S.started || pendingHint || !document.getElementById('gin')) return;
+  const now=Date.now(); if(now-lastMove<20000 || now-lastNudge<20000) return;
+  lastNudge=now; c.classList.add('nudge'); setTimeout(()=>c.classList.remove('nudge'), 2200); }, 1000);
 function drawGiveUp(){
   const g=document.getElementById('giveup'); if(!g) return;
   g.innerHTML = confirmOpen ? `<div class="confirm"><p>Are you sure? Giving up ends today's game on 0 points and reveals the answer.</p>
@@ -440,7 +450,7 @@ function guess(){
   const {hits}=findPlayers(raw);
   const open=hits.filter(p=>!S.found.includes(p.name));
   if(open.length===1){
-    const p=open[0]; S.found.push(p.name); fresh=p.name;
+    const p=open[0]; S.found.push(p.name); fresh=p.name; moved();
     if(S.found.length===N){ S.over=true; save(); fbMsg=''; game(true); setTimeout(result,700); return; }
     save(); fbMsg=`${p.name}. ${N-S.found.length} to go.`; fbCls='good'; game();
     document.getElementById('gin').focus({preventScroll:true}); return;
