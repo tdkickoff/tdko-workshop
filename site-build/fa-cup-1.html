@@ -126,12 +126,6 @@ main{display:flex;flex-direction:column;gap:14px}
 .challenge{border:1.5px solid var(--accent);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .challenge span{font-size:15px}
 .challenge b{font-family:var(--f-display);font-weight:900;font-stretch:70%;font-size:34px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
-.fbmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.fbmode{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border:1.5px solid var(--line);text-align:center}
-.fbmode b{font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:18px;text-transform:uppercase;line-height:1}
-.fbmode span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted)}
-.fbmode.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}.fbmode.on span{color:inherit;opacity:.8}
-.fbmode:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .ladder div{padding:10px 2px 9px;text-align:center;display:flex;flex-direction:column;gap:3px;min-width:0}
 .ladder b{font-family:var(--f-display);font-weight:800;font-stretch:80%;font-size:24px;line-height:1}
@@ -478,14 +472,10 @@ const QN = 20, LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 
 /* Modes (TEST ONLY for now: testers pick Easy / Medium / Hard; everyone else plays Hard, the original game).
    Every mode is out of 100: points come from how fast you answer (5 within 2s, 4 within 4s, 3 within 6s, 2 within 8s),
    and any correct answer after that, up to the mode's clock, scores 1. */
-const FB_MODES = {hard:{lim:12,name:'Hard'}, medium:{lim:15,name:'Medium'}, easy:{lim:20,name:'Easy'}};
 /* Typed questions (owner, 15 Dec 2026; Training Ground first): like Counter Attack, each question starts with a 1-second
    pause, is typed out at 66 ms a letter, then the answers appear and a 10-second clock starts. Replaces the test modes. */
-const TYPED = false, PAUSE = 1000, CHAR = 66;
-const MODES_ON = false;   // same clock for every question
+const TYPED = false, PAUSE = 1000, CHAR = 66;   // live for everyone from 15 Dec 2026; Cup Specials set it false
 let LIMIT = TYPED ? 10 : 12;   // 12 seconds a question (4 minutes for all 20), from 18 Nov 2026
-const modeKey = () => MODES_ON && state && FB_MODES[state.mode] ? state.mode : 'hard';
-const setMode = () => { if(!TYPED) LIMIT = FB_MODES[modeKey()].lim; };
 const app = document.getElementById('app'), strip = document.getElementById('strip'), meta = document.getElementById('meta');
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -515,7 +505,6 @@ function setup(){
   if(REPLAY) tdkoReplayKey = KEY;
   document.documentElement.classList.toggle('replaying', REPLAY);
   state = load() || {results:[], seen:-1, done:false};
-  setMode();
   if(!state.done && state.seen >= state.results.length){ state.results.push({pts:0,t:LIMIT,ok:false}); save(); }
   if(state.results.length >= QN) state.done = true;
   meta.textContent = 'FA Cup Third Round';
@@ -559,14 +548,13 @@ function intro(){
     <h1>Fast<br><i>Break</i></h1>
     <p class="lede">Twenty FA Cup questions. ${{10:'Ten',12:'Twelve',15:'Fifteen',20:'Twenty'}[LIMIT]} seconds each. Medium, then hard, then super hard.</p>
     ${challenge!==null?`<div class="challenge"><span>A friend scored this on today's quiz. Can you beat them?</span><b>${challenge}</b></div>`:''}
-    ${MODES_ON && !state.results.length ? `<div class="fbmodes" role="radiogroup" aria-label="Mode">${Object.entries(FB_MODES).reverse().map(([k,m])=>`<button type="button" class="fbmode${modeKey()===k?' on':''}" data-mode="${k}" role="radio" aria-checked="${modeKey()===k}"><b>${m.name}</b><span>${m.lim}s each</span></button>`).join('')}</div>` : ''}
     <ul class="rules">
       <li><span>Format</span>20 multiple-choice questions</li>
       <li><span>Difficulty</span>Q1–7 medium, Q8–14 hard, Q15–20 super hard</li>
       <li><span>Clock</span>${TYPED?`Each question is typed out, then ${LIMIT} seconds to answer`:`${LIMIT} seconds per question, no pausing`}</li>
       <li><span>Score</span>Up to 5 points a question, 100 in total</li>
     </ul>
-    ${MODES_ON||TYPED ? `<div class="ladder" aria-label="Points by how quickly you answer">
+    ${TYPED ? `<div class="ladder" aria-label="Points by how quickly you answer">
       <div data-p="5"><b>5</b><span>0–2s</span></div><div data-p="4"><b>4</b><span>2–4s</span></div><div data-p="3"><b>3</b><span>4–6s</span></div><div data-p="2"><b>2</b><span>6–8s</span></div><div data-p="1"><b>1</b><span>8–${LIMIT}s</span></div><div data-p="0"><b>0</b><span>Wrong</span></div>
     </div>` : `<div class="ladder" aria-label="Points by seconds remaining">
       <div data-p="5"><b>5</b><span>12–10s</span></div><div data-p="4"><b>4</b><span>10–8s</span></div><div data-p="3"><b>3</b><span>8–6s</span></div><div data-p="2"><b>2</b><span>6–4s</span></div><div data-p="1"><b>1</b><span>4–0s</span></div><div data-p="0"><b>0</b><span>Wrong</span></div>
@@ -575,7 +563,6 @@ function intro(){
     <div class="hint">Tip: keys A–D or 1–4 answer instantly</div>
   </div></section>`;
   const go = document.getElementById('go');
-  app.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{ state.mode=b.dataset.mode; setMode(); save(); intro(); }));
   onPress(go, () => countdown(state.results.length));
   go.focus({preventScroll:true});
 }
@@ -722,7 +709,7 @@ function result(){
   }
   app.innerHTML = `
   <section class="card enter"><div class="inner">
-    <span class="eyebrow">Full time${window.TDKO_TEST?' · Training Ground':' · No. '+dayNo}${MODES_ON?' · '+FB_MODES[modeKey()].name:''}</span>
+    <span class="eyebrow">Full time${window.TDKO_TEST?' · Training Ground':' · No. '+dayNo}</span>
     ${state.gaveUp?'<span class="flag">Gave up</span>':''}
     <div class="score"><b id="sc">0</b><span>/ 100</span></div>
     <p class="verdict">${verdict(s)}</p>
@@ -843,7 +830,7 @@ async function drawCard(){
   cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink;
   x.fillText('THINK YOU’RE QUICKER? BEAT MY SCORE.',P,by-46);
   cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted;
-  x.fillText(MODES_ON?`20 QUESTIONS · ${FB_MODES[modeKey()].name.toUpperCase()} MODE · ${LIMIT}S EACH`:'FA CUP THIRD ROUND · 20 QUESTIONS',P,by);
+  x.fillText('FA CUP THIRD ROUND · 20 QUESTIONS',P,by);
   return new Promise(res=>c.toBlob(b=>res(b),'image/png'));
 }
 

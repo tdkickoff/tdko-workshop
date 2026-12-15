@@ -49,8 +49,7 @@ rep('const Q = TDKO_DATA.Q;','const Q = XMAS.Q;')
 rep('const DAYS = TDKO_DATA.DAYS;','const DAYS = [{e:[0,1,2,3,4,5,6,7,8,9],m:[10,11,12,13,14,15,16,17,18,19],h:[20,21,22,23,24,25,26,27,28,29]}];')
 rep("const TIERS = {e:'Easy', m:'Medium', h:'Hard'};","const TIERS = {e:'Medium', m:'Hard', h:'Super hard'};   // 12 Days badges (owner, 5 Dec 2026)")
 rep('const QN = 20,','const QN = 30,')
-rep('const TYPED = !!window.TDKO_TEST, PAUSE','const TYPED = false, PAUSE')   # Cup Specials keep the classic clock
-rep('const MODES_ON = !!window.TDKO_TEST && !TYPED;','const MODES_ON = false;   // same clock for every question')
+rep('const TYPED = true, PAUSE','const TYPED = false, PAUSE')   # Cup Specials keep the classic clock
 rep("const rand = rng(hash(window.TDKO_TEST ? 'fastbreak:test-day' : 'fastbreak:'+dayKey));","const rand = rng(hash('xmas12:day1'));")
 s,k=re.subn(r"  let DD = DAYS\[d\]; if\(window\.TDKO_TEST\)\{[^\n]*\n", "  let DD = DAYS[0];\n", s); assert k==1
 rep("QUIZ = (DD.o || [...shuffle(DD.e), ...shuffle(DD.m), ...DD.h]).map(make);","QUIZ = [...shuffle(DD.e), ...shuffle(DD.m), ...shuffle(DD.h)].map(make);")
@@ -64,7 +63,7 @@ rep("<li><span>Format</span>20 multiple-choice questions</li>","<li><span>Format
 rep("<li><span>Difficulty</span>Q1–10 easy, Q11–19 medium, Q20 hard</li>","<li><span>Difficulty</span>Q1–10 medium, Q11–20 hard, Q21–30 super hard</li>")
 rep("<li><span>Score</span>Up to 5 points a question, 100 in total</li>","<li><span>Score</span>Up to 5 points a question, scaled to 100</li>")
 rep("const rows = [all.slice(0,10),all.slice(10,20)]","const rows = [all.slice(0,10),all.slice(10,20),all.slice(20,30)]")
-rep("return `⚡ Fast Break No. ${dayNo}${MODES_ON?' · '+FB_MODES[modeKey()].name:''}:","return `🎄 12 Days of Christmas · Day 1 · Fast Break:")
+rep("return `⚡ Fast Break No. ${dayNo}:","return `🎄 12 Days of Christmas · Day 1 · Fast Break:")
 rep("Think you're quicker? 20 football questions,","Think you're quicker? 30 football questions,")
 rep("${typeof tdkoStreakCard==='function'?tdkoStreakCard('fast-break'):''}","")
 rep("`20 QUESTIONS · ${LIMIT} SECONDS EACH · ONE GO A DAY`","'12 DAYS OF CHRISTMAS · DAY 1 · 30 QUESTIONS'")
