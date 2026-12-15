@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-displ
 .wrap{max-width:960px;margin:0 auto;padding:24px 0 48px;display:flex;flex-direction:column;gap:14px}
 h1{margin:0;font-weight:900;font-stretch:66%;font-size:44px;line-height:.9;text-transform:uppercase}h1 i{font-style:normal;color:var(--accent)}
 .eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .kpi{background:var(--surface);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px}
 .kpi{position:relative;cursor:help}
 .wrap{position:relative}
@@ -21,7 +21,7 @@ h1{margin:0;font-weight:900;font-stretch:66%;font-size:44px;line-height:.9;text-
 .kpi b{font-weight:900;font-stretch:66%;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
 .kpi .u b{font-size:22px;color:var(--muted)}
 .kpi small{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:620px){.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:28px}.kpi .u b{font-size:20px}}
+@media (max-width:620px){.kpis{grid-template-columns:1fr 1fr}.kpis .overall{grid-column:span 2}.kpi b{font-size:28px}.kpi .u b{font-size:20px}}
 .note.outage{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bad);padding:10px 12px;color:var(--ink)}
 .note{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}
 /* filters */
@@ -31,7 +31,7 @@ input[type=date],select{font:inherit;font-family:var(--f-mono);font-size:13px;pa
 .btn{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;height:36px;padding:0 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
 .btn.on{background:var(--ink);color:var(--bg)}
 .seg{display:flex}.seg .btn{flex:1;border-right-width:0}.seg .btn:last-child{border-right-width:1.5px}
-.filters .quick{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.filters .quick .btn{padding:0 4px}
+.filters .quickw{grid-column:1/-1}.filters .quick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.filters .quick .btn{padding:0 4px}
 .filters .game{grid-column:1/-1}.filters .view{grid-column:3/4}
 @media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters .quick{grid-template-columns:repeat(3,minmax(0,1fr))}.filters .quick [data-q=all]{grid-column:span 3}.filters .game,.filters .view{grid-column:1/3}}
 /* charts */
@@ -86,13 +86,12 @@ td.na{color:var(--muted)}
   <label><span class="eyebrow">From</span><input type="date" id="from"></label>
   <label><span class="eyebrow">To</span><input type="date" id="to"></label>
   <div class="view"><span class="eyebrow" style="display:block;margin-bottom:4px">View by</span><div class="seg" id="grain"><button class="btn on" data-g="day" type="button">Day</button><button class="btn" data-g="week" type="button">Week</button><button class="btn" data-g="month" type="button">Month</button><button class="btn" data-g="all" type="button">All</button></div></div>
-  <div class="quick" id="quick"><button class="btn" data-q="today" type="button">Today</button><button class="btn" data-q="yday" type="button">Yesterday</button><button class="btn" data-q="tw" type="button">This week</button><button class="btn" data-q="lw" type="button">Last week</button><button class="btn" data-q="tm" type="button">This month</button><button class="btn" data-q="lm" type="button">Last month</button><button class="btn" data-q="all" type="button">All time</button></div>
+  <div class="quickw"><span class="eyebrow" style="display:block;margin-bottom:4px">Quick view</span><div class="quick" id="quick"><button class="btn" data-q="today" type="button">Today</button><button class="btn" data-q="yday" type="button">Yesterday</button><button class="btn" data-q="tw" type="button">This week</button><button class="btn" data-q="lw" type="button">Last week</button><button class="btn" data-q="tm" type="button">This month</button><button class="btn" data-q="lm" type="button">Last month</button><button class="btn" data-q="all" type="button">All time</button></div></div>
   <label class="game"><span class="eyebrow">Game</span><select id="game"></select></label>
 </div>
 
-<p class="note outage" id="outage" hidden></p>
-<div class="kpi overall" tabindex="0" data-tip="Every site visit (new tab or session) since 10 Nov, tester week included. Ignores the filters."><span class="eyebrow">Overall visits</span><div class="two"><div><b id="ovis">–</b><small>All time</small></div></div></div>
-<div class="kpis" id="kpis"></div>
+
+<div class="kpis" id="kpis"><div class="kpi overall" tabindex="0" data-tip="Every site visit (new tab or session) since 10 Nov, tester week included. Ignores the filters."><span class="eyebrow">Overall visits</span><div class="two"><div><b id="ovis">–</b><small>All time</small></div></div></div><div id="kpis2" style="display:contents"></div></div>
 <details class="sec" id="sec-visits" open><summary><h2>Visits</h2></summary>
 <div class="chart" id="c1">
   <div class="legend"><span><i></i>Total visits</span><span><i class="ln"></i>Unique visits</span></div>
@@ -114,9 +113,13 @@ td.na{color:var(--muted)}
   <div class="plot"></div><div class="tip"></div></div>
 </details>
 
+<details class="sec" id="sec-started" open><summary><h2>Started</h2></summary>
+<div class="chart" id="c8"><div class="head"><div class="legend"><span><i></i><span><span class="mlab">Total</span> started</span></span><span><i class="ln"></i>Started %</span></div><div class="seg" id="smode"><button class="btn on" data-m="t" type="button">Total</button><button class="btn" data-m="u" type="button">Unique</button></div></div>
+  <div class="plot"></div><div class="tip"></div></div>
+</details>
+
 <details class="sec" id="sec-finished" open><summary><h2>Finished</h2></summary>
-<div class="chart" id="c2"><div class="head"><div class="seg" id="mode"><button class="btn on" data-m="t" type="button">Total</button><button class="btn" data-m="u" type="button">Unique</button></div></div>
-  <div class="legend"><span><i></i><span><span class="mlab">Total</span> finished</span></span><span><i class="ln"></i>Finished %</span></div>
+<div class="chart" id="c2"><div class="head"><div class="legend"><span><i></i><span><span class="mlab">Total</span> finished</span></span><span><i class="ln"></i>Finished %</span></div><div class="seg" id="mode"><button class="btn on" data-m="t" type="button">Total</button><button class="btn" data-m="u" type="button">Unique</button></div></div>
   <div class="plot"></div><div class="tip"></div></div>
 </details>
 
@@ -145,10 +148,11 @@ td.na{color:var(--muted)}
 <p class="note" id="scans"></p>
 </details>
 <details class="sec" id="sec-about"><summary><h2>About these numbers</h2></summary>
+<p class="note outage" id="outage" hidden></p>
 <p class="note"><b>Multiplayer</b> counts from launch on 30 Nov 2026; testers' quizzes are left out. <b>Quizzes</b>: a quiz starts at kick-off, finishes when every game is played, and is given up when the host ends it early (unique = host devices). <b>Players</b>: everyone in the room at kick-off, counted as finished if still there at the end (unique = devices).</p>
 <p class="note"><b>Total</b> counts every time it happened, replays included. <b>Unique</b> counts each device once in the period shown (once per day, week or month, and once for the whole range in the table).
 <b>Sign-ins</b> = times someone signed in with Google; <b>New accounts</b> = first sign-ins. Both from Mon 14 Dec, when sign-in opened.
-<b>Finished</b> = played to full time without giving up; <b>Gave up</b> is counted separately. <b>Finished %</b> = finished ÷ started.
+<b>Started</b> = games begun (first move); <b>Started %</b> = started ÷ visits. <b>Finished</b> = played to full time without giving up; <b>Gave up</b> is counted separately. <b>Finished %</b> = finished ÷ started.
 <b>Visits</b> for all games = visits to the site (a new tab or session); for a game = times its page was opened. Site visit totals start on 18 Nov and game page counts on 23 Nov; unique visits before then count the devices that played. Replays started and replays given up are counted from 23 Nov. Test puzzles are never counted.</p>
 </details>
 <p class="note" style="text-align:center;margin-top:8px"><a href="mailto:hello@tdko.app?subject=Problem%20on%20tdko.app%3A%20Stats" target="_blank" rel="noopener" style="color:inherit">Report a problem</a></p>
@@ -160,7 +164,7 @@ const $=id=>document.getElementById(id), fmt=n=>n===null||n===undefined?'–':Nu
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d);};
 const today=key(new Date());
-const S={from:FIRST,to:today,game:'all',grain:'day',mode:'t',fmode:'p',data:null};
+const S={from:FIRST,to:today,game:'all',grain:'day',mode:'t',smode:'t',fmode:'p',data:null};
 try{ Object.assign(S, JSON.parse(sessionStorage.getItem('tdko-stats-f')||'{}'), {data:null}); }catch(e){}
 /* labels: day dd/mm, week = its Monday dd/mm, month mmm */
 const dm=k=>{const d=parse(k);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');};
@@ -185,7 +189,8 @@ function setup(){
     document.querySelectorAll('#mode .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
     const q=QUICK(); document.querySelectorAll('#quick .btn').forEach(b=>{ const [f,e]=q[b.dataset.q]; b.classList.toggle('on',S.from===f&&S.to===e); });
     document.querySelectorAll('#fmode .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===S.fmode));
-    try{ sessionStorage.setItem('tdko-stats-f',JSON.stringify({from:S.from,to:S.to,game:S.game,grain:S.grain,mode:S.mode,fmode:S.fmode})); }catch(e){} };
+    document.querySelectorAll('#smode .btn').forEach(b=>b.classList.toggle('on',b.dataset.m===S.smode));
+    try{ sessionStorage.setItem('tdko-stats-f',JSON.stringify({from:S.from,to:S.to,game:S.game,grain:S.grain,mode:S.mode,smode:S.smode,fmode:S.fmode})); }catch(e){} };
   $('from').onchange=()=>{ S.from=$('from').value||FIRST; if(S.from>S.to) S.to=S.from; load(); sync(); };
   $('to').onchange=()=>{ S.to=$('to').value||today; if(S.to<S.from) S.from=S.to; load(); sync(); };
   document.querySelectorAll('#quick .btn').forEach(b=>b.onclick=()=>{ [S.from,S.to]=QUICK()[b.dataset.q]; load(); sync(); });
@@ -193,6 +198,7 @@ function setup(){
   document.querySelectorAll('#grain .btn').forEach(b=>b.onclick=()=>{ S.grain=b.dataset.g; if(S.grain==='all') [S.from,S.to]=QUICK().all; load(); sync(); });   /* All: one bar, from day one (dates can still be narrowed) */
   document.querySelectorAll('#mode .btn').forEach(b=>b.onclick=()=>{ S.mode=b.dataset.m; draw(); sync(); });
   document.querySelectorAll('#fmode .btn').forEach(b=>b.onclick=()=>{ S.fmode=b.dataset.m; draw(); sync(); });
+  document.querySelectorAll('#smode .btn').forEach(b=>b.onclick=()=>{ S.smode=b.dataset.m; draw(); sync(); });
   sync();
 }
 let seq=0;
@@ -249,15 +255,21 @@ function draw(){ const j=S.data; if(!j) return;
   $('outage').hidden=!on;
   if(on) $('outage').innerHTML=`<b>Outage Fri 20/11:</b> no records from about <b>${hm(o.start)}</b> to <b>${hm(o.end)}</b>${o.end.slice(0,10)!==o.start.slice(0,10)?' on '+dd(o.end):''} (about ${o.hours>=2?Math.round(o.hours):o.hours} hours) after the free-plan database limit was hit. Visits in that window are lost; games played were re-sent later by players' phones.`;
   /* chart 2: finished + finished % */
+  /* Started (owner, 15 Dec 2026): games begun, and started % = started ÷ visits */
+  { const s=S.smode!=='u';
+    $('c8').querySelector('.mlab').textContent=s?'Total':'Unique';
+    combo('c8',D,{bar:x=>s?x.st:x.su,line:x=>s?pct(x.st,x.vt):pct(x.su,x.vu),barName:(s?'Total':'Unique')+' started',lineName:'Started %',pct:true,
+      tip:x=>{ const T=s?'Total':'Unique', r=s?pct(x.st,x.vt):pct(x.su,x.vu); return [[T+' visits',fmt(s?x.vt:x.vu)],[T+' started',fmt(s?x.st:x.su)],[T+' started %',r===null?'–':r+'%']]; }}); }
   const t=S.mode==='t';
   $('c2').querySelector('.mlab').textContent=t?'Total':'Unique';
   combo('c2',D,{bar:x=>t?x.ft:x.fu,line:x=>t?pct(x.ft,x.st):pct(x.fu,x.su),barName:(t?'Total':'Unique')+' finished',lineName:'Finished %',pct:true,
     tip:x=>{ const T=t?'Total':'Unique', r=t?pct(x.ft,x.st):pct(x.fu,x.su); return [[T+' started',fmt(t?x.st:x.su)],[T+' finished',fmt(t?x.ft:x.fu)],[T+' finished %',r===null?'–':r+'%']]; }});
-  const KT={"Visits": "Site visits (new tab or session) in the dates picked, recorded from 18 Nov. For one game: times its page was opened, from 23 Nov. Unique = devices.", "Started": "Games begun (first move). Total includes replays; unique = devices.", "Finished": "Played to full time without giving up. Total includes replays; unique = devices.", "Finished %": "Finished ÷ started."};
+  const KT={"Visits": "Site visits (new tab or session) in the dates picked, recorded from 18 Nov. For one game: times its page was opened, from 23 Nov. Unique = devices.", "Opened a game": "Visitors who opened a game's page (from the funnel). % = of unique visitors.", "Started a game": "Visitors who made a first move (from the funnel). % = of unique visitors.", "Played": "Visitors who reached full time, give-ups included (from the funnel). % = of unique visitors."};
   /* KPI cards: the whole date range, for the game picked (or all games) */
   const K={...z,...((S.game==='all'?j.games.all:j.games[S.game])||{})}, pc=v=>v===null?'–':v+'%';
-  const card=(t,a,b)=>`<div class="kpi" tabindex="0" data-tip="${KT[t]}"><span class="eyebrow">${t}</span><div class="two"><div><b>${a}</b><small>Total</small></div><div class="u"><b>${b}</b><small>Unique</small></div></div></div>`;
-  $('kpis').innerHTML=card('Visits',fmt(K.vt),fmt(K.vu))+card('Started',fmt(K.st),fmt(K.su))+card('Finished',fmt(K.ft),fmt(K.fu))+card('Finished %',pc(pct(K.ft,K.st)),pc(pct(K.fu,K.su)));
+  const card=(t,a,b,la='Total',lb='Unique')=>`<div class="kpi" tabindex="0" data-tip="${KT[t]}"><span class="eyebrow">${t}</span><div class="two"><div><b>${a}</b><small>${la}</small></div><div class="u"><b>${b}</b><small>${lb}</small></div></div></div>`;
+  const F=j.funnel||{}, fc=(t,k)=>card(t,fmt(F[k]||0),pc(pct(F[k]||0,F.vu||0)),'Visitors','Of visitors');
+  $('kpis2').innerHTML=card('Visits',fmt(K.vt),fmt(K.vu))+fc('Opened a game','vo')+fc('Started a game','vs')+fc('Played','vf');
   /* table: one row per game for the whole range */
   const cells=r=>{ const ft=pct(r.ft,r.st), fu=pct(r.fu,r.su);
     return `<td class="grp${r.vt===null?' na':''}">${fmt(r.vt)}</td><td>${fmt(r.vu)}</td><td class="grp">${fmt(r.st)}</td><td>${fmt(r.su)}</td><td class="grp">${fmt(r.ft)}</td><td>${fmt(r.fu)}</td><td class="grp">${fmt(r.gt)}</td><td>${fmt(r.gu)}</td><td class="grp">${ft===null?'–':ft+'%'}</td><td>${fu===null?'–':fu+'%'}</td>`; };
