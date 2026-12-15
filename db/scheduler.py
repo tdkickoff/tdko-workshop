@@ -22,10 +22,30 @@ FB_MIX_FROM = 36
 SMALL_POOL = {'whos-that-baller', 'in-the-mixer', 'shirt-swap', 'offside', 'top-four'}
 SLOTS = {'shirt-swap': [5, 6, 7]}
 FB_SAME_SHAPE = 2   # Fast Break variety: at most 2 questions of the same shape a day (e.g. 'who won the FA Cup final')
+FB_SAME_FAMILY = 3  # ...and at most 3 of the same type of question a day (e.g. 'which country has X played for') (owner, 15 Dec 2026)
+FB_SAME_COMP = 3    # ...and at most 3 on one competition a day
 import re
 _COMP=[('Champions League',r"champions league|european cup"),('Europa League',r"europa league|uefa cup"),("Cup Winners' Cup",r"cup winners"),('FA Cup',r"fa cup"),
  ('League Cup',r"league cup|carabao|carling"),("Women's World Cup",r"women's world cup"),("Women's Euros",r"women's euro"),('World Cup',r"world cup"),('Euros',r"\beuros?\b|european championship"),
- ('Copa América',r"copa am"),('AFCON',r"afcon|africa cup of nations"),('Premier League',r"premier league|title"),("Ballon d'Or",r"ballon"),('Golden Boot',r"golden boot"),('PFA',r"pfa")]
+ ('Copa América',r"copa am"),('Conference League',r"conference league"),('Bundesliga',r"bundesliga"),('La Liga',r"la liga"),('Ligue 1',r"ligue 1"),('MLS',r"\bmls\b"),('AFCON',r"afcon|africa cup of nations"),('Premier League',r"premier league|title"),("Ballon d'Or",r"ballon"),('Golden Boot',r"golden boot"),('PFA',r"pfa")]
+def _family(t):
+    """The type of question, ignoring names and years, so a day can't be all 'which country has X played for'."""
+    tl = t.lower()
+    x = re.sub(r"\b(19|20)\d\d(–\d\d)?\b", "Y", t)
+    x = re.sub(r"(?<!^)\b[A-ZÀ-Ž][\w'’.-]*(?:[ -](?:de|da|van|der|von|di|of|the|and|&|[A-ZÀ-Ž][\w'’.-]*))*", "X", x)
+    x = re.sub(r"\d+", "N", x).lower()
+    if re.search(r"^which (country|national team) (has|did|does) x play", x): return 'nationality'
+    for fam, rx in (('shirt-number', r"shirt number|wore no\.|wear no\."), ('manager', r"in charge of|managed|manager|\bcoach"),
+                    ('nickname', r"nicknamed"), ('badge', r"badge|crest"), ('ground', r"home games|plays at|played at|play at|ground|stadium|based\?|which country do"),
+                    ('transfer', r"\bjoin|\bsold\b|\bsign(ed|ing)?\b|transfer|record fee|most expensive|paid"),
+                    ('award', r"ballon d|golden glove|goalkeeper at|player of the year|golden ball"),
+                    ('scorer', r"top scorer|top-score|golden boot|scored|goals|assists"),
+                    ('final-runner-up', r"beat in the|did .* beat|runners?-up|finished second|lost .* finals?"),
+                    ('final-venue', r"which city|where was|hosted|in which country is"), ('record', r"record|in a row|how many"),
+                    ('winner', r"\bwon\b|\bwin\b|champions|title")):
+        if re.search(rx, tl): return fam
+    return x
+
 def _shape(t):
     tl=t.lower(); comp=next((n for n,rx in _COMP if re.search(rx,tl)),None)
     m=re.search(r"\b(19[5-9]\d|20[0-2]\d)",t); yr=int(m.group(1)) if m else None
@@ -58,7 +78,7 @@ class Bank:
                                             length=p.get('len'))
             if r['slug'] == 'fast-break':
                 sh, topic = _shape(p.get('q', ''))
-                self.q[r['question_id']].update(shape=sh, topic=topic or self.q[r['question_id']]['final'])
+                self.q[r['question_id']].update(shape=sh, topic=topic or self.q[r['question_id']]['final'], family=_family(p.get('q', '')))
         # Fast Break questions re-asked in Counter Attack (owner, 11 Dec 2026) never go back into a Fast Break day
         for (pl,) in c.execute("SELECT q.payload FROM fact_question q JOIN dim_game g USING(game_id) WHERE g.slug='counter-attack'"):
             f = json.loads(pl).get('from_qid')
@@ -83,7 +103,7 @@ class Bank:
             for _, q in self.days[g].get(no, []): out |= self.players[q]
         return out
 
-    def pick(self, game, no, seed):
+    def pick(self, game, no, seed, keep=()):
         rnd = random.Random(f'{seed}:{game}:{no}')
         pool = [q for q in self.q.values() if q['game'] == game and self.free(q['id'], no)]
         rnd.shuffle(pool); pool.sort(key=lambda q: self.last_used(q['id']))        # never used first, then longest unused
@@ -91,18 +111,26 @@ class Bank:
         if game == 'fast-break':
             mix = FB_MIX if no >= FB_MIX_FROM else None
             if mix is None: return None, 'before No. %d the Fast Break mix was set by hand' % FB_MIX_FROM
-            chosen, finals, answers, shapes = [], set(), set(), collections.Counter()
+            chosen, finals, answers, shapes, fams, comps = [], set(), set(), collections.Counter(), collections.Counter(), collections.Counter()
+            def take(q):
+                chosen.append(q); answers.add(q['answer'].lower()); shapes[q['shape']] += 1; fams[q['family']] += 1
+                if q['shape'][0] != 'other': comps[q['shape'][0]] += 1
+                if q['topic']: finals.add(q['topic'])
+            for qid in keep: take(self.q[qid])          # pinned questions (e.g. shirt numbers) stay on their day
             for lvl in ('e', 'm', 'h'):
-                got = 0
+                got = sum(1 for x in chosen if x['diff'] == lvl)
                 for q in pool:
                     if got == mix[lvl]: break
                     if q['diff'] != lvl or q['id'] in [x['id'] for x in chosen]: continue
                     if q['topic'] and q['topic'] in finals: continue          # one question per final/tournament a day
                     if q['answer'].lower() in answers: continue
                     if q['shape'][0] != 'other' and shapes[q['shape']] >= FB_SAME_SHAPE: continue
-                    chosen.append(q); got += 1; answers.add(q['answer'].lower()); shapes[q['shape']] += 1
-                    if q['topic']: finals.add(q['topic'])
+                    if fams[q['family']] >= FB_SAME_FAMILY: continue
+                    if q['shape'][0] != 'other' and comps[q['shape'][0]] >= FB_SAME_COMP: continue
+                    take(q); got += 1
                 if got < mix[lvl]: return None, f'not enough {lvl.upper()} questions free (needs {mix[lvl]}, found {got})'
+            order = {'e': 0, 'm': 1, 'h': 2}
+            chosen.sort(key=lambda q: order[q['diff']])    # easy first, hard last
             return [(i + 1, q['id']) for i, q in enumerate(chosen)], None
         slots = SLOTS.get(game, [1]); out = []
         for s in slots:
@@ -132,6 +160,24 @@ def run(to, write=False, seed=2026, db=DB, games=None):
     if write: c.commit()
     return report, b
 
+def replan_fb(frm, to, write=False, seed=2026, db=DB):
+    """Re-picks Fast Break for days frm..to under today's rules, keeping pinned questions (shirt numbers) on their days."""
+    c = connect(db); b = Bank(c); g = 'fast-break'; out = {}
+    pinned = {r[0] for r in c.execute("SELECT question_id FROM fact_question WHERE ext_id BETWEEN 'fast-break:2143' AND 'fast-break:2149'")}
+    for no in range(frm, to + 1):            # take these days off the calendar first, so their questions are free again
+        for _, q in b.days[g].get(no, []):
+            if q not in pinned: b.used[q].remove(no)
+    for no in range(frm, to + 1):
+        keep = [q for _, q in b.days[g].get(no, []) if q in pinned]
+        picks, why = b.pick(g, no, seed, keep)
+        if picks is None: return out, f'No. {no}: {why}'
+        b.place(g, no, picks); out[no] = picks
+        if write:
+            k = ensure_day(c, no); c.execute('DELETE FROM fact_schedule WHERE date_key=? AND game_id=?', (k, b.games[g]))
+            for s, q in picks: c.execute('INSERT INTO fact_schedule VALUES(?,?,?,?)', (k, b.games[g], s, q))
+    if write: c.commit()
+    return out, None
+
 def stock():
     c = connect(); b = Bank(c)
     for g in sorted(b.games):
@@ -145,7 +191,10 @@ def stock():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--to', type=int); ap.add_argument('--write', action='store_true'); ap.add_argument('--stock', action='store_true')
-    ap.add_argument('--db', default=DB); a = ap.parse_args()
+    ap.add_argument('--db', default=DB); ap.add_argument('--replan-fb', nargs=2, type=int, metavar=('FROM', 'TO')); a = ap.parse_args()
+    if a.replan_fb:
+        out, why = replan_fb(*a.replan_fb, write=a.write, db=a.db)
+        print(f"Fast Break re-planned No. {a.replan_fb[0]}-{a.replan_fb[1]}" if not why else 'stopped: ' + why); print('WRITTEN' if a.write else 'dry run'); sys.exit()
     if a.stock: stock(); sys.exit()
     rep, _ = run(a.to, a.write, db=a.db)
     for g, r in sorted(rep.items()):
