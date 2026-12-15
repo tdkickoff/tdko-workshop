@@ -153,7 +153,7 @@ td.na{color:var(--muted)}
 <p class="note"><b>Multiplayer</b> counts from launch on 30 Nov 2026; testers' quizzes are left out. <b>Quizzes</b>: a quiz starts at kick-off, finishes when every game is played, and is given up when the host ends it early (unique = host devices). <b>Players</b>: everyone in the room at kick-off, counted as finished if still there at the end (unique = devices).</p>
 <p class="note"><b>Total</b> counts every time it happened, replays included. <b>Unique</b> counts each device once in the period shown (once per day, week or month, and once for the whole range in the table).
 <b>Sign-ins</b> = times someone signed in with Google; <b>New accounts</b> = first sign-ins. Both from Mon 14 Dec, when sign-in opened.
-<b>Started</b> = games begun (first move); <b>Started %</b> = started ÷ visits. <b>Finished</b> = played to full time without giving up; <b>Gave up</b> is counted separately. <b>Finished %</b> = finished ÷ started.
+<b>Started</b> = games begun (first move); <b>Started %</b> = devices that started a game ÷ unique visitors. <b>Finished</b> = played to full time without giving up; <b>Gave up</b> is counted separately. <b>Finished %</b> = finished ÷ started.
 <b>Visits</b> for all games = visits to the site (a new tab or session); for a game = times its page was opened. Site visit totals start on 18 Nov and game page counts on 23 Nov; unique visits before then count the devices that played. Replays started and replays given up are counted from 23 Nov. Test puzzles are never counted.</p>
 </details>
 <p class="note" style="text-align:center;margin-top:8px"><a href="mailto:hello@tdko.app?subject=Problem%20on%20tdko.app%3A%20Stats" target="_blank" rel="noopener" style="color:inherit">Report a problem</a></p>
@@ -256,11 +256,12 @@ function draw(){ const j=S.data; if(!j) return;
   $('outage').hidden=!on;
   if(on) $('outage').innerHTML=`<b>Outage Fri 20/11:</b> no records from about <b>${hm(o.start)}</b> to <b>${hm(o.end)}</b>${o.end.slice(0,10)!==o.start.slice(0,10)?' on '+dd(o.end):''} (about ${o.hours>=2?Math.round(o.hours):o.hours} hours) after the free-plan database limit was hit. Visits in that window are lost; games played were re-sent later by players' phones.`;
   /* chart 2: finished + finished % */
-  /* Started (owner, 15 Dec 2026): games begun, and started % = started ÷ visits */
-  { const s=S.smode!=='u';
+  /* Started (owner, 15 Dec 2026): games begun. Started % = devices that started a game ÷ unique visitors, the same in both
+     views (one visit often starts several games, so started ÷ total visits could pass 100%) */
+  { const s=S.smode!=='u', sp=x=>{ const v=pct(x.su,x.vu); return v===null?null:Math.min(100,v); };
     $('c8').querySelector('.mlab').textContent=s?'Total':'Unique';
-    combo('c8',D,{bar:x=>s?x.st:x.su,line:x=>s?pct(x.st,x.vt):pct(x.su,x.vu),barName:(s?'Total':'Unique')+' started',lineName:'Started %',pct:true,
-      tip:x=>{ const T=s?'Total':'Unique', r=s?pct(x.st,x.vt):pct(x.su,x.vu); return [[T+' visits',fmt(s?x.vt:x.vu)],[T+' started',fmt(s?x.st:x.su)],[T+' started %',r===null?'–':r+'%']]; }}); }
+    combo('c8',D,{bar:x=>s?x.st:x.su,line:sp,barName:(s?'Total':'Unique')+' started',lineName:'Started %',pct:true,
+      tip:x=>{ const T=s?'Total':'Unique', v=sp(x); return [[T+' started',fmt(s?x.st:x.su)],['Unique visitors',fmt(x.vu)],['Started %',v===null?'–':v+'%']]; }}); }
   const t=S.mode==='t';
   $('c2').querySelector('.mlab').textContent=t?'Total':'Unique';
   combo('c2',D,{bar:x=>t?x.ft:x.fu,line:x=>t?pct(x.ft,x.st):pct(x.fu,x.su),barName:(t?'Total':'Unique')+' finished',lineName:'Finished %',pct:true,
