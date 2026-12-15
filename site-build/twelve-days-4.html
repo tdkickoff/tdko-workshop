@@ -135,18 +135,22 @@ main{display:flex;flex-direction:column;gap:14px}
 .plabel{position:absolute;left:10px;top:8px;z-index:2;font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);line-height:1.35}
 .prow{position:relative;z-index:1;display:flex;justify-content:space-evenly;gap:4px}
 .pl{flex:1 1 0;max-width:94px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
-.shirt{width:40px;height:40px;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line);position:relative;
-  font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
-.pl.ok .shirt{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.pl.miss .shirt{background:color-mix(in oklab,var(--bad) 22%,var(--bg));border-color:transparent;color:var(--bad)}
-.cap{position:absolute;top:-7px;right:-7px;width:17px;height:17px;display:grid;place-items:center;background:var(--warn);color:#111;font-family:var(--f-display);font-weight:900;font-size:11px}
-.pl .nm{font-weight:800;font-size:12.5px;line-height:1.15;min-height:15px;overflow-wrap:anywhere}
-.pl.tap{cursor:pointer}.pl.tap:hover .shirt,.pl.tap:focus-visible .shirt{border-color:var(--ink)}
-.pl .nm .ini{font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.02em}
+.shirt{width:54px;height:50px;display:block;position:relative;flex:none;
+}
+.shirt svg{display:block;width:100%;height:100%;overflow:visible}
+.shirt .kb{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.shirt text{font-family:var(--f-mono);font-weight:700;text-anchor:middle;fill:var(--muted)}
+.shirt text.pos{font-family:var(--f-display);font-weight:900;font-size:16px;fill:var(--muted)}
+.pl.ok .shirt .kb{fill:var(--accent);stroke:var(--accent)}.pl.ok .shirt text{fill:var(--accent-ink)}
+.pl.miss .shirt .kb{fill:color-mix(in oklab,var(--bad) 22%,var(--bg));stroke:transparent}.pl.miss .shirt text{fill:var(--bad)}
+.shirt.kit .kb{stroke:rgba(0,0,0,.35)}
+.pl.miss .shirt.kit{opacity:.45}
+.pl.tap:hover .shirt .kb,.pl.tap:focus-visible .shirt .kb{stroke:var(--ink)}
+.cap{position:absolute;top:-6px;right:-9px;width:17px;height:17px;display:grid;place-items:center;background:var(--warn);color:#111;font-family:var(--f-display);font-weight:900;font-size:11px}
+.pl.tap{cursor:pointer}
 .pbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 16px 10px}
 .initnote{margin:0;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .pbar #giveup:has(.confirm){flex-basis:100%}
-.pl .nm i{display:inline-block;width:34px;height:8px;background:color-mix(in oklab,var(--ink) 12%,transparent);vertical-align:middle}
 .pl .tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.03em;color:var(--muted);line-height:1.2;overflow-wrap:anywhere}
 .pl.new .shirt{animation:pop .35s ease-out}
 @keyframes pop{0%{transform:scale(1.3)}100%{transform:none}}
@@ -199,8 +203,8 @@ textarea.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font
 .enter{animation:fadein .18s ease-out}
 /* Wider screens get a bigger pitch (owner, 15 Dec 2026): the card is wider there, so the shirts grow to fill it while
    status, hints, pitch and the name box still fit above the keyboard */
-@media (min-width:520px){.pitch{gap:22px;padding-top:34px}.shirt{width:56px;height:56px;font-size:13px}.pl{max-width:110px}.pl .nm{font-size:14px;min-height:17px}.pl .nm .ini{font-size:13.5px}.pl .tag{font-size:11.5px}.pl .tag .flg{width:16px;height:10.67px}.pl .nm i{width:44px;height:9px}.pitch::after{width:110px;height:110px;margin:-55px 0 0 -55px}.box{height:64px}}
-@media (max-width:380px){.shirt{width:34px;height:34px;font-size:10px}.pl .nm{font-size:11.5px}.hints{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:520px){.pitch{gap:22px;padding-top:34px}.shirt{width:74px;height:69px}.pl{max-width:110px}.pl .tag{font-size:11.5px}.pl .tag .flg{width:16px;height:10.67px}.pitch::after{width:110px;height:110px;margin:-55px 0 0 -55px}.box{height:64px}}
+@media (max-width:380px){.shirt{width:46px;height:43px}.hints{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion: reduce){.enter,.pl.new .shirt{animation:none}.btn{transition:none}}
 .replaying .sharecard{display:none}.replaying header.top::after{content:"Replay · doesn’t count";flex-basis:100%;font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
 .pl .tag .flg{display:inline-block;width:14px;height:9.33px;vertical-align:-1px;margin-right:3px;border-radius:1.5px;box-shadow:0 0 0 .5px rgba(0,0,0,.28)}
@@ -597,14 +601,48 @@ const FLAG_SVG = (()=>{
 })();
 const flagHTML = code => FLAG_SVG[code] ? `<svg class="flg" viewBox="0 0 30 20" aria-hidden="true">${FLAG_SVG[code]}</svg>` : '';
 
+/* ---------- shirts (owner, 15 Dec 2026) ----------
+   A plain shirt with the position on the back; a named player's surname (or his initials so far) goes across the shoulders.
+   Once the Team hint is taken, or at full time, the shirts change to that team's home colours:
+   [body, sleeves, ink, pattern ('' | 'stripes' | 'band'), second colour]. */
+const KITS = {
+  'AC Milan':['#C8102E','#111','#fff','stripes','#111'], 'Ajax':['#fff','#fff','#111','band','#D2122E'], 'Argentina':['#75AADB','#fff','#111','stripes','#fff'],
+  'Arsenal':['#DB0007','#fff','#fff'], 'Atalanta':['#1E71B8','#111','#fff','stripes','#111'], 'Barcelona':['#A50044','#004D98','#EDBB00','stripes','#004D98'],
+  'Bayern Munich':['#DC052D','#DC052D','#fff'], 'Birmingham City':['#1D3D8F','#1D3D8F','#fff'], 'Borussia Dortmund':['#FDE100','#FDE100','#111'],
+  'Brazil':['#FEDF00','#FEDF00','#009C3B'], 'Chelsea':['#034694','#034694','#fff'], 'France':['#002654','#002654','#fff'], 'Germany':['#fff','#fff','#111'],
+  'Inter Milan':['#0068A8','#111','#fff','stripes','#111'], 'Italy':['#0066B2','#0066B2','#fff'], 'Leicester City':['#003090','#003090','#fff'],
+  'Liverpool':['#C8102E','#C8102E','#fff'], 'Manchester City':['#6CABDD','#6CABDD','#1C2C5B'], 'Manchester United':['#DA291C','#DA291C','#fff'],
+  'Marseille':['#fff','#fff','#2FAEE0'], 'Newcastle United':['#111','#111','#fff','stripes','#fff'], 'Paris Saint-Germain':['#004170','#004170','#fff','band','#DA291C'],
+  'Porto':['#0050A0','#0050A0','#fff','stripes','#fff'], 'Portsmouth':['#001489','#001489','#fff'], 'Portugal':['#DA291C','#DA291C','#fff'],
+  'Real Madrid':['#fff','#fff','#00529F'], 'Spain':['#C60B1E','#C60B1E','#FFC400'], 'Tottenham Hotspur':['#fff','#fff','#132257'],
+  'Wigan Athletic':['#1D59AF','#1D59AF','#fff','stripes','#fff'],
+};
+let shirtN = 0;
+function shirtSVG(top, pos, kit){
+  const id = 'sk'+(++shirtN), body='M15 4 L23 1 Q30 7 37 1 L45 4 L45 54 L15 54 Z', sl='M15 4 L2 13 L8 25 L15 21 Z M45 4 L58 13 L52 25 L45 21 Z';
+  const outline='M15 4 L23 1 Q30 7 37 1 L45 4 L58 13 L52 25 L45 21 L45 54 L15 54 L15 21 L8 25 L2 13 Z';
+  let fill='';
+  if(kit){
+    const [b,s,,pat,c2]=kit;
+    fill = `<clipPath id="${id}"><path d="${body}"/></clipPath><path d="${body}" fill="${b}"/><path d="${sl}" fill="${s}"/>`
+      + (pat==='stripes' ? `<g clip-path="url(#${id})">${[17,27,37].map(x=>`<rect x="${x}" y="0" width="5" height="56" fill="${c2}"/>`).join('')}</g>` : pat==='band' ? `<g clip-path="url(#${id})"><rect x="25" y="0" width="10" height="56" fill="${c2}"/></g>` : '')
+      + (pat ? `<rect x="17" y="${top?7:24}" width="26" height="${top?38:19}" rx="2" fill="${b}" opacity=".92"/>` : '');
+  }
+  const ink = kit ? ` style="fill:${kit[2]}"` : '';
+  const T = top ? String(top) : '', len = T.length, fit = len>6 ? ` textLength="${Math.min(42, len*6.6)}" lengthAdjust="spacingAndGlyphs"` : '';
+  return `<svg viewBox="0 0 60 56" aria-hidden="true">${fill}<path class="kb" d="${outline}"${kit?' style="fill:none"':''}/>`
+    + (T ? `<text x="30" y="18" font-size="${len>9?9:10.5}"${fit}${ink}>${esc(T.toUpperCase())}</text>` : '')
+    + `<text class="pos" x="30" y="${T?41:37}"${ink}>${esc(pos)}</text></svg>`;
+}
+
 /* ---------- pitch ---------- */
 function pitchHTML(reveal, fresh){
-  const showCap = S.hints.includes('cap') || reveal;
+  const showCap = S.hints.includes('cap') || reveal, kit = (S.hints.includes('team') || reveal) ? KITS[X.team] : null; shirtN = 0;
   return `<div class="pitch" aria-label="Starting XI, ${formation}"><span class="box t"></span><span class="box b"></span><span class="plabel">${X.type==='club'?'Club side':'National side'}<br>${formation}</span>${X.rows.map(r=>`<div class="prow">${r.map(([name,pos,tag])=>{
     const got=S.found.includes(name), cls=got?'ok':reveal?'miss':'';
     const k = (S.init||{})[name]||0, tap = INIT && !reveal && !got && !S.over;
-    const nm = got||reveal ? esc(surnameOf(name)) : k ? `<span class="ini">${esc(initialsOf(name,k))}</span>` : '<i></i>';
-    return `<div class="pl ${cls}${name===fresh?' new':''}${tap?' tap':''}"${tap?` role="button" tabindex="0" data-p="${esc(name)}" aria-label="${k?'Show the next letters':'Show the initials'} of the ${esc(pos)} for ${INITC} points"`:''} title="${got||reveal?esc(name):esc(pos)}"><span class="shirt">${pos}${showCap&&name===X.cap?'<span class="cap" aria-label="Captain">C</span>':''}</span><span class="nm">${nm}</span><span class="tag">${X.type==='club'?flagHTML(tag):''}${esc(tag)}</span></div>`;
+    const top = got||reveal ? surnameOf(name) : k ? initialsOf(name,k) : '';
+    return `<div class="pl ${cls}${name===fresh?' new':''}${tap?' tap':''}"${tap?` role="button" tabindex="0" data-p="${esc(name)}" aria-label="${k?'Show the next letters':'Show the initials'} of the ${esc(pos)} for ${INITC} points"`:''} title="${got||reveal?esc(name):esc(pos)}"><span class="shirt${kit?' kit':''}">${shirtSVG(top, pos, kit)}${showCap&&name===X.cap?'<span class="cap" aria-label="Captain">C</span>':''}</span><span class="tag">${X.type==='club'?flagHTML(tag):''}${esc(tag)}</span></div>`;
   }).join('')}</div>`).join('')}</div>`;
 }
 
