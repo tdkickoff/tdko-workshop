@@ -23,6 +23,7 @@ h1{margin:0;font-weight:900;font-stretch:66%;font-size:44px;line-height:.9;text-
 .kpi .two div{display:flex;align-items:baseline;gap:8px;min-width:0}
 .kpi b{font-weight:900;font-stretch:66%;font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
 .kpi .u b{font-size:22px;color:var(--muted)}
+.kpi.overall .two{flex:1;justify-content:flex-end}.kpi.overall .two div{flex-direction:column;align-items:flex-start;gap:4px}.kpi.overall{container-type:inline-size}.kpi.overall b{font-size:min(64px,24cqw)}   /* fills its card; baseline lines up with the others' bottom row */
 .kpi small{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:620px){.kpis{grid-template-columns:1fr 1fr}.kpis .overall{grid-column:span 2}.kpi b{font-size:28px}.kpi .u b{font-size:20px}}
 .note.outage{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bad);padding:10px 12px;color:var(--ink)}
