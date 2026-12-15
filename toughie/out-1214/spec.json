@@ -1,0 +1,121 @@
+[
+ {
+  "slug": "toughie-2026-12-16-golden-shoe",
+  "bg": "board",
+  "tag": "<span style=\"font-size:18px\">Hard · in today's Who's That Baller</span>",
+  "headline": "Seven clubs.<br>One Golden Shoe.",
+  "question": "Croatian striker. <b>Six goals</b> and the <b>Golden Shoe</b> at the <b>1998 World Cup</b>. Here's his club career. <b>Who is&nbsp;he?</b>",
+  "rows": [
+   [
+    "1984–89",
+    "Osijek",
+    "91 · 40"
+   ],
+   [
+    "1989–91",
+    "Dinamo Zagreb",
+    "60 · 34"
+   ],
+   [
+    "1991–96",
+    "Sevilla",
+    "153 · 76"
+   ],
+   [
+    "1996–99",
+    "Real Madrid",
+    "86 · 38",
+    true
+   ],
+   [
+    "1999–00",
+    "Arsenal",
+    "22 · 8"
+   ],
+   [
+    "2000–01",
+    "West Ham United",
+    "11 · 2"
+   ],
+   [
+    "2001–03",
+    "1860 Munich",
+    "25 · 5"
+   ]
+  ],
+  "headlineSize": 96
+ },
+ {
+  "slug": "toughie-2026-12-17-mcgrath",
+  "bg": "amber",
+  "tag": "Hard · in today's Fast Break",
+  "headline": "Bad knees.<br>Voted the best.",
+  "stats": [
+   [
+    "2nd",
+    "Villa finished"
+   ],
+   [
+    "92–93",
+    "First PL season"
+   ]
+  ],
+  "question": "Aston Villa were runners-up in the first Premier League season. One of their <b>defenders</b> was voted <b>PFA Players' Player of the Year</b>. <b>Who?</b>",
+  "headlineSize": 112
+ },
+ {
+  "slug": "toughie-2026-12-19-brazil-caps",
+  "bg": "coral",
+  "tag": "Hard · in today's Offside",
+  "headline": "Who's offside?",
+  "question": "<b>Eight</b> of these won <b>100+ caps</b> for Brazil. <b>One</b> didn't. Who?",
+  "rows": [
+   [
+    "Defender",
+    "Cafu",
+    ""
+   ],
+   [
+    "Forward",
+    "Ronaldo",
+    ""
+   ],
+   [
+    "Defender",
+    "Lúcio",
+    ""
+   ],
+   [
+    "Forward",
+    "Neymar",
+    ""
+   ],
+   [
+    "Goalkeeper",
+    "Cláudio Taffarel",
+    ""
+   ],
+   [
+    "Defender",
+    "Roberto Carlos",
+    ""
+   ],
+   [
+    "Defender",
+    "Thiago Silva",
+    ""
+   ],
+   [
+    "Defender",
+    "Dani Alves",
+    ""
+   ],
+   [
+    "Defender",
+    "Marquinhos",
+    ""
+   ]
+  ],
+  "headlineSize": 96
+ }
+]
