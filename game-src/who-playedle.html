@@ -198,7 +198,7 @@ const NEWPTS = tdkoNewPts(), WRONGC = 10;
 /* Initials (owner, 15 Dec 2026; Training Ground first): tap an unnamed player's shirt to show the first letter of each part
    of his name for 10 points; tap again for the next letter. Wrong guesses no longer cost anything, since names are
    accepted as you type. Hints can be used while points remain, so taking everything lands on 0. */
-const INIT = NEWPTS && !!window.TDKO_TEST, INITC = 10;
+const INIT = NEWPTS, INITC = 10;   // live for everyone from 15 Dec 2026
 /* Starting XIs from each final's team sheet. rows run attack → goalkeeper, left → right as seen from the stand.
    Each player: [name, position, tag]; tag is nationality for club sides and club at the time for national sides. */
 const XIS = TDKO_DATA.XIS;
