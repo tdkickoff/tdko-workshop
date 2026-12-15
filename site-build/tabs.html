@@ -183,17 +183,18 @@
           : '<li><span class="none">No one here yet today.</span></li>';
       }).catch(function(){ document.getElementById('hboard').innerHTML='<li><span class="none">Couldn’t load the leaderboard.</span></li>'; }); }
   }
-  function show(k){ var t=TABS.filter(function(x){ return x.k===k; })[0]||TABS[0]; fill(t.k);
+  function show(k,tap){ var t=TABS.filter(function(x){ return x.k===k; })[0]||TABS[0]; fill(t.k);
     [].forEach.call(bar.children,function(b){ var on=b.getAttribute('data-k')===t.k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
     if(lede && ledeHome===null) ledeHome=lede.innerHTML;
     if(lede){ if(t.lede) lede.textContent=t.lede; else lede.innerHTML=ledeHome; }
     var h1=document.querySelector('.hero h1'); if(h1){ h1.style.setProperty('--kc',t.c); h1.classList.toggle('tc',t.k!=='daily'); }   /* Kick Off takes the open tab's colour (owner, 14 Dec 2026) */
     panel.style.setProperty('--pc',t.c); document.getElementById('hptitle').textContent=t.t; document.getElementById('hplive').innerHTML=t.live?LIVE:(t.tag||'');
     [].forEach.call(body.children,function(e){ e.classList.toggle('shown', e.getAttribute('data-tab')===t.k); });
-    if(t.k==='pro' && proNew()){ var cbx=body.querySelector('.moregames[data-tab="pro"]'); if(cbx && cbx.getAttribute('aria-expanded')!=='true') cbx.click(); }   /* first visit after the notification: open the plans */
-    try{ sessionStorage.setItem('tdko-tab',t.k); if(t.k==='boards') localStorage.setItem('tdko-seen-boards','1'); if(t.k==='pro') localStorage.setItem('tdko-seen-plans','1'); }catch(e){}
+    var wasNew = tap && t.k==='pro' && proNew();   /* only a tap on the Pro tab clears the note, not reopening the last tab on load */
+    if(wasNew){ var cbx=body.querySelector('.moregames[data-tab="pro"]'); if(cbx && cbx.getAttribute('aria-expanded')!=='true') cbx.click(); }   /* first visit after the notification: open the plans */
+    try{ sessionStorage.setItem('tdko-tab',t.k); if(t.k==='boards') localStorage.setItem('tdko-seen-boards','1'); if(wasNew) localStorage.setItem('tdko-seen-plans2','1'); }catch(e){}   /* only counts as seen once the note was actually showing */
     badges(); }
-  bar.addEventListener('click',function(e){ var b=e.target.closest('.htab'); if(b) show(b.getAttribute('data-k')); });
+  bar.addEventListener('click',function(e){ var b=e.target.closest('.htab'); if(b) show(b.getAttribute('data-k'),true); });
   /* badges: games still to play today; Cup Specials on now; New on Leaderboards until first opened */
   function badges(){ var set=function(k,v){ var i=bar.querySelector('[data-k="'+k+'"] .bd'); if(!i) return; i.hidden=!v; i.textContent=v||''; };
     var m=/(\d+) of (\d+)/.exec((document.getElementById('count')||{}).textContent||''); set('daily', m && (+m[2]-m[1])>0 ? String(+m[2]-m[1]) : '');
@@ -202,7 +203,7 @@
     var pn=proNew(); set('pro', pn?'New':''); var pt=bar.querySelector('[data-k="pro"]'); if(pt) pt.classList.toggle('hasnote', pn); }
   /* Pro notification (owner, 14 Dec 2026): 'New' plus a 'Check out account plans' tooltip from Tue 15 Dec (Training Ground now) until the Pro tab is opened */
   function proNew(){ var on=window.TDKO_TEST || document.documentElement.classList.contains('tdko-test') || Date.now()>=new Date(2026,11,15).getTime();
-    var seen=false; try{ seen=localStorage.getItem('tdko-seen-plans')==='1'; }catch(e){} return on && !seen; }
+    var seen=false; try{ seen=localStorage.getItem('tdko-seen-plans2')==='1'; }catch(e){} return on && !seen; }
   var cnt=document.getElementById('count'); if(cnt) new MutationObserver(badges).observe(cnt,{childList:true,subtree:true,characterData:true});
   (function(){ var pt=bar.querySelector('[data-k="pro"]'); if(!pt) return; var tip=document.createElement('span'); tip.className='notetip'; tip.setAttribute('aria-hidden','true'); tip.textContent='Check out account plans'; pt.appendChild(tip);
     pt.setAttribute('title','TDKO Pro: check out account plans');
