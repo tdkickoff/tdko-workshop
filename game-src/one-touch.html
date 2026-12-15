@@ -62,6 +62,7 @@ main{display:flex;flex-direction:column;gap:14px}
 
 .opts{display:grid;gap:8px}
 .opts.wait{visibility:hidden}
+.question.typed .w{white-space:nowrap}.question.typed .c{opacity:.14}.question.typed .c.on{opacity:1}
 .opt{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;
   padding:13px 14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px;font-weight:500;
   touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:border-color .1s,background .1s}
@@ -379,7 +380,7 @@ function ask(i){
         <div class="qtag"><span class="eyebrow">${i===QN-1?'Final question':'Question '+String(i+1).padStart(2,'0')+' / '+QN}</span><span class="lvl ${Q.t==='e'?'':Q.t}">${TIERS[Q.t]}</span></div>
         <span class="secs" id="secs">10.0</span>
       </div>
-      <h2 class="question${TYPED?'':' enter'}" id="qtext">${TYPED?'':esc(Q.q)}</h2>
+      <h2 class="question${TYPED?' typed':' enter'}" id="qtext"${TYPED?` aria-label="${esc(Q.q)}"`:''}>${TYPED?Q.q.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' '):esc(Q.q)}</h2>
       <div class="opts${TYPED?' wait':''}">${Q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span><span class="pts"></span></button>`).join('')}</div>
     </div>
   </section>
@@ -399,11 +400,11 @@ function ask(i){
     raf = requestAnimationFrame(tick);
   };
   if(TYPED){   // 1-second pause, type the question, then show the answers and start the clock
-    const qt=document.getElementById('qtext'), opts=app.querySelector('.opts'), s0=performance.now()+PAUSE;
+    const cs=[...app.querySelectorAll('#qtext .c')], opts=app.querySelector('.opts'), s0=performance.now()+PAUSE; let lit=0;
     bar.style.transform='scaleX(1)'; secs.textContent=LIMIT.toFixed(1);
-    const type=()=>{ const n=Math.max(0, Math.floor((performance.now()-s0)/CHAR));
-      qt.textContent=Q.q.slice(0,n);
-      if(n<Q.q.length){ raf=requestAnimationFrame(type); return; }
+    const type=()=>{ const n=Math.min(cs.length, Math.max(0, Math.floor((performance.now()-s0)/CHAR)));   /* the whole question is laid out faint first, so lines never jump, then lights up letter by letter like Counter Attack */
+      while(lit<n) cs[lit++].classList.add('on');
+      if(n<cs.length){ raf=requestAnimationFrame(type); return; }
       opts.classList.remove('wait'); ready=true; t0=performance.now(); raf=requestAnimationFrame(tick); };
     raf=requestAnimationFrame(type);
   } else raf = requestAnimationFrame(tick);
