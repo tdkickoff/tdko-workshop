@@ -314,3 +314,7 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 - Offside: 8 well-known players who wore one club's (or country's) No. 7 / 8 / 9 / 10 / 11 + 1 who played there in another number. Famous names only. English clubs: fixed squad numbers from 1993-94 (before that 1-11 changed match to match), so lists use that era; foreign clubs and national teams need a stated cut-off too. 2000 or earlier players in the list => Hard. Spread them out (never two number Offsides in a week). The odd one out must be checked to have NEVER worn that number at the club.
 - Fast Break: "Which number did X wear at Y?" / "Who wore No. N at Y?" Counts as one format: max once a week. Options = plausible numbers or same-era players.
 - Sources: club official squad histories, Wikipedia club player/season squad lists, Stats Hub line-ups (shirt numbers) for recent seasons.
+
+
+## Multiplayer room size (owner, 15 Dec 2026, planned, not built)
+Each free-account player in a room adds 6 places, capped at 18 (2 free accounts = 12). Each Pro player adds 20, capped at 100 (4 Pro = 80). Today: guest host 6, signed-in host 10, Pro 20. To settle before building: how the per-person rule sits with today's 10 for a signed-in host.
