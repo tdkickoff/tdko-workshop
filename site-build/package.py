@@ -13,7 +13,7 @@ open(OUT+'index.html','w').write(HEAD+'</head><body>'+h+'</body></html>')
 for f in ['fast-break','whos-that-baller','in-the-mixer','link-up-play','squad-goals','shirt-swap','tiki-taka-toe','offside','top-four','ranked-highly','clean-sweep','cup-run','twelve-days','twelve-days-1','twelve-days-2','twelve-days-3','twelve-days-4','twelve-days-5','twelve-days-6','twelve-days-7','twelve-days-8','twelve-days-9','twelve-days-10','twelve-days-11','twelve-days-12','fa-cup','fa-cup-1','fa-cup-2','fa-cup-3','fa-cup-4','fa-cup-5','fa-cup-6','contact','privacy','performance','tester','training-ground','stats-login','terms','multiplayer','tv','how-to-host','multiplayer-faq','faq','account','leaderboards']:
     s=open(R+f+'.html').read(); assert s.startswith('<!doctype html>'), f
     open(OUT+f+'.html','w').write(s.replace('<meta charset="utf-8">','<meta charset="utf-8">'+ICONS,1))
-shutil.copy(R+'mp.js', OUT+'mp.js')
+shutil.copy(R+'mp-built.js', OUT+'mp.js')   # mp.js plus Counter Attack's shared drawing, joined by make_mp.py
 shutil.copy(R+'osk.js', OUT+'osk.js')
 os.makedirs(OUT+'img/host',exist_ok=True)
 for f in os.listdir(R+'img/host'): shutil.copy(R+'img/host/'+f, OUT+'img/host/'+f)

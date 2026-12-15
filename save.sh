@@ -9,4 +9,6 @@ git diff --cached --quiet && { echo "nothing new to save"; exit 0; }
 git -c user.name=tdkickoff -c user.email=tdkickoff@users.noreply.github.com commit -q -m "Workshop save $(date -u +%Y-%m-%d\ %H:%M)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-git -c push.negotiate=true push -q origin main && echo saved
+# scheduled tasks save here too: take their commits first (their data files win), so the push never fails quietly
+git -c user.name=tdkickoff -c user.email=tdkickoff@users.noreply.github.com pull -q --no-rebase --no-edit -X theirs origin main || { echo "SAVE FAILED: could not merge the backup's newer commits"; exit 1; }
+git -c push.negotiate=true push -q origin main && echo saved || { echo "SAVE FAILED: push refused"; exit 1; }

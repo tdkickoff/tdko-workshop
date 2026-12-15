@@ -6,15 +6,16 @@
   const $ = s => document.querySelector(s);
   const app = $('#mp');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const GAMES = { fb: 'Fast Break', wtb: "Who's That Baller", cs: 'Clean Sweep', rh: 'Ranked Highly' };
+  const GAMES = { fb: 'Fast Break', ca: 'Counter Attack', wtb: "Who's That Baller", cs: 'Clean Sweep', rh: 'Ranked Highly' };
   // game titles styled as on the Daily Puzzles page: condensed capitals, second word in the accent colour
-  const TT = { fb: ['Fast', 'Break'], wtb: ["Who's That", 'Baller'], cs: ['Clean', 'Sweep'], rh: ['Ranked', 'Highly'] };
+  const TT = { fb: ['Fast', 'Break'], ca: ['Counter', 'Attack'], wtb: ["Who's That", 'Baller'], cs: ['Clean', 'Sweep'], rh: ['Ranked', 'Highly'] };
   const GT = g => `<span class="gt">${TT[g][0]} <i>${TT[g][1]}</i></span>`;
   /* the other daily games, shown locked so hosts can see what's coming (owner, 13 Dec 2026) */
-  const SOON = [['Counter','Attack'],['Squad','Goals'],['Link Up','Play'],['In The','Mixer'],['Offside',''],['Top','Four'],['Tiki-Taka','-Toe'],['Shirt','Swap'],['Cup','Run']];
+  const SOON = [['Squad','Goals'],['Link Up','Play'],['In The','Mixer'],['Offside',''],['Top','Four'],['Tiki-Taka','-Toe'],['Shirt','Swap'],['Cup','Run']];
   const LOCKED = () => SOON.map(([a, b]) => `<div class="game soon" aria-disabled="true"><div class="gh"><label><span class="lkbox">${LOCK}</span><span class="gt">${a}${b.startsWith('-') ? '' : ' '}<i>${b}</i></span></label><span class="lk">Soon</span></div></div>`).join('');
   const LAUNCH = Date.UTC(2026, 10, 30);  // Multiplayer opens to everyone at UK midnight on 30 Nov 2026 (the server checks too)
   const DESC = { fb: "You all get the same question and the same 10-second clock. A right answer scores 100, plus up to 50 more the quicker you are. When the clock hits zero, the next question starts.",
+    ca: "Hard questions, typed out letter by letter on every phone at once. When it finishes you have 10 seconds: true or false, pick one, the first letter, or a year. A right answer scores 100, plus up to 50 more the quicker you are.",
     wtb: "A new clue about the mystery player appears every 10 seconds. Name him on the first clue for 1,000, with 100 less for each clue after. Guess as often as you like; his surname is enough, his first name isn't.",
     cs: "Name the players on the list before anyone else does. Each name is worth 1,000 at the start, dropping to 100 as the clock runs down, and once a name is taken it's gone.",
     rh: "Call higher or lower before the 10 seconds run out. A right call scores up to 100, more the quicker you are; a wrong one puts you out of the round. It starts easy and gets harder." };
@@ -25,10 +26,11 @@
   const infoBtn = g => `<button class="info" type="button" data-a="info" data-g="${g}" aria-expanded="${INFO.has(g)}" aria-controls="d-${g}" aria-label="${INFO.has(g) ? 'Hide' : 'Show'} how ${GAMES[g]} works"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg></button>`;
   const infoBox = g => INFO.has(g) ? `<div class="gdesc" id="d-${g}"><p>${DESC[g]}</p><button class="link" type="button" data-a="info" data-g="${g}">Hide details ▴</button></div>` : '';
   const fmt = n => (n || 0).toLocaleString('en-GB');
-  const LENS = { fb: { s: 10, m: 15, l: 20, u: 'questions' }, wtb: { s: 1, m: 3, l: 5, u: 'players' }, cs: { s: 1, m: 3, l: 5, u: 'lists' }, rh: { s: 1, m: 3, l: 5, u: 'rounds' } };
+  const LENS = { fb: { s: 10, m: 15, l: 20, u: 'questions' }, ca: { s: 5, m: 10, l: 15, u: 'questions' }, wtb: { s: 1, m: 3, l: 5, u: 'players' }, cs: { s: 1, m: 3, l: 5, u: 'lists' }, rh: { s: 1, m: 3, l: 5, u: 'rounds' } };
   // rough running time in seconds, from the engine's clocks plus kick-offs, reveals and host taps (Clean Sweep's clock grows with the number of players)
   const EST = (g, l, n) => { const k = LENS[g][l];
     if (g === 'fb') return 5 + k * 10;
+    if (g === 'ca') return 5 + k * 18;
     if (g === 'wtb') return k * 90;
     if (g === 'cs') return k * (20 + (n >= 6 ? 150 : n >= 4 ? 120 : 90));
     return k * 70; };
@@ -111,6 +113,18 @@
   const LOCK = '<svg class="lk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   const PERKS = { host20: ['Host bigger quizzes', 'Run a quiz for up to 20 players, and choose whether you play or just host. Perfect for pub quiz nights.'],
     teams6: ['More teams', 'Split the room into up to 6 teams.'] };
+  /* free-account features (owner, 15 Dec 2026): a guest host who taps one is asked to sign in, which is free */
+  const ACCT = { ca: ['Counter Attack', 'Sign in with a free account to host Counter Attack.'], host10: ['Up to 10 players', 'Sign in with a free account to host up to 10 players.'] };
+  function signIn(k) {
+    const [h, t] = ACCT[k];
+    const m = document.createElement('div'); m.className = 'upsell'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="upbox"><span class="eb">Free account</span><h2>${esc(h)}</h2><p>${esc(t)} Then host a new quiz.</p>
+      <a class="btn big" href="account.html">Sign in</a><button class="btn ghost" id="upx" type="button">Not now</button></div>`;
+    document.body.appendChild(m);
+    const close = () => m.remove(); m.onclick = e => { if (e.target === m) close(); };
+    m.querySelector('#upx').onclick = close; m.querySelector('#upx').focus();
+  }
+  const ACCT_OK = () => V && (V.acct || V.pro);
   // a paid feature that a free player tries to use: say what it is and how to get it
   function upsell(k) {
     const [h, t] = PERKS[k] || ['A TDKO Pro feature', ''];
@@ -231,10 +245,13 @@
     const more = V.pro ? [4, 5, 6].map(tb).join('') : !PRO_UI() ? '' : `<button class="locked" data-a="locked" data-f="teams6">${LOCK} 4–6 teams</button>`;
     const playOpt = !PRO_UI() && !V.pro ? '' : V.pro ? `<label class="chatopt"><input type="checkbox" data-a="play" ${(me() || {}).w ? '' : 'checked'}> <span><b>I'm playing too</b><small>Untick to run the quiz as quiz master. Up to 20 players can then join.</small></span></label>`
       : `<button class="chatopt locked" data-a="locked" data-f="host20">${LOCK} <span><b>Host only, up to 20 players</b><small>Run the quiz without playing. TDKO Pro</small></span></button>`;
-    const cfg = host ? `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, `${playOpt}<div class="seg wide"><button data-a="mode" data-m="solo" class="${V.mode === 'solo' ? 'on' : ''}">Everyone for themselves</button>${tb(2)}${tb(3)}${more}</div>
+    const acctOpt = V.acct || V.pro ? '' : `<button class="chatopt locked" data-a="acct" data-f="host10">${LOCK} <span><b>Up to 10 players</b><small>Free account</small></span></button>`;
+    const cfg = host ? `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, `${acctOpt}${playOpt}<div class="seg wide"><button data-a="mode" data-m="solo" class="${V.mode === 'solo' ? 'on' : ''}">Everyone for themselves</button>${tb(2)}${tb(3)}${more}</div>
         ${V.mode === 'teams' ? '<button class="mini" data-a="shuffle">Shuffle teams</button>' : ''}${players}
         <label class="chatopt"><input type="checkbox" data-a="chat" ${V.chatOn !== false ? 'checked' : ''}> <span><b>Quick chat</b><small>Tap-to-send messages and emoji during the quiz</small></span></label>`)}
-      ${sec('quiz', qt, `${Object.keys(GAMES).map(g => { const x = on(g); return `<div class="game ${x ? 'on' : ''}"><div class="gh"><label><input type="checkbox" data-a="g" data-g="${g}" ${x ? 'checked' : ''}> ${GT(g)}</label>${infoBtn(g)}</div>${infoBox(g)}
+      ${sec('quiz', qt, `${Object.keys(GAMES).map(g => { const x = on(g);
+        if (g === 'ca' && !ACCT_OK()) return `<button class="game soon acct" type="button" data-a="acct" data-f="ca"><div class="gh"><span class="lbl"><span class="lkbox">${LOCK}</span>${GT(g)}</span><span class="lk">Sign in</span></div></button>`;
+        return `<div class="game ${x ? 'on' : ''}"><div class="gh"><label><input type="checkbox" data-a="g" data-g="${g}" ${x ? 'checked' : ''}> ${GT(g)}</label>${infoBtn(g)}</div>${infoBox(g)}
         <div class="seg">${['s', 'm', 'l'].map(l => `<button data-a="len" data-g="${g}" data-l="${l}" class="${x && x.len === l ? 'on' : ''}" ${x ? '' : 'disabled'}>${LN[l]}<small>${LENS[g][l]} ${LENS[g][l] === 1 ? LENS[g].u.slice(0, -1) : LENS[g].u}</small><small class="t">about ${MIN(EST(g, l, np))}</small></button>`).join('')}</div></div>`; }).join('')}${LOCKED()}`)}`
       : `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, players)}${sec('quiz', qt, `<ol class="plan">${games.map(x => `<li><div class="gh"><span>${GT(x.g)}<small class="pm">${LN[x.len]}, ${LENS[x.g][x.len]} ${LENS[x.g][x.len] === 1 ? LENS[x.g].u.slice(0, -1) : LENS[x.g].u} · about ${MIN(EST(x.g, x.len, np))}</small></span>${infoBtn(x.g)}</div>${infoBox(x.g)}</li>`).join('')}</ol>`)}<p class="note wait">Waiting for the host to kick off.</p>`;
     app.innerHTML = `<section class="codebox"><span class="eb">Room code</span><strong>${esc(V.code)}</strong>
@@ -247,8 +264,8 @@
   }
 
   function gameHead(g) {
-    const cfg = V.config.games[V.gi], total = g.type === 'fb' ? (g.step === 'q' ? 10000 : 4000) : g.step === 'kick' ? 5000 : g.type === 'rh' ? (g.step === 'q' ? 10000 : g.step === 'res' ? 3500 : 4500) : g.type === 'cs' ? (g.step === 'play' ? g.dur : 10000) : g.type === 'wtb' ? ({ clue: 10000, final: 30000 }[g.step] || 7000) : (g.step === 'ready' ? 5000 : g.step === 'turn' ? 10000 : 4500);
-    return `<header class="ghead"><span class="eb">${V.tb && V.tb.live ? 'Tie-breaker · sudden death' : `Game ${V.gi + 1} of ${V.config.games.length}`} · ${esc(GAMES[g.type])}</span><span class="eb">${g.n} / ${g.of}</span></header>${g.paused ? '<p class="paused">Paused by the host</p>' : g.wait ? '' : bar(g.until, total)}`;
+    const cfg = V.config.games[V.gi], total = g.type === 'ca' ? (g.step === 'q' ? 10000 : 3500) : g.type === 'fb' ? (g.step === 'q' ? 10000 : 4000) : g.step === 'kick' ? 5000 : g.type === 'rh' ? (g.step === 'q' ? 10000 : g.step === 'res' ? 3500 : 4500) : g.type === 'cs' ? (g.step === 'play' ? g.dur : 10000) : g.type === 'wtb' ? ({ clue: 10000, final: 30000 }[g.step] || 7000) : (g.step === 'ready' ? 5000 : g.step === 'turn' ? 10000 : 4500);
+    return `<header class="ghead"><span class="eb">${V.tb && V.tb.live ? 'Tie-breaker · sudden death' : `Game ${V.gi + 1} of ${V.config.games.length}`} · ${esc(GAMES[g.type])}</span><span class="eb">${g.n} / ${g.of}</span></header>${g.paused ? '<p class="paused">Paused by the host</p>' : g.wait || g.type === 'ca' ? '' : bar(g.until, total)}`;
     void cfg;
   }
   function turnBanner(g) {
@@ -295,7 +312,7 @@
     return `<form id="af" class="row answer"><input id="ai" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${esc(ph)}" value="${esc(typed)}"><button class="btn">Go</button></form>`;
   }
   function scores(g) {
-    const pts = id => g.score[id] || 0, rows = standings(pts), ask = (g.type === 'fb' || g.type === 'rh') && g.step === 'q' && Array.isArray(g.ansd);
+    const pts = id => g.score[id] || 0, rows = standings(pts), ask = (g.type === 'fb' || g.type === 'rh' || g.type === 'ca') && g.step === 'q' && Array.isArray(g.ansd);
     return `<section class="lbwrap"><span class="eb">Leaderboard</span><ol class="table live">${cut(rows.map((s, i) => `<li class="${s.id === mySide() ? 'me' : ''}${teamCls(s.id)}${g.alive && !g.alive.includes(s.id) ? ' out' : ''}${ask && (!g.alive || g.alive.includes(s.id)) ? (g.ansd.includes(s.id) ? ' in' : ' wait') : ''}"><span class="pos">${i && pts(rows[i - 1].id) === pts(s.id) ? '=' : i + 1}</span><span class="nm">${esc(s.name)}</span><b>${fmt(pts(s.id))}</b></li>`), rows)}</ol></section>`;
   }
 
@@ -332,6 +349,54 @@
     const box = live && !TV ? inputBox('Name a player on the list') : '';
     const mine = live && g.wrong && g.wrong.length ? `<p class="wrongs">${g.wrong.slice().reverse().map(w => `<span>✗ ${esc(w)}</span>`).join('')}</p>` : '';
     return `${rev && g.wait ? nextBar('Start the next list') : ''}<h2 class="q">${esc(g.q)}</h2>${g.note ? `<p class="note">${esc(g.note)}</p>` : ''}${head}${box}${mine}${slots}${scores(g)}`;
+  }
+  /* ---------- Counter Attack (owner, 15 Dec 2026): the daily game's drawing (CAX, shared from counter-attack.src.html) and timings.
+     The server sets when each question opens, when typing ends (ready) and the buzzer (until); every phone and the TV work the
+     letters, the pulse and the clock out from the shared clock, so they stay in step and a redraw never restarts them. */
+  const CA_HOLD = 2000, CA_CHAR = 66;
+  let caVal = '', caValKey = '';
+  const caKey = g => [V.round, V.gi, g.n, g.step, g.mine ? (('ok' in g.mine) ? (g.mine.ok ? 'r' : 'w') : 'l') : pend && pend.k === qkey() ? 'p' : ''].join('|');
+  function ca(g) {
+    const q = g.q, res = g.step === 'res', mine = g.mine || (pend && pend.k === qkey() ? { v: pend.o } : null);
+    if (caValKey !== qkey()) { caValKey = qkey(); caVal = ''; }
+    const words = q.q.split(' ');
+    const sub = `<p class="sub" id="ca-sub" aria-label="${esc(q.q)}">${words.map(w => `<span class="w">${[...w].map(c => `<span class="c">${esc(c)}</span>`).join('')}</span>`).join(' ')}</p>`;
+    const cards = (q.card ? CAX.matchCard(q.card) : '') + (q.clubs ? CAX.clubCard(q.clubs, q.part) : '') + (q.ff ? CAX.ffCard(q.ff) : '');
+    const who = res ? (g.who || []).map(p => V.mode === 'teams' ? null : sideName(p)).filter(Boolean) : [];
+    let foot;
+    if (res) {
+      const my = TV ? null : (g.res || {})[pid];
+      foot = `<div class="flash ${TV ? '' : my && my.ok ? 'ok' : 'no'}"><b>${TV ? 'The answer' : my ? (my.ok ? `Right · +${fmt(my.pts)}` : 'Wrong') : 'Time up'}</b><p>${esc(g.show)}</p>${(g.who || []).length ? `<p class="cawho">${V.mode === 'teams' ? `${g.who.length} got it` : `Got it: ${who.map(esc).join(', ')}`}</p>` : '<p class="cawho">Nobody got it</p>'}</div>`;
+    } else if (TV) foot = `<p class="status">${g.answered} of ${V.tb && V.tb.live ? V.players.filter(tbIn).length : inPlay().length} answered</p>`;
+    else if (mine) foot = `<div class="flash ${'ok' in mine ? (mine.ok ? 'ok' : 'no') : ''}"><b>${'ok' in mine ? (mine.ok ? `Right · +${fmt(mine.pts)}` : 'Wrong') : 'Locked in'}</b><p>${esc(g.answered)} of ${V.tb && V.tb.live ? V.players.filter(tbIn).length : inPlay().length} answered</p></div>`;
+    else foot = `<div class="ans wait" id="ca-ans">${CAX.keys(q).replace(/data-v=/g, 'data-a="ca" data-v=').replace(/data-n=/g, 'data-a="can" data-n=').replace('<div class="npv" id="npv">&nbsp;</div>', `<div class="npv" id="npv">${caVal ? esc(caVal) : '&nbsp;'}</div>`)}</div>`;
+    const tag = `${esc(q.label)} · ${q.d === 'S' ? 'Super hard' : 'Hard'}`;
+    return `<div class="cax" id="cax" data-k="${esc(caKey(g))}"><div class="q"><span class="tag" id="ca-tag">${tag}</span>${cards}${sub}</div>
+      ${res ? '' : `<div class="secs" id="ca-secs">Get ready</div><div class="clock" aria-hidden="true"><i id="ca-bar"></i></div>`}${foot}</div>${scores(g)}`;
+  }
+  function caSend(v) {
+    const g = V && V.game; if (!g || g.type !== 'ca' || g.step !== 'q' || g.mine || (pend && pend.k === qkey()) || now() < g.ready - 300) return;
+    pend = { k: qkey(), o: v }; send({ type: 'answer', v }, true); draw(true);
+  }
+  function caPad(n) {
+    const g = V && V.game; if (!g || g.type !== 'ca' || now() < g.ready - 300) return;
+    if (n === 'ok') { if (caVal) caSend(caVal); return; }
+    caVal = n === 'del' ? caVal.slice(0, -1) : (caVal + n).slice(0, g.q.type === 'year' ? 4 : 3);
+    const el = $('#npv'); if (el) el.innerHTML = caVal ? esc(caVal) : '&nbsp;';
+  }
+  // the letters, the pulse, the 'Get ready' line and the clock, worked out from the shared clock every frame
+  let caRaf = 0;
+  function caTick() {
+    cancelAnimationFrame(caRaf);
+    const g = V && V.phase === 'game' && V.game; if (!g || g.type !== 'ca' || !$('#cax')) return;
+    const t = now(), shown = Math.floor((t - g.open - CA_HOLD) / CA_CHAR) + 1;
+    const cs = app.querySelectorAll('#ca-sub .c'); for (let k = 0; k < cs.length; k++) cs[k].classList.toggle('on', g.step === 'res' || k < shown);
+    const tag = $('#ca-tag'); if (tag) tag.classList.toggle('pulse', g.step === 'q' && t < g.open + CA_HOLD);
+    const live = g.step === 'q' && t >= g.ready, left = Math.max(0, (g.until - t) / 1000);
+    const ans = $('#ca-ans'); if (ans) ans.classList.toggle('wait', !live);
+    const st = $('#ca-secs'); if (st) st.textContent = g.step === 'q' ? (live ? left.toFixed(1) + 's' : 'Get ready') : '';
+    const b = $('#ca-bar'); if (b) { const w = live ? Math.min(100, left / 10 * 100) : 100; b.style.width = w + '%'; b.className = !live || left > 5 ? '' : left > 2.5 ? 'mid' : 'low'; }
+    caRaf = requestAnimationFrame(caTick);
   }
   function rh(g) {
     if (g.step === 'kick') return roundKick(g);
@@ -381,13 +446,13 @@
     const names = V.tb.sides.map(id => `<b>${esc(sideName(id))}</b>`), pts = fmt(V.quiz[V.tb.sides[0]] || 0);
     return `<section class="hero tbh"><span class="eb">Final whistle · level on ${pts}</span><h1>Tie-<i>breaker</i></h1><p class="lede">${names.slice(0, -1).join(', ')} and ${names.at(-1)} can't be split. A spin of the wheel picks one of tonight's games, then it's sudden death: win a round outright to win the quiz. Everyone else watches.</p></section>${table('Quiz table')}${nextBar('Spin the wheel', tbIn)}`;
   }
-  const WCOL = { fb: 'var(--s1)', wtb: 'var(--s2)', cs: 'var(--s3)', rh: 'var(--s4)' };
+  const WCOL = { fb: 'var(--s1)', ca: 'var(--s5)', wtb: 'var(--s2)', cs: 'var(--s3)', rh: 'var(--s4)' };
   function wheel() {
     const o = V.tb.options, n = o.length, seg = 360 / n, R = 120, C = 130;
     const arcs = o.map((g, i) => { const a0 = (i * seg - 90) * Math.PI / 180, a1 = ((i + 1) * seg - 90) * Math.PI / 180, mid = ((i + .5) * seg - 90) * Math.PI / 180;
       const p = n === 1 ? `<circle cx="${C}" cy="${C}" r="${R}" fill="${WCOL[g]}"/>` : `<path d="M${C},${C} L${C + R * Math.cos(a0)},${C + R * Math.sin(a0)} A${R},${R} 0 ${seg > 180 ? 1 : 0} 1 ${C + R * Math.cos(a1)},${C + R * Math.sin(a1)} Z" fill="${WCOL[g]}" stroke="var(--surface)" stroke-width="3"/>`;
       const tx = C + R * .62 * Math.cos(mid), ty = C + R * .62 * Math.sin(mid);
-      return p + `<text x="${tx}" y="${ty}" class="wl" text-anchor="middle" dominant-baseline="middle" transform="rotate(${(i + .5) * seg} ${tx} ${ty})">${({ fb: 'FAST BREAK', wtb: 'BALLER', cs: 'SWEEP', rh: 'RANKED' })[g]}</text>`; }).join('');
+      return p + `<text x="${tx}" y="${ty}" class="wl" text-anchor="middle" dominant-baseline="middle" transform="rotate(${(i + .5) * seg} ${tx} ${ty})">${({ fb: 'FAST BREAK', ca: 'COUNTER', wtb: 'BALLER', cs: 'SWEEP', rh: 'RANKED' })[g]}</text>`; }).join('');
     return `<section class="hero tbh"><span class="eb">Tie-breaker</span><h1>Spin the <i>wheel</i></h1></section>
       <div class="wheelw"><svg viewBox="0 0 260 270" class="wheelsvg"><g id="wheel" style="transform-origin:130px 130px">${arcs}<circle cx="${C}" cy="${C}" r="16" fill="var(--ink)"/></g><path d="M130,2 L118,-0 L130,26 L142,0 Z" fill="var(--hi)" stroke="var(--ink)" stroke-width="2"/></svg></div>
       <p class="status tbwho">${V.tb.sides.map(id => esc(sideName(id))).join(' v ')}</p>`;
@@ -518,7 +583,7 @@
     if (key !== draftKey) { typed = ''; draftKey = key; }
     let html = ''; dockPh = null;
     if (V.phase === 'lobby') { syncDock(); lobby(); bind(); tvFit(); return; }
-    if (V.phase === 'game' && V.game) { const g = V.game, body = ({ fb, wtb, cs, rh }[g.type])(g);
+    if (V.phase === 'game' && V.game) { const g = V.game, body = ({ fb, ca, wtb, cs, rh }[g.type])(g);
       if (V.watching) { dockPh = null; html = gameHead(g) + `<p class="watchb">${V.master ? "You're the quiz master. Players answer on their phones." : `You're watching the tie-breaker: ${esc(V.tb.sides.map(id => sideName(id)).join(' v '))}`}</p><div class="watching">${body}</div>` + hostBar(); }
       else html = gameHead(g) + body + hostBar(); }
     else if (V.phase === 'countdown') html = countdown();
@@ -527,7 +592,10 @@
     else if (V.phase === 'wheel') html = wheel();
     else if (V.phase === 'final') html = final();
     const focus = document.activeElement && document.activeElement.id === 'ai';
+    const keepCa = $('#cax'), wantCa = V.phase === 'game' && V.game && V.game.type === 'ca' ? caKey(V.game) : null;
     app.innerHTML = `<div class="${TV ? 'tvgame' : 'pgame'}${TV && V.phase === 'game' ? ' ingame' : ''}">${html}</div><p class="err">${esc(flash)}</p>`;
+    if (wantCa) { const fresh = $('#cax'); if (keepCa && fresh && keepCa.dataset.k === wantCa) fresh.replaceWith(keepCa); else if (V.game.q.ff && fresh) CAX.playFF(V.game.q.ff); caTick(); }
+    else CAX.stop();
     syncDock();
     if (OSK) {}
     else if (focus && $('#ai')) { const el = $('#ai'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
@@ -543,6 +611,9 @@
         if (a === 'sec') { const k = el.dataset.s; SHUT.has(k) ? SHUT.delete(k) : SHUT.add(k); lobby(); bind(); const b = app.querySelector(`[data-a="sec"][data-s="${k}"]`); if (b) b.focus(); return; }
         if (a === 'info') { const g = el.dataset.g; INFO.has(g) ? INFO.delete(g) : INFO.add(g); lobby(); bind(); const b = app.querySelector(`.info[data-g="${g}"]`); if (b) b.focus(); return; }
         if (a === 'locked') return upsell(el.dataset.f);
+        if (a === 'acct') return signIn(el.dataset.f);
+        if (a === 'ca') return caSend(el.dataset.v);
+        if (a === 'can') return caPad(el.dataset.n);
         if (a === 'len') return setLen(el.dataset.g, el.dataset.l);
         if (a === 'mode') return send({ type: 'mode', mode: el.dataset.m, teams: +el.dataset.n || 2 });
         if (a === 'team') { const p = V.players.find(p => p.pid === el.dataset.p), ids = V.teams.map(t => t.id); return send({ type: 'team', pid: el.dataset.p, team: ids[(ids.indexOf(p.side) + 1) % ids.length] }); }
@@ -556,7 +627,7 @@
         send({ type: a });
       };
       // answers fire on touch-down so a screen refresh between press and release never swallows them
-      if (a === 'fb' || a === 'rh') el.onpointerdown = fire; else el.onclick = fire;
+      if (a === 'fb' || a === 'rh' || a === 'ca' || a === 'can') el.onpointerdown = fire; else el.onclick = fire;
     });
     const f = $('#af'); if (f) f.onsubmit = e => { e.preventDefault(); const t = $('#ai').value.trim(); if (t) { typed = ''; $('#ai').value = ''; send({ type: 'answer', text: t }); } };
     const s = $('#sharefin'); if (s) s.onclick = () => { const text = $('#sharetext').textContent; if (navigator.share) navigator.share({ text }).catch(() => {}); else if (navigator.clipboard) { navigator.clipboard.writeText(text); flash = 'Result copied.'; draw(true); } };

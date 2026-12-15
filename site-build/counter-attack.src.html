@@ -51,6 +51,7 @@ main{display:flex;flex-direction:column;gap:14px}
 .dots{display:flex;gap:3px;flex:1;max-width:170px}
 .dots i{flex:1;height:6px;background:var(--line)}
 .dots i.ok{background:var(--accent)} .dots i.no{background:var(--bad)} .dots i.now{background:var(--ink)}
+/*ca-core: question drawing shared with Multiplayer (make_mp.py copies it, scoped under .cax); edit here only */
 .q{padding:12px 18px 0;display:flex;flex-direction:column;gap:10px;min-height:178px}
 .tag{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;background:var(--ink);color:var(--bg)}   /* one style for every question type (owner, 14 Dec 2026) */
 .tag.pulse{animation:tagpulse 1s ease-in-out 2;transform-origin:left center}
@@ -106,6 +107,7 @@ main{display:flex;flex-direction:column;gap:14px}
 .flash b{font-family:var(--f-display);font-weight:900;font-stretch:70%;font-size:34px;line-height:1;text-transform:uppercase}
 .flash.ok b{color:var(--accent)} .flash.no b{color:var(--bad)}
 .flash p{margin:0;font-size:17px}
+/*/ca-core*/
 /* result */
 .big{display:flex;align-items:baseline;gap:8px}
 .big b{font-family:var(--f-display);font-weight:900;font-stretch:66%;font-size:96px;line-height:.85}
@@ -247,6 +249,7 @@ function ask(){
   cs.forEach((s,k)=>setTimeout(()=>s.classList.add('on'), wait + k*CHAR));
   setTimeout(go, wait + cs.length*CHAR + 250);
 }
+/*ca-core-js: shared with Multiplayer (make_mp.py copies everything up to the end marker); edit here only */
 /* guess the player: club history in order, each club as our own plain shield in its colours (the same crest as Cup Run) */
 function crest(t){ const a=t.c1, b=t.c2, light=(h=>{ const n=parseInt(h.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150; })(a);
   return `<svg class="crest" viewBox="0 0 26 30" aria-hidden="true"><path d="M2 2h22v12c0 7-5 11-11 14C7 25 2 21 2 14z" fill="${a}" stroke="${b}" stroke-width="2"/><path d="M2 20c3 0 8-1 22-6v0c0 6-5 10-11 14C8 26 3 23 2 20z" fill="${b}" opacity=".35"/>
@@ -305,6 +308,7 @@ function keys(q){
   return `<div class="npv" id="npv">&nbsp;</div><div class="keys np">${'123456789'.split('').map(n=>`<button class="key" data-n="${n}" type="button">${n}</button>`).join('')}
     <button class="key dim" data-n="del" type="button">Del</button><button class="key" data-n="0" type="button">0</button><button class="key go" data-n="ok" type="button">Go</button></div>`;
 }
+/*/ca-core-js*/
 function wire(q){
   document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>answer(b.dataset.v));
   document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ if(locked) return; const n=b.dataset.n;
