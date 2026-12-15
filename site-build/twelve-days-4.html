@@ -135,7 +135,7 @@ main{display:flex;flex-direction:column;gap:14px}
 .plabel{position:absolute;left:10px;top:8px;z-index:2;font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);line-height:1.35}
 .prow{position:relative;z-index:1;display:flex;justify-content:space-evenly;gap:4px}
 .pl{flex:1 1 0;max-width:94px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
-.shirt{width:54px;height:50px;display:block;position:relative;flex:none;
+.shirt{width:64px;height:60px;display:block;position:relative;flex:none;
 }
 .shirt svg{display:block;width:100%;height:100%;overflow:visible}
 .shirt .kb{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
@@ -203,8 +203,8 @@ textarea.copybox{width:100%;box-sizing:border-box;font-family:var(--f-mono);font
 .enter{animation:fadein .18s ease-out}
 /* Wider screens get a bigger pitch (owner, 15 Dec 2026): the card is wider there, so the shirts grow to fill it while
    status, hints, pitch and the name box still fit above the keyboard */
-@media (min-width:520px){.pitch{gap:22px;padding-top:34px}.shirt{width:74px;height:69px}.pl{max-width:110px}.pl .tag{font-size:11.5px}.pl .tag .flg{width:16px;height:10.67px}.pitch::after{width:110px;height:110px;margin:-55px 0 0 -55px}.box{height:64px}}
-@media (max-width:380px){.shirt{width:46px;height:43px}.hints{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:520px){.pitch{gap:12px;padding-top:30px}.shirt{width:90px;height:84px}.pl{max-width:124px}.pl .tag{font-size:11.5px}.pl .tag .flg{width:16px;height:10.67px}.pitch::after{width:110px;height:110px;margin:-55px 0 0 -55px}.box{height:64px}}
+@media (max-width:380px){.shirt{width:54px;height:50px}.hints{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion: reduce){.enter,.pl.new .shirt{animation:none}.btn{transition:none}}
 .replaying .sharecard{display:none}.replaying header.top::after{content:"Replay · doesn’t count";flex-basis:100%;font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
 .pl .tag .flg{display:inline-block;width:14px;height:9.33px;vertical-align:-1px;margin-right:3px;border-radius:1.5px;box-shadow:0 0 0 .5px rgba(0,0,0,.28)}
