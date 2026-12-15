@@ -39,6 +39,13 @@ for g in games:
         if r['status']=='approved': mix['H' if r['lv']=='S' else r['lv']]+=1; mix['unused']+=0 if r['used'] else 1   # Super hard (Counter Attack) counts as Hard here
         else: mix['draft']+=1
     g['mix']=mix; del g['game_id']
+# How far each game's approved stock reaches beyond the days already picked (a dry run of the scheduler, nothing written),
+# so the Scheduler page can show those days as covered but not yet picked (owner, 15 Dec 2026). Counter Attack is planned separately.
+import scheduler as _S
+_LAST_NO=(datetime.date(2027,1,31)-datetime.date(2026,11,16)).days+1
+_rep,_=_S.run(_LAST_NO,False,games=[g['slug'] for g in games if g['slug']!='counter-attack'])
+for g in games:
+    r=_rep.get(g['slug']); g['stock']=r['filled'][-1] if r and r['filled'] else None
 PAUSED={}   # games taken off the menu (site-build/the-daily-kick-off.html pauseFrom)
 for g in games: g['paused_from']=PAUSED.get(g['slug'])
 view=dict(built=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M'), launch='2026-11-16', last='2027-01-31', games=games)
