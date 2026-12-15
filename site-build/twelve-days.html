@@ -215,7 +215,11 @@ for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2
   function frac(){ var d=new Date(); return (d.getHours()*60+d.getMinutes())/1440; }   /* 0 just after midnight, nearly 1 at 23:59 */
   function caps(){ h.style.setProperty('--cap', Math.round(4+10*frac())+'px'); }
   caps(); setInterval(caps,60000);
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var started=false;
+  window.tdkoSnowStart=function(){ if(started) return; started=true; start(); };
+  var motion=(function(){ var v=null; try{ v=localStorage.getItem('tdko-motion'); }catch(e){} return v ? v==='on' : !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); })();
+  if(motion) tdkoSnowStart();
+  function start(){
   var c=document.createElement('canvas'); c.id='tdkoSnow'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
   var x=c.getContext('2d'), W, H, R=Math.min(window.devicePixelRatio||1,2), F=[], want=0;
   function size(){ W=innerWidth; H=innerHeight; c.width=W*R; c.height=H*R; x.setTransform(R,0,0,R,0,0); }
@@ -233,7 +237,7 @@ for(var i=0;i<70;i++)F.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2
       if(f.x>W+4) f.x=-4; if(f.x<-4) f.x=W+4;
       x.moveTo(f.x+f.r,f.y); x.arc(f.x,f.y,f.r,0,6.283); }
     x.fill(); }
-  requestAnimationFrame(tick); }
+  requestAnimationFrame(tick); } }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script><!--/tdko-snow--></body></html>
