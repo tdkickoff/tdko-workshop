@@ -712,7 +712,7 @@ header.top .meta{flex:none;font-size:clamp(7.5px,2.35vw,12px)}
 header.top .eyebrow{font-size:clamp(7.5px,2.35vw,12px)}
 @media (max-width:420px){header.top .meta,header.top .eyebrow{letter-spacing:.03em}}
 header.top .mark{font-size:clamp(20px,6.4vw,28px)}
-.replaying header.top{flex-wrap:wrap !important}
+.replaying header.top,.replaying header.top:has(.meta){flex-wrap:wrap !important}   /* must beat the :has(.meta) nowrap above, or the "Replay · doesn’t count" label widens the page and phones zoom out */
 /* one line: eyebrow (with mark) and matchday the same size, centred on the mark */
 header.top:has(.meta){align-items:center !important}
 header.top .eyebrow,header.top .meta{font-size:clamp(8px,2.45vw,12px) !important;letter-spacing:.06em !important;line-height:1}
