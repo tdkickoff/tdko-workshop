@@ -126,6 +126,9 @@ main{display:flex;flex-direction:column;gap:14px}
 .pl.miss .shirt{background:color-mix(in oklab,var(--bad) 22%,var(--bg));border-color:transparent;color:var(--bad)}
 .cap{position:absolute;top:-7px;right:-7px;width:17px;height:17px;display:grid;place-items:center;background:var(--warn);color:#111;font-family:var(--f-display);font-weight:900;font-size:11px}
 .pl .nm{font-weight:800;font-size:12.5px;line-height:1.15;min-height:15px;overflow-wrap:anywhere}
+.pl.tap{cursor:pointer}.pl.tap:hover .shirt,.pl.tap:focus-visible .shirt{border-color:var(--ink)}
+.pl .nm .ini{font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.02em}
+.initnote{margin:0;padding:8px 16px 12px;font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:center}
 .pl .nm i{display:inline-block;width:34px;height:8px;background:color-mix(in oklab,var(--ink) 12%,transparent);vertical-align:middle}
 .pl .tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.03em;color:var(--muted);line-height:1.2;overflow-wrap:anywhere}
 .pl.new .shirt{animation:pop .35s ease-out}
@@ -422,6 +425,10 @@ const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 
 const LIVES = 5;
 /* New points (2 Dec 2026, Training Ground only until go-live): start on 100, hints as before (30 in all), -10 per wrong guess, game over at 0. Name all eleven to finish */
 const NEWPTS = tdkoNewPts(), WRONGC = 10;
+/* Initials (owner, 15 Dec 2026; Training Ground first): tap an unnamed player's shirt to show the first letter of each part
+   of his name for 10 points; tap again for the next letter. Wrong guesses no longer cost anything, since names are
+   accepted as you type. Hints can be used while points remain, so taking everything lands on 0. */
+const INIT = NEWPTS && !!window.TDKO_TEST, INITC = 10;
 /* Starting XIs from each final's team sheet. rows run attack → goalkeeper, left → right as seen from the stand.
    Each player: [name, position, tag]; tag is nationality for club sides and club at the time for national sides. */
 const XIS = TDKO_DATA.XIS;
@@ -453,9 +460,13 @@ function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s && Arr
 function report(){ try{ const k='tdko:'+dayKey+'#'+dayNo, all=REPLAY?{}:JSON.parse(localStorage.getItem(k)||'{}'); all['squad-goals']={status: S.over?'done':S.started?'open':'ready', gaveUp:!!S.gaveUp, score:S.over&&!S.gaveUp?score():0, zero:tdkoNewPts() && S.over && !S.gaveUp && score()===0}; if(REPLAY){ tdkoReplayDone('squad-goals',dayKey,all['squad-goals']); return; } localStorage.setItem(k, JSON.stringify(all)); tdkoStamp(k,'squad-goals',all['squad-goals']); }catch(e){} }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} report(); }
 let S = load() || {started:false, found:[], hints:[], tried:[], over:false};
+if(!S.init) S.init = {};   // name -> letters shown of each part of his name
 
 const hintCost = () => S.hints.reduce((a,k)=>a+HINTS.find(h=>h.k===k).cost,0);
-const score = () => NEWPTS ? ((S.gaveUp || (S.over && S.found.length<N)) ? 0 : Math.max(0, 100 - hintCost() - WRONGC*S.tried.length)) : S.gaveUp ? 0 : Math.max(0, Math.round(S.found.length*100/N) - hintCost());
+const initUsed = () => Object.values(S.init||{}).reduce((a,n)=>a+n,0);
+const parts = n => n.split(' ').length>1 ? [n.split(' ')[0], n.split(' ').slice(-1)[0]] : [n];
+const initialsOf = (n,k) => parts(n).map(w=>w.length<=k ? w : w.slice(0,k)+'…').join(' ');
+const score = () => INIT ? (S.gaveUp ? 0 : Math.max(0, 100 - hintCost() - INITC*initUsed())) : NEWPTS ? ((S.gaveUp || (S.over && S.found.length<N)) ? 0 : Math.max(0, 100 - hintCost() - WRONGC*S.tried.length)) : S.gaveUp ? 0 : Math.max(0, Math.round(S.found.length*100/N) - hintCost());
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* players known by a first name or a two-word name: shown as known on the board, not by the last word */
 const SHOWN = {"Gilberto Silva":"Gilberto","Roberto Carlos":"Roberto Carlos","Roque Júnior":"Roque Júnior","Vinícius Júnior":"Vinícius Jr","Carlos Alberto":"Carlos Alberto","Júlio César":"Júlio César","Juan Carlos":"Juan Carlos","David Luiz":"David Luiz","Rui Costa":"Rui Costa","Abedi Pele":"Abedi Pele","Thiago Silva":"Thiago Silva","Diego Costa":"Diego Costa","Dani Alves":"Dani Alves"};
@@ -569,8 +580,9 @@ function pitchHTML(reveal, fresh){
   const showCap = S.hints.includes('cap') || reveal;
   return `<div class="pitch" aria-label="Starting XI, ${formation}"><span class="box t"></span><span class="box b"></span><span class="plabel">${X.type==='club'?'Club side':'National side'}<br>${formation}</span>${X.rows.map(r=>`<div class="prow">${r.map(([name,pos,tag])=>{
     const got=S.found.includes(name), cls=got?'ok':reveal?'miss':'';
-    const nm = got||reveal ? esc(surnameOf(name)) : '<i></i>';
-    return `<div class="pl ${cls}${name===fresh?' new':''}" title="${got||reveal?esc(name):esc(pos)}"><span class="shirt">${pos}${showCap&&name===X.cap?'<span class="cap" aria-label="Captain">C</span>':''}</span><span class="nm">${nm}</span><span class="tag">${X.type==='club'?flagHTML(tag):''}${esc(tag)}</span></div>`;
+    const k = (S.init||{})[name]||0, tap = INIT && !reveal && !got && !S.over;
+    const nm = got||reveal ? esc(surnameOf(name)) : k ? `<span class="ini">${esc(initialsOf(name,k))}</span>` : '<i></i>';
+    return `<div class="pl ${cls}${name===fresh?' new':''}${tap?' tap':''}"${tap?` role="button" tabindex="0" data-p="${esc(name)}" aria-label="${k?'Show the next letters':'Show the initials'} of the ${esc(pos)} for ${INITC} points"`:''} title="${got||reveal?esc(name):esc(pos)}"><span class="shirt">${pos}${showCap&&name===X.cap?'<span class="cap" aria-label="Captain">C</span>':''}</span><span class="nm">${nm}</span><span class="tag">${X.type==='club'?flagHTML(tag):''}${esc(tag)}</span></div>`;
   }).join('')}</div>`).join('')}</div>`;
 }
 
@@ -583,13 +595,14 @@ function intro(){
     ${challenge!==null?`<div class="challenge"><span>A friend scored this on today's XI. Can you beat them?</span><b>${challenge}</b></div>`:''}
     <ul class="rules">
       <li><span>Clues</span>Each player's position, plus nationality for club sides or club for national sides</li>
-${NEWPTS ? `<li><span>Start</span>You start on 100 points. Name all eleven to finish</li>
+${INIT ? `<li><span>Start</span>You start on 100 points. Name all eleven to finish</li>
+      <li><span>Hints</span>Reveal the team, final, year or captain, or tap a shirt for that player's initials</li>` : NEWPTS ? `<li><span>Start</span>You start on 100 points. Name all eleven to finish</li>
       <li><span>Hints</span>Reveal the team, competition, year or captain, at a cost</li>
       <li><span>Guesses</span>Each wrong guess costs ${WRONGC}. Hit 0 and the team sheet is taken away</li>` : `<li><span>Score</span>About 9 points per player named, 100 for all eleven</li>
       <li><span>Hints</span>Reveal the team, competition, year or captain, at a cost</li>
       <li><span>Lives</span>Five wrong guesses and the team sheet is taken away</li>`}
     </ul>
-    <div class="ladder" aria-label="Hint costs">${HINTS.map(h=>`<div><b>−${h.cost}</b><span>${h.label}</span></div>`).join('')}${NEWPTS?`<div><b>−${WRONGC}</b><span>Wrong</span></div>`:''}</div>
+    <div class="ladder" aria-label="Hint costs">${HINTS.map(h=>`<div><b>−${h.cost}</b><span>${h.label}</span></div>`).join('')}${INIT?`<div><b>−${INITC}</b><span>Initials</span></div>`:NEWPTS?`<div><b>−${WRONGC}</b><span>Wrong</span></div>`:''}</div>
     <button class="btn" id="go">See the team sheet</button>
   </div></section>`;
   onPress(document.getElementById('go'), ()=>{ S.started=true; save(); game(); });
@@ -604,14 +617,15 @@ function game(finalBoard){
   app.innerHTML = `
   <section class="card">
     <div class="status">
-      ${NEWPTS ? `<div class="lives"><span class="eyebrow">${S.found.length}/${N} named · ${lost} wrong</span></div>` : `<div class="lives" aria-label="${LIVES-lost} lives left"><span class="eyebrow" style="margin-right:4px">Lives</span>${Array.from({length:LIVES},(_,k)=>`<span class="life${k>=LIVES-lost?' used':''}"></span>`).join('')}</div>`}
+      ${INIT ? `<div class="lives"><span class="eyebrow">${S.found.length}/${N} named</span></div>` : NEWPTS ? `<div class="lives"><span class="eyebrow">${S.found.length}/${N} named · ${lost} wrong</span></div>` : `<div class="lives" aria-label="${LIVES-lost} lives left"><span class="eyebrow" style="margin-right:4px">Lives</span>${Array.from({length:LIVES},(_,k)=>`<span class="life${k>=LIVES-lost?' used':''}"></span>`).join('')}</div>`}
       <div class="pts"><b>${score()}</b><small>pts</small></div>
     </div>
     <div class="hints" id="hints">${HINTS.map(h=>{ const on=S.hints.includes(h.k);
       return `<div role="button" tabindex="${on?-1:0}" class="hb${on?' on':''}" data-k="${h.k}" aria-disabled="${on}" aria-label="${on?h.label+': '+esc(h.val(X)):'Reveal '+h.label+' for '+h.cost+' points'}"><span>${h.label}</span><b class="${on?'':'c'}">${on?esc(h.val(X)):'Reveal −'+h.cost}</b></div>`; }).join('')}
-      ${pendingHint?`<div class="pending"><span>Reveal the ${HINTS.find(h=>h.k===pendingHint).label.toLowerCase()} for ${HINTS.find(h=>h.k===pendingHint).cost} points?</span><span class="act"><button class="mini" id="hyes">Reveal</button><button class="mini alt" id="hno">Cancel</button></span></div>`:''}
+      ${pendingHint?`<div class="pending"><span>${pendingHint.startsWith('ini:') ? `Show ${(S.init[pendingHint.slice(4)]||0)?'the next letters':'the initials'} of the ${esc(PL.find(p=>p.name===pendingHint.slice(4)).pos)} for ${INITC} points?` : `Reveal the ${HINTS.find(h=>h.k===pendingHint).label.toLowerCase()} for ${HINTS.find(h=>h.k===pendingHint).cost} points?`}</span><span class="act"><button class="mini" id="hyes">Reveal</button><button class="mini alt" id="hno">Cancel</button></span></div>`:''}
     </div>
     ${pitchHTML(false, fresh)}
+    ${INIT?`<p class="initnote">${score()>=INITC?`Tap a shirt for initials · −${INITC}`:'No points left for initials'}</p>`:''}
   </section>
   <form class="guess" id="gform" autocomplete="off">
     <div class="grow">
@@ -619,15 +633,19 @@ function game(finalBoard){
       <button class="btn" type="submit" id="gbtn">Name</button>
     </div>
     <div class="fb ${fbCls}" id="fb">${esc(fbMsg)}</div>
-    ${S.tried.length?`<div class="tried" aria-label="Wrong guesses">${S.tried.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+    ${S.tried.length&&!INIT?`<div class="tried" aria-label="Wrong guesses">${S.tried.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
   </form>
   <div id="giveup"></div>`;
   fbMsg=''; fbCls=''; fresh=null;
   app.querySelectorAll('.hb').forEach(b=>{ const k=b.dataset.k;
     const go=()=>{ if(S.hints.includes(k)) return; pendingHint=k; game(); };
     onPress(b, go); b.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
+  if(INIT && score()>=INITC) app.querySelectorAll('.pl.tap').forEach(el=>{ const go=()=>{ pendingHint='ini:'+el.dataset.p; game(); };
+    onPress(el, go); el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
   if(pendingHint){
-    onPress(document.getElementById('hyes'), ()=>{ S.hints.push(pendingHint); pendingHint=null; if(NEWPTS && score()<=0){ S.over=true; save(); result(); return; } save(); game(); });
+    onPress(document.getElementById('hyes'), ()=>{ const ph=pendingHint; pendingHint=null;
+      if(ph.startsWith('ini:')){ const n=ph.slice(4); if(score()>=INITC && !S.found.includes(n)) S.init[n]=(S.init[n]||0)+1; save(); game(); return; }
+      S.hints.push(ph); if(NEWPTS && !INIT && score()<=0){ S.over=true; save(); result(); return; } save(); game(); });
     onPress(document.getElementById('hno'), ()=>{ pendingHint=null; game(); });
   }
   document.getElementById('gform').addEventListener('submit', e=>{ e.preventDefault(); guess(); });
@@ -660,6 +678,7 @@ function guess(){
   if(open.length>1){ const f=document.getElementById('fb'); f.className='fb warn'; f.textContent='More than one player fits. Add a first name.'; inp.select(); return; }
   if(hits.length){ const f=document.getElementById('fb'); f.className='fb warn'; f.textContent=`Already named ${hits[0].name}.`; inp.select(); return; }
   if(S.tried.some(t=>norm(t)===norm(raw))){ const f=document.getElementById('fb'); f.className='fb warn'; f.textContent=NEWPTS?'Already tried that one. No points lost.':'Already tried that one. No life lost.'; inp.select(); return; }
+  if(INIT){ fbMsg='Not in this XI.'; fbCls='bad'; game(); document.getElementById('gin').focus({preventScroll:true}); return; }
   S.tried.push(raw);
   if(NEWPTS){ if(score()<=0){ S.over=true; save(); result(); return; } save(); const sc=score();
     fbMsg = sc<=WRONGC ? `Not in this XI. −${WRONGC}. One more wrong guess and the team sheet is gone.` : `Not in this XI. −${WRONGC}.`; fbCls = sc<=WRONGC?'warn':'bad';
@@ -675,7 +694,7 @@ function verdict(s){
   if(S.gaveUp) return 'Gave up';
   const f=S.found.length;
   if(NEWPTS && f<N) return 'Team sheet taken away';
-  if(f===N && !S.hints.length) return 'Knew the team sheet by heart';
+  if(f===N && !S.hints.length && !initUsed()) return 'Knew the team sheet by heart';
   if(f===N) return 'Full team sheet';
   if(f>=8) return 'Nearly the full XI';
   if(f>=5) return 'Half a team';
@@ -686,7 +705,8 @@ function inviteUrl(){ return `${GAME_URL}#squad-goals-c${dayNo}-${score()}`; }
 function inviteText(){
   const rows = X.rows.map(r=>r.map(([n])=>S.found.includes(n)?'🟩':'🟥').join('')).join('\n');
   const head = S.gaveUp ? `🧩 Squad Goals No. ${dayNo}: 🏳️ gave up (0/100)` : `🧩 Squad Goals No. ${dayNo}: named ${S.found.length}/${N} for ${score()}/100`;
-  return `${head}\n${rows}${S.hints.length?`\n${S.hints.length} hint${S.hints.length>1?'s':''} used`:''}\n\nA famous XI with the names wiped off. How many can you name?\nTry today's team sheet: ${inviteUrl()}`;
+  const nh = S.hints.length + (INIT ? initUsed() : 0);
+  return `${head}\n${rows}${nh?`\n${nh} hint${nh>1?'s':''} used`:''}\n\nA famous XI with the names wiped off. How many can you name?\nTry today's team sheet: ${inviteUrl()}`;
 }
 let cdTimer=0;
 function result(){
@@ -703,7 +723,7 @@ function result(){
       ${vs}
       <div class="stats">
         <div><b>${S.found.length}/${N}</b><span>Named</span></div>
-        <div><b>${S.tried.length}</b><span>Wrong guesses</span></div>
+        ${INIT?`<div><b>${initUsed()}</b><span>Initials</span></div>`:`<div><b>${S.tried.length}</b><span>Wrong guesses</span></div>`}
         <div><b>${S.hints.length}</b><span>Hints</span></div>
       </div>
     </div>
