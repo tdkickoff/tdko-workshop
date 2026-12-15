@@ -1,0 +1,32 @@
+[
+ [
+  "faq_body.html",
+  "A live football quiz for up to 6 players, each on their own phone.",
+  "A live football quiz for up to 6 players, or 10 if the host signs in with a free account, each on their own phone."
+ ],
+ [
+  "faq_body.html",
+  "Up to 6 players can be in a room, including the host.",
+  "Up to 6 players can be in a room, including the host, or 10 if the host is signed in."
+ ],
+ [
+  "faq_body.html",
+  null,
+  "\n<tr><td><b>Counter Attack</b></td><td>Free account hosts only. Hard questions typed out letter by letter on every phone at once, then 10 seconds to answer: true or false, pick one, the first letter, or a year. A right answer scores 100, plus up to 50 more the quicker you are.</td><td>5 / 10 / 15 questions</td></tr>"
+ ],
+ [
+  "daily_faq_body.html",
+  "a live quiz for up to 6 players, each on their own phone.",
+  "a live quiz for up to 6 players (10 with a free account), each on their own phone."
+ ],
+ [
+  "host_body.html",
+  "Host a Multiplayer quiz for up to 6 players, each on their own phone.",
+  "Host a Multiplayer quiz for up to 6 players, or 10 if you sign in with a free account, each on their own phone."
+ ],
+ [
+  "host_body.html",
+  null,
+  "\n<tr><td>Counter Attack (free account)</td><td>5 questions</td><td>10 questions</td><td>15 questions</td></tr>"
+ ]
+]
