@@ -1,7 +1,7 @@
 """Picks each day's puzzles from the approved bank by rule. You approve questions once, when they enter the bank; this decides the days.
 
 Rules (agreed with the owner, 23 Nov 2026):
-  * Reuse gap: Fast Break 8 weeks (56 days); every other game 6 months (182 days). Checked both ways around the day.
+  * Reuse gap: Fast Break 6 weeks (42 days; was 8 until 15 Dec 2026); every other game 6 months (182 days). Checked both ways around the day.
   * Fast Break mix from No. 36: 15 Easy, 4 Medium, 1 Hard, played in that order (easy first).
   * No same-day answer clash across the small-pool games (Who's That Baller, In The Mixer, Shirt Swap, Offside odd one out, Top Four).
   * Fast Break: one question per final/tournament a day, no answer repeated in a day, and at most 2 of the same shape a day
@@ -16,7 +16,7 @@ import sqlite3, json, random, sys, datetime, argparse, collections
 import os
 DB = os.environ.get('TDKO_DB', '/home/claude/db/tdko.db')
 LAUNCH = datetime.date(2026, 11, 16)
-GAP = collections.defaultdict(lambda: 182, {'fast-break': 56})
+GAP = collections.defaultdict(lambda: 182, {'fast-break': 42})   # Fast Break 6 weeks (owner, 15 Dec 2026: November questions may come back)
 FB_MIX = {'e': 15, 'm': 4, 'h': 1}
 FB_MIX_FROM = 36
 SMALL_POOL = {'whos-that-baller', 'in-the-mixer', 'shirt-swap', 'offside', 'top-four'}
