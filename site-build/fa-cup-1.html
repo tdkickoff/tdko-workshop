@@ -98,6 +98,7 @@ main{display:flex;flex-direction:column;gap:14px}
 .question{font-family:var(--f-display);font-weight:800;font-stretch:88%;font-size:clamp(22px,5.6vw,28px);line-height:1.15;margin:0;text-wrap:balance;min-height:2.3em}
 
 .opts{display:grid;gap:8px}
+.opts.wait{visibility:hidden}
 .opt{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;
   padding:13px 14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px;font-weight:500;
   touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:border-color .1s,background .1s}
@@ -477,10 +478,13 @@ const QN = 20, LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 
    Every mode is out of 100: points come from how fast you answer (5 within 2s, 4 within 4s, 3 within 6s, 2 within 8s),
    and any correct answer after that, up to the mode's clock, scores 1. */
 const FB_MODES = {hard:{lim:12,name:'Hard'}, medium:{lim:15,name:'Medium'}, easy:{lim:20,name:'Easy'}};
+/* Typed questions (owner, 15 Dec 2026; Training Ground first): like Counter Attack, each question starts with a 1-second
+   pause, is typed out at 66 ms a letter, then the answers appear and a 10-second clock starts. Replaces the test modes. */
+const TYPED = false, PAUSE = 1000, CHAR = 66;
 const MODES_ON = false;   // same clock for every question
-let LIMIT = 12;   // 12 seconds a question (4 minutes for all 20), from 18 Nov 2026
+let LIMIT = TYPED ? 10 : 12;   // 12 seconds a question (4 minutes for all 20), from 18 Nov 2026
 const modeKey = () => MODES_ON && state && FB_MODES[state.mode] ? state.mode : 'hard';
-const setMode = () => { LIMIT = FB_MODES[modeKey()].lim; };
+const setMode = () => { if(!TYPED) LIMIT = FB_MODES[modeKey()].lim; };
 const app = document.getElementById('app'), strip = document.getElementById('strip'), meta = document.getElementById('meta');
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -558,10 +562,10 @@ function intro(){
     <ul class="rules">
       <li><span>Format</span>20 multiple-choice questions</li>
       <li><span>Difficulty</span>Q1–7 medium, Q8–14 hard, Q15–20 super hard</li>
-      <li><span>Clock</span>${LIMIT} seconds per question, no pausing</li>
+      <li><span>Clock</span>${TYPED?`Each question is typed out, then ${LIMIT} seconds to answer`:`${LIMIT} seconds per question, no pausing`}</li>
       <li><span>Score</span>Up to 5 points a question, 100 in total</li>
     </ul>
-    ${MODES_ON ? `<div class="ladder" aria-label="Points by how quickly you answer">
+    ${MODES_ON||TYPED ? `<div class="ladder" aria-label="Points by how quickly you answer">
       <div data-p="5"><b>5</b><span>0–2s</span></div><div data-p="4"><b>4</b><span>2–4s</span></div><div data-p="3"><b>3</b><span>4–6s</span></div><div data-p="2"><b>2</b><span>6–8s</span></div><div data-p="1"><b>1</b><span>8–${LIMIT}s</span></div><div data-p="0"><b>0</b><span>Wrong</span></div>
     </div>` : `<div class="ladder" aria-label="Points by seconds remaining">
       <div data-p="5"><b>5</b><span>12–10s</span></div><div data-p="4"><b>4</b><span>10–8s</span></div><div data-p="3"><b>3</b><span>8–6s</span></div><div data-p="2"><b>2</b><span>6–4s</span></div><div data-p="1"><b>1</b><span>4–0s</span></div><div data-p="0"><b>0</b><span>Wrong</span></div>
@@ -624,15 +628,15 @@ function ask(i){
         <div class="qtag"><span class="eyebrow">${i===QN-1?'Final question':'Question '+String(i+1).padStart(2,'0')+' / '+QN}</span><span class="lvl ${Q.t==='e'?'':Q.t}">${TIERS[Q.t]}</span></div>
         <span class="secs" id="secs">10.0</span>
       </div>
-      <h2 class="question enter">${esc(Q.q)}</h2>
-      <div class="opts">${Q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span><span class="pts"></span></button>`).join('')}</div>
+      <h2 class="question${TYPED?'':' enter'}" id="qtext">${TYPED?'':esc(Q.q)}</h2>
+      <div class="opts${TYPED?' wait':''}">${Q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span><span class="pts"></span></button>`).join('')}</div>
     </div>
   </section>
   <div class="foot"><span>Score <strong>${total()}</strong> / 100</span><span>${QN-i-1===0?'Last one':(QN-i-1)+' to go'}</span></div>
   <div id="giveup"></div>`;
   drawGiveUp();
   const bar=document.getElementById('bar'), secs=document.getElementById('secs'), btns=[...app.querySelectorAll('.opt')];
-  const t0 = performance.now();
+  let t0 = performance.now(), ready = !TYPED;
   let lastCls = null;
   const tick = () => {
     const left = Math.max(0, LIMIT - (performance.now()-t0)/1000);
@@ -643,7 +647,15 @@ function ask(i){
     if(left<=0){ answer(-1); return; }
     raf = requestAnimationFrame(tick);
   };
-  raf = requestAnimationFrame(tick);
+  if(TYPED){   // 1-second pause, type the question, then show the answers and start the clock
+    const qt=document.getElementById('qtext'), opts=app.querySelector('.opts'), s0=performance.now()+PAUSE;
+    bar.style.transform='scaleX(1)'; secs.textContent=LIMIT.toFixed(1);
+    const type=()=>{ const n=Math.max(0, Math.floor((performance.now()-s0)/CHAR));
+      qt.textContent=Q.q.slice(0,n);
+      if(n<Q.q.length){ raf=requestAnimationFrame(type); return; }
+      opts.classList.remove('wait'); ready=true; t0=performance.now(); raf=requestAnimationFrame(tick); };
+    raf=requestAnimationFrame(type);
+  } else raf = requestAnimationFrame(tick);
   btns.forEach(b=>onPress(b, ()=>answer(+b.dataset.k)));
   keyHandler = e => {
     if(e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -653,7 +665,7 @@ function ask(i){
   addEventListener('keydown',keyHandler);
 
   function answer(k){
-    if(locked) return; locked=true;
+    if(locked || !ready) return; locked=true;
     const elapsed = k<0 ? LIMIT : (performance.now()-t0)/1000;
     cancelAnimationFrame(raf);
     const left = Math.max(0, LIMIT-elapsed), ok = k===Q.correct;

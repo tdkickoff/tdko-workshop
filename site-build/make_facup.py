@@ -86,7 +86,8 @@ rep('function inviteUrl(){ return `${GAME_URL}#fast-break-c${dayNo}-${total()}`;
 rep('const Q = TDKO_DATA.Q;','const Q = FAQ.Q;')
 rep('const DAYS = TDKO_DATA.DAYS;','const DAYS = '+json.dumps(DAYS)+';')
 rep("const TIERS = {e:'Easy', m:'Medium', h:'Hard'};","const TIERS = {e:'Medium', m:'Hard', h:'Super hard'};   // Cup Special badges, as 12 Days")
-rep('const MODES_ON = !!window.TDKO_TEST;','const MODES_ON = false;   // same clock for every question')
+rep('const TYPED = !!window.TDKO_TEST, PAUSE','const TYPED = false, PAUSE')   # Cup Specials keep the classic clock
+rep('const MODES_ON = !!window.TDKO_TEST && !TYPED;','const MODES_ON = false;   // same clock for every question')
 rep("const rand = rng(hash(window.TDKO_TEST ? 'fastbreak:test-day' : 'fastbreak:'+dayKey));","const rand = rng(hash('fa27r3:g1'));")
 s,k=re.subn(r"  let DD = DAYS\[d\]; if\(window\.TDKO_TEST\)\{[^\n]*\n","  let DD = DAYS[0];\n",s); assert k==1
 rep("QUIZ = (DD.o || [...shuffle(DD.e), ...shuffle(DD.m), ...DD.h]).map(make);","QUIZ = [...shuffle(DD.e), ...shuffle(DD.m), ...shuffle(DD.h)].map(make);")
@@ -94,12 +95,12 @@ rep("KEY = 'fastbreak:v2:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');","KEY = 'fa
 s,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(state.done){ try{localStorage.setItem('fa27r3:done:g1',JSON.stringify({score:total()}))}catch(e){} tdkoFaSend(1,total(),!!state.gaveUp); } }   // never touches the daily status, streaks or stats\n",s); assert k==1
 rep("meta.textContent = `No. ${dayNo} · ${dateLabel}`;","meta.textContent = '"+EV+"';")
 rep("<h1>Fast<br><i>Break</i></h1>","<span class=\"eyebrow\" style=\"color:var(--gold)\">"+EV+"</span>\n    <h1>Fast<br><i>Break</i></h1>")
-rep("<p class=\"lede\">Twenty football questions. ${{10:'Ten',12:'Twelve',15:'Fifteen',20:'Twenty'}[LIMIT]} seconds each. One shot a day, so get on the counter quickly.</p>","<p class=\"lede\">Twenty FA Cup questions. ${{10:'Ten',12:'Twelve',15:'Fifteen',20:'Twenty'}[LIMIT]} seconds each. Medium, then hard, then super hard.</p>")
+rep("<p class=\"lede\">Twenty football questions${TYPED?', read out fast':''}. ${{10:'Ten',12:'Twelve',15:'Fifteen',20:'Twenty'}[LIMIT]} seconds ${TYPED?'to answer ':''}each. One shot a day, so get on the counter quickly.</p>","<p class=\"lede\">Twenty FA Cup questions. ${{10:'Ten',12:'Twelve',15:'Fifteen',20:'Twenty'}[LIMIT]} seconds each. Medium, then hard, then super hard.</p>")
 rep("<li><span>Difficulty</span>Q1–10 easy, Q11–19 medium, Q20 hard</li>","<li><span>Difficulty</span>Q1–%d medium, Q%d–%d hard, Q%d–20 super hard</li>"%(ne,ne+1,ne+nm,ne+nm+1))
 rep("return `⚡ Fast Break No. ${dayNo}${MODES_ON?' · '+FB_MODES[modeKey()].name:''}:","return `🏆 FA Cup Third Round · Fast Break:")
 rep("Think you're quicker? 20 football questions,","Think you're quicker? 20 FA Cup questions,")
 rep("${typeof tdkoStreakCard==='function'?tdkoStreakCard('fast-break'):''}","")
-rep("'20 QUESTIONS · 12 SECONDS EACH · ONE GO A DAY'","'FA CUP THIRD ROUND · 20 QUESTIONS'")
+rep("`20 QUESTIONS · ${LIMIT} SECONDS EACH · ONE GO A DAY`","'FA CUP THIRD ROUND · 20 QUESTIONS'")
 rep('<a class="back" href="./">← The Daily Kick Off</a>','<a class="back" href="fa-cup.html">← FA Cup Third Round</a>')
 rep('<div class="strip" id="strip" aria-hidden="true"></div>', TROPHIES(1)+'\n  <div class="strip" id="strip" aria-hidden="true"></div>')
 s=s.replace('</body>',FACUP+FLOOD+'</body>',1)
