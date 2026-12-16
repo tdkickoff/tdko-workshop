@@ -1,0 +1,525 @@
+{
+ "_about": "Club spells (and nationality where the source gives it) checked against club-pair lists, 16 Dec 2026 (owner: today's Tiki-Taka-Toe grid was missing Pedro and others). Adds to a player's clubs without claiming his full career, so he stays 'partial' unless careers.json has him.",
+ "Pedro": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Juliano Belletti": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Albert Ferrer": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Eiður Guðjohnsen": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Deco": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Boudewijn Zenden": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Winston Bogarde": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Ricardo Quaresma": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Oriol Romeu": {
+  "clubs": [
+   "Barcelona",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.planetfootball.com/quick-reads/players-to-play-for-both-chelsea-and-barcelona-fabregas-gudjohnsen-deco"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Mateo Kovačić": {
+  "clubs": [
+   "Manchester City",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.mancity.com/news/mens/chelsea-man-city-played-for-both-usa-tour-63858033"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Nathan Aké": {
+  "clubs": [
+   "Manchester City",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.mancity.com/news/mens/chelsea-man-city-played-for-both-usa-tour-63858033"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Shaun Wright-Phillips": {
+  "clubs": [
+   "Manchester City",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.mancity.com/news/mens/chelsea-man-city-played-for-both-usa-tour-63858033"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Wayne Bridge": {
+  "clubs": [
+   "Manchester City",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.mancity.com/news/mens/chelsea-man-city-played-for-both-usa-tour-63858033"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Scott Sinclair": {
+  "clubs": [
+   "Manchester City",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.mancity.com/news/mens/chelsea-man-city-played-for-both-usa-tour-63858033"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Willy Caballero": {
+  "clubs": [
+   "Manchester City",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.mancity.com/news/mens/chelsea-man-city-played-for-both-usa-tour-63858033"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Nigel de Jong": {
+  "clubs": [
+   "Manchester City",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.mancity.com/news/mens/manchester-city-ac-milan-played-for-both-63857501"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Brahim Díaz": {
+  "clubs": [
+   "Manchester City",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://www.mancity.com/news/mens/manchester-city-ac-milan-played-for-both-63857501"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Javi García": {
+  "clubs": [
+   "Manchester City"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://notjustok.com/sports/spanish-players-won-the-premier-league/"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Jesús Navas": {
+  "clubs": [
+   "Manchester City"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://notjustok.com/sports/spanish-players-won-the-premier-league/"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Álvaro Negredo": {
+  "clubs": [
+   "Manchester City"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://notjustok.com/sports/spanish-players-won-the-premier-league/"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Eric García": {
+  "clubs": [
+   "Manchester City"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://notjustok.com/sports/spanish-players-won-the-premier-league/"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Ferran Torres": {
+  "clubs": [
+   "Manchester City"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://notjustok.com/sports/spanish-players-won-the-premier-league/"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Alex": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "Chelsea",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://ligue1.com/en/articles/l1_article_4543-psg-and-chelsea-who-has-played-for-both",
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Christopher Nkunku": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://ligue1.com/en/articles/l1_article_4543-psg-and-chelsea-who-has-played-for-both"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Lassana Diarra": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://ligue1.com/en/articles/l1_article_4543-psg-and-chelsea-who-has-played-for-both"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Mateja Kežman": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "Chelsea"
+  ],
+  "nat": [],
+  "src": [
+   "https://ligue1.com/en/articles/l1_article_4543-psg-and-chelsea-who-has-played-for-both"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Leonardo": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Gianluigi Donnarumma": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Alessandro Florenzi": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Marco Simone": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Mario Yepes": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Vikash Dhorasoo": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Jérémy Ménez": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Bruno N'Gotty": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Ray Wilkins": {
+  "clubs": [
+   "Paris Saint-Germain",
+   "AC Milan"
+  ],
+  "nat": [],
+  "src": [
+   "https://sport.sky.it/calcio/champions-league/2023/10/25/milan-psg-giocatori-doppi-ex"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Juan Bernat": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Pablo Sarabia": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Ander Herrera": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Cristóbal Parralo": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Marco Asensio": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Carlos Soler": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Jesé": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Sergio Rico": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Quique de Lucas": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ },
+ "Yuri Berchiche": {
+  "clubs": [
+   "Paris Saint-Germain"
+  ],
+  "nat": [
+   "Spain"
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/List_of_Paris_Saint-Germain_FC_players",
+   "https://en.psg.fr/teams/first-team/content/sarabia-and-herrera-join-the-list-of-spanish-players-in-paris"
+  ],
+  "checked": "2026-12-16"
+ }
+}

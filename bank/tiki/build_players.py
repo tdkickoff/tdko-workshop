@@ -63,6 +63,12 @@ for n,v in CAR.items():
         for c in p[h]:
             if c!='(other)' and c not in v['clubs']: warn.append(f"careers.json: {n} won {h} at {c}, not in his career list")
     p['clubs']=list(v['clubs']); p['partial']=False
+# club spells checked against club-pair lists (spells.json): add clubs (and a sourced nationality) without claiming a full career
+SP=json.load(open(D+'/spells.json')) if os.path.exists(D+'/spells.json') else {}
+for n,v in SP.items():
+    if n.startswith('_'): continue
+    p=get(n,v.get('nat'))
+    for c in v['clubs']: add(p['clubs'],c)
 out=[]; warn=[]
 for k in ORDER:
     p=P[k]

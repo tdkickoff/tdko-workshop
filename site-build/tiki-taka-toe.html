@@ -19,7 +19,7 @@ function tdkoTestBox(){return '<section class="card replaybox"><div class="inner
   return f.apply(this,arguments);};}catch(e){}})();</script>
 <!--/tdko-gate-->
 </head><body><script src="live/tiki-stats.js"></script>
-<script src="data/tiki-players.js?v=e5f0cbd3"></script>
+<script src="data/tiki-players.js?v=52ab94ab"></script>
 <script src="data/tiki-taka-toe.js?v=680e2dc5"></script>
 <title>Tiki-Taka-Toe</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -513,7 +513,10 @@ function find(raw){ // exact full name, unique surname, or a close spelling of e
 function suggest(raw){
   const g=norm(raw); if(g.length<2) return [];
   const used=new Set(S.cells.filter(Boolean));
-  return IDX.filter(x=>!used.has(x.p.name) && (x.f.startsWith(g) || x.s.startsWith(g) || x.f.includes(' '+g))).slice(0,6).map(x=>x.p.name);
+  /* closest first (owner, 16 Dec 2026: typing Ronald hid Ronaldinho behind other names): the exact name, then names that start
+     with what's typed, then surnames that do, then any word; shorter names first within each */
+  const rank=x=>x.f===g?0:x.f.startsWith(g)?1:x.s.startsWith(g)?2:x.f.includes(' '+g)?3:9;
+  return IDX.filter(x=>!used.has(x.p.name) && rank(x)<9).sort((a,b)=>rank(a)-rank(b)||a.f.length-b.f.length).slice(0,6).map(x=>x.p.name);
 }
 
 let swallowUntil = 0;
