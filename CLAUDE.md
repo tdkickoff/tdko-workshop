@@ -36,7 +36,7 @@ Last full review: 9 Dec 2026.
 - Fill gaps in the bank (e.g. if 5 of the last 10 World Cup winners are in, add the other 5).
 - Spread similar puzzles out (e.g. Offside "who didn't start this final" never several days running). Within one game's day, never two questions on the same niche competition (e.g. two MLS Cup questions; owner, 11 Dec 2026): one a day for niche ones (MLS, AFCON, Copa América, play-offs/second tier, Scottish, Olympics, Ballon d'Or), two at most for the big ones (World Cup, Euros, Champions League, UEFA Cup/Europa League, FA Cup, League Cup, top flights). `bank/counter/plan.py` enforces and checks this. No answer reused across games on the same day where one game has a small answer pool.
 - Sources: see "Data sources" below.
-- **Clean Sweep queue (owner, 16 Dec 2026):** club-list ideas in `bank/queue/clean_sweep_queue.py`. Clean Sweep is stocked to Thu 14 Jan 2027 with no spares, so the Mon 21 Dec top-up also builds Clean Sweep lists from it to 31 Jan (sign-off page, email if approval needed). Club lists need a `clubs` flag (no surname rule) and short-name aliases before they go live.
+- **Clean Sweep queue (owner, 16 Dec 2026):** club-list ideas in `bank/queue/clean_sweep_queue.py`. Clean Sweep is stocked to Thu 14 Jan 2027 with no spares, so the Mon 21 Dec top-up also builds Clean Sweep lists from it to 31 Jan (sign-off page, email if approval needed). Club lists need a `clubs` flag (no surname rule) and short names and nicknames accepted (owner: nicknames allowed) before they go live.
 - More detail (Fast Break variety, Clean Sweep clocks and levels, Tiki-Taka-Toe square rules, clash rule): `bank/themes/PLAN.md`.
 
 ## Data sources (which to use when)

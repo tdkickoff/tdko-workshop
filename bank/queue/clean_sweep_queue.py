@@ -5,7 +5,8 @@ and say so on the sign-off page).
 
 Club lists are new for Clean Sweep: answers are clubs, not players. Before the first one goes live,
 the game needs a "clubs" flag that turns off the surname rule (or "United" would take Man Utd)
-and every club needs its usual short names in `a` (Spurs, Man Utd, Wolves, QPR...).
+and every club needs its usual short names and nicknames in `a` (Spurs, Man Utd, Wolves,
+QPR, the Gunners, the Toffees...). Owner, 16 Dec: nicknames are allowed.
 Similar lists (the London ones, the FA Cup / League Cup ones) at least 2 weeks apart."""
 
 QUEUE = [
