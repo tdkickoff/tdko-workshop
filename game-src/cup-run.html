@@ -646,6 +646,15 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) rollChe
 addEventListener('focus', rollCheck);
 
 /* ---------- boot ---------- */
-if(S.over) result(); else if(S.started) game(); else intro();
+/* Safety net (owner report, 19 Dec 2026): if a saved game can't be redrawn, show a way back in instead of a blank page. */
+function tdkoBootFail(e,key){
+  try{ console.error(e); }catch(_){}
+  const a=document.getElementById('app'); if(!a) return;
+  const msg=String((e&&e.message)||e).slice(0,140).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  a.innerHTML=`<section class="card"><div class="inner" style="text-align:center"><h2 style="margin:0 0 8px">Your game didn't load</h2><p style="margin:0 0 14px">Try again first. If it still won't open, start today's puzzle again.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" type="button" id="bfRetry">Try again</button><button class="btn ghost" type="button" id="bfReset">Start again</button></div><p style="margin:14px 0 0;font-size:12px;opacity:.7">If it keeps happening, report a problem and quote: ${msg}</p></div></section>`;
+  document.getElementById('bfRetry').onclick=()=>location.reload();
+  document.getElementById('bfReset').onclick=()=>{ try{ localStorage.removeItem(key); }catch(_){} location.reload(); };
+}
+try{ if(S.over) result(); else if(S.started) game(); else intro(); }catch(e){ tdkoBootFail(e,KEY); }
 })();
 </script>

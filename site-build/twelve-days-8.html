@@ -795,7 +795,16 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ rollCh
 addEventListener('focus', rollCheck);
 
 /* ---------- boot ---------- */
-if(S.over) result(); else if(S.started) game(); else intro();
+/* Safety net (owner report, 19 Dec 2026): if a saved game can't be redrawn, show a way back in instead of a blank page. */
+function tdkoBootFail(e,key){
+  try{ console.error(e); }catch(_){}
+  const a=document.getElementById('app'); if(!a) return;
+  const msg=String((e&&e.message)||e).slice(0,140).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  a.innerHTML=`<section class="card"><div class="inner" style="text-align:center"><h2 style="margin:0 0 8px">Your game didn't load</h2><p style="margin:0 0 14px">Try again first. If it still won't open, start today's puzzle again.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" type="button" id="bfRetry">Try again</button><button class="btn ghost" type="button" id="bfReset">Start again</button></div><p style="margin:14px 0 0;font-size:12px;opacity:.7">If it keeps happening, report a problem and quote: ${msg}</p></div></section>`;
+  document.getElementById('bfRetry').onclick=()=>location.reload();
+  document.getElementById('bfReset').onclick=()=>{ try{ localStorage.removeItem(key); }catch(_){} location.reload(); };
+}
+try{ if(S.over) result(); else if(S.started) game(); else intro(); }catch(e){ tdkoBootFail(e,KEY); }
 })();
 </script>
 <p class="tdko-report"><a id="tdko-report" href="mailto:hello@tdko.app" target="_blank" rel="noopener">Report a problem</a></p><style>.tdko-report{text-align:center;margin:8px 0 0;padding:0 16px}.tdko-report a{font-family:var(--f-mono,ui-monospace,monospace);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5D6A62);text-decoration:underline;text-underline-offset:3px}.tdko-report a:hover{color:var(--ink,#0E1712)}</style><script>(function(){try{var d=new Date(),L=Date.UTC(2026,10,16),n=Math.max(1,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-L)/864e5)+1);var g="Clean Sweep",when=window.TDKO_TEST?"Training Ground":"No. "+n+" ("+d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+")";var sub="Problem: "+g+" · "+when, body="Game: "+g+"\nPuzzle: "+when+"\n\nWhat went wrong? (e.g. a wrong answer, a correct answer that wasn't accepted, a typo)\n\n";var m=document.querySelector("main"),r=document.querySelector(".tdko-report");if(m&&r)m.insertAdjacentElement("afterend",r);document.getElementById("tdko-report").href="mailto:hello@tdko.app?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body);}catch(e){}})();</script><!--tdko-chrome-->
