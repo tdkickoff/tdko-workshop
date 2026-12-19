@@ -177,7 +177,7 @@ return { crest, clubCard, ffCard, playFF, matchCard, keys, stop: () => cancelAni
   const PAID = () => store.get('tdko-tester') && store.get('tdko-paid-test') === '1';
   const LOCK = '<svg class="lk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   const PERKS = { host20: ['Host bigger quizzes', 'Run a quiz for up to 20 players, and choose whether you play or just host. Perfect for pub quiz nights.'],
-    teams6: ['More teams', 'Split the room into up to 6 teams.'] };
+    teams6: ['4 teams', 'Split the room into 4 teams.'] };
   /* free-account features (owner, 15 Dec 2026): a guest host who taps one is asked to sign in, which is free */
   const ACCT = { ca: ['Counter Attack', 'Sign in with a free account to host Counter Attack.'], host10: ['Up to 10 players', 'Sign in with a free account to host up to 10 players.'] };
   function signIn(k) {
@@ -307,11 +307,11 @@ return { crest, clubCard, ffCard, playFF, matchCard, keys, stop: () => cancelAni
       return;
     }
     const tb = n => `<button data-a="mode" data-m="teams" data-n="${n}" class="${V.mode === 'teams' && V.teams.length === n ? 'on' : ''}">${n} teams</button>`;
-    const more = V.pro ? [4, 5, 6].map(tb).join('') : !PRO_UI() ? '' : `<button class="locked" data-a="locked" data-f="teams6">${LOCK} 4–6 teams</button>`;
+    const more = V.pro ? tb(4) : !PRO_UI() ? '' : `<button class="locked" data-a="locked" data-f="teams6">${LOCK} 4 teams</button>`;
     const playOpt = !PRO_UI() && !V.pro ? '' : V.pro ? `<label class="chatopt"><input type="checkbox" data-a="play" ${(me() || {}).w ? '' : 'checked'}> <span><b>I'm playing too</b><small>Untick to run the quiz as quiz master. Up to 20 players can then join.</small></span></label>`
       : `<button class="chatopt locked" data-a="locked" data-f="host20">${LOCK} <span><b>Host only, up to 20 players</b><small>Run the quiz without playing. TDKO Pro</small></span></button>`;
     const acctOpt = V.acct || V.pro ? '' : `<button class="chatopt locked" data-a="acct" data-f="host10">${LOCK} <span><b>Up to 10 players</b><small>Free account</small></span></button>`;
-    const cfg = host ? `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, `${acctOpt}${playOpt}<div class="seg wide"><button data-a="mode" data-m="solo" class="${V.mode === 'solo' ? 'on' : ''}">Everyone for themselves</button>${tb(2)}${tb(3)}${more}</div>
+    const cfg = host ? `${sec('players', `Players <small>${inPlay().length} of ${cap}</small>`, `${acctOpt}${playOpt}<div class="seg wide"><button data-a="mode" data-m="solo" class="${V.mode === 'solo' ? 'on' : ''}">Free for all</button>${tb(2)}${tb(3)}${more}</div>
         ${V.mode === 'teams' ? '<button class="mini" data-a="shuffle">Shuffle teams</button>' : ''}${players}
         <label class="chatopt"><input type="checkbox" data-a="chat" ${V.chatOn !== false ? 'checked' : ''}> <span><b>Quick chat</b><small>Tap-to-send messages and emoji during the quiz</small></span></label>`)}
       ${sec('quiz', qt, `${Object.keys(GAMES).map(g => { const x = on(g);

@@ -2,6 +2,7 @@
 /* streaks: kept on this device only, read from the daily status the games already save */
 .streakcard .inner{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
 .streakcard .tdko-pct{grid-column:1/-1;border-top:1px solid var(--line);padding:14px 20px 12px;font-size:15px;color:var(--muted)}
+.streakcard .tdko-at{margin-top:8px}
 .streakcard .tdko-pct b,.streakcard .tdko-lb b{color:var(--ink);font-family:var(--f-display);font-weight:900;font-size:19px;font-stretch:normal;letter-spacing:0;text-transform:none}
 .streakcard .tdko-bar{height:8px;background:var(--line);margin-top:10px;position:relative}.streakcard .tdko-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
 .streakcard .tdko-lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -56,8 +57,15 @@ function tdkoPctFill(gid, day, score){
   const req = send ? fetch('/api/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vid,day,game:gid,score})})
                    : fetch(`/api/score?day=${day}&game=${gid}&score=${score}`);
   req.then(r=>r.json()).then(o=>{ el.innerHTML = o.beat==null ? 'How you compare shows once 20 have played today.'
-      : `You beat <b>${o.beat}%</b> of today's players.<div class="tdko-bar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,o.beat))}%"></i></div>`; tdkoBoardLine(el, gid, day); }).catch(()=>{ el.remove(); });
+      : `You beat <b>${o.beat}%</b> of today's players.<div class="tdko-bar" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,o.beat))}%"></i></div>`; tdkoAllTimeLine(el, gid); tdkoBoardLine(el, gid, day); }).catch(()=>{ el.remove(); });
 }
+/* All-time percentile (owner, 18 Dec 2026): free accounts and Pro only; guests see today's. Added under today's line, before the leaderboard line. */
+function tdkoAllTimeLine(el, gid){ let signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  if(!signed) return; const slot=document.createElement('div'); slot.className='tdko-at'; el.appendChild(slot);
+  (window.tdkoSynced||Promise.resolve()).then(()=>fetch(`/api/score?alltime=1&game=${gid}`,{credentials:'same-origin'})).then(r=>r.ok?r.json():null)
+    .then(o=>{ if(!o) return slot.remove();
+      slot.innerHTML = o.beat==null ? (o.plays<3 ? 'Your all-time percentile shows after 3 plays.' : 'Your all-time percentile shows once 10 signed-in players qualify.')
+        : `All time, you beat <b>${o.beat}%</b> of players.`; }).catch(()=>slot.remove()); }
 /* last line of the card: signed in, your place on today's leaderboard if you're in the top 100 and a link to it; signed out, a link to sign in */
 function tdkoBoardLine(el, gid, day){ let signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
   const add=html=>el.insertAdjacentHTML('beforeend', `<div class="tdko-lb">${html}</div>`), link=`?game=${gid}`;

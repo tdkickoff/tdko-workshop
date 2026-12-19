@@ -33,11 +33,12 @@
 .hpanel .mpintro{display:none}
 .procmp{margin-top:8px;border:1px solid var(--line);background:var(--surface)}
 .procmp table{width:100%;border-collapse:collapse;font-size:12px}
-.procmp th,.procmp td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}
+.procmp th,.procmp td{padding:8px 3px;border-bottom:1px solid var(--line);text-align:center}
 .procmp tbody tr:last-child>*{border-bottom:0}
 .procmp tbody th{text-align:left;font-weight:600;padding-left:12px;white-space:nowrap}
-.procmp thead th{white-space:nowrap;font-family:var(--f-mono);font-size:10px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-weight:600;width:1%}
+.procmp thead th{white-space:nowrap;font-family:var(--f-mono);font-size:10px;letter-spacing:0;text-transform:uppercase;color:var(--muted);font-weight:600;width:1%}
 .procmp thead th:first-child{width:auto}
+.procmp td.tx{font-size:10px;line-height:1.25;font-weight:600}
 .procmp .pc{background:color-mix(in oklab,var(--gold) 10%,transparent)}
 .procmp thead th.pc{color:var(--gold)}
 .procmp .ok{color:var(--accent);font-weight:800}
@@ -147,10 +148,11 @@
       /* Guest / Free account / Pro comparison (owner, 14 Dec 2026): 1 = included, 0 = not, text = a number; last item = tooltip */
       var Y=1, N=0, ROWS=[['Daily puzzles','13','13','13','New football puzzles every midnight.'],
         ['Multiplayer games','4','5','13','Games you can pick for a quiz with mates.'],
+        ['Multiplayer teams','3','3','4','Most teams a quiz can be split into. Free for all is always there too.'],
         ['Players per quiz','6','10','20','How many can play one Multiplayer quiz together.'],
         ['Cup Specials',Y,Y,Y,'Themed sets for football\'s big moments.'],
         ['Streaks',Y,Y,Y,'Days in a row you\'ve played.'],
-        ['Percentiles',Y,Y,Y,'How you rank against today\'s players.'],
+        ['Percentiles','Daily','Daily and all time','Daily and all time','How you rank against today\'s players, and over every day you\'ve played.'],
         ['Leaderboards',N,Y,Y,'Daily and all-time tables.'],
         ['Multiplayer settings',N,N,Y,'Choose the number of questions, difficulty and question types.'],
         ['Personalised stats',N,N,Y,'Your scores, places and trends over time.'],
@@ -160,7 +162,7 @@
         ['Extra Time',N,N,Y,'Missed a day? Save your streak.'],
         ['No ads',N,N,Y,'Play without adverts.'],
         ['Early access to new features',N,N,Y,'Try new games and features first.']];
-      var cell=function(v){ return v===1?'<td><span class="ok" aria-label="Yes">✓</span></td>':v===0?'<td><span class="no" aria-label="No">–</span></td>':'<td><b>'+v+'</b></td>'; };
+      var cell=function(v){ return v===1?'<td><span class="ok" aria-label="Yes">✓</span></td>':v===0?'<td><span class="no" aria-label="No">–</span></td>':(String(v).length>4?'<td class="tx">'+v+'</td>':'<td><b>'+v+'</b></td>'); };
       var tb=document.createElement('div'); tb.className='procmp';
       tb.innerHTML='<table><thead><tr><th></th><th>Guest</th><th>Free account</th><th class="pc">Pro</th></tr></thead><tbody>'+
         ROWS.map(function(r){ return '<tr><th scope="row"><button type="button" class="ptip" data-tip="'+r[4].replace(/"/g,'&quot;')+'">'+r[0]+'</button></th>'+cell(r[1])+cell(r[2])+cell(r[3]).replace('<td>','<td class="pc">')+'</tr>'; }).join('')+'</tbody></table>';
