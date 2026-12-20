@@ -1,0 +1,11 @@
+[
+ {"slug":"toughie-2026-12-23-euro-88","bg":"amber","tag":"Hard · in today's Cup Run","headline":"Lost the opener.<br>Won it all.","headlineSize":104,
+  "question":"Their road to <b>Euro 1988</b>. Beaten in their first game, they met the same side again in the final. <b>Who lifted the trophy?</b>",
+  "rows":[["Group","Soviet Union","L 0–1",true],["Group","England","W 3–1"],["Group","Rep. of Ireland","W 1–0"],["Semi-final","West Germany","W 2–1"],["Final","Soviet Union","W 2–0"]]},
+ {"slug":"toughie-2026-12-24-one-club","bg":"green","tag":"<span style=\"font-size:18px\">Hard · in today's Who's That Baller</span>","headline":"One club.<br>250 goals.","headlineSize":112,
+  "stats":[["1","Club"],["619","League games"],["250","League goals",true],["58","Caps"]],
+  "question":"A <b>2006 World Cup winner</b> who played his whole senior career for <b>one club</b>, from <b>1993 to 2017</b>. <b>Who is&nbsp;he?</b>"},
+ {"slug":"toughie-2026-12-26-ballon-dor-charlton","bg":"coral","tag":"Hard · in today's Fast Break","headline":"Ballon d'Or.<br>Then Charlton.","headlineSize":104,
+  "stats":[["1977","Ballon d'Or"],["1982","Joins Charlton"]],
+  "question":"<b>Allan Simonsen</b> won the Ballon d'Or at <b>Borussia Mönchengladbach</b>, played for <b>Barcelona</b>, then joined <b>Charlton</b> in English football's second tier. <b>Which country did he play&nbsp;for?</b>"}
+]
