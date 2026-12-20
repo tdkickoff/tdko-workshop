@@ -751,12 +751,11 @@ document.getElementById('lbTile').addEventListener('click',function(e){ if(windo
       /* Guest / Free account / Pro comparison (owner, 14 Dec 2026): 1 = included, 0 = not, text = a number; last item = tooltip */
       var Y=1, N=0, ROWS=[['Daily puzzles','13','13','13','New football puzzles every midnight.'],
         ['Multiplayer games','4','5','13','Games you can pick for a quiz with mates.'],
-        /* Training Ground first (owner, 20 Dec 2026): teams row and the new Percentiles wording */
-        (window.TDKO_TEST||document.documentElement.classList.contains('tdko-test')) ? ['Multiplayer teams','3','3','4','Most teams a quiz can be split into. Free for all is always there too.'] : null,
+        ['Multiplayer teams','3','3','4','Most teams a quiz can be split into. Free for all is always there too.'],
         ['Players per quiz','6','10','20','How many can play one Multiplayer quiz together.'],
         ['Cup Specials',Y,Y,Y,'Themed sets for football\'s big moments.'],
         ['Streaks',Y,Y,Y,'Days in a row you\'ve played.'],
-        (window.TDKO_TEST||document.documentElement.classList.contains('tdko-test')) ? ['Percentiles','Daily','Daily and all time','Daily and all time','How you rank against today\'s players, and over every day you\'ve played.'] : ['Percentiles',Y,Y,Y,'How you rank against today\'s players.'],
+        ['Percentiles','Daily','Daily and all time','Daily and all time','How you rank against today\'s players, and over every day you\'ve played.'],
         ['Leaderboards',N,Y,Y,'Daily and all-time tables.'],
         ['Multiplayer settings',N,N,Y,'Choose the number of questions, difficulty and question types.'],
         ['Personalised stats',N,N,Y,'Your scores, places and trends over time.'],
@@ -769,7 +768,7 @@ document.getElementById('lbTile').addEventListener('click',function(e){ if(windo
       var cell=function(v){ return v===1?'<td><span class="ok" aria-label="Yes">✓</span></td>':v===0?'<td><span class="no" aria-label="No">–</span></td>':(String(v).length>4?'<td class="tx">'+v+'</td>':'<td><b>'+v+'</b></td>'); };
       var tb=document.createElement('div'); tb.className='procmp';
       tb.innerHTML='<table><thead><tr><th></th><th>Guest</th><th>Free account</th><th class="pc">Pro</th></tr></thead><tbody>'+
-        ROWS.filter(Boolean).map(function(r){ return '<tr><th scope="row"><button type="button" class="ptip" data-tip="'+r[4].replace(/"/g,'&quot;')+'">'+r[0]+'</button></th>'+cell(r[1])+cell(r[2])+cell(r[3]).replace('<td>','<td class="pc">')+'</tr>'; }).join('')+'</tbody></table>';
+        ROWS.map(function(r){ return '<tr><th scope="row"><button type="button" class="ptip" data-tip="'+r[4].replace(/"/g,'&quot;')+'">'+r[0]+'</button></th>'+cell(r[1])+cell(r[2])+cell(r[3]).replace('<td>','<td class="pc">')+'</tr>'; }).join('')+'</tbody></table>';
       /* tooltips: hover on a computer, tap on a phone (one open at a time) */
       tb.addEventListener('click',function(e){ var b=e.target.closest('.ptip'); tb.querySelectorAll('.ptip.on').forEach(function(x){ if(x!==b) x.classList.remove('on'); }); if(b) b.classList.toggle('on'); });
       /* folded under a 'Compare plans' bar, the same as 'More games' (owner, 14 Dec 2026) */
@@ -1431,8 +1430,7 @@ window.tdkoMenu=function(hm,o){
 
   /* Menu (owner, 18 Dec 2026): one menu button replaces the account, animations and light/dark buttons in the header.
      Those buttons stay in the page, hidden, and the menu drives them, so their behaviour lives in one place. */
-  var TGM=!!window.TDKO_TEST; try{ TGM=TGM||!!localStorage.getItem('tdko-tester'); }catch(e){}
-  if(TGM) /* Training Ground first (owner, 20 Dec 2026); info pages have no TDKO_TEST, so the device flag counts too */ try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signedM?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
     hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     btn.parentNode.insertBefore(hm, btn.nextSibling); root.classList.add('tdko-menu');

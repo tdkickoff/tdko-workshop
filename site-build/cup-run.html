@@ -316,7 +316,7 @@ function tdkoPctFill(gid, day, score){
 }
 /* All-time percentile (owner, 18 Dec 2026): free accounts and Pro only; guests see today's. Added under today's line, before the leaderboard line. */
 function tdkoAllTimeLine(el, gid){ let signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
-  if(!signed || !window.TDKO_TEST) return; /* Training Ground first (owner, 20 Dec 2026) */ const slot=document.createElement('div'); slot.className='tdko-at'; el.appendChild(slot);
+  if(!signed) return; const slot=document.createElement('div'); slot.className='tdko-at'; el.appendChild(slot);
   (window.tdkoSynced||Promise.resolve()).then(()=>fetch(`/api/score?alltime=1&game=${gid}`,{credentials:'same-origin'})).then(r=>r.ok?r.json():null)
     .then(o=>{ if(!o) return slot.remove();
       slot.innerHTML = o.beat==null ? (o.plays<3 ? 'Your all-time percentile shows after 3 plays.' : 'Your all-time percentile shows once 10 signed-in players qualify.')
@@ -660,8 +660,7 @@ let S = load() || {started:false, shown:1, hints:[], wrong:[], over:false, won:f
 const used = () => S.wrong.length + (S.pass||0);
 /* Owner, 18 Dec 2026: you always get a guess at the final. A run of NR rounds allows NR guesses: each wrong one shows the next round,
    so the last guess is made with the final showing. Hints cut to 10 each so there are points left for it (worst case on 6 rounds: 100 - 50 - 30 = 20). */
-const TGNEW = !!window.TDKO_TEST;   // Training Ground first (owner, 20 Dec 2026); players keep 20-point hints and 4 guesses until go-live
-const NEWPTS = tdkoNewPts(), HINTC2 = TGNEW ? 10 : 20, WRONGC = 10, MAXW = TGNEW ? NR : 4;
+const NEWPTS = tdkoNewPts(), HINTC2 = 10, WRONGC = 10, MAXW = NR;
 const newPts = () => Math.max(0, 100 - HINTC2*S.hints.length - WRONGC*S.wrong.length - 10*(S.pass||0));
 const score = () => NEWPTS ? (S.won ? newPts() : 0) : S.won ? Math.max(10, 100 - 10*(S.shown-1) - 10*S.hints.length) : 0;
 const live = () => NEWPTS ? newPts() : Math.max(10, 100 - 10*(S.shown-1) - 10*S.hints.length);
@@ -693,7 +692,7 @@ function intro(){
       <li><span>Route</span>The run starts with the first round. Each new round brings you closer to the final</li>
       <li><span>Guess</span>Name the winners. A wrong guess shows the next round</li>
       <li><span>Hints</span>Competition, year and final score, if you need them${NEWPTS?`. ${HINTC2} points each`:''}</li>
-      <li><span>Score</span>${NEWPTS?`You start on 100. Each wrong guess, or showing the next round yourself, ${TGNEW ? `costs ${WRONGC} and shows the next round. You always get a guess at the final: miss that and it's over` : `costs ${WRONGC} and uses a guess. ${MAXW} used, or 0 points, and it's over`}`:'100 off the first round. Each extra round or hint costs 10. Five wrong guesses and it\'s over'}</li>
+      <li><span>Score</span>${NEWPTS?`You start on 100. Each wrong guess, or showing the next round yourself, costs ${WRONGC} and shows the next round. You always get a guess at the final: miss that and it's over`:'100 off the first round. Each extra round or hint costs 10. Five wrong guesses and it\'s over'}</li>
     </ul>
     <button class="btn" id="go">Start the run</button>
   </div></section>`;
@@ -1242,8 +1241,7 @@ window.tdkoMenu=function(hm,o){
 
   /* Menu (owner, 18 Dec 2026): one menu button replaces the account, animations and light/dark buttons in the header.
      Those buttons stay in the page, hidden, and the menu drives them, so their behaviour lives in one place. */
-  var TGM=!!window.TDKO_TEST; try{ TGM=TGM||!!localStorage.getItem('tdko-tester'); }catch(e){}
-  if(TGM) /* Training Ground first (owner, 20 Dec 2026); info pages have no TDKO_TEST, so the device flag counts too */ try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signedM?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
     hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     btn.parentNode.insertBefore(hm, btn.nextSibling); root.classList.add('tdko-menu');

@@ -57,10 +57,10 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),
 <li class="card"><h2>Set up the quiz</h2>
 <p>Players and The quiz start folded away. Tap <b>Players</b> to choose how you play:</p>
 <table class="opts"><tr><th>Option</th><th>What happens</th></tr>
-<tr><td>Everyone for themselves</td><td>Each player scores on their own</td></tr>
+<tr><td>Free for all</td><td>Each player scores on their own</td></tr>
 <tr><td>2 teams or 3 teams</td><td>Players are split into teams. Tap <b>Shuffle teams</b> to mix them up</td></tr></table>
 <p>Leave <b>Quick chat</b> ticked to let everyone send set messages and emoji during the quiz, or untick it to switch chat off.</p>
-<img src="img/host/4-players.jpg" alt="The Players options: everyone for themselves, 2 teams, 3 teams, the locked TDKO Pro options, and Quick chat" loading="lazy">
+<img src="img/host/4-players.jpg" alt="The Players options: Free for all, 2 teams, 3 teams, the locked TDKO Pro options, and Quick chat" loading="lazy">
 <p>Tap <b>The quiz</b>. Tick the games you want, then pick a length for each. Tap the arrow by a game to see how it works.</p>
 <table class="opts"><tr><th>Game</th><th>Short</th><th>Standard</th><th>Long</th></tr>
 <tr><td>Fast Break</td><td>10 questions</td><td>15 questions</td><td>20 questions</td></tr>
@@ -418,8 +418,7 @@ window.tdkoMenu=function(hm,o){
 
   /* Menu (owner, 18 Dec 2026): one menu button replaces the account, animations and light/dark buttons in the header.
      Those buttons stay in the page, hidden, and the menu drives them, so their behaviour lives in one place. */
-  var TGM=!!window.TDKO_TEST; try{ TGM=TGM||!!localStorage.getItem('tdko-tester'); }catch(e){}
-  if(TGM) /* Training Ground first (owner, 20 Dec 2026); info pages have no TDKO_TEST, so the device flag counts too */ try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signedM?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
     hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     btn.parentNode.insertBefore(hm, btn.nextSibling); root.classList.add('tdko-menu');

@@ -158,8 +158,8 @@ addEventListener('tdko-stats-shown',function(){{ try{{ if(S.data) draw(); }}catc
 </script>
 <script>{script(sc)}</script>
 <script>{MENU_JS}
-/* Performance page: the menu replaces the light/dark button in the black bar (Training Ground first, owner 20 Dec 2026) */
-(function(){{ var tg=false; try{{ tg=!!localStorage.getItem('tdko-tester'); }}catch(e){{}} if(!tg) return;
+/* Performance page: the menu replaces the light/dark button in the black bar (owner, 20 Dec 2026) */
+(function(){{
   var root=document.documentElement, tb=document.getElementById('themebtn'), signed=false; try{{ signed=!!localStorage.getItem('tdko-signed'); }}catch(e){{}}
   var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signed?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
   hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'; tb.parentNode.insertBefore(hm, tb.nextSibling); root.classList.add('tdko-menu');

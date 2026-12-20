@@ -324,7 +324,7 @@ function tdkoPctFill(gid, day, score){
 }
 /* All-time percentile (owner, 18 Dec 2026): free accounts and Pro only; guests see today's. Added under today's line, before the leaderboard line. */
 function tdkoAllTimeLine(el, gid){ let signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
-  if(!signed || !window.TDKO_TEST) return; /* Training Ground first (owner, 20 Dec 2026) */ const slot=document.createElement('div'); slot.className='tdko-at'; el.appendChild(slot);
+  if(!signed) return; const slot=document.createElement('div'); slot.className='tdko-at'; el.appendChild(slot);
   (window.tdkoSynced||Promise.resolve()).then(()=>fetch(`/api/score?alltime=1&game=${gid}`,{credentials:'same-origin'})).then(r=>r.ok?r.json():null)
     .then(o=>{ if(!o) return slot.remove();
       slot.innerHTML = o.beat==null ? (o.plays<3 ? 'Your all-time percentile shows after 3 plays.' : 'Your all-time percentile shows once 10 signed-in players qualify.')
@@ -516,10 +516,7 @@ let S = load() || {started:false, t0:0, found:[], over:false, gaveUp:false, used
 
 /* Points per name (owner, 18 Dec 2026): every name on the list is worth the same, 100 ÷ list size, so all of them is 100
    whatever the clock says. Wrong guesses cost nothing. (Replaces the 2 Dec "points run down with the clock" scoring.) */
-const TGNEW = !!window.TDKO_TEST;   // Training Ground first (owner, 20 Dec 2026)
-const NEWPTS = !TGNEW && tdkoNewPts();
-const ptsLeft = t => t<=0 ? 0 : Math.max(1, Math.ceil(100*t/SECS));
-const score = () => NEWPTS ? (S.found.length===N && S.used<SECS ? ptsLeft(SECS-S.used) : 0) : Math.round(S.found.length/N*100);
+const score = () => Math.round(S.found.length/N*100);
 const left = () => S.over ? 0 : Math.max(0, SECS - (Date.now()-S.t0)/1000);
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mmss = t => { t=Math.ceil(t); return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`; };
@@ -552,7 +549,7 @@ function intro(){
       <li><span>Type</span>A name goes in the moment it's right. No button to press</li>
       <li><span>Clubs</span>Short names like Spurs or Man Utd work. Small typos are fine</li>
       <li><span>Free</span>Wrong guesses cost nothing</li>
-      ${NEWPTS ? `<li><span>Score</span>You start on 100 and the points run down with the clock. Name all ${N} to keep what's left. Miss any and it's 0</li>` : `<li><span>Score</span>Every name is worth ${+(100/N).toFixed(1)} points. All ${N} for 100</li>`}
+      <li><span>Score</span>Every name is worth ${+(100/N).toFixed(1)} points. All ${N} for 100</li>
     </ul>
     <button class="btn" id="go">Start the clock</button>
   </div></section>`;
@@ -605,7 +602,7 @@ function game(){
   app.innerHTML = `
   <section class="card play" id="play">
     <div class="status">
-      <div class="clock"><span class="eyebrow">Clock</span><b id="clk">${mmss(left())}</b>${NEWPTS?`<span class="eyebrow" id="cpts">${ptsLeft(left())} pts</span>`:''}</div>
+      <div class="clock"><span class="eyebrow">Clock</span><b id="clk">${mmss(left())}</b></div>
       <div class="got"><b id="got">${S.found.length}</b><span class="of">/ ${N}</span></div>
     </div>
     <div class="tbar"><i id="tb"></i></div>
@@ -661,7 +658,6 @@ function tick(){
   if(!c){ clearInterval(clockT); return; }
   const cls = t<=10 ? 'low' : t<=30 ? 'mid' : '';
   c.textContent=mmss(t); c.className=cls; b.className=cls; b.style.transform=`scaleX(${t/SECS})`;
-  const cp=document.getElementById('cpts'); if(cp) cp.textContent=ptsLeft(t)+' pts';
   if(t<=0) fullTime();
 }
 function fullTime(){ if(S.over) return; clearInterval(clockT); S.over=true; S.used=SECS; save(); result(); }
@@ -678,7 +674,6 @@ function drawGiveUp(){
 
 /* ---------- result ---------- */
 function verdict(s){
-  if(NEWPTS){ if(S.found.length<N) return S.found.length>=N*0.8 ? 'So close to the sweep' : 'Swept away'; return s>=70 ? 'Clean sweep, in a hurry' : s>=40 ? 'Clean sweep' : 'Clean sweep, on the whistle'; }
   if(s===100) return S.used<SECS ? 'Clean sweep' : 'Clean sweep, on the whistle';
   if(s>=80) return 'So close to the sweep';
   if(s>=60) return 'Solid shift';
@@ -1158,8 +1153,7 @@ window.tdkoMenu=function(hm,o){
 
   /* Menu (owner, 18 Dec 2026): one menu button replaces the account, animations and light/dark buttons in the header.
      Those buttons stay in the page, hidden, and the menu drives them, so their behaviour lives in one place. */
-  var TGM=!!window.TDKO_TEST; try{ TGM=TGM||!!localStorage.getItem('tdko-tester'); }catch(e){}
-  if(TGM) /* Training Ground first (owner, 20 Dec 2026); info pages have no TDKO_TEST, so the device flag counts too */ try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signedM?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
     hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     btn.parentNode.insertBefore(hm, btn.nextSibling); root.classList.add('tdko-menu');
