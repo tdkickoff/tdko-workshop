@@ -857,6 +857,7 @@ header.top .themebtn.in-head.floating,.wrap > .themebtn.floating{position:absolu
 .accbtn.motbtn{all:unset;box-sizing:border-box;position:relative;flex:none;width:clamp(18px,5.4vw,24px);height:clamp(18px,5.4vw,24px);border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;align-self:center}
 .accbtn.motbtn.off svg{opacity:.55}.accbtn.motbtn.show .tip{opacity:1;transform:none}
 
+/*MENU-CSS*/
 /* Menu button and panel (owner, 18 Dec 2026): replaces the account, animations and light/dark buttons in the header */
 .tdko-menu header.top .themebtn.in-head,.tdko-menu .wrap > .themebtn.in-head,.tdko-menu .accbtn{display:none!important}
 .menubtn{all:unset;box-sizing:border-box;position:relative;flex:none;width:clamp(24px,6.6vw,30px);height:clamp(24px,6.6vw,30px);border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;touch-action:manipulation}
@@ -884,6 +885,7 @@ header.top .themebtn.in-head.floating,.wrap > .themebtn.floating{position:absolu
 .tdkomenu .sw::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:transform .15s}
 .tdkomenu .sw.on{background:var(--accent)}.tdkomenu .sw.on::after{transform:translateX(14px)}
 .tdkomenu .socials{padding:8px 18px 6px;justify-content:flex-start}
+/*/MENU-CSS*/
 .wrap > .accbtn.motbtn{position:absolute;top:16px;right:68px;z-index:5;width:24px;height:24px}
 .tdko-still *,.tdko-still *::before,.tdko-still *::after{animation:none !important;transition:none !important}
 .tdko-still #tdkoSnow{display:none}
@@ -969,6 +971,42 @@ header.top{margin-bottom:-6px}
 <style>#tdko-listed{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:12px;text-transform:none;letter-spacing:normal}#tdko-listed > a,#tdko-listed .pn,#tdko-listed .pn a{display:block;line-height:0}#tdko-listed > a{line-height:1.5}#tdko-listed .pn img{display:block;height:29.5px;width:auto}</style>
 <div id="tdko-listed"><a href="https://digivated.com/projects/listing/811525e5-3fa6-41f7-ae50-d21bb97b9366" data-digivated-project="811525e5-3fa6-41f7-ae50-d21bb97b9366" style="color:#195a46;background:#def4e9;display:inline-block;padding:5px 10px;border-radius:7px;font:500 13px/1.5 ui-monospace,monospace;text-decoration:none">[ listed on Digivated ]</a><div class="pn"><a href="https://programmerneeds.com/tools/the-daily-kick-off?utm_source=maker-site&amp;utm_medium=badge&amp;utm_campaign=the-daily-kick-off" target="_blank" rel="nofollow noopener"><img src="https://programmerneeds.com/api/badge/the-daily-kick-off?v=10" alt="Find The Daily Kick Off on ProgrammerNeeds" width="220" height="54" /></a></div><div class="pn"><a href="https://www.producthunt.com/products/the-daily-kick-off?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-the-daily-kick-off" target="_blank" rel="noopener noreferrer"><img alt="The Daily Kick Off - Free football puzzles every day, new at midnight | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1366143&amp;theme=light&amp;t=1797463787379"></a></div></div>
 <script>
+/*MENU-JS*/
+/* The menu panel (owner, 18-20 Dec 2026), shared by every page and the Performance page (make_perf.py copies this block).
+   tdkoMenu(button, {signed, dark(), toggleTheme(), motOn(), toggleMot()}): the animations switch shows only when toggleMot is given. */
+window.tdkoMenu=function(hm,o){
+    var pf=location.pathname.replace(/^.*\//,''), pg=(document.title||'The Daily Kick Off')+(pf&&pf!=='index.html'?' ('+pf+')':'');
+  var rep='mailto:hello@tdko.app?subject='+encodeURIComponent('Problem on tdko.app: '+pg)+'&body='+encodeURIComponent('Page: '+pg+'\n\nWhat went wrong?\n\n');
+  var sm=document.createElement('div'); sm.className='tdkomenu'; sm.hidden=true; sm.setAttribute('role','dialog'); sm.setAttribute('aria-label','Menu');
+  /* menu icons (owner, 20 Dec 2026): small line icons in the mode tabs' style, not emoji */
+  var MI={acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', mot:'<path d="M3 8h11M3 12h15M3 16h9"/>', moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+    lb:'<path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z"/>', faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/>',
+    priv:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>', terms:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    rep:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>',
+    tg:'<path d="M9 4h6l4 16H5z"/><path d="M7.5 10h9M6.5 15h11M3 20h18"/>', perf:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+  var ico=function(k){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+MI[k]+'</svg>'; };
+  var lnk=function(h,tx,x,k){ return '<a class="mi" href="'+h+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="ml">'+(k?ico(k):'')+tx+'</span></a>'; };
+  var draw=function(){ var on=o.toggleMot?o.motOn():false, dk=o.dark();
+    sm.innerHTML='<div class="mh">'+lnk('account.html', o.signed?'Your account':'Sign in',0,'acc')+'</div>'
+      +(o.toggleMot?'<button type="button" class="mi tg" data-k="mot" aria-pressed="'+on+'"><span class="ml">'+ico('mot')+'Animations</span><i class="sw'+(on?' on':'')+'"></i></button>':'')
+      +'<button type="button" class="mi tg" data-k="theme" aria-pressed="'+dk+'"><span class="ml">'+ico('moon')+'Dark mode</span><i class="sw'+(dk?' on':'')+'"></i></button>'
+      +'<div class="sep"></div>'+lnk('leaderboards.html','Leaderboards',0,'lb')+lnk('faq.html','FAQ',0,'faq')+lnk('privacy.html','Privacy',0,'priv')+lnk('terms.html','Terms',0,'terms')
+      +lnk(rep,'Report a problem',1,'rep')+lnk('contact.html','Contact us',0,'mail')+'<div class="sep"></div>'+lnk('training-ground.html','Training Ground',0,'tg')+lnk('performance.html','Performance',0,'perf')
+      +'<div class="sep"></div><div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div>';
+    /* switches keep the menu open (redrawing swaps the button out, so stop the click reaching the close-on-outside handler); links close it (owner, 20 Dec 2026) */
+    [].forEach.call(sm.querySelectorAll('a.mi'),function(a){ a.addEventListener('click',function(){ close(); }); });
+    [].forEach.call(sm.querySelectorAll('.tg'),function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); (b.getAttribute('data-k')==='mot'?o.toggleMot:o.toggleTheme)(); draw(); var f=sm.querySelector('[data-k="'+b.getAttribute('data-k')+'"]'); if(f) f.focus(); }); }); };
+  var place=function(){ var r=hm.getBoundingClientRect(); sm.style.top=(r.bottom+8)+'px'; sm.style.right=Math.max(12, innerWidth-r.right)+'px'; };
+  var close=function(){ if(sm.hidden) return; sm.hidden=true; hm.setAttribute('aria-expanded','false'); hm.classList.remove('open'); };
+  var open=function(){ draw(); place(); sm.hidden=false; hm.setAttribute('aria-expanded','true'); hm.classList.add('open'); var f=sm.querySelector('.mi'); if(f) f.focus({preventScroll:true}); };
+  hm.addEventListener('click',function(e){ e.stopPropagation(); sm.hidden?open():close(); });
+  document.addEventListener('click',function(e){ if(e.isTrusted && !sm.hidden && !sm.contains(e.target) && !hm.contains(e.target)) close(); });   /* the switches click the hidden buttons in code: those clicks don't count */
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !sm.hidden){ close(); hm.focus(); } });
+  addEventListener('resize',function(){ if(!sm.hidden) place(); }); addEventListener('scroll',function(){ if(!sm.hidden) place(); },{passive:true});
+  document.body.appendChild(sm);
+};
+/*/MENU-JS*/
+
 /* status bar: beta notice, site-wide visit counters, light/dark switch */
 (function(){ var w=document.querySelector('.wrap'); if(!w || document.querySelector('.statusbar')) return;
   var root=document.documentElement;
@@ -1070,35 +1108,8 @@ header.top{margin-bottom:-6px}
     btn.parentNode.insertBefore(hm, btn.nextSibling); root.classList.add('tdko-menu');
     if(ab0 && ab0.classList.contains('hint')){ hm.classList.add('hint'); var nt=ab0.querySelector('.note'); if(nt) hm.appendChild(nt.cloneNode(true));
       setTimeout(function(){ var n=hm.querySelector('.note'); if(n) n.remove(); hm.classList.remove('hint'); },5200); }
-    var pf=location.pathname.replace(/^.*\//,''), pg=(document.title||'The Daily Kick Off')+(pf&&pf!=='index.html'?' ('+pf+')':'');
-    var rep='mailto:hello@tdko.app?subject='+encodeURIComponent('Problem on tdko.app: '+pg)+'&body='+encodeURIComponent('Page: '+pg+'\n\nWhat went wrong?\n\n');
-    var sm=document.createElement('div'); sm.className='tdkomenu'; sm.hidden=true; sm.setAttribute('role','dialog'); sm.setAttribute('aria-label','Menu');
-    /* menu icons (owner, 20 Dec 2026): small line icons in the mode tabs' style, not emoji */
-    var MI={acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', mot:'<path d="M3 8h11M3 12h15M3 16h9"/>', moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
-      lb:'<path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z"/>', faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/>',
-      priv:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>', terms:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
-      rep:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>',
-      tg:'<path d="M9 4h6l4 16H5z"/><path d="M7.5 10h9M6.5 15h11M3 20h18"/>', perf:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
-    var ico=function(k){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+MI[k]+'</svg>'; };
-    var lnk=function(h,tx,x,k){ return '<a class="mi" href="'+h+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="ml">'+(k?ico(k):'')+tx+'</span></a>'; };
-    var draw=function(){ var on=!root.classList.contains('tdko-still'), dk=cur()==='dark';
-      sm.innerHTML='<div class="mh">'+lnk('account.html', signedM?'Your account':'Sign in',0,'acc')+'</div>'
-        +'<button type="button" class="mi tg" data-k="mot" aria-pressed="'+on+'"><span class="ml">'+ico('mot')+'Animations</span><i class="sw'+(on?' on':'')+'"></i></button>'
-        +'<button type="button" class="mi tg" data-k="theme" aria-pressed="'+dk+'"><span class="ml">'+ico('moon')+'Dark mode</span><i class="sw'+(dk?' on':'')+'"></i></button>'
-        +'<div class="sep"></div>'+lnk('leaderboards.html','Leaderboards',0,'lb')+lnk('faq.html','FAQ',0,'faq')+lnk('privacy.html','Privacy',0,'priv')+lnk('terms.html','Terms',0,'terms')
-        +lnk(rep,'Report a problem',1,'rep')+lnk('contact.html','Contact us',0,'mail')+'<div class="sep"></div>'+lnk('training-ground.html','Training Ground',0,'tg')+lnk('performance.html','Performance',0,'perf')
-        +'<div class="sep"></div><div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div>';
-      /* switches keep the menu open (redrawing swaps the button out, so stop the click reaching the close-on-outside handler); links close it (owner, 20 Dec 2026) */
-      [].forEach.call(sm.querySelectorAll('a.mi'),function(a){ a.addEventListener('click',function(){ close(); }); });
-      [].forEach.call(sm.querySelectorAll('.tg'),function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); (b.getAttribute('data-k')==='mot'?mb:btn).click(); draw(); var f=sm.querySelector('[data-k="'+b.getAttribute('data-k')+'"]'); if(f) f.focus(); }); }); };
-    var place=function(){ var r=hm.getBoundingClientRect(); sm.style.top=(r.bottom+8)+'px'; sm.style.right=Math.max(12, innerWidth-r.right)+'px'; };
-    var close=function(){ if(sm.hidden) return; sm.hidden=true; hm.setAttribute('aria-expanded','false'); hm.classList.remove('open'); };
-    var open=function(){ draw(); place(); sm.hidden=false; hm.setAttribute('aria-expanded','true'); hm.classList.add('open'); var f=sm.querySelector('.mi'); if(f) f.focus({preventScroll:true}); };
-    hm.addEventListener('click',function(e){ e.stopPropagation(); sm.hidden?open():close(); });
-    document.addEventListener('click',function(e){ if(e.isTrusted && !sm.hidden && !sm.contains(e.target) && !hm.contains(e.target)) close(); });   /* the switches click the hidden buttons in code: those clicks don't count */
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !sm.hidden){ close(); hm.focus(); } });
-    addEventListener('resize',function(){ if(!sm.hidden) place(); }); addEventListener('scroll',function(){ if(!sm.hidden) place(); },{passive:true});
-    document.body.appendChild(sm); if(window.tdkoHfit) tdkoHfit(); if(window.tdkoHeadPos) tdkoHeadPos(); }catch(e){}
+    tdkoMenu(hm,{signed:signedM, dark:function(){ return cur()==='dark'; }, toggleTheme:function(){ btn.click(); }, motOn:function(){ return !root.classList.contains('tdko-still'); }, toggleMot:function(){ mb.click(); }});
+    if(window.tdkoHfit) tdkoHfit(); if(window.tdkoHeadPos) tdkoHeadPos(); }catch(e){}
   /* counters: a visit = opening the site in a new tab or session; a unique player = a new device (random id, nothing personal) */
   var vid=null, visit=false;
   try{ vid=localStorage.getItem('tdko-vid'); if(!vid){ vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)); localStorage.setItem('tdko-vid',vid); } }catch(e){}

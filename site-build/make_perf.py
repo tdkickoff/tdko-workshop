@@ -7,6 +7,10 @@ R = '/home/claude/site-build/'
 import json
 st = open(R + 'stats.html').read()
 sc = open(R + 'scheduler.html').read()
+# the site menu (owner, 20 Dec 2026): copied from footer.html so it stays one source; socials styles come with it
+_ft = open(R + 'footer.html').read()
+MENU_CSS = _ft.split('/*MENU-CSS*/', 1)[1].split('/*/MENU-CSS*/', 1)[0] + ''.join(l + '\n' for l in _ft.split('\n') if l.startswith(('.socials{', '.soc{', '.soc:', '.soc-')))
+MENU_JS = _ft.split('/*MENU-JS*/', 1)[1].split('/*/MENU-JS*/', 1)[0]
 
 def css(s): return s.split('<style>', 1)[1].split('</style>', 1)[0]
 def body(s): return s.split('<div class="wrap">', 1)[1].rsplit('</div>\n<script>', 1)[0]
@@ -90,6 +94,11 @@ body{{margin-top:0}}
 .pbar .themebtn svg{{width:11px;height:11px}}
 .pbar .themebtn::before{{content:'';position:absolute;inset:-8px}}
 @media (max-width:380px){{.pbar .counts{{gap:9px;font-size:9.5px}}.pbar{{padding:6px 44px 6px 12px}}}}
+{MENU_CSS}
+.pbar .menubtn{{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:1px solid #3A453F;color:#fff}}
+.pbar .menubtn svg{{width:12px;height:12px}}
+.pbar .menubtn:hover,.pbar .menubtn.open{{background:#fff;color:#0E1712}}
+.tdko-menu .pbar .themebtn{{display:none}}
 </style></head><body>
 <div class="pbar"><span class="counts" id="pcounts">
 <span class="c" data-tip="Visits" title="Visits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="p-v">–</span></span>
@@ -148,6 +157,14 @@ body{{margin-top:0}}
 addEventListener('tdko-stats-shown',function(){{ try{{ if(S.data) draw(); }}catch(e){{}} }});
 </script>
 <script>{script(sc)}</script>
+<script>{MENU_JS}
+/* Performance page: the menu replaces the light/dark button in the black bar (Training Ground first, owner 20 Dec 2026) */
+(function(){{ var tg=false; try{{ tg=!!localStorage.getItem('tdko-tester'); }}catch(e){{}} if(!tg) return;
+  var root=document.documentElement, tb=document.getElementById('themebtn'), signed=false; try{{ signed=!!localStorage.getItem('tdko-signed'); }}catch(e){{}}
+  var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signed?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
+  hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'; tb.parentNode.insertBefore(hm, tb.nextSibling); root.classList.add('tdko-menu');
+  tdkoMenu(hm,{{signed:signed, dark:function(){{ return root.getAttribute('data-tdko')==='dark'; }}, toggleTheme:function(){{ tb.click(); }}}}); }})();
+</script>
 </body></html>'''
 open(R + 'performance.html', 'w').write(page)
 print('built performance.html', len(page) // 1024, 'KB')

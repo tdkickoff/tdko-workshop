@@ -163,6 +163,47 @@ body{margin-top:0}
 .pbar .themebtn svg{width:11px;height:11px}
 .pbar .themebtn::before{content:'';position:absolute;inset:-8px}
 @media (max-width:380px){.pbar .counts{gap:9px;font-size:9.5px}.pbar{padding:6px 44px 6px 12px}}
+
+/* Menu button and panel (owner, 18 Dec 2026): replaces the account, animations and light/dark buttons in the header */
+.tdko-menu header.top .themebtn.in-head,.tdko-menu .wrap > .themebtn.in-head,.tdko-menu .accbtn{display:none!important}
+.menubtn{all:unset;box-sizing:border-box;position:relative;flex:none;width:clamp(24px,6.6vw,30px);height:clamp(24px,6.6vw,30px);border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.menubtn svg{width:clamp(13px,3.6vw,16px);height:clamp(13px,3.6vw,16px);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.menubtn::before{content:'';position:absolute;inset:-9px}
+.menubtn:hover,.menubtn.open{background:var(--ink);color:var(--bg)}
+.menubtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.menubtn.in::after{content:'';position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.menubtn .note{position:absolute;right:-6px;top:calc(100% + 14px);z-index:30;white-space:nowrap;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#06110B;padding:8px 11px;pointer-events:none}
+.menubtn .note::after{content:'';position:absolute;bottom:100%;right:12px;border:6px solid transparent;border-bottom-color:var(--accent)}
+.menubtn.hint{animation:accring 1.2s ease-out 3}
+@media (prefers-reduced-motion:reduce){.menubtn.hint{animation:none}}
+.wrap > .menubtn{position:absolute;top:16px;right:0;z-index:5;width:28px;height:28px}
+.tdkomenu{position:fixed;z-index:2147483000;width:min(280px,calc(100vw - 24px));background:var(--surface,var(--bg));color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.28);padding:6px 0;text-align:left}
+.tdkomenu[hidden]{display:none}
+.tdkomenu .mi{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 18px;font:600 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.tdkomenu .mi:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tdkomenu .mi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tdkomenu .mh .mi{font-size:14px;color:var(--accent)}
+.tdkomenu .ml{display:flex;align-items:center;gap:12px}
+.tdkomenu .ic{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.tdkomenu .mh .ic{opacity:1}
+.tdkomenu .sep{height:1px;background:var(--line);margin:6px 0}
+.tdkomenu .sw{position:relative;flex:none;width:34px;height:20px;border-radius:10px;background:var(--line);transition:background .15s}
+.tdkomenu .sw::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:transform .15s}
+.tdkomenu .sw.on{background:var(--accent)}.tdkomenu .sw.on::after{transform:translateX(14px)}
+.tdkomenu .socials{padding:8px 18px 6px;justify-content:flex-start}
+.socials{display:flex;justify-content:center;gap:18px}
+.soc{display:block;width:26px;height:26px;padding:4px;background:var(--ink);background-clip:content-box;-webkit-mask:var(--m) center/26px no-repeat;mask:var(--m) center/26px no-repeat;opacity:.85}
+.soc:hover{opacity:1;background-color:var(--accent)}
+.soc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.soc-fb{--m:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTkuMTAxIDIzLjY5MXYtNy45OEg2LjYyN3YtMy42NjdoMi40NzR2LTEuNThjMC00LjA4NSAxLjg0OC01Ljk3OCA1Ljg1OC01Ljk3OC40MDEgMCAuOTU1LjA0MiAxLjQ2OC4xMDNhOC42OCA4LjY4IDAgMCAxIDEuMTQxLjE5NXYzLjMyNWE4LjYyMyA4LjYyMyAwIDAgMC0uNjUzLS4wMzYgMjYuODA1IDI2LjgwNSAwIDAgMC0uNzMzLS4wMDljLS43MDcgMC0xLjI1OS4wOTYtMS42NzUuMzA5YTEuNjg2IDEuNjg2IDAgMCAwLS42NzkuNjIyYy0uMjU4LjQyLS4zNzQuOTk1LS4zNzQgMS43NTJ2MS4yOTdoMy45MTlsLS4zODYgMi4xMDMtLjI4NyAxLjU2NGgtMy4yNDZ2OC4yNDVDMTkuMzk2IDIzLjIzOCAyNCAxOC4xNzkgMjQgMTIuMDQ0YzAtNi42MjctNS4zNzMtMTItMTItMTJzLTEyIDUuMzczLTEyIDEyYzAgNS42MjggMy44NzQgMTAuMzUgOS4xMDEgMTEuNjQ3WiIvPjwvc3ZnPg==)}
+.soc-ig{--m:url(data:image/svg+xml;base64,PHN2ZyBhcmlhLWhpZGRlbj0idHJ1ZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjk1LjQyLDZjLTUzLjIsMi41MS04OS41MywxMS0xMjEuMjksMjMuNDgtMzIuODcsMTIuODEtNjAuNzMsMzAtODguNDUsNTcuODJTNDAuODksMTQzLDI4LjE3LDE3NS45MmMtMTIuMzEsMzEuODMtMjAuNjUsNjguMTktMjMsMTIxLjQyUzIuMywzNjcuNjgsMi41Niw1MDMuNDYsMy40Miw2NTYuMjYsNiw3MDkuNmMyLjU0LDUzLjE5LDExLDg5LjUxLDIzLjQ4LDEyMS4yOCwxMi44MywzMi44NywzMCw2MC43Miw1Ny44Myw4OC40NVMxNDMsOTY0LjA5LDE3Niw5NzYuODNjMzEuOCwxMi4yOSw2OC4xNywyMC42NywxMjEuMzksMjNzNzAuMzUsMi44NywyMDYuMDksMi42MSwxNTIuODMtLjg2LDIwNi4xNi0zLjM5Uzc5OS4xLDk4OCw4MzAuODgsOTc1LjU4YzMyLjg3LTEyLjg2LDYwLjc0LTMwLDg4LjQ1LTU3Ljg0Uzk2NC4xLDg2Miw5NzYuODEsODI5LjA2YzEyLjMyLTMxLjgsMjAuNjktNjguMTcsMjMtMTIxLjM1LDIuMzMtNTMuMzcsMi44OC03MC40MSwyLjYyLTIwNi4xN3MtLjg3LTE1Mi43OC0zLjQtMjA2LjEtMTEtODkuNTMtMjMuNDctMTIxLjMyYy0xMi44NS0zMi44Ny0zMC02MC43LTU3LjgyLTg4LjQ1Uzg2Miw0MC44Nyw4MjkuMDcsMjguMTljLTMxLjgyLTEyLjMxLTY4LjE3LTIwLjctMTIxLjM5LTIzUzYzNy4zMywyLjMsNTAxLjU0LDIuNTYsMzQ4Ljc1LDMuNCwyOTUuNDIsNm01Ljg0LDkwMy44OGMtNDguNzUtMi4xMi03NS4yMi0xMC4yMi05Mi44Ni0xNy0yMy4zNi05LTQwLTE5Ljg4LTU3LjU4LTM3LjI5cy0yOC4zOC0zNC4xMS0zNy41LTU3LjQyYy02Ljg1LTE3LjY0LTE1LjEtNDQuMDgtMTcuMzgtOTIuODMtMi40OC01Mi42OS0zLTY4LjUxLTMuMjktMjAycy4yMi0xNDkuMjksMi41My0yMDJjMi4wOC00OC43MSwxMC4yMy03NS4yMSwxNy05Mi44NCw5LTIzLjM5LDE5Ljg0LTQwLDM3LjI5LTU3LjU3czM0LjEtMjguMzksNTcuNDMtMzcuNTFjMTcuNjItNi44OCw0NC4wNi0xNS4wNiw5Mi43OS0xNy4zOCw1Mi43My0yLjUsNjguNTMtMywyMDItMy4yOXMxNDkuMzEuMjEsMjAyLjA2LDIuNTNjNDguNzEsMi4xMiw3NS4yMiwxMC4xOSw5Mi44MywxNywyMy4zNyw5LDQwLDE5LjgxLDU3LjU3LDM3LjI5czI4LjQsMzQuMDcsMzcuNTIsNTcuNDVjNi44OSwxNy41NywxNS4wNyw0NCwxNy4zNyw5Mi43NiwyLjUxLDUyLjczLDMuMDgsNjguNTQsMy4zMiwyMDJzLS4yMywxNDkuMzEtMi41NCwyMDJjLTIuMTMsNDguNzUtMTAuMjEsNzUuMjMtMTcsOTIuODktOSwyMy4zNS0xOS44NSw0MC0zNy4zMSw1Ny41NnMtMzQuMDksMjguMzgtNTcuNDMsMzcuNWMtMTcuNiw2Ljg3LTQ0LjA3LDE1LjA3LTkyLjc2LDE3LjM5LTUyLjczLDIuNDgtNjguNTMsMy0yMDIuMDUsMy4yOXMtMTQ5LjI3LS4yNS0yMDItMi41M200MDcuNi02NzQuNjFhNjAsNjAsMCwxLDAsNTkuODgtNjAuMSw2MCw2MCwwLDAsMC01OS44OCw2MC4xTTI0NS43Nyw1MDNjLjI4LDE0MS44LDExNS40NCwyNTYuNDksMjU3LjIxLDI1Ni4yMlM3NTkuNTIsNjQzLjgsNzU5LjI1LDUwMiw2NDMuNzksMjQ1LjQ4LDUwMiwyNDUuNzYsMjQ1LjUsMzYxLjIyLDI0NS43Nyw1MDNtOTAuMDYtLjE4YTE2Ni42NywxNjYuNjcsMCwxLDEsMTY3LDE2Ni4zNCwxNjYuNjUsMTY2LjY1LDAsMCwxLTE2Ny0xNjYuMzQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yLjUgLTIuNSkiLz48L3N2Zz4=)}
+.soc-x{--m:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIxMjI3IiB2aWV3Qm94PSIwIDAgMTIwMCAxMjI3IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNNzE0LjE2MyA1MTkuMjg0TDExNjAuODkgMEgxMDU1LjAzTDY2Ny4xMzcgNDUwLjg4N0wzNTcuMzI4IDBIMEw0NjguNDkyIDY4MS44MjFMMCAxMjI2LjM3SDEwNS44NjZMNTE1LjQ5MSA3NTAuMjE4TDg0Mi42NzIgMTIyNi4zN0gxMjAwTDcxNC4xMzcgNTE5LjI4NEg3MTQuMTYzWk01NjkuMTY1IDY4Ny44MjhMNTIxLjY5NyA2MTkuOTM0TDE0NC4wMTEgNzkuNjk0NEgzMDYuNjE1TDYxMS40MTIgNTE1LjY4NUw2NTguODggNTgzLjU3OUwxMDU1LjA4IDExNTAuM0g4OTIuNDc2TDU2OS4xNjUgNjg3Ljg1NFY2ODcuODI4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==)}
+.soc-tt{--m:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyLjUzLjAyYzEuMzEtLjAyIDIuNjEtLjAxIDMuOTEtLjAyLjA4IDEuNTMuNjMgMy4wOSAxLjc1IDQuMTcgMS4xMiAxLjExIDIuNyAxLjYyIDQuMjQgMS43OXY0LjAzYy0xLjQ0LS4wNS0yLjg5LS4zNS00LjItLjk3LS41Ny0uMjYtMS4xLS41OS0xLjYyLS45My0uMDEgMi45Mi4wMSA1Ljg0LS4wMiA4Ljc1LS4wOCAxLjQtLjU0IDIuNzktMS4zNSAzLjk0LTEuMzEgMS45Mi0zLjU4IDMuMTctNS45MSAzLjIxLTEuNDMuMDgtMi44Ni0uMzEtNC4wOC0xLjAzLTIuMDItMS4xOS0zLjQ0LTMuMzctMy42NS01LjcxLS4wMi0uNS0uMDMtMS0uMDEtMS40OS4xOC0xLjkgMS4xMi0zLjcyIDIuNTgtNC45NiAxLjY2LTEuNDQgMy45OC0yLjEzIDYuMTUtMS43Mi4wMiAxLjQ4LS4wNCAyLjk2LS4wNCA0LjQ0LS45OS0uMzItMi4xNS0uMjMtMy4wMi4zNy0uNjMuNDEtMS4xMSAxLjA0LTEuMzYgMS43NS0uMjEuNTEtLjE1IDEuMDctLjE0IDEuNjEuMjQgMS42NCAxLjgyIDMuMDIgMy41IDIuODcgMS4xMi0uMDEgMi4xOS0uNjYgMi43Ny0xLjYxLjE5LS4zMy40LS42Ny40MS0xLjA2LjEtMS43OS4wNi0zLjU3LjA3LTUuMzYuMDEtNC4wMy0uMDEtOC4wNS4wMi0xMi4wN3oiLz48L3N2Zz4=)}
+
+.pbar .menubtn{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:1px solid #3A453F;color:#fff}
+.pbar .menubtn svg{width:12px;height:12px}
+.pbar .menubtn:hover,.pbar .menubtn.open{background:#fff;color:#0E1712}
+.tdko-menu .pbar .themebtn{display:none}
 </style></head><body>
 <div class="pbar"><span class="counts" id="pcounts">
 <span class="c" data-tip="Visits" title="Visits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="p-v">–</span></span>
@@ -638,5 +679,47 @@ addEventListener('tdko-stats-shown',function(){ try{ if(S.data) draw(); }catch(e
     const bd=v.built.split(/[- :]/); $('built').textContent=`Bank as of ${bd[2]}/${bd[1]} ${bd[3]}:${bd[4]} UK time (updates with every release).`;
   }
 })();
+</script>
+<script>
+/* The menu panel (owner, 18-20 Dec 2026), shared by every page and the Performance page (make_perf.py copies this block).
+   tdkoMenu(button, {signed, dark(), toggleTheme(), motOn(), toggleMot()}): the animations switch shows only when toggleMot is given. */
+window.tdkoMenu=function(hm,o){
+    var pf=location.pathname.replace(/^.*\//,''), pg=(document.title||'The Daily Kick Off')+(pf&&pf!=='index.html'?' ('+pf+')':'');
+  var rep='mailto:hello@tdko.app?subject='+encodeURIComponent('Problem on tdko.app: '+pg)+'&body='+encodeURIComponent('Page: '+pg+'\n\nWhat went wrong?\n\n');
+  var sm=document.createElement('div'); sm.className='tdkomenu'; sm.hidden=true; sm.setAttribute('role','dialog'); sm.setAttribute('aria-label','Menu');
+  /* menu icons (owner, 20 Dec 2026): small line icons in the mode tabs' style, not emoji */
+  var MI={acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', mot:'<path d="M3 8h11M3 12h15M3 16h9"/>', moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+    lb:'<path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z"/>', faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/>',
+    priv:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>', terms:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    rep:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>',
+    tg:'<path d="M9 4h6l4 16H5z"/><path d="M7.5 10h9M6.5 15h11M3 20h18"/>', perf:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+  var ico=function(k){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+MI[k]+'</svg>'; };
+  var lnk=function(h,tx,x,k){ return '<a class="mi" href="'+h+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="ml">'+(k?ico(k):'')+tx+'</span></a>'; };
+  var draw=function(){ var on=o.toggleMot?o.motOn():false, dk=o.dark();
+    sm.innerHTML='<div class="mh">'+lnk('account.html', o.signed?'Your account':'Sign in',0,'acc')+'</div>'
+      +(o.toggleMot?'<button type="button" class="mi tg" data-k="mot" aria-pressed="'+on+'"><span class="ml">'+ico('mot')+'Animations</span><i class="sw'+(on?' on':'')+'"></i></button>':'')
+      +'<button type="button" class="mi tg" data-k="theme" aria-pressed="'+dk+'"><span class="ml">'+ico('moon')+'Dark mode</span><i class="sw'+(dk?' on':'')+'"></i></button>'
+      +'<div class="sep"></div>'+lnk('leaderboards.html','Leaderboards',0,'lb')+lnk('faq.html','FAQ',0,'faq')+lnk('privacy.html','Privacy',0,'priv')+lnk('terms.html','Terms',0,'terms')
+      +lnk(rep,'Report a problem',1,'rep')+lnk('contact.html','Contact us',0,'mail')+'<div class="sep"></div>'+lnk('training-ground.html','Training Ground',0,'tg')+lnk('performance.html','Performance',0,'perf')
+      +'<div class="sep"></div><div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div>';
+    /* switches keep the menu open (redrawing swaps the button out, so stop the click reaching the close-on-outside handler); links close it (owner, 20 Dec 2026) */
+    [].forEach.call(sm.querySelectorAll('a.mi'),function(a){ a.addEventListener('click',function(){ close(); }); });
+    [].forEach.call(sm.querySelectorAll('.tg'),function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); (b.getAttribute('data-k')==='mot'?o.toggleMot:o.toggleTheme)(); draw(); var f=sm.querySelector('[data-k="'+b.getAttribute('data-k')+'"]'); if(f) f.focus(); }); }); };
+  var place=function(){ var r=hm.getBoundingClientRect(); sm.style.top=(r.bottom+8)+'px'; sm.style.right=Math.max(12, innerWidth-r.right)+'px'; };
+  var close=function(){ if(sm.hidden) return; sm.hidden=true; hm.setAttribute('aria-expanded','false'); hm.classList.remove('open'); };
+  var open=function(){ draw(); place(); sm.hidden=false; hm.setAttribute('aria-expanded','true'); hm.classList.add('open'); var f=sm.querySelector('.mi'); if(f) f.focus({preventScroll:true}); };
+  hm.addEventListener('click',function(e){ e.stopPropagation(); sm.hidden?open():close(); });
+  document.addEventListener('click',function(e){ if(e.isTrusted && !sm.hidden && !sm.contains(e.target) && !hm.contains(e.target)) close(); });   /* the switches click the hidden buttons in code: those clicks don't count */
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !sm.hidden){ close(); hm.focus(); } });
+  addEventListener('resize',function(){ if(!sm.hidden) place(); }); addEventListener('scroll',function(){ if(!sm.hidden) place(); },{passive:true});
+  document.body.appendChild(sm);
+};
+
+/* Performance page: the menu replaces the light/dark button in the black bar (Training Ground first, owner 20 Dec 2026) */
+(function(){ var tg=false; try{ tg=!!localStorage.getItem('tdko-tester'); }catch(e){} if(!tg) return;
+  var root=document.documentElement, tb=document.getElementById('themebtn'), signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signed?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
+  hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'; tb.parentNode.insertBefore(hm, tb.nextSibling); root.classList.add('tdko-menu');
+  tdkoMenu(hm,{signed:signed, dark:function(){ return root.getAttribute('data-tdko')==='dark'; }, toggleTheme:function(){ tb.click(); }}); })();
 </script>
 </body></html>
