@@ -1006,7 +1006,8 @@ header.top{margin-bottom:-6px}
 
   /* Menu (owner, 18 Dec 2026): one menu button replaces the account, animations and light/dark buttons in the header.
      Those buttons stay in the page, hidden, and the menu drives them, so their behaviour lives in one place. */
-  if(window.TDKO_TEST) /* Training Ground first (owner, 20 Dec 2026) */ try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  var TGM=!!window.TDKO_TEST; try{ TGM=TGM||!!localStorage.getItem('tdko-tester'); }catch(e){}
+  if(TGM) /* Training Ground first (owner, 20 Dec 2026); info pages have no TDKO_TEST, so the device flag counts too */ try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signedM?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
     hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     btn.parentNode.insertBefore(hm, btn.nextSibling); root.classList.add('tdko-menu');
@@ -1021,7 +1022,7 @@ header.top{margin-bottom:-6px}
         +'<button type="button" class="mi tg" data-k="mot" aria-pressed="'+on+'"><span>Animations</span><i class="sw'+(on?' on':'')+'"></i></button>'
         +'<button type="button" class="mi tg" data-k="theme" aria-pressed="'+dk+'"><span>Dark mode</span><i class="sw'+(dk?' on':'')+'"></i></button>'
         +'<div class="sep"></div>'+lnk('leaderboards.html','Leaderboards')+lnk('faq.html','FAQ')+lnk('privacy.html','Privacy')+lnk('terms.html','Terms')
-        +lnk(rep,'Report a problem',1)+lnk('contact.html','Contact us')
+        +lnk(rep,'Report a problem',1)+lnk('contact.html','Contact us')+'<div class="sep"></div>'+lnk('training-ground.html','Training Ground')+lnk('performance.html','Performance')
         +'<div class="sep"></div><div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div>';
       [].forEach.call(sm.querySelectorAll('.tg'),function(b){ b.addEventListener('click',function(){ (b.getAttribute('data-k')==='mot'?mb:btn).click(); draw(); var f=sm.querySelector('[data-k="'+b.getAttribute('data-k')+'"]'); if(f) f.focus(); }); }); };
     var place=function(){ var r=hm.getBoundingClientRect(); sm.style.top=(r.bottom+8)+'px'; sm.style.right=Math.max(12, innerWidth-r.right)+'px'; };
@@ -1077,6 +1078,8 @@ header.top{margin-bottom:-6px}
   var f=document.createElement('footer'); f.className='legal';
   f.innerHTML='<div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div><nav class="flinks" aria-label="Site links"><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a id="tdko-genrep" href="mailto:hello@tdko.app" target="_blank" rel="noopener">Report a problem</a><a href="training-ground.html">Training Ground</a><a href="performance.html">Performance</a></nav><p>© 2026 The Daily Kick Off. All rights reserved.<br>Not affiliated with any club, league or player.</p>';
   try{ var gr=f.querySelector('#tdko-genrep'), pf=location.pathname.replace(/^.*\//,''), pg=(document.title||'The Daily Kick Off')+(pf&&pf!=='index.html'?' ('+pf+')':''); gr.href='mailto:hello@tdko.app?subject='+encodeURIComponent('Problem on tdko.app: '+pg)+'&body='+encodeURIComponent('Page: '+pg+'\n\nWhat went wrong?\n\n'); }catch(e){}
+  /* with the menu, its links and socials live there; the foot keeps the copyright and the listing badges (owner, 20 Dec 2026; Training Ground first) */
+  if(document.querySelector('.menubtn')){ [].forEach.call(f.querySelectorAll('.socials,.flinks'),function(x){ x.remove(); }); }
   w.appendChild(f); var ls=document.getElementById('tdko-listed'); if(ls) f.appendChild(ls); })();   /* the Digivated badge sits in the page HTML below; this just moves it under the copyright line */
 </script>
 <script>
