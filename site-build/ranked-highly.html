@@ -998,12 +998,14 @@ header.top{margin-bottom:-6px}
         +'<div class="sep"></div>'+lnk('leaderboards.html','Leaderboards',0,'lb')+lnk('faq.html','FAQ',0,'faq')+lnk('privacy.html','Privacy',0,'priv')+lnk('terms.html','Terms',0,'terms')
         +lnk(rep,'Report a problem',1,'rep')+lnk('contact.html','Contact us',0,'mail')+'<div class="sep"></div>'+lnk('training-ground.html','Training Ground',0,'tg')+lnk('performance.html','Performance',0,'perf')
         +'<div class="sep"></div><div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div>';
-      [].forEach.call(sm.querySelectorAll('.tg'),function(b){ b.addEventListener('click',function(){ (b.getAttribute('data-k')==='mot'?mb:btn).click(); draw(); var f=sm.querySelector('[data-k="'+b.getAttribute('data-k')+'"]'); if(f) f.focus(); }); }); };
+      /* switches keep the menu open (redrawing swaps the button out, so stop the click reaching the close-on-outside handler); links close it (owner, 20 Dec 2026) */
+      [].forEach.call(sm.querySelectorAll('a.mi'),function(a){ a.addEventListener('click',function(){ close(); }); });
+      [].forEach.call(sm.querySelectorAll('.tg'),function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); (b.getAttribute('data-k')==='mot'?mb:btn).click(); draw(); var f=sm.querySelector('[data-k="'+b.getAttribute('data-k')+'"]'); if(f) f.focus(); }); }); };
     var place=function(){ var r=hm.getBoundingClientRect(); sm.style.top=(r.bottom+8)+'px'; sm.style.right=Math.max(12, innerWidth-r.right)+'px'; };
     var close=function(){ if(sm.hidden) return; sm.hidden=true; hm.setAttribute('aria-expanded','false'); hm.classList.remove('open'); };
     var open=function(){ draw(); place(); sm.hidden=false; hm.setAttribute('aria-expanded','true'); hm.classList.add('open'); var f=sm.querySelector('.mi'); if(f) f.focus({preventScroll:true}); };
     hm.addEventListener('click',function(e){ e.stopPropagation(); sm.hidden?open():close(); });
-    document.addEventListener('click',function(e){ if(!sm.hidden && !sm.contains(e.target)) close(); });
+    document.addEventListener('click',function(e){ if(e.isTrusted && !sm.hidden && !sm.contains(e.target) && !hm.contains(e.target)) close(); });   /* the switches click the hidden buttons in code: those clicks don't count */
     document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !sm.hidden){ close(); hm.focus(); } });
     addEventListener('resize',function(){ if(!sm.hidden) place(); }); addEventListener('scroll',function(){ if(!sm.hidden) place(); },{passive:true});
     document.body.appendChild(sm); if(window.tdkoHfit) tdkoHfit(); if(window.tdkoHeadPos) tdkoHeadPos(); }catch(e){}
