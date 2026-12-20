@@ -422,7 +422,8 @@ let S = load() || {started:false, shown:1, hints:[], wrong:[], over:false, won:f
 const used = () => S.wrong.length + (S.pass||0);
 /* Owner, 18 Dec 2026: you always get a guess at the final. A run of NR rounds allows NR guesses: each wrong one shows the next round,
    so the last guess is made with the final showing. Hints cut to 10 each so there are points left for it (worst case on 6 rounds: 100 - 50 - 30 = 20). */
-const NEWPTS = tdkoNewPts(), HINTC2 = 10, WRONGC = 10, MAXW = NR;
+const TGNEW = !!window.TDKO_TEST;   // Training Ground first (owner, 20 Dec 2026); players keep 20-point hints and 4 guesses until go-live
+const NEWPTS = tdkoNewPts(), HINTC2 = TGNEW ? 10 : 20, WRONGC = 10, MAXW = TGNEW ? NR : 4;
 const newPts = () => Math.max(0, 100 - HINTC2*S.hints.length - WRONGC*S.wrong.length - 10*(S.pass||0));
 const score = () => NEWPTS ? (S.won ? newPts() : 0) : S.won ? Math.max(10, 100 - 10*(S.shown-1) - 10*S.hints.length) : 0;
 const live = () => NEWPTS ? newPts() : Math.max(10, 100 - 10*(S.shown-1) - 10*S.hints.length);
@@ -454,7 +455,7 @@ function intro(){
       <li><span>Route</span>The run starts with the first round. Each new round brings you closer to the final</li>
       <li><span>Guess</span>Name the winners. A wrong guess shows the next round</li>
       <li><span>Hints</span>Competition, year and final score, if you need them${NEWPTS?`. ${HINTC2} points each`:''}</li>
-      <li><span>Score</span>${NEWPTS?`You start on 100. Each wrong guess, or showing the next round yourself, costs ${WRONGC} and shows the next round. You always get a guess at the final: miss that and it's over`:'100 off the first round. Each extra round or hint costs 10. Five wrong guesses and it\'s over'}</li>
+      <li><span>Score</span>${NEWPTS?`You start on 100. Each wrong guess, or showing the next round yourself, ${TGNEW ? `costs ${WRONGC} and shows the next round. You always get a guess at the final: miss that and it's over` : `costs ${WRONGC} and uses a guess. ${MAXW} used, or 0 points, and it's over`}`:'100 off the first round. Each extra round or hint costs 10. Five wrong guesses and it\'s over'}</li>
     </ul>
     <button class="btn" id="go">Start the run</button>
   </div></section>`;

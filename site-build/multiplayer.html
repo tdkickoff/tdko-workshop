@@ -396,7 +396,7 @@ body:not([data-mp="tv"]) main{padding-bottom:4px !important}
 .cax .flash b{font-family:var(--f-display);font-weight:900;font-stretch:70%;font-size:34px;line-height:1;text-transform:uppercase}
 .cax .flash.ok b{color:var(--accent)}
 .cax .flash.no b{color:var(--bad)}
-.cax .flash p{margin:0;font-size:17px}</style></head><body data-mp="phone"><div class="wrap"><div class="top"><a href="./">← The Daily Kick Off</a></div><main id="mp"></main></div><script src="/mp.js?v=b521481b"></script><!--tdko-chrome-->
+.cax .flash p{margin:0;font-size:17px}</style></head><body data-mp="phone"><div class="wrap"><div class="top"><a href="./">← The Daily Kick Off</a></div><main id="mp"></main></div><script src="/mp.js?v=c19c3231"></script><!--tdko-chrome-->
 <style>
 /* pop-up note (TDKO Pro, coming-soon features): one style everywhere */
 .prosheet{position:fixed;inset:0;z-index:80;background:rgba(6,12,35,.55);display:grid;place-items:center;padding:16px}
@@ -508,7 +508,7 @@ header.top .themebtn.in-head.floating,.wrap > .themebtn.floating{position:absolu
 .menubtn.hint{animation:accring 1.2s ease-out 3}
 @media (prefers-reduced-motion:reduce){.menubtn.hint{animation:none}}
 .wrap > .menubtn{position:absolute;top:16px;right:0;z-index:5;width:28px;height:28px}
-.tdkomenu{position:fixed;z-index:60;width:min(280px,calc(100vw - 24px));background:var(--surface,var(--bg));color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.28);padding:6px 0;text-align:left}
+.tdkomenu{position:fixed;z-index:2147483000;width:min(280px,calc(100vw - 24px));background:var(--surface,var(--bg));color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.28);padding:6px 0;text-align:left}
 .tdkomenu[hidden]{display:none}
 .tdkomenu .mi{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 18px;font:600 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 .tdkomenu .mi:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
@@ -698,7 +698,7 @@ header.top{margin-bottom:-6px}
 
   /* Menu (owner, 18 Dec 2026): one menu button replaces the account, animations and light/dark buttons in the header.
      Those buttons stay in the page, hidden, and the menu drives them, so their behaviour lives in one place. */
-  try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  if(window.TDKO_TEST) /* Training Ground first (owner, 20 Dec 2026) */ try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signedM?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
     hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     btn.parentNode.insertBefore(hm, btn.nextSibling); root.classList.add('tdko-menu');

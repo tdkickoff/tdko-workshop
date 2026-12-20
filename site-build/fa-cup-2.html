@@ -285,7 +285,7 @@ function tdkoPctFill(gid, day, score){
 }
 /* All-time percentile (owner, 18 Dec 2026): free accounts and Pro only; guests see today's. Added under today's line, before the leaderboard line. */
 function tdkoAllTimeLine(el, gid){ let signed=false; try{ signed=!!localStorage.getItem('tdko-signed'); }catch(e){}
-  if(!signed) return; const slot=document.createElement('div'); slot.className='tdko-at'; el.appendChild(slot);
+  if(!signed || !window.TDKO_TEST) return; /* Training Ground first (owner, 20 Dec 2026) */ const slot=document.createElement('div'); slot.className='tdko-at'; el.appendChild(slot);
   (window.tdkoSynced||Promise.resolve()).then(()=>fetch(`/api/score?alltime=1&game=${gid}`,{credentials:'same-origin'})).then(r=>r.ok?r.json():null)
     .then(o=>{ if(!o) return slot.remove();
       slot.innerHTML = o.beat==null ? (o.plays<3 ? 'Your all-time percentile shows after 3 plays.' : 'Your all-time percentile shows once 10 signed-in players qualify.')
@@ -1036,7 +1036,7 @@ header.top{margin-bottom:-6px}
 
   /* Menu (owner, 18 Dec 2026): one menu button replaces the account, animations and light/dark buttons in the header.
      Those buttons stay in the page, hidden, and the menu drives them, so their behaviour lives in one place. */
-  try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
+  if(window.TDKO_TEST) /* Training Ground first (owner, 20 Dec 2026) */ try{ var ab0=document.querySelector('a.accbtn'), signedM=false; try{ signedM=!!localStorage.getItem('tdko-signed'); }catch(e){}
     var hm=document.createElement('button'); hm.type='button'; hm.className='menubtn'+(signedM?' in':''); hm.setAttribute('aria-label','Menu'); hm.setAttribute('aria-haspopup','true'); hm.setAttribute('aria-expanded','false');
     hm.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     btn.parentNode.insertBefore(hm, btn.nextSibling); root.classList.add('tdko-menu');
