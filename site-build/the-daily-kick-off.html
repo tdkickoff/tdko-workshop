@@ -155,6 +155,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .fx.open .stk,.fx.done .stk{color:var(--on)}
 .lbl{align-self:flex-start;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px;margin-top:2px}
 .fx .fmt{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.fx .lvl{display:block;margin-top:8px;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.fx.open .lvl,.fx.done .lvl{color:var(--on)}
 .fx .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fx.soon .info,.fx.soon .logo{opacity:.55}
 .fx.soon .btn{opacity:.35;cursor:default;pointer-events:none}
@@ -900,22 +902,23 @@ function tdkoStreakCard(gid){
     ${note}</div></section>`;
 }
 </script>
+<script src="live/difficulty.js"></script><script src="live/tiki-stat-days.js"></script>
 <script>
 (function(){
 const LAUNCH = Date.UTC(2026,10,16);   // SOFT LAUNCH: Mon 16 Nov 2026 is No. 1 (months count from 0). Before that date every day plays No. 1
 /* 'New' label: shown from a game's start date until its newUntil date. Set SOFT_LAUNCH_ENDS (YYYY-MM-DD) when soft launch is over; null keeps it showing. */
 const SOFT_LAUNCH_ENDS = '2026-11-30';   // soft launch runs 16-29 Nov; the world launch starts Mon 30 Nov
 const GAMES_ALL = [
-  {id:'fast-break',       a:'Fast',      b:'Break',  file:'fast-break.html',       desc:'On the clock twenty quick-fire questions.', fmt:'20 questions · Speed quiz'},
-  {id:'counter-attack',   a:'Counter',   b:'Attack', file:'counter-attack.html',   desc:'Ten hard questions, read out fast. Ten seconds to answer each.', fmt:'10 questions · Tap to answer', from:'2026-12-14', newUntil:'2026-12-21', teaser:true},   // teaser: shown in its own place before its start date, Kick off opens a coming-soon note
+  {id:'fast-break',       a:'Fast',      b:'Break',  file:'fast-break.html',       desc:'Twenty quick-fire questions, on the clock. Harder as they go.', fmt:'20 questions · Speed quiz'},
+  {id:'counter-attack',   a:'Counter',   b:'Attack', file:'counter-attack.html',   desc:'Ten hard questions. Ten seconds to answer each. Knowledge required.', fmt:'10 questions · Tap to answer', from:'2026-12-14', newUntil:'2026-12-21', teaser:true},   // teaser: shown in its own place before its start date, Kick off opens a coming-soon note
   {id:'whos-that-baller', a:"Who's That",b:'Baller', file:'whos-that-baller.html', desc:'Name the mystery footballer from his career file.', fmt:'Guess the player · 10 clues'},
-  {id:'clean-sweep',      a:'Clean',     b:'Sweep',  file:'clean-sweep.html',      desc:'One list of footballers. Name them all before the clock runs out.', fmt:'Name 10, 15 or 20 · Against the clock', from:'2026-11-23', newUntil:SOFT_LAUNCH_ENDS},
+  {id:'clean-sweep',      a:'Clean',     b:'Sweep',  file:'clean-sweep.html',      desc:'Name everyone on the list before the time runs out.', fmt:'Name 10, 15 or 20 · Against the clock', from:'2026-11-23', newUntil:SOFT_LAUNCH_ENDS},
   {id:'cup-run',          a:'Cup',       b:'Run',    file:'cup-run.html',          desc:'Every team they beat on the way to the trophy. Who lifted it?', fmt:'Guess the winners · 5 lives', from:'2026-11-23', newUntil:SOFT_LAUNCH_ENDS},
   {id:'squad-goals',      a:'Squad',     b:'Goals',  file:'squad-goals.html',      desc:'Name this famous football XI.', fmt:'Guess 11 players · 5 hints'},
-  {id:'link-up-play',     a:'Link Up',   b:'Play',   file:'link-up-play.html',     desc:'Five footballers, each linked to the next.', fmt:'Guess 5 player connections · 5 lives'},
+  {id:'link-up-play',     a:'Link Up',   b:'Play',   file:'link-up-play.html',     desc:'Five footballers, each linked to the next. Do you know your connections?', fmt:'Guess 5 player connections · 5 lives'},
   {id:'in-the-mixer',     a:'In The',    b:'Mixer',  file:'in-the-mixer.html',     desc:"Unscramble the footballer's name before you're sent off.", fmt:'1 anagram · 3 lives'},
   {id:'offside',          a:'Off',       b:'side',   file:'offside.html',          desc:"Eight footballers belong together. Spot the one who's offside.", fmt:'Guess the odd one out · 3 lives', join:true},
-  {id:'top-four',         a:'Top',       b:'Four',   file:'top-four.html',         desc:'Rank four footballers before the clock runs your points down.', fmt:'Rank 4 · Against the clock', newUntil:'2026-11-23'},
+  {id:'top-four',         a:'Top',       b:'Four',   file:'top-four.html',         desc:'Rank all four before the clock runs your points down.', fmt:'Rank 4 · Against the clock', newUntil:'2026-11-23'},
   {id:'tiki-taka-toe',    a:'Tiki-Taka-',b:'Toe',    file:'tiki-taka-toe.html',    desc:'Fill the grid with footballers who fit each row and column.', fmt:'Guess 9 players · 5 lives'},   // paused (user, 23 Nov 2026) until new grids are ready
   {id:'shirt-swap',       a:'Shirt',     b:'Swap',   file:'shirt-swap.html',       desc:'Guess the surname on the back of the shirt.', fmt:'Guess the player · 3 modes · 6 lives'},
   {id:'ranked-highly',    a:'Ranked',    b:'Highly', file:'ranked-highly.html',    desc:'Higher or lower? Five right calls in a row to be ranked highly.', fmt:'Higher or lower · 5 calls', from:'2026-11-19', newUntil:SOFT_LAUNCH_ENDS},
@@ -961,6 +964,11 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const stk = id => { const s=tdkoStreak(id); if(!s.best) return '';
   return `<span class="stk${s.cur?' on':''}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1C6 4 2 5.5 2 9a4 4 0 0 0 8 0c0-2-1-3-2-4 0 1.5-.8 2.5-1.6 2.5C7 5.5 7 3 6 1Z"/></svg>Streak ${s.cur} · Best ${s.best}</span>`; };
 /* leaderboard link on each daily panel: straight to that game's board when signed in, otherwise to sign in first */
+/* today's difficulty, bottom left of each panel (owner, 21 Dec 2026): from live/difficulty.js (build.py, from the schedule).
+   Tiki-Taka-Toe stats-grid days have no label: that grid isn't in the schedule. */
+const lvl = id => { const d=new Date(), k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  if(id==='tiki-taka-toe' && (window.TIKI_STAT_DAYS||[]).includes(k)) return '';
+  const v=((window.TDKO_DIFF||{})[k]||{})[id]; return v ? `<span class="lvl">${esc(v)}</span>` : ''; };
 const lbl = id => { if(!window.TDKO_ACC) return `<a class="lbl" href="leaderboards.html" data-soon="lb">Leaderboard ▸</a>`;   // before Mon 14 Dec: a coming-soon note
   let s=false; try{ s=!!localStorage.getItem('tdko-signed'); }catch(e){}
   return `<a class="lbl" href="${s?'leaderboards.html':'account.html'}?game=${id}">Leaderboard ▸</a>`; };
@@ -980,7 +988,7 @@ function render(){
   document.getElementById('hint').textContent = '';   // the count on the left already shows when all are done
   document.getElementById('fixtures').innerHTML = GAMES.map(g=>{ const s=status(g.id), gave=s==='done'&&st[g.id].gaveUp;
     return `<li class="fx ${s}">
-      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${stk(g.id)}${lbl(g.id)}</div>
+      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${stk(g.id)}${lbl(g.id)}${lvl(g.id)}</div>
       <div class="side">${s==='ready'?'':`<span class="badge ${s}">${BADGE[s]}</span>`}${gave?'<span class="badge gave">Gave up</span>':''}<a class="btn" href="${g.file}">${CTA[s]}</a></div>
     </li>${g.id==='fast-break' ? SOON.filter(x=>x.teaser).map(soonLi).join('') : ''}`; }).join('') + SOON.filter(x=>!x.teaser).map(soonLi).join('');
   document.querySelectorAll('#ng,.ngw').forEach(e=>e.textContent=NWC);   // every game on the list today, counting any that are resting

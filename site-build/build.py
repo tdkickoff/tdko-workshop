@@ -38,6 +38,7 @@ def tiki_stat_grids(test=None):
     days = sorted((_dt.date(2026, 11, 16) + _dt.timedelta(days=json.load(open(f))['no'] - 1)).isoformat()
                   for f in glob.glob('/home/claude/bank/stats/grids/*.json') if json.load(open(f))['status'] == 'approved')
     os.makedirs(f'{ROOT}/live', exist_ok=True); open(f'{ROOT}/live/tiki-stat-days.js', 'w').write('window.TIKI_STAT_DAYS = ' + json.dumps(days) + ';\n')
+
     return '/* Tiki-Taka-Toe stats grids: bank/stats/make_grid.py */\nwindow.TDKO_STATGRIDS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
 def trim_stat_grid(g):
     keys = {c[1] for c in g['c']}
@@ -141,3 +142,21 @@ _h, _n = _re.subn(r"<!--tdko-chrome-->.*?<!--/tdko-chrome-->\n", lambda m: open(
 assert _n == 1
 open(ROOT+'/the-daily-kick-off.html','w').write(_h)
 print('menu footer refreshed')
+
+# Today's difficulty on each home-page panel (owner, 21 Dec 2026), from the bank's schedule: one label per game per day.
+# Fast Break runs Easy to Hard in order, so it says so; a game whose day mixes levels (Counter Attack) shows the range.
+def _difficulty():
+    import sqlite3, datetime
+    db = '/home/claude/db/tdko.db'
+    if not os.path.exists(db): return
+    c = sqlite3.connect(db); names = {r[0]: r[2] for r in c.execute('SELECT * FROM dim_difficulty')}
+    since = (datetime.date.today() - datetime.timedelta(days=2)).strftime('%Y%m%d')
+    out = {}
+    for dk, slug, ds in c.execute("""SELECT s.date_key, g.slug, group_concat(q.difficulty_id) FROM fact_schedule s JOIN dim_game g ON g.game_id = s.game_id
+                                     JOIN fact_question q USING(question_id) WHERE s.date_key >= ? GROUP BY 1, 2""", (int(since),)):
+        lv = sorted({int(x) for x in (ds or '').split(',') if x})
+        if not lv: continue
+        lab = 'Gets harder as you go' if slug == 'fast-break' else names[lv[0]] if len(lv) == 1 else f'{names[lv[0]]} to {names[lv[-1]].lower()}'
+        d = str(dk); out.setdefault(f'{d[:4]}-{d[4:6]}-{d[6:]}', {})[slug] = lab
+    open(f'{ROOT}/live/difficulty.js', 'w').write('window.TDKO_DIFF = ' + json.dumps(out, separators=(',', ':')) + ';\n')
+_difficulty()
