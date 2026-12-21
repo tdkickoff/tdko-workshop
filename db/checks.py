@@ -8,10 +8,10 @@ c=sqlite3.connect(os.environ.get('TDKO_DB','/home/claude/db/tdko.db')); bad=0
 # days before a game went public were never shown, so they don't count as a use
 FROM={'ranked-highly':'2026-11-19','clean-sweep':'2026-11-23','cup-run':'2026-11-23'}
 c.execute('CREATE TEMP TABLE live_from(slug TEXT PRIMARY KEY, d TEXT)'); c.executemany('INSERT INTO live_from VALUES(?,?)',FROM.items())
-print('1. Reuse within 8 weeks')
+print('1. Reuse too soon (Fast Break 6 weeks, other games 6 months: scheduler.GAP)')
 for r in c.execute('''SELECT g.name, q.answer, a.date, b.date FROM fact_schedule s1 JOIN fact_schedule s2 ON s1.question_id=s2.question_id AND s1.date_key<s2.date_key
     JOIN dim_date a ON a.date_key=s1.date_key JOIN dim_date b ON b.date_key=s2.date_key JOIN fact_question q ON q.question_id=s1.question_id JOIN dim_game g ON g.game_id=s1.game_id
-    WHERE julianday(b.date)-julianday(a.date) < 56 AND a.date >= COALESCE((SELECT d FROM live_from WHERE slug=g.slug),'2026-11-16')'''): bad+=1; print('  ',r)
+    WHERE julianday(b.date)-julianday(a.date) < (CASE g.slug WHEN 'fast-break' THEN 42 ELSE 182 END) AND a.date >= COALESCE((SELECT d FROM live_from WHERE slug=g.slug),'2026-11-16')'''): bad+=1; print('  ',r)
 print('2. Same-day answer clash (small-pool games)')
 for r in c.execute('''WITH x AS (SELECT s.date_key, g.slug, p.name FROM fact_schedule s JOIN dim_game g USING(game_id) JOIN bridge_question_player b ON b.question_id=s.question_id
       JOIN dim_player p USING(player_id) WHERE b.role IN ('answer','in_list') AND g.slug IN ('whos-that-baller','in-the-mixer','shirt-swap','offside','top-four'))
@@ -52,7 +52,7 @@ def tiki_always_finishable():
 if not tiki_always_finishable(): bad += 1
 def fast_break_rules():
     """Every Fast Break day from today on keeps the rules (owner, 21 Dec 2026, after 21-31 Dec went out at 15/4/1 with 12
-    'which country' questions a day): 20 questions, 10 easy / 9 medium / 1 hard in that order, at most 3 of one question
+    'which country' questions a day): 20 questions, 10 easy / 9 medium / 1 hard in that order (or a near fallback in FB_MIXES when a level is short), at most 3 of one question
     type, 2 of one shape and 3 on one competition, and no answer twice in a day."""
     import datetime, collections, scheduler as M
     c2 = M.connect(M.DB); b = M.Bank(c2); today = datetime.date.today(); probs = []
@@ -65,7 +65,7 @@ def fast_break_rules():
         ans = collections.Counter(q['answer'].lower() for q in qs); order = ''.join(q['diff'] for q in qs)
         why = []
         if len(qs) != 20: why.append(f'{len(qs)} questions')
-        if (lv['e'], lv['m'], lv['h']) != (10, 9, 1): why.append(f"mix {lv['e']}/{lv['m']}/{lv['h']} (should be 10/9/1)")
+        if (lv['e'], lv['m'], lv['h']) not in M.FB_MIXES: why.append(f"mix {lv['e']}/{lv['m']}/{lv['h']} (aim 10/9/1; allowed fallbacks: scheduler.FB_MIXES)")
         if order != ''.join(sorted(order, key='emh'.index)): why.append('not easy -> medium -> hard')
         if fam and fam.most_common(1)[0][1] > M.FB_SAME_FAMILY: why.append(f'{fam.most_common(1)[0][1]} x {fam.most_common(1)[0][0]}')
         if shp and shp.most_common(1)[0][1] > M.FB_SAME_SHAPE: why.append(f'{shp.most_common(1)[0][1]} of one shape')

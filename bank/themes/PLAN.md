@@ -1,3 +1,5 @@
+> **How to read this file (21 Dec 2026):** sections that record progress on a date (e.g. "Week No. 29–35 content: progress", "22 Nov: …", "23 Nov evening …", "awaiting go live", "paused on usage limit") are HISTORY, kept for the record, not current rules or open work. Where anything here differs from CLAUDE.md, CLAUDE.md wins.
+
 # 2027 themes: agreed 11 Nov 2026
 Scope: the 2026/27 season only (Jan–Jun 2027). August onwards to be planned next year. No women's puzzles for now. Gold Cup removed.
 
@@ -10,7 +12,7 @@ International windows (22–30 Mar, 7–15 Jun): ONLY the days England play. Fix
 Rules
 - Tag every puzzle with its competition(s): fa-cup, league-cup, ucl, intl, afcon (retro-tag No. 1–28).
 - Non-themed days hold back a competition's material ahead of its themed days.
-- Reuse: allowed, but never within 6 months, and never twice in the same competition run. Keep a "last used" log; weekly checks block anything too recent.
+- Reuse: allowed, never within 6 months for most games (Fast Break: 6 weeks, owner 15 Dec 2026), and never twice in the same competition run. Keep a "last used" log; weekly checks block anything too recent.
 - Flag themed weeks in advance in the weekly review.
 
 Game ideas
@@ -161,7 +163,7 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 - Naming the stadium or city of a final = Hard.
 - AFCON / Asian Cup questions = Hard (at least medium-hard).
 - Anything pre-1990 = medium-to-hard, never Easy.
-- Days can carry more than one Hard; each day = 20, ordered easy → medium → hard.
+- Each day = 20, ordered easy → medium → hard. Superseded 21 Dec 2026 (owner): aim 10/9/1, small fallback only when a level is short (CLAUDE.md, Fast Break).
 - Fast Break No. 29–35 approved 20 Nov (140 Qs, bank/fb2/week29_days.json); Toffees + Cottagers dropped as repeats.
 
 ## Week No. 29–35 content: progress (20 Nov, paused on usage limit)
@@ -190,7 +192,7 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 - 23 Nov: Tiki-Taka-Toe data gap: 990/1196 players are 'partial' (clubs only from honours lists) so club x club/league/country squares can't confirm correct answers. Fixed 6 named players via bank/tiki/careers.json (live). PARKED by user (thinking through mechanics; "there may be an easier solution"). Options discussed: research full careers (helpers or batches) or rule that every square has a closed-list axis. Don't start without the user.
 - 23 Nov: BANK IS MASTER (branch preview/bank-master, awaiting go live). db/export.py builds daily data from tdko.db (identical to the old files); bank/final/inject.py now reads the bank; db/bank.py adds puzzles (never wipes); db/checks.py = 8-week reuse, same-day clash, gaps; db/restore.py rebuilds tdko.db from functions/api/bank/_seed.js; db/load.py is a guarded one-off migration.
 - 23 Nov: Fast Break gap-filling (user idea: same question shape for every year since 1990). bank/fbgap: classify.py (coverage map, ~850 gaps), finals.py (sourced finals data), make_batch1.py -> batch1.json (349 Qs: FA Cup, League Cup, UCL, UEL; winner/runner-up/FA Cup manager/venue). Sign-off artifact MK5LsLn2JKVXsPG6VEEyRS. Next batches: PL champions/runners-up/managers, Golden Boot, PFA, Ballon d'Or, World Cup/Euros/Copa/AFCON gaps, UCL managers (needs source).
-- 23 Nov: AUTO-SCHEDULING agreed (user): approve questions ONCE into the bank; db/scheduler.py picks days by rule. Rules: reuse gap FB 56 days, every other game 182 days (6 months); FB mix 15E/4M/1H from No. 36 (easy first); same-day small-pool clash; FB one question per final/tournament a day, no repeated answer, max 2 of the same shape a day; days filled in order, stops and reports when stock runs out. --stock shows shortfall.
+- 23 Nov: AUTO-SCHEDULING agreed (user): approve questions ONCE into the bank; db/scheduler.py picks days by rule. Rules (superseded 15 Dec 2026: Fast Break gap now 42 days): reuse gap FB 56 days, every other game 182 days (6 months); FB mix 15E/4M/1H from No. 36 (easy first); same-day small-pool clash; FB one question per final/tournament a day, no repeated answer, max 2 of the same shape a day; days filled in order, stops and reports when stock runs out. --stock shows shortfall.
 - 23 Nov: Finals batch (349) APPROVED and added to the bank as reserve (commit on preview/bank-master). Site files now carry only scheduled questions (reserve stays private). D1 copy needs a reload (?reset=1) after go live; not urgent (only lobbies use D1).
 - Stock needed for hands-off scheduling: FB E 840 (have 388), M 224 (426), H 56 (239). Other games 182 each (have 22-34); Shirt Swap 182 per length.
 - 23 Nov: Easy gap-fill batch2 (bank/fbgap/batch2_data.py, make_batch2.py -> batch2.json, 192 Qs: 62 E / 111 M / 19 H) on sign-off artifact D1qiSKaF6wTQd9WX94asqS. Generic sign-off builder: bank/fbgap/signoff.py. Ballon d'Or list page wouldn't load (skip until a source works). Easy is the bottleneck for 15/4/1 (needs 840 E in 8 weeks).

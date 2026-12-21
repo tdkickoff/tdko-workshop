@@ -17,7 +17,10 @@ import os
 DB = os.environ.get('TDKO_DB', '/home/claude/db/tdko.db')
 LAUNCH = datetime.date(2026, 11, 16)
 GAP = collections.defaultdict(lambda: 182, {'fast-break': 42})   # Fast Break 6 weeks (owner, 15 Dec 2026: November questions may come back)
-FB_MIX = {'e': 10, 'm': 9, 'h': 1}   # 10 easy, 9 medium, 1 hard: the Fast Break rule (was wrongly 15/4/1 for 21-31 Dec; fixed 21 Dec 2026)
+FB_MIX = {'e': 10, 'm': 9, 'h': 1}   # 10 easy, 9 medium, 1 hard: the Fast Break aim (was wrongly 15/4/1 for 21-31 Dec; fixed 21 Dec 2026)
+# Fallback (owner, 21 Dec 2026): if one level is short in the bank, move a few questions to a level that isn't, never more than
+# 3 away from the aim, and NEVER relax the variety caps. Tried in this order, closest to 10/9/1 first; the check accepts any of them.
+FB_MIXES = [(10, 9, 1), (9, 10, 1), (11, 8, 1), (8, 11, 1), (10, 8, 2), (9, 9, 2), (12, 7, 1), (7, 12, 1), (8, 10, 2), (11, 7, 2)]
 FB_MIX_FROM = 36
 SMALL_POOL = {'whos-that-baller', 'in-the-mixer', 'shirt-swap', 'offside', 'top-four'}
 SLOTS = {'shirt-swap': [5, 6, 7]}
@@ -109,8 +112,15 @@ class Bank:
         rnd.shuffle(pool); pool.sort(key=lambda q: self.last_used(q['id']))        # never used first, then longest unused
         taken = self.day_players(no, game) if game in SMALL_POOL else set()
         if game == 'fast-break':
-            mix = FB_MIX if no >= FB_MIX_FROM else None
-            if mix is None: return None, 'before No. %d the Fast Break mix was set by hand' % FB_MIX_FROM
+            if no < FB_MIX_FROM: return None, 'before No. %d the Fast Break mix was set by hand' % FB_MIX_FROM
+            why = None
+            for e, m, h in FB_MIXES:
+                got, why = self._fb_day(pool, {'e': e, 'm': m, 'h': h}, keep)
+                if got: return got, None
+            return None, why
+        return self._other_day(game, pool, taken)
+
+    def _fb_day(self, pool, mix, keep):
             chosen, finals, answers, shapes, fams, comps = [], set(), set(), collections.Counter(), collections.Counter(), collections.Counter()
             def take(q):
                 chosen.append(q); answers.add(q['answer'].lower()); shapes[q['shape']] += 1; fams[q['family']] += 1
@@ -132,6 +142,8 @@ class Bank:
             order = {'e': 0, 'm': 1, 'h': 2}
             chosen.sort(key=lambda q: order[q['diff']])    # easy first, hard last
             return [(i + 1, q['id']) for i, q in enumerate(chosen)], None
+
+    def _other_day(self, game, pool, taken):
         slots = SLOTS.get(game, [1]); out = []
         for s in slots:
             ok = [q for q in pool if (q['length'] == s if game == 'shirt-swap' else True)
