@@ -72,6 +72,10 @@ def fast_break_rules():
         if comp and comp.most_common(1)[0][1] > M.FB_SAME_COMP: why.append(f'{comp.most_common(1)[0][1]} on {comp.most_common(1)[0][0]}')
         if ans and ans.most_common(1)[0][1] > 1: why.append(f'answer twice: {ans.most_common(1)[0][0]}')
         if why: probs.append(f'No. {no}: ' + '; '.join(why))
+    days = b.days['fast-break']
+    for lo in range(start + 1, max(days) - 5):                  # weekly rule: one shape on at most FB_SHAPE_DAYS days in any 7 (windows from tomorrow)
+        cnt = collections.Counter(s for d in range(lo, lo + 7) for s in {b.q[q]['shape'] for _, q in days.get(d, []) if b.q[q]['shape'] != ('other', 'other')})
+        if cnt and cnt.most_common(1)[0][1] > M.FB_SHAPE_DAYS: probs.append(f'No. {lo}-{lo+6}: {cnt.most_common(1)[0][0]} on {cnt.most_common(1)[0][1]} days')
     print('Fast Break days breaking the rules:', 'none' if not probs else len(probs))
     for p_ in probs: print('  ', p_)
     return not probs

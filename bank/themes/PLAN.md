@@ -90,7 +90,7 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 # Fast Break variety rules (user, 17 Nov 2026), applied to every new batch
 - Keep the gradual difficulty (easy Q1-10, medium Q11-19, hard Q20), but make each day as varied as possible.
 - No more than 2 questions on one club, and no player appearing twice in a day (as subject or answer).
-- Each question format at most once a week (e.g. "Which country hosted the X World Cup?", "Who won Euro X?", "In which city are X based?").
+- Each question format on at most 3 days in any 7 (superseded the old 'once a week', owner 21 Dec 2026), e.g. "Which country hosted the X World Cup?", "Who won Euro X?", "In which city are X based?".
 - No answer that appeared in any game the day before (e.g. Top Four "Arsenal goals" then "Arsenal's record scorer" the next day).
 - Mix the topics each day: clubs, countries, grounds, managers, transfers, finals, records, awards, eras, and different leagues and countries.
 - The weekly check script flags anything that breaks these rules before the sign-off sheet goes out.

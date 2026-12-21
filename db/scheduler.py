@@ -27,6 +27,7 @@ SLOTS = {'shirt-swap': [5, 6, 7]}
 FB_SAME_SHAPE = 2   # Fast Break variety: at most 2 questions of the same shape a day (e.g. 'who won the FA Cup final')
 FB_SAME_FAMILY = 3  # ...and at most 3 of the same type of question a day (e.g. 'which country has X played for') (owner, 15 Dec 2026)
 FB_SAME_COMP = 3    # ...and at most 3 on one competition a day
+FB_SHAPE_DAYS = 3   # ...and one shape (e.g. 'in which city are X based') on at most 3 days in any 7 (owner, 21 Dec 2026: the practical form of 'each format once a week')
 import re
 _COMP=[('Champions League',r"champions league|european cup"),('Europa League',r"europa league|uefa cup"),("Cup Winners' Cup",r"cup winners"),('FA Cup',r"fa cup"),
  ('League Cup',r"league cup|carabao|carling"),("Women's World Cup",r"women's world cup"),("Women's Euros",r"women's euro"),('World Cup',r"world cup"),('Euros',r"\beuros?\b|european championship"),
@@ -115,12 +116,21 @@ class Bank:
             if no < FB_MIX_FROM: return None, 'before No. %d the Fast Break mix was set by hand' % FB_MIX_FROM
             why = None
             for e, m, h in FB_MIXES:
-                got, why = self._fb_day(pool, {'e': e, 'm': m, 'h': h}, keep)
+                got, why = self._fb_day(pool, {'e': e, 'm': m, 'h': h}, keep, self._busy_shapes(no))
                 if got: return got, None
             return None, why
         return self._other_day(game, pool, taken)
 
-    def _fb_day(self, pool, mix, keep):
+    def _busy_shapes(self, no):
+        """Shapes already on FB_SHAPE_DAYS days within the 7-day window around day no (before and after it), so a fourth day can't add them."""
+        busy = set()
+        for lo in range(no - 6, no + 1):
+            win = [d for d in range(lo, lo + 7) if d != no]
+            cnt = collections.Counter(s for d in win for s in {self.q[q]['shape'] for _, q in self.days['fast-break'].get(d, []) if self.q[q]['shape'] != ('other', 'other')})
+            busy |= {s for s, n in cnt.items() if n >= FB_SHAPE_DAYS}
+        return busy
+
+    def _fb_day(self, pool, mix, keep, busy=frozenset()):
             chosen, finals, answers, shapes, fams, comps = [], set(), set(), collections.Counter(), collections.Counter(), collections.Counter()
             def take(q):
                 chosen.append(q); answers.add(q['answer'].lower()); shapes[q['shape']] += 1; fams[q['family']] += 1
@@ -135,6 +145,7 @@ class Bank:
                     if q['topic'] and q['topic'] in finals: continue          # one question per final/tournament a day
                     if q['answer'].lower() in answers: continue
                     if q['shape'][0] != 'other' and shapes[q['shape']] >= FB_SAME_SHAPE: continue
+                    if q['shape'] in busy and q['shape'] not in shapes: continue   # format already on 3 days this week
                     if fams[q['family']] >= FB_SAME_FAMILY: continue
                     if q['shape'][0] != 'other' and comps[q['shape'][0]] >= FB_SAME_COMP: continue
                     take(q); got += 1
