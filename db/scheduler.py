@@ -17,7 +17,7 @@ import os
 DB = os.environ.get('TDKO_DB', '/home/claude/db/tdko.db')
 LAUNCH = datetime.date(2026, 11, 16)
 GAP = collections.defaultdict(lambda: 182, {'fast-break': 42})   # Fast Break 6 weeks (owner, 15 Dec 2026: November questions may come back)
-FB_MIX = {'e': 15, 'm': 4, 'h': 1}
+FB_MIX = {'e': 10, 'm': 9, 'h': 1}   # 10 easy, 9 medium, 1 hard: the Fast Break rule (was wrongly 15/4/1 for 21-31 Dec; fixed 21 Dec 2026)
 FB_MIX_FROM = 36
 SMALL_POOL = {'whos-that-baller', 'in-the-mixer', 'shirt-swap', 'offside', 'top-four'}
 SLOTS = {'shirt-swap': [5, 6, 7]}
