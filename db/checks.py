@@ -50,4 +50,30 @@ def tiki_always_finishable():
     if not last.startswith('grids with problems: 0'): print(r.stdout); return False
     return True
 if not tiki_always_finishable(): bad += 1
+def fast_break_rules():
+    """Every Fast Break day from today on keeps the rules (owner, 21 Dec 2026, after 21-31 Dec went out at 15/4/1 with 12
+    'which country' questions a day): 20 questions, 10 easy / 9 medium / 1 hard in that order, at most 3 of one question
+    type, 2 of one shape and 3 on one competition, and no answer twice in a day."""
+    import datetime, collections, scheduler as M
+    c2 = M.connect(M.DB); b = M.Bank(c2); today = datetime.date.today(); probs = []
+    start = (today - datetime.date(2026, 11, 16)).days + 1
+    for no, picks in sorted(b.days['fast-break'].items()):
+        if no < start: continue
+        qs = [b.q[q] for _, q in sorted(picks)]
+        lv = collections.Counter(q['diff'] for q in qs); fam = collections.Counter(q['family'] for q in qs)
+        shp = collections.Counter(q['shape'] for q in qs if q['shape'][0] != 'other'); comp = collections.Counter(q['shape'][0] for q in qs if q['shape'][0] != 'other')
+        ans = collections.Counter(q['answer'].lower() for q in qs); order = ''.join(q['diff'] for q in qs)
+        why = []
+        if len(qs) != 20: why.append(f'{len(qs)} questions')
+        if (lv['e'], lv['m'], lv['h']) != (10, 9, 1): why.append(f"mix {lv['e']}/{lv['m']}/{lv['h']} (should be 10/9/1)")
+        if order != ''.join(sorted(order, key='emh'.index)): why.append('not easy -> medium -> hard')
+        if fam and fam.most_common(1)[0][1] > M.FB_SAME_FAMILY: why.append(f'{fam.most_common(1)[0][1]} x {fam.most_common(1)[0][0]}')
+        if shp and shp.most_common(1)[0][1] > M.FB_SAME_SHAPE: why.append(f'{shp.most_common(1)[0][1]} of one shape')
+        if comp and comp.most_common(1)[0][1] > M.FB_SAME_COMP: why.append(f'{comp.most_common(1)[0][1]} on {comp.most_common(1)[0][0]}')
+        if ans and ans.most_common(1)[0][1] > 1: why.append(f'answer twice: {ans.most_common(1)[0][0]}')
+        if why: probs.append(f'No. {no}: ' + '; '.join(why))
+    print('Fast Break days breaking the rules:', 'none' if not probs else len(probs))
+    for p_ in probs: print('  ', p_)
+    return not probs
+if not fast_break_rules(): bad += 1
 print('OK' if not bad else f'{bad} problem(s)'); sys.exit(1 if bad else 0)
