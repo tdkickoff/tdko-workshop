@@ -156,7 +156,7 @@ def _difficulty():
                                      JOIN fact_question q USING(question_id) WHERE s.date_key >= ? GROUP BY 1, 2""", (int(since),)):
         lv = sorted({int(x) for x in (ds or '').split(',') if x})
         if not lv: continue
-        lab = 'Gets harder as you go' if slug == 'fast-break' else names[lv[0]] if len(lv) == 1 else f'{names[lv[0]]} to {names[lv[-1]].lower()}'
+        lab = 'Easy to hard' if slug == 'fast-break' else names[lv[0]] if len(lv) == 1 else f'{names[lv[0]]} to {names[lv[-1]].lower()}'
         d = str(dk); out.setdefault(f'{d[:4]}-{d[4:6]}-{d[6:]}', {})[slug] = lab
     open(f'{ROOT}/live/difficulty.js', 'w').write('window.TDKO_DIFF = ' + json.dumps(out, separators=(',', ':')) + ';\n')
 _difficulty()

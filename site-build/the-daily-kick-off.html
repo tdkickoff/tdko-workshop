@@ -155,11 +155,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .fx.open .stk,.fx.done .stk{color:var(--on)}
 .lbl{align-self:flex-start;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px;margin-top:2px}
 .fx .fmt{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-/* today's difficulty (owner, 21 Dec 2026): no extra line. Wide screens: beside the Leaderboard link; phones: bottom left, level with Kick off */
-.fx .lrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
-.fx .lvl{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
-.fx .side .lvl{display:none}
-.fx.open .lvl,.fx.done .lvl{color:var(--on)}
+/* today's difficulty (owner, 21 Dec 2026): a small outlined chip, styled like the status badge, at the start of the tag line, so no extra line */
+.fx .lvl{display:inline-block;margin-right:8px;padding:1px 6px;font-family:var(--f-mono);font-size:10.5px;font-weight:600;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;vertical-align:2px;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.fx.open .lvl,.fx.done .lvl{color:var(--on);box-shadow:inset 0 0 0 1.5px var(--on)}
 .fx .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .fx.soon .info,.fx.soon .logo{opacity:.55}
 .fx.soon .btn{opacity:.35;cursor:default;pointer-events:none}
@@ -215,8 +213,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 @media (max-width:420px){
   .fx{grid-template-columns:1fr;gap:12px}
   .fx .side{flex-direction:row;align-items:center;justify-content:space-between}
-  .fx .lrow .lvl{display:none}
-  .fx .side .lvl{display:block;margin-right:auto;white-space:nowrap}
   .badge.gave{margin-top:0}
 }
 @media (prefers-reduced-motion: reduce){.btn{transition:none}}
@@ -993,8 +989,8 @@ function render(){
   document.getElementById('hint').textContent = '';   // the count on the left already shows when all are done
   document.getElementById('fixtures').innerHTML = GAMES.map(g=>{ const s=status(g.id), gave=s==='done'&&st[g.id].gaveUp;
     return `<li class="fx ${s}">
-      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${stk(g.id)}<span class="lrow">${lbl(g.id)}${lvl(g.id)}</span></div>
-      <div class="side">${lvl(g.id)}${s==='ready'?'':`<span class="badge ${s}">${BADGE[s]}</span>`}${gave?'<span class="badge gave">Gave up</span>':''}<a class="btn" href="${g.file}">${CTA[s]}</a></div>
+      <div class="info"><div class="title">${LOGO[g.id]||''}<h2>${esc(g.a)}${g.a.endsWith('-')||g.join?'':' '}<i>${esc(g.b)}</i></h2></div><p>${lvl(g.id)}${esc(g.desc)}</p><span class="fmt">${esc(g.fmt)}</span>${isNew(g)?'<span class="when">New</span>':''}${stk(g.id)}${lbl(g.id)}</div>
+      <div class="side">${s==='ready'?'':`<span class="badge ${s}">${BADGE[s]}</span>`}${gave?'<span class="badge gave">Gave up</span>':''}<a class="btn" href="${g.file}">${CTA[s]}</a></div>
     </li>${g.id==='fast-break' ? SOON.filter(x=>x.teaser).map(soonLi).join('') : ''}`; }).join('') + SOON.filter(x=>!x.teaser).map(soonLi).join('');
   document.querySelectorAll('#ng,.ngw').forEach(e=>e.textContent=NWC);   // every game on the list today, counting any that are resting
   allDone(t, st, done);
