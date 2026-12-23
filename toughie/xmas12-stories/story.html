@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:radial-gradient(120% 60% at 50% 0%,#17623C 0%,#0F4D2E 40%,#0A3520 100%);color:#fff;font-family:Archivo,sans-serif;position:relative}
+#snow{position:absolute;inset:0}
+.top{position:absolute;left:84px;right:84px;top:250px}
+.eye{font:600 30px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#E9C25A;display:flex;justify-content:space-between}
+.xbb{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:30px}
+.xbb span{aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.3);display:grid;place-items:center;font:800 26px Archivo;color:rgba(255,255,255,.55)}
+.xbb .on{border-color:#E9C25A;background:radial-gradient(circle at 35% 30%,#FFF1BE 0,#E9C25A 40%,#B98A1E 100%);color:#3A2A00}
+.xbb .now{border-color:#fff;background:radial-gradient(circle at 35% 30%,#FF8095 0,#D41F43 40%,#8A0B22 100%);color:#fff;box-shadow:0 0 26px rgba(212,31,67,.7)}
+h1{margin-top:34px;font-weight:900;font-stretch:66%;font-size:132px;line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
+h1 .d{color:#E9C25A}
+.tag{margin-top:18px;font-weight:600;font-size:38px;color:#B9CFC2}
+.phone{position:absolute;left:50%;transform:translateX(-50%);top:var(--pt);width:600px;height:var(--ph);border-radius:44px;border:10px solid #06140C;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 3px rgba(233,194,90,.5)}
+.phone img{width:100%;display:block}
+.cta{position:absolute;left:0;right:0;top:var(--ct);text-align:center}
+.cta b{display:block;font-weight:900;font-stretch:70%;font-size:70px;line-height:1;text-transform:uppercase;color:#E9C25A}
+.cta span{display:block;margin-top:10px;font-weight:600;font-size:34px;color:#fff}
+</style></head><body>
+<canvas id="snow" width="1080" height="1920"></canvas>
+<div class="top">
+ <div class="eye"><span>12 Days of Christmas</span><span id="date"></span></div>
+ <div class="xbb" id="bb"></div>
+ <h1><span class="d" id="day"></span><br><span id="game" style="white-space:nowrap;display:inline-block"></span></h1>
+ <p class="tag" id="tag"></p>
+</div>
+<div class="phone"><img id="shot"></div>
+<div class="cta"><b>Play now</b><span>tdko.app</span></div>
+<script>
+const P=new URLSearchParams(location.search),n=+P.get('n');
+document.getElementById('date').textContent=P.get('date');
+document.getElementById('day').textContent='Day '+n;
+document.getElementById('game').textContent=P.get('game');
+document.getElementById('tag').textContent=P.get('tag');
+document.getElementById('shot').src=P.get('img');
+document.getElementById('bb').innerHTML=Array.from({length:12},(_,i)=>`<span class="${i+1===n?'now':i+1<n?'on':''}">${i+1}</span>`).join('');
+{const g=document.getElementById('game');let f=132;while(g.offsetWidth>912&&f>60){f-=2;g.style.fontSize=f+'px'}}
+// layout: phone fills the space under the headline, CTA under the phone, bottom 240px kept clear for the link sticker and app bar
+const T0=document.querySelector('.top').getBoundingClientRect().bottom+44, ctaH=130, bottom=1920-240;
+const ph=bottom-ctaH-26-T0; const r=document.documentElement.style;
+r.setProperty('--pt',T0+'px'); r.setProperty('--ph',ph+'px'); r.setProperty('--ct',(T0+ph+26)+'px');
+let s=7;const R=()=>(s=s*16807%2147483647)/2147483647,c=document.getElementById('snow').getContext('2d');c.fillStyle='#fff';
+for(let i=0;i<70;i++){const rr=1.2+R()*3;c.globalAlpha=.10+rr/18;c.beginPath();c.arc(R()*1080,R()*1920,rr,0,7);c.fill()}
+</script></body></html>

@@ -320,3 +320,7 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 
 ## Multiplayer room size (owner, 15 Dec 2026, planned, not built)
 Each free-account player in a room adds 6 places, capped at 18 (2 free accounts = 12). Each Pro player adds 20, capped at 100 (4 Pro = 80). Today: guest host 6, signed-in host 10, Pro 20. To settle before building: how the per-person rule sits with today's 10 for a signed-in host.
+
+# 12 Days daily stories (owner, 23 Dec 2026)
+- One story a day for 12 Days (Days 1-11 made 23 Dec, in the Social Kit's 12 Days section); Day 12 made by the Mon 4 Jan Day 12 build. Tools: toughie/xmas12-stories (README). Fonts kept in workshop/fonts (owner sent Archivo, 23 Dec).
+- Toughies skip Sun 27 Dec (the 12 Days week); back to normal Sun 3 Jan.
