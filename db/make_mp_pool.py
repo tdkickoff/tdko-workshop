@@ -66,7 +66,7 @@ for r in rows('clean-sweep'):
     p = json.loads(r['payload'])
     n = len(p['names'])                                 # every qualifying name stays in; the list goes in the pot its size rounds up to
     pot = 20 if n >= 16 else 15 if n >= 11 else 10      # 16+ names: 20 pot (6 players), 11-15: 15 pot (4-5), up to 10: 10 pot (2-3)
-    P['cs'].append(dict(id=r['id'], q=p['q'], note=p.get('note', ''), names=p['names'], pot=pot, ok=ok(r, 'clean-sweep'), dd=dd(r)))
+    P['cs'].append(dict(id=r['id'], q=p['q'], note=p.get('note', ''), names=p['names'], pot=pot, ok=ok(r, 'clean-sweep'), dd=dd(r), **({'clubs': True} if p.get('clubs') else {})))
 # Clean Sweep lists whose labels are counts (caps, goals) double as Ranked Highly chains
 for r in rows('clean-sweep'):
     p = json.loads(r['payload']); note = p.get('note', '')
