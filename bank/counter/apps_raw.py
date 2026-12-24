@@ -39,3 +39,14 @@ RAW = {
  "Adam Lallana": ("Adam_Lallana", [("2006–2014","Southampton",235,48,0),("2007","Bournemouth",3,0,1),("2014–2020","Liverpool",128,18,0),("2020–2024","Brighton & Hove Albion",95,3,0),("2024–2025","Southampton",14,0,0)]),
  "Dries Mertens": ("Dries_Mertens", [("2005–2007","Gent",0,0,0),("2005–2006","Eendracht Aalst",14,4,1),("2006–2007","AGOVV",35,2,1),("2007–2009","AGOVV",73,28,0),("2009–2011","Utrecht",69,17,0),("2011–2013","PSV",62,37,0),("2013–2022","Napoli",295,113,0),("2022–2025","Galatasaray",100,20,0)]),
 }
+
+# nightly build 24 Dec 2026 (Counter Attack No. 61-67): Wikipedia infoboxes (stored copies 23 Nov - 21 Dec 2026), all seven retired per their pages
+RAW.update({
+ "Carlos Vela": ("Carlos_Vela", [("2005","Guadalajara",0,0,0),("2005–2012","Arsenal",29,3,0),("2005–2006","Celta Vigo",0,0,1),("2006–2007","Salamanca",31,8,1),("2007–2008","Osasuna",33,3,1),("2010–2011","West Bromwich Albion",8,2,1),("2011–2012","Real Sociedad",35,12,1),("2012–2018","Real Sociedad",184,54,0),("2018–2024","Los Angeles FC",152,78,0)]),
+ "Toby Alderweireld": ("Toby_Alderweireld", [("2008–2013","Ajax",128,7,0),("2013–2015","Atlético Madrid",12,1,0),("2014–2015","Southampton",26,1,1),("2015–2021","Tottenham Hotspur",174,8,0),("2021–2022","Al-Duhail",20,0,0),("2022–2025","Royal Antwerp",103,13,0)]),
+ "Dimitri Payet": ("Dimitri_Payet", [("2004–2005","AS Excelsior",36,12,0),("2005–2007","Nantes",33,5,0),("2007–2011","Saint-Étienne",129,19,0),("2011–2013","Lille",71,18,0),("2013–2015","Marseille",72,15,0),("2015–2017","West Ham United",48,11,0),("2017–2023","Marseille",187,46,0),("2023–2025","Vasco da Gama",64,7,0)]),
+ "Aaron Ramsey": ("Aaron_Ramsey", [("2006–2008","Cardiff City",16,1,0),("2008–2019","Arsenal",262,40,0),("2010–2011","Nottingham Forest",5,0,1),("2011","Cardiff City",6,1,1),("2019–2022","Juventus",49,5,0),("2022","Rangers",7,2,1),("2022–2023","Nice",27,1,0),("2023–2025","Cardiff City",21,3,0),("2025","Pumas UNAM",6,1,0)]),
+ "Oscar": ("Oscar_(footballer,_born_1991)", [("2008–2010","São Paulo",12,0,0),("2010–2012","Internacional",56,15,0),("2012–2017","Chelsea",131,21,0),("2017–2024","Shanghai Port",179,58,0),("2025","São Paulo",18,2,0)]),
+ "Ashley Young": ("Ashley_Young", [("2003–2007","Watford",98,22,0),("2007–2011","Aston Villa",157,30,0),("2011–2020","Manchester United",192,15,0),("2020–2021","Inter",44,5,0),("2021–2023","Aston Villa",53,1,0),("2023–2025","Everton",63,1,0),("2025–2026","Ipswich Town",13,0,0)]),
+ "James Milner": ("James_Milner", [("2002–2004","Leeds United",48,5,0),("2003","Swindon Town",6,2,1),("2004–2008","Newcastle United",94,6,0),("2005–2006","Aston Villa",27,1,1),("2008–2010","Aston Villa",73,11,0),("2010–2015","Manchester City",147,13,0),("2015–2023","Liverpool",230,19,0),("2023–2026","Brighton & Hove Albion",39,1,0)]),
+})

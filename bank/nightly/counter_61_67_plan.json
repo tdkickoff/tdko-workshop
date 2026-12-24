@@ -1,0 +1,2087 @@
+{
+ "61": {
+  "date": "2027-01-15",
+  "questions": [
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1345,
+    "d": "H",
+    "key": "alavs",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Liverpool beat in the 2001 UEFA Cup final? Tap the first letter.",
+    "a": "A",
+    "show": "Alavés"
+   },
+   {
+    "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1094,
+    "d": "H",
+    "key": "newcastleunited",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Manchester United beat in the 1999 FA Cup final?",
+    "opts": [
+     "Arsenal",
+     "Newcastle United",
+     "Chelsea",
+     "Aston Villa"
+    ],
+    "a": "1",
+    "show": "Newcastle United"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the player",
+    "q": "Who is this English midfielder who won the Champions League? Tap the first letter of his surname.",
+    "a": "M",
+    "show": "James Milner",
+    "clubs": [
+     {
+      "code": "LEE",
+      "c1": "#FFFFFF",
+      "c2": "#1D428A",
+      "n": "Leeds United",
+      "a": 48,
+      "g": 5
+     },
+     {
+      "code": "SWI",
+      "c1": "#D71920",
+      "c2": "#FFFFFF",
+      "n": "Swindon Town",
+      "a": 6,
+      "g": 2,
+      "loan": 1
+     },
+     {
+      "code": "NEW",
+      "c1": "#241F20",
+      "c2": "#FFFFFF",
+      "n": "Newcastle United",
+      "a": 94,
+      "g": 6
+     },
+     {
+      "code": "AVL",
+      "c1": "#670E36",
+      "c2": "#95BFE5",
+      "n": "Aston Villa",
+      "a": 27,
+      "g": 1,
+      "loan": 1
+     },
+     {
+      "code": "AVL",
+      "c1": "#670E36",
+      "c2": "#95BFE5",
+      "n": "Aston Villa",
+      "a": 73,
+      "g": 11
+     },
+     {
+      "code": "MCI",
+      "c1": "#6CABDD",
+      "c2": "#FFFFFF",
+      "n": "Manchester City",
+      "a": 147,
+      "g": 13
+     },
+     {
+      "code": "LIV",
+      "c1": "#C8102E",
+      "c2": "#FFFFFF",
+      "n": "Liverpool",
+      "a": 230,
+      "g": 19
+     },
+     {
+      "code": "BHA",
+      "c1": "#0057B8",
+      "c2": "#FFFFFF",
+      "n": "Brighton & Hove Albion",
+      "a": 39,
+      "g": 1
+     }
+    ],
+    "d": "H",
+    "src": [
+     "Wikipedia: James Milner",
+     "https://en.wikipedia.org/wiki/James_Milner"
+    ],
+    "key": "jamesmilner"
+   },
+   {
+    "src": [
+     "List of winners of the EFL Championship and predecessors",
+     "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors"
+    ],
+    "from_qid": 2415,
+    "d": "H",
+    "key": "wolverhamptonwanderers",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which club won the Championship in 2008–09?",
+    "opts": [
+     "Bolton Wanderers",
+     "Charlton Athletic",
+     "Wolverhampton Wanderers",
+     "Manchester City"
+    ],
+    "a": "2",
+    "show": "Wolverhampton Wanderers"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1464,
+    "d": "H",
+    "key": "italy",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country won the 1938 World Cup? Tap the first letter.",
+    "a": "I",
+    "show": "Italy"
+   },
+   {
+    "src": [
+     "list-player-of-year-ballondor",
+     "https://www.topendsports.com/sport/soccer/list-player-of-year-ballondor.htm"
+    ],
+    "from_qid": 1813,
+    "d": "H",
+    "key": "denmark",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Allan Simonsen played for Denmark.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "O",
+    "show": "Divock Origi: A corner isn't cleared; Matip helps it on and he fires low into the far corner from the left of the box",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "Madrid",
+     "year": 2019,
+     "min": "87'",
+     "score": "1–0",
+     "shoot": [
+      "Liverpool",
+      "#C8102E",
+      "#FFFFFF"
+     ],
+     "defend": [
+      "Tottenham Hotspur",
+      "#FFFFFF",
+      "#132257"
+     ],
+     "keeper": "Lloris",
+     "passer": [
+      150,
+      92
+     ],
+     "s0": [
+      92,
+      78
+     ],
+     "s1": [
+      98,
+      66
+     ],
+     "target": [
+      200,
+      0
+     ],
+     "kp": [
+      160,
+      12
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       170,
+       40
+      ],
+      [
+       210,
+       60
+      ],
+      [
+       250,
+       100
+      ]
+     ],
+     "dfn": [
+      [
+       140,
+       40
+      ],
+      [
+       186,
+       34
+      ],
+      [
+       120,
+       70
+      ],
+      [
+       180,
+       76
+      ],
+      [
+       224,
+       70
+      ],
+      [
+       150,
+       110
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Wikipedia: 2019 UEFA Champions League final",
+     "https://en.wikipedia.org/wiki/2019_UEFA_Champions_League_final"
+    ],
+    "src2": [
+     "FourFourTwo: Origi, the unlikely hero",
+     "https://www.fourfourtwo.com/features/divock-origi-champions-league-final-liverpool-tottenham-unlikely-hero-sixth-european-title"
+    ],
+    "key": "divockorigi"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1474,
+    "d": "H",
+    "key": "sweden",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country hosted the 1958 World Cup? Tap the first letter.",
+    "a": "S",
+    "show": "Sweden"
+   },
+   {
+    "src": [
+     "RSSSF: African Nations Cup top scorers",
+     "https://rsssf.org/tablesa/afrtops.html"
+    ],
+    "from_qid": 3339,
+    "d": "S",
+    "key": "pierreemerickaubameyang",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which Gabon striker was one of seven joint top scorers at the 2012 Africa Cup of Nations? Tap the first letter of his surname.",
+    "a": "A",
+    "show": "Pierre-Emerick Aubameyang"
+   },
+   {
+    "src": [
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+    ],
+    "from_qid": 2327,
+    "d": "S",
+    "key": "2000",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year since 2000 did Kansas City Wizards win the MLS Cup?",
+    "a": "2000",
+    "show": "2000"
+   }
+  ]
+ },
+ "62": {
+  "date": "2027-01-16",
+  "questions": [
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1370,
+    "d": "H",
+    "key": "istanbul",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2009 UEFA Cup final played? Tap the first letter.",
+    "a": "I",
+    "show": "Istanbul"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1400,
+    "d": "H",
+    "key": "cologne",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "In which city was the 2020 Europa League final played?",
+    "opts": [
+     "Stockholm",
+     "Cologne",
+     "Lyon",
+     "Gdańsk"
+    ],
+    "a": "1",
+    "show": "Cologne"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the player",
+    "q": "Who is this Mexican forward? Tap the first letter of his surname.",
+    "a": "V",
+    "show": "Carlos Vela",
+    "clubs": [
+     {
+      "code": "GDL",
+      "c1": "#C8102E",
+      "c2": "#003DA5",
+      "n": "Guadalajara",
+      "a": 0,
+      "g": 0
+     },
+     {
+      "code": "ARS",
+      "c1": "#EF0107",
+      "c2": "#FFFFFF",
+      "n": "Arsenal",
+      "a": 29,
+      "g": 3
+     },
+     {
+      "code": "CEL",
+      "c1": "#8AC3EE",
+      "c2": "#FFFFFF",
+      "n": "Celta Vigo",
+      "a": 0,
+      "g": 0,
+      "loan": 1
+     },
+     {
+      "code": "SAL",
+      "c1": "#FFFFFF",
+      "c2": "#000000",
+      "n": "Salamanca",
+      "a": 31,
+      "g": 8,
+      "loan": 1
+     },
+     {
+      "code": "OSA",
+      "c1": "#D91A21",
+      "c2": "#0A346F",
+      "n": "Osasuna",
+      "a": 33,
+      "g": 3,
+      "loan": 1
+     },
+     {
+      "code": "WBA",
+      "c1": "#122F67",
+      "c2": "#FFFFFF",
+      "n": "West Bromwich Albion",
+      "a": 8,
+      "g": 2,
+      "loan": 1
+     },
+     {
+      "code": "RSO",
+      "c1": "#0067B1",
+      "c2": "#FFFFFF",
+      "n": "Real Sociedad",
+      "a": 35,
+      "g": 12,
+      "loan": 1
+     },
+     {
+      "code": "RSO",
+      "c1": "#0067B1",
+      "c2": "#FFFFFF",
+      "n": "Real Sociedad",
+      "a": 184,
+      "g": 54
+     }
+    ],
+    "d": "H",
+    "src": [
+     "Wikipedia: Carlos Vela",
+     "https://en.wikipedia.org/wiki/Carlos_Vela"
+    ],
+    "key": "carlosvela",
+    "part": "2005–2018"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1223,
+    "d": "H",
+    "key": "astonvilla",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Manchester United beat in the 2010 League Cup final?",
+    "opts": [
+     "Birmingham City",
+     "Aston Villa",
+     "Cardiff City",
+     "Tottenham Hotspur"
+    ],
+    "a": "1",
+    "show": "Aston Villa"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1259,
+    "d": "H",
+    "key": "barcelona",
+    "type": "tf",
+    "label": "True or false",
+    "q": "AC Milan beat Barcelona in the 1994 Champions League final.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "The Analyst: most assists in a Champions League season",
+     "https://theanalyst.com/2025/04/most-assists-in-a-champions-league-season"
+    ],
+    "from_qid": 3392,
+    "d": "H",
+    "key": "zlatanibrahimovi",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which PSG striker made 7 assists in the 2012–13 Champions League? Tap the first letter of his surname.",
+    "a": "I",
+    "show": "Zlatan Ibrahimović"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "D",
+    "show": "Ángel Di María: A fast counter: Mac Allister slides a low ball across and he arrives alone on the left to sweep it past Lloris",
+    "ff": {
+     "comp": "World Cup final",
+     "city": "Lusail",
+     "year": 2022,
+     "min": "36'",
+     "score": "1–0",
+     "shoot": [
+      "Argentina",
+      "#75AADB",
+      "#FFFFFF"
+     ],
+     "defend": [
+      "France",
+      "#002395",
+      "#FFFFFF"
+     ],
+     "keeper": "Lloris",
+     "passer": [
+      236,
+      84
+     ],
+     "s0": [
+      58,
+      96
+     ],
+     "s1": [
+      104,
+      56
+     ],
+     "target": [
+      196,
+      0
+     ],
+     "kp": [
+      150,
+      14
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       176,
+       70
+      ],
+      [
+       214,
+       112
+      ],
+      [
+       150,
+       140
+      ]
+     ],
+     "dfn": [
+      [
+       176,
+       40
+      ],
+      [
+       210,
+       56
+      ],
+      [
+       250,
+       96
+      ],
+      [
+       196,
+       120
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Stats Hub: Argentina v France",
+     "https://www.statshub.com/fixture/argentina-vs-france-mozkx6/150111"
+    ],
+    "src2": [
+     "Goal: Di María finishes the move",
+     "https://www.goal.com/en-gb/news/di-maria-sensational-argentina-move-france-world-cup-final/blt0ad3923beb496f8c"
+    ],
+    "key": "ngeldimara"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1475,
+    "d": "H",
+    "key": "brazil",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Brazil won the 1962 World Cup.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    ],
+    "from_qid": 2449,
+    "d": "S",
+    "key": "derbycounty",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2007 Championship play-off final? Tap the first letter.",
+    "a": "D",
+    "show": "Derby County"
+   },
+   {
+    "src": [
+     "mls-cup-champions-complete-list-of-winners-by-year",
+     "https://www.foxsports.com/stories/mls/mls-cup-champions-complete-list-of-winners-by-year"
+    ],
+    "from_qid": 2352,
+    "d": "S",
+    "key": "seattlesounders",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2019 MLS Cup? Tap the first letter.",
+    "a": "S",
+    "show": "Seattle Sounders"
+   }
+  ]
+ },
+ "63": {
+  "date": "2027-01-17",
+  "questions": [
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1350,
+    "d": "H",
+    "key": "porto",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who won the 2003 UEFA Cup final? Tap the first letter.",
+    "a": "P",
+    "show": "Porto"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League winning players",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_winning_players"
+    ],
+    "from_qid": 1756,
+    "d": "H",
+    "key": "england",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country has Ian Callaghan played for? Tap the first letter.",
+    "a": "E",
+    "show": "England"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the player",
+    "q": "Who is this Welsh midfielder who won the FA Cup? Tap the first letter of his surname.",
+    "a": "R",
+    "show": "Aaron Ramsey",
+    "clubs": [
+     {
+      "code": "CAR",
+      "c1": "#0070B5",
+      "c2": "#FFFFFF",
+      "n": "Cardiff City",
+      "a": 16,
+      "g": 1
+     },
+     {
+      "code": "ARS",
+      "c1": "#EF0107",
+      "c2": "#FFFFFF",
+      "n": "Arsenal",
+      "a": 262,
+      "g": 40
+     },
+     {
+      "code": "NFO",
+      "c1": "#DD0000",
+      "c2": "#FFFFFF",
+      "n": "Nottingham Forest",
+      "a": 5,
+      "g": 0,
+      "loan": 1
+     },
+     {
+      "code": "CAR",
+      "c1": "#0070B5",
+      "c2": "#FFFFFF",
+      "n": "Cardiff City",
+      "a": 6,
+      "g": 1,
+      "loan": 1
+     },
+     {
+      "code": "JUV",
+      "c1": "#000000",
+      "c2": "#FFFFFF",
+      "n": "Juventus",
+      "a": 49,
+      "g": 5
+     },
+     {
+      "code": "RFC",
+      "c1": "#1B458F",
+      "c2": "#FFFFFF",
+      "n": "Rangers",
+      "a": 7,
+      "g": 2,
+      "loan": 1
+     },
+     {
+      "code": "NIC",
+      "c1": "#C8102E",
+      "c2": "#000000",
+      "n": "Nice",
+      "a": 27,
+      "g": 1
+     },
+     {
+      "code": "CAR",
+      "c1": "#0070B5",
+      "c2": "#FFFFFF",
+      "n": "Cardiff City",
+      "a": 21,
+      "g": 3
+     }
+    ],
+    "d": "H",
+    "src": [
+     "Wikipedia: Aaron Ramsey",
+     "https://en.wikipedia.org/wiki/Aaron_Ramsey"
+    ],
+    "key": "aaronramsey",
+    "part": "2006–2025"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1484,
+    "d": "H",
+    "key": "westgermany",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which country hosted the 1974 World Cup?",
+    "opts": [
+     "Brazil",
+     "West Germany",
+     "Spain",
+     "South Africa"
+    ],
+    "a": "1",
+    "show": "West Germany"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1366,
+    "d": "H",
+    "key": "rangers",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Zenit Saint Petersburg beat in the 2008 UEFA Cup final? Tap the first letter.",
+    "a": "R",
+    "show": "Rangers"
+   },
+   {
+    "src": [
+     "List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "from_qid": 1200,
+    "d": "H",
+    "key": "birminghamcity",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Liverpool beat Birmingham City in the 2001 League Cup final.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "C",
+    "show": "Kingsley Coman: Kimmich crosses to the back post, where he's unmarked and heads it low across Navas into the far corner",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "Lisbon",
+     "year": 2020,
+     "min": "59'",
+     "score": "0–0",
+     "shoot": [
+      "Bayern Munich",
+      "#DC052D",
+      "#FFFFFF"
+     ],
+     "defend": [
+      "Paris Saint-Germain",
+      "#004170",
+      "#DA291C"
+     ],
+     "keeper": "Navas",
+     "passer": [
+      282,
+      74
+     ],
+     "s0": [
+      88,
+      54
+     ],
+     "s1": [
+      112,
+      26
+     ],
+     "target": [
+      196,
+      0
+     ],
+     "kp": [
+      166,
+      12
+     ],
+     "pass_": "cross",
+     "att": [
+      [
+       170,
+       40
+      ],
+      [
+       210,
+       60
+      ],
+      [
+       150,
+       110
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       30
+      ],
+      [
+       190,
+       32
+      ],
+      [
+       226,
+       44
+      ],
+      [
+       240,
+       90
+      ],
+      [
+       176,
+       80
+      ]
+     ],
+     "head": true,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "UEFA: Bayern triumph report",
+     "https://www.uefa.com/uefachampionsleague/news/0260-1033c96091a1-3d127374ef80-1000--report-highlights-bayern-triumph/"
+    ],
+    "src2": [
+     "Sky Sports: PSG 0-1 Bayern Munich",
+     "https://www.skysports.com/football/news/11945/12055086/psg-0-1-bayern-munich-kingsley-coman-seals-champions-league-glory"
+    ],
+    "key": "kingsleycoman"
+   },
+   {
+    "src": [
+     "The Analyst: most assists in a Champions League season",
+     "https://theanalyst.com/2025/04/most-assists-in-a-champions-league-season"
+    ],
+    "from_qid": 3391,
+    "d": "H",
+    "key": "neymar",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which Barcelona player made 8 assists in the 2016–17 Champions League? Tap the first letter.",
+    "a": "N",
+    "show": "Neymar"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1458,
+    "d": "H",
+    "key": "uruguay",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Uruguay won the 1930 World Cup.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    ],
+    "from_qid": 2450,
+    "d": "S",
+    "key": "2007",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year since 2000 did Derby County win the second-tier play-off final?",
+    "a": "2007",
+    "show": "2007"
+   }
+  ]
+ },
+ "64": {
+  "date": "2027-01-18",
+  "questions": [
+   {
+    "src": [
+     "List of winners of the EFL Championship and predecessors",
+     "https://en.wikipedia.org/wiki/List_of_winners_of_the_EFL_Championship_and_predecessors"
+    ],
+    "from_qid": 2419,
+    "d": "H",
+    "key": "reading",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the Championship in 2011–12? Tap the first letter.",
+    "a": "R",
+    "show": "Reading"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1411,
+    "d": "H",
+    "key": "bilbao",
+    "type": "letter",
+    "label": "First letter",
+    "q": "In which city was the 2025 Europa League final played? Tap the first letter.",
+    "a": "B",
+    "show": "Bilbao"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the player",
+    "q": "Who is this Brazilian attacking midfielder who won the Premier League? Tap the first letter of his surname.",
+    "a": "O",
+    "show": "Oscar",
+    "clubs": [
+     {
+      "code": "SAO",
+      "c1": "#FFFFFF",
+      "c2": "#E30613",
+      "n": "São Paulo",
+      "a": 12,
+      "g": 0
+     },
+     {
+      "code": "INT",
+      "c1": "#E30613",
+      "c2": "#FFFFFF",
+      "n": "Internacional",
+      "a": 56,
+      "g": 15
+     },
+     {
+      "code": "CHE",
+      "c1": "#034694",
+      "c2": "#FFFFFF",
+      "n": "Chelsea",
+      "a": 131,
+      "g": 21
+     },
+     {
+      "code": "SHP",
+      "c1": "#C8102E",
+      "c2": "#FFFFFF",
+      "n": "Shanghai Port",
+      "a": 179,
+      "g": 58
+     },
+     {
+      "code": "SAO",
+      "c1": "#FFFFFF",
+      "c2": "#E30613",
+      "n": "São Paulo",
+      "a": 18,
+      "g": 2
+     }
+    ],
+    "d": "H",
+    "src": [
+     "Wikipedia: Oscar",
+     "https://en.wikipedia.org/wiki/Oscar_(footballer,_born_1991)"
+    ],
+    "key": "oscar"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1357,
+    "d": "H",
+    "key": "sportingcp",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did CSKA Moscow beat in the 2005 UEFA Cup final?",
+    "opts": [
+     "Celtic",
+     "Middlesbrough",
+     "Sevilla",
+     "Sporting CP"
+    ],
+    "a": "3",
+    "show": "Sporting CP"
+   },
+   {
+    "src": [
+     "List of European Cup and UEFA Champions League finals",
+     "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+    ],
+    "from_qid": 1261,
+    "d": "H",
+    "key": "acmilan",
+    "type": "tf",
+    "label": "True or false",
+    "q": "Ajax beat AC Milan in the 1995 Champions League final.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "src": [
+     "Sky Sport Italia: coaches who lost most Champions League finals",
+     "https://sport.sky.it/calcio/champions-league/champions-league-allenatori-piu-finali-perse"
+    ],
+    "from_qid": 3373,
+    "d": "H",
+    "key": "hctorcper",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which manager lost the 2000 and 2001 Champions League finals with Valencia? Tap the first letter of his surname.",
+    "a": "C",
+    "show": "Héctor Cúper"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "M",
+    "show": "Kylian Mbappé: Lucas Hernández lays it off; he finds space 25 yards out and fires a low shot inside the post",
+    "ff": {
+     "comp": "World Cup final",
+     "city": "Moscow",
+     "year": 2018,
+     "min": "65'",
+     "score": "3–1",
+     "shoot": [
+      "France",
+      "#002395",
+      "#FFFFFF"
+     ],
+     "defend": [
+      "Croatia",
+      "#FFFFFF",
+      "#E30613"
+     ],
+     "keeper": "Subašić",
+     "passer": [
+      76,
+      160
+     ],
+     "s0": [
+      140,
+      166
+     ],
+     "s1": [
+      160,
+      154
+     ],
+     "target": [
+      142,
+      0
+     ],
+     "kp": [
+      176,
+      12
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       120,
+       80
+      ],
+      [
+       220,
+       76
+      ],
+      [
+       270,
+       120
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       64
+      ],
+      [
+       192,
+       62
+      ],
+      [
+       230,
+       76
+      ],
+      [
+       176,
+       118
+      ],
+      [
+       120,
+       118
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Sky Sports: France 4-2 Croatia",
+     "https://www.skysports.com/football/news/12098/11437927/france-4-2-croatia-paul-pogba-and-kylian-mbappe-star-in-world-cup-win"
+    ],
+    "src2": [
+     "Stats Hub: France v Croatia",
+     "https://www.statshub.com/fixture/france-vs-croatia-mp2rzp/155067"
+    ],
+    "key": "kylianmbapp"
+   },
+   {
+    "src": [
+     "list-player-of-year-ballondor",
+     "https://www.topendsports.com/sport/soccer/list-player-of-year-ballondor.htm"
+    ],
+    "from_qid": 1757,
+    "d": "H",
+    "key": "germany",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which country has Karl-Heinz Rummenigge played for?",
+    "opts": [
+     "France",
+     "Switzerland",
+     "Germany",
+     "Scotland"
+    ],
+    "a": "2",
+    "show": "Germany"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1483,
+    "d": "H",
+    "key": "netherlands",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did West Germany beat in the 1974 World Cup final? Tap the first letter.",
+    "a": "N",
+    "show": "Netherlands"
+   },
+   {
+    "src": [
+     "Wikipedia: List of Copa América finals",
+     "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
+    ],
+    "from_qid": 3404,
+    "d": "S",
+    "key": "mexico",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Colombia beat in the 2001 Copa América final?",
+    "opts": [
+     "Mexico",
+     "Uruguay",
+     "Brazil",
+     "Honduras"
+    ],
+    "a": "0",
+    "show": "Mexico"
+   }
+  ]
+ },
+ "65": {
+  "date": "2027-01-19",
+  "questions": [
+   {
+    "src": [
+     "List of FA Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FA_Cup_finals"
+    ],
+    "from_qid": 1105,
+    "d": "H",
+    "key": "arsnewenger",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who managed Arsenal to the 2002 FA Cup? Tap the first letter of his surname.",
+    "a": "W",
+    "show": "Arsène Wenger"
+   },
+   {
+    "src": [
+     "List of UEFA Cup and Europa League finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals"
+    ],
+    "from_qid": 1320,
+    "d": "H",
+    "key": "fiorentina",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who did Juventus beat in the 1990 UEFA Cup final? Tap the first letter.",
+    "a": "F",
+    "show": "Fiorentina"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the player",
+    "q": "Who is this French attacking midfielder? Tap the first letter of his surname.",
+    "a": "P",
+    "show": "Dimitri Payet",
+    "clubs": [
+     {
+      "code": "EXC",
+      "c1": "#000000",
+      "c2": "#FFFFFF",
+      "n": "AS Excelsior",
+      "a": 36,
+      "g": 12
+     },
+     {
+      "code": "FCN",
+      "c1": "#FFE500",
+      "c2": "#007A33",
+      "n": "Nantes",
+      "a": 33,
+      "g": 5
+     },
+     {
+      "code": "STE",
+      "c1": "#00A650",
+      "c2": "#FFFFFF",
+      "n": "Saint-Étienne",
+      "a": 129,
+      "g": 19
+     },
+     {
+      "code": "LIL",
+      "c1": "#E01E13",
+      "c2": "#20325F",
+      "n": "Lille",
+      "a": 71,
+      "g": 18
+     },
+     {
+      "code": "OM",
+      "c1": "#FFFFFF",
+      "c2": "#2FAEE0",
+      "n": "Marseille",
+      "a": 72,
+      "g": 15
+     },
+     {
+      "code": "WHU",
+      "c1": "#7A263A",
+      "c2": "#1BB1E7",
+      "n": "West Ham United",
+      "a": 48,
+      "g": 11
+     },
+     {
+      "code": "OM",
+      "c1": "#FFFFFF",
+      "c2": "#2FAEE0",
+      "n": "Marseille",
+      "a": 187,
+      "g": 46
+     },
+     {
+      "code": "VAS",
+      "c1": "#000000",
+      "c2": "#FFFFFF",
+      "n": "Vasco da Gama",
+      "a": 64,
+      "g": 7
+     }
+    ],
+    "d": "H",
+    "src": [
+     "Wikipedia: Dimitri Payet",
+     "https://en.wikipedia.org/wiki/Dimitri_Payet"
+    ],
+    "key": "dimitripayet"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1473,
+    "d": "H",
+    "key": "sweden",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who did Brazil beat in the 1958 World Cup final?",
+    "opts": [
+     "Hungary",
+     "Uruguay",
+     "Sweden",
+     "England"
+    ],
+    "a": "2",
+    "show": "Sweden"
+   },
+   {
+    "src": [
+     "Wikipedia: List of UEFA Champions League top scorers",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_Champions_League_top_scorers"
+    ],
+    "from_qid": 3388,
+    "d": "H",
+    "key": "serhouguirassy",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which Dortmund striker shared top scorer with Raphinha in the 2024–25 Champions League?",
+    "opts": [
+     "Karim Adeyemi",
+     "Niclas Füllkrug",
+     "Serhou Guirassy",
+     "Donyell Malen"
+    ],
+    "a": "2",
+    "show": "Serhou Guirassy"
+   },
+   {
+    "src": [
+     "List of FIFA World Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+    ],
+    "from_qid": 1470,
+    "d": "H",
+    "key": "westgermany",
+    "type": "tf",
+    "label": "True or false",
+    "q": "West Germany won the 1954 World Cup.",
+    "a": "true",
+    "show": "True"
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "B",
+    "show": "Gareth Bale: Marcelo crosses from the left and the substitute scores with an overhead kick that drops under the bar",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "Kyiv",
+     "year": 2018,
+     "min": "64'",
+     "score": "1–1",
+     "shoot": [
+      "Real Madrid",
+      "#FFFFFF",
+      "#FEBE10"
+     ],
+     "defend": [
+      "Liverpool",
+      "#C8102E",
+      "#FFFFFF"
+     ],
+     "keeper": "Karius",
+     "passer": [
+      66,
+      72
+     ],
+     "s0": [
+      176,
+      112
+     ],
+     "s1": [
+      170,
+      92
+     ],
+     "target": [
+      176,
+      0
+     ],
+     "kp": [
+      160,
+      14
+     ],
+     "pass_": "cross",
+     "att": [
+      [
+       140,
+       44
+      ],
+      [
+       214,
+       40
+      ],
+      [
+       250,
+       110
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       30
+      ],
+      [
+       190,
+       34
+      ],
+      [
+       226,
+       50
+      ],
+      [
+       120,
+       60
+      ],
+      [
+       200,
+       100
+      ]
+     ],
+     "head": false,
+     "volley": true
+    },
+    "d": "H",
+    "src": [
+     "UEFA: Madrid beat Liverpool to complete hat-trick",
+     "https://www.uefa.com/uefachampionsleague/news/0245-0e98d7318379-716954065574-1000--madrid-beat-liverpool-to-complete-hat-trick/"
+    ],
+    "src2": [
+     "ESPN: Real Madrid 3-1 Liverpool",
+     "https://www.espn.com/soccer/report/_/gameId/510387"
+    ],
+    "key": "garethbale"
+   },
+   {
+    "src": [
+     "Sportskeeda: most memorable FA Cup upsets",
+     "https://sportskeeda.com/football/football-10-most-memorable-fa-cup-upsets-recent-times"
+    ],
+    "from_qid": 3422,
+    "d": "H",
+    "key": "kayodeodejayi",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who scored Barnsley's winner against Chelsea in the 2008 FA Cup? Tap the first letter of his surname.",
+    "a": "O",
+    "show": "Kayode Odejayi"
+   },
+   {
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2012 Scottish Cup final? Tap the first letter.",
+    "a": "H",
+    "show": "Heart of Midlothian (Hearts)",
+    "src": [
+     "Wikipedia: 2012 Scottish Cup final",
+     "https://en.wikipedia.org/wiki/2012_Scottish_Cup_final"
+    ],
+    "d": "H",
+    "key": "heartofmidlothian",
+    "new": 1
+   },
+   {
+    "src": [
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    ],
+    "from_qid": 2454,
+    "d": "S",
+    "key": "blackpool",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club won the 2010 Championship play-off final? Tap the first letter.",
+    "a": "B",
+    "show": "Blackpool"
+   }
+  ]
+ },
+ "66": {
+  "date": "2027-01-20",
+  "questions": [
+   {
+    "src": [
+     "MLS: Luis Suárez joins Messi at Inter Miami",
+     "https://www.mlssoccer.com/news/luis-suarez-joins-lionel-messi-at-inter-miami"
+    ],
+    "from_qid": 3458,
+    "d": "H",
+    "key": "grmio",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which club did Luis Suárez leave to join Inter Miami? Tap the first letter.",
+    "a": "G",
+    "show": "Grêmio"
+   },
+   {
+    "type": "tf",
+    "label": "True or false",
+    "q": "Belgium finished third at the 2018 World Cup.",
+    "a": "true",
+    "show": "True",
+    "src": [
+     "11v11: FIFA World Cup 2018 finals",
+     "https://www.11v11.com/competitions/fifa-world-cup/2018/finals/"
+    ],
+    "d": "H",
+    "key": "belgium",
+    "new": 1
+   },
+   {
+    "type": "letter",
+    "label": "Guess the player",
+    "q": "Who is this Belgian centre-back? Tap the first letter of his surname.",
+    "a": "A",
+    "show": "Toby Alderweireld",
+    "clubs": [
+     {
+      "code": "AJX",
+      "c1": "#D2122E",
+      "c2": "#FFFFFF",
+      "n": "Ajax",
+      "a": 128,
+      "g": 7
+     },
+     {
+      "code": "ATM",
+      "c1": "#CB3524",
+      "c2": "#FFFFFF",
+      "n": "Atlético Madrid",
+      "a": 12,
+      "g": 1
+     },
+     {
+      "code": "SOU",
+      "c1": "#D71920",
+      "c2": "#FFFFFF",
+      "n": "Southampton",
+      "a": 26,
+      "g": 1,
+      "loan": 1
+     },
+     {
+      "code": "TOT",
+      "c1": "#FFFFFF",
+      "c2": "#132257",
+      "n": "Tottenham Hotspur",
+      "a": 174,
+      "g": 8
+     },
+     {
+      "code": "DUH",
+      "c1": "#C8102E",
+      "c2": "#FFFFFF",
+      "n": "Al-Duhail",
+      "a": 20,
+      "g": 0
+     },
+     {
+      "code": "ANT",
+      "c1": "#E30613",
+      "c2": "#FFFFFF",
+      "n": "Royal Antwerp",
+      "a": 103,
+      "g": 13
+     }
+    ],
+    "d": "H",
+    "src": [
+     "Wikipedia: Toby Alderweireld",
+     "https://en.wikipedia.org/wiki/Toby_Alderweireld"
+    ],
+    "key": "tobyalderweireld"
+   },
+   {
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who won the 2013 League Cup final? Tap the first letter.",
+    "a": "S",
+    "show": "Swansea City",
+    "src": [
+     "Wikipedia: List of EFL Cup finals",
+     "https://en.wikipedia.org/wiki/List_of_EFL_Cup_finals"
+    ],
+    "d": "H",
+    "key": "swanseacity",
+    "new": 1
+   },
+   {
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Who won the 2007 Ballon d'Or?",
+    "opts": [
+     "Cristiano Ronaldo",
+     "Didier Drogba",
+     "Kaká",
+     "Lionel Messi"
+    ],
+    "a": "2",
+    "show": "Kaká",
+    "src": [
+     "Wikipedia: 2007 Ballon d'Or",
+     "https://en.wikipedia.org/wiki/2007_Ballon_d%27Or"
+    ],
+    "d": "H",
+    "key": "kak",
+    "new": 1
+   },
+   {
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which country won Olympic gold in football at Sydney 2000?",
+    "opts": [
+     "Spain",
+     "Cameroon",
+     "Chile",
+     "Brazil"
+    ],
+    "a": "1",
+    "show": "Cameroon",
+    "src": [
+     "Wikipedia: Football at the 2000 Summer Olympics, men's tournament",
+     "https://en.wikipedia.org/wiki/Football_at_the_2000_Summer_Olympics_%E2%80%93_Men%27s_tournament"
+    ],
+    "d": "H",
+    "key": "cameroon",
+    "new": 1
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "M",
+    "show": "Mario Mandžukić: Higuaín flicks it back to him 15 metres out; back to goal, he chests it and loops an overhead kick over Navas",
+    "ff": {
+     "comp": "Champions League final",
+     "city": "Cardiff",
+     "year": 2017,
+     "min": "27'",
+     "score": "0–1",
+     "shoot": [
+      "Juventus",
+      "#000000",
+      "#FFFFFF"
+     ],
+     "defend": [
+      "Real Madrid",
+      "#FFFFFF",
+      "#FEBE10"
+     ],
+     "keeper": "Navas",
+     "passer": [
+      210,
+      84
+     ],
+     "s0": [
+      176,
+      112
+     ],
+     "s1": [
+      166,
+      96
+     ],
+     "target": [
+      190,
+      0
+     ],
+     "kp": [
+      166,
+      16
+     ],
+     "pass_": "cross",
+     "att": [
+      [
+       110,
+       70
+      ],
+      [
+       250,
+       60
+      ],
+      [
+       230,
+       130
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       70
+      ],
+      [
+       190,
+       64
+      ],
+      [
+       176,
+       120
+      ],
+      [
+       226,
+       96
+      ],
+      [
+       120,
+       100
+      ]
+     ],
+     "head": false,
+     "volley": true
+    },
+    "d": "H",
+    "src": [
+     "UEFA: Juventus 1-4 Real Madrid report",
+     "https://www.uefa.com/uefachampionsleague/news/newsid=2469030.html"
+    ],
+    "src2": [
+     "Sky Sports: Juventus v Real Madrid report",
+     "https://www.skysports.com/football/juventus-vs-real-madrid/report/371636"
+    ],
+    "key": "mariomanduki"
+   },
+   {
+    "type": "tf",
+    "label": "True or false",
+    "q": "Paraguay won the 2011 Copa América.",
+    "a": "false",
+    "show": "False: it was Uruguay",
+    "src": [
+     "RSSSF: Copa América 2011",
+     "https://rsssf.org/tables/2011sa.html"
+    ],
+    "d": "H",
+    "key": "uruguay",
+    "new": 1
+   },
+   {
+    "src": [
+     "RSSSF: African Nations Cup top scorers",
+     "https://rsssf.org/tablesa/afrtops.html"
+    ],
+    "from_qid": 3340,
+    "d": "S",
+    "key": "drcongo",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Junior Kabananga was top scorer at the 2017 Africa Cup of Nations. Which country did he play for?",
+    "opts": [
+     "Cameroon",
+     "Burkina Faso",
+     "DR Congo",
+     "Senegal"
+    ],
+    "a": "2",
+    "show": "DR Congo"
+   },
+   {
+    "src": [
+     "EFL Championship play-offs",
+     "https://en.wikipedia.org/wiki/EFL_Championship_play-offs"
+    ],
+    "from_qid": 2469,
+    "d": "S",
+    "key": "2019",
+    "type": "year",
+    "label": "Year",
+    "q": "In which year since 2000 did Aston Villa win the second-tier play-off final?",
+    "a": "2019",
+    "show": "2019"
+   }
+  ]
+ },
+ "67": {
+  "date": "2027-01-21",
+  "questions": [
+   {
+    "src": [
+     "List of UEFA European Championship finals",
+     "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+    ],
+    "from_qid": 1515,
+    "d": "H",
+    "key": "france",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Which country hosted the 1984 European Championship? Tap the first letter.",
+    "a": "F",
+    "show": "France"
+   },
+   {
+    "src": [
+     "Wikipedia: List of German football champions",
+     "https://en.wikipedia.org/wiki/List_of_German_football_champions"
+    ],
+    "from_qid": 3353,
+    "d": "H",
+    "key": "rbleipzig",
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who finished runners-up to Bayern Munich in the 2016–17 Bundesliga? Tap the first letter.",
+    "a": "R",
+    "show": "RB Leipzig"
+   },
+   {
+    "type": "letter",
+    "label": "Guess the player",
+    "q": "Who is this English winger and full-back who won the Premier League? Tap the first letter of his surname.",
+    "a": "Y",
+    "show": "Ashley Young",
+    "clubs": [
+     {
+      "code": "WAT",
+      "c1": "#FBEE23",
+      "c2": "#ED2127",
+      "n": "Watford",
+      "a": 98,
+      "g": 22
+     },
+     {
+      "code": "AVL",
+      "c1": "#670E36",
+      "c2": "#95BFE5",
+      "n": "Aston Villa",
+      "a": 157,
+      "g": 30
+     },
+     {
+      "code": "MUN",
+      "c1": "#DA291C",
+      "c2": "#FFFFFF",
+      "n": "Manchester United",
+      "a": 192,
+      "g": 15
+     },
+     {
+      "code": "INT",
+      "c1": "#0068A8",
+      "c2": "#000000",
+      "n": "Inter",
+      "a": 44,
+      "g": 5
+     },
+     {
+      "code": "AVL",
+      "c1": "#670E36",
+      "c2": "#95BFE5",
+      "n": "Aston Villa",
+      "a": 53,
+      "g": 1
+     },
+     {
+      "code": "EVE",
+      "c1": "#003399",
+      "c2": "#FFFFFF",
+      "n": "Everton",
+      "a": 63,
+      "g": 1
+     },
+     {
+      "code": "IPS",
+      "c1": "#0033A0",
+      "c2": "#FFFFFF",
+      "n": "Ipswich Town",
+      "a": 13,
+      "g": 0
+     }
+    ],
+    "d": "H",
+    "src": [
+     "Wikipedia: Ashley Young",
+     "https://en.wikipedia.org/wiki/Ashley_Young"
+    ],
+    "key": "ashleyyoung"
+   },
+   {
+    "src": [
+     "UEFA: EURO top scorers for every tournament",
+     "https://www.uefa.com/uefaeuro/history/news/0259-0e6c1891bd10-d54f17cfd501-1000--euro-top-scorers-all-time-and-for-every-tournament/"
+    ],
+    "from_qid": 3420,
+    "d": "H",
+    "key": "georgesmikautadze",
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which Georgian was one of six joint top scorers at Euro 2024?",
+    "opts": [
+     "Giorgi Chakvetadze",
+     "Budu Zivzivadze",
+     "Georges Mikautadze",
+     "Khvicha Kvaratskhelia"
+    ],
+    "a": "2",
+    "show": "Georges Mikautadze"
+   },
+   {
+    "type": "pick",
+    "label": "Pick one",
+    "q": "Which country finished third at the 2002 World Cup?",
+    "opts": [
+     "South Korea",
+     "Senegal",
+     "Germany",
+     "Turkey"
+    ],
+    "a": "3",
+    "show": "Turkey",
+    "src": [
+     "RSSSF: World Cup 2002",
+     "https://rsssf.org/tables/2002f.html"
+    ],
+    "d": "H",
+    "key": "turkey",
+    "new": 1
+   },
+   {
+    "type": "tf",
+    "label": "True or false",
+    "q": "Portsmouth beat Cardiff City in the 2008 FA Cup final.",
+    "a": "true",
+    "show": "True",
+    "src": [
+     "RSSSF: England FA Cup 2007/08",
+     "https://rsssf.org/tablese/engcup08.html"
+    ],
+    "d": "H",
+    "key": "cardiffcity",
+    "new": 1
+   },
+   {
+    "type": "letter",
+    "label": "Who scored?",
+    "q": "Who scored this goal? Tap the first letter.",
+    "a": "E",
+    "show": "Éder: Moutinho passes to him 25 yards out; he holds off Koscielny and drills a low shot into the bottom corner",
+    "ff": {
+     "comp": "Euro final",
+     "city": "Paris",
+     "year": 2016,
+     "min": "109'",
+     "score": "0–0",
+     "shoot": [
+      "Portugal",
+      "#C8102E",
+      "#006600"
+     ],
+     "defend": [
+      "France",
+      "#002395",
+      "#FFFFFF"
+     ],
+     "keeper": "Lloris",
+     "passer": [
+      150,
+      168
+     ],
+     "s0": [
+      112,
+      162
+     ],
+     "s1": [
+      122,
+      152
+     ],
+     "target": [
+      198,
+      0
+     ],
+     "kp": [
+      174,
+      12
+     ],
+     "pass_": "ground",
+     "att": [
+      [
+       196,
+       96
+      ],
+      [
+       250,
+       120
+      ],
+      [
+       80,
+       110
+      ]
+     ],
+     "dfn": [
+      [
+       150,
+       70
+      ],
+      [
+       190,
+       66
+      ],
+      [
+       230,
+       80
+      ],
+      [
+       110,
+       120
+      ],
+      [
+       170,
+       120
+      ]
+     ],
+     "head": false,
+     "volley": false
+    },
+    "d": "H",
+    "src": [
+     "Sky Sports: Portugal 1-0 France (aet)",
+     "https://www.skysports.com/football/news/19692/10498077/portugal-1-0-france-aet-extra-time-eder-strike-hands-portugal-first-ever-tournament-win"
+    ],
+    "src2": [
+     "Stats Hub: Portugal v France",
+     "https://www.statshub.com/fixture/portugal-vs-france-mq0thi/300932"
+    ],
+    "key": "der"
+   },
+   {
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who won the 2004 UEFA Cup final? Tap the first letter.",
+    "a": "V",
+    "show": "Valencia",
+    "src": [
+     "Wikipedia: 2004 UEFA Cup final",
+     "https://en.wikipedia.org/wiki/2004_UEFA_Cup_final"
+    ],
+    "d": "H",
+    "key": "valencia",
+    "new": 1
+   },
+   {
+    "type": "letter",
+    "label": "First letter",
+    "q": "Who won the 1995 Ballon d'Or? Tap the first letter of his surname.",
+    "a": "W",
+    "show": "George Weah",
+    "src": [
+     "Wikipedia: 1995 Ballon d'Or",
+     "https://en.wikipedia.org/wiki/1995_Ballon_d%27Or"
+    ],
+    "d": "H",
+    "key": "georgeweah",
+    "new": 1
+   },
+   {
+    "type": "tf",
+    "label": "True or false",
+    "q": "Brazil won Olympic gold in football at London 2012.",
+    "a": "false",
+    "show": "False: it was Mexico",
+    "src": [
+     "RSSSF: Olympic football 2012",
+     "https://rsssf.org/tableso/ol2012f.html"
+    ],
+    "d": "H",
+    "key": "mexico",
+    "new": 1
+   }
+  ]
+ }
+}

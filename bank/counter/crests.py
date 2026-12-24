@@ -40,4 +40,11 @@ CRESTS.update({
  'Torino': ['TOR', '#8A1E03', '#FFFFFF'], 'Valencia': ['VAL', '#FFFFFF', '#000000'], 'Verona': ['VER', '#0033A0', '#FFE500'],
  'VfB Stuttgart': ['VFB', '#FFFFFF', '#E32219'], 'Vicenza': ['VIC', '#E30613', '#FFFFFF'], 'Vissel Kobe': ['VIS', '#8E1F2F', '#000000'],
  'Wanderers': ['WAN', '#000000', '#FFFFFF'], 'Celta Vigo': ['CEL', '#8AC3EE', '#FFFFFF'],
+ # nightly build 24 Dec 2026 (Counter Attack No. 61-67 players)
+ 'Guadalajara': ['GDL', '#C8102E', '#003DA5'], 'Salamanca': ['SAL', '#FFFFFF', '#000000'], 'Osasuna': ['OSA', '#D91A21', '#0A346F'],
+ 'Los Angeles FC': ['LAF', '#000000', '#C39E6D'], 'Al-Duhail': ['DUH', '#C8102E', '#FFFFFF'], 'Royal Antwerp': ['ANT', '#E30613', '#FFFFFF'],
+ 'AS Excelsior': ['EXC', '#000000', '#FFFFFF'], 'Vasco da Gama': ['VAS', '#000000', '#FFFFFF'], 'Rangers': ['RFC', '#1B458F', '#FFFFFF'],
+ 'Nice': ['NIC', '#C8102E', '#000000'], 'Pumas UNAM': ['PUM', '#002B5C', '#C5A46D'], 'São Paulo': ['SAO', '#FFFFFF', '#E30613'],
+ 'Internacional': ['INT', '#E30613', '#FFFFFF'], 'Shanghai Port': ['SHP', '#C8102E', '#FFFFFF'], 'Watford': ['WAT', '#FBEE23', '#ED2127'],
+ 'Swindon Town': ['SWI', '#D71920', '#FFFFFF'],
 })
