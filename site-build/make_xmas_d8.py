@@ -11,6 +11,8 @@ LIST={"id":"xmas-nyd-winners","q":"Every club to win a Premier League game on Ne
   {"n":"Newcastle United","l":"2018","a":["newcastle","toon","nufc"]},{"n":"Liverpool","l":"2018","a":["lfc"]},{"n":"Leicester City","l":"2018","a":["leicester","foxes"]},
   {"n":"Manchester United","l":"2018","a":["man utd","man united","manchester utd","mufc"]},{"n":"Aston Villa","l":"2020","a":["villa"]},
   {"n":"Watford","l":"2020","a":["hornets"]},{"n":"West Ham United","l":"2020","a":["west ham","hammers","whufc"]}]}
+# clubs, not players: the clubs flag drops the surname keys, or "city"/"united" would tick off three clubs at once
+LIST["clubs"]=True
 STORY8="Everton have played five Premier League games on New Year's Day since 2015, and lost all five."
 t=open(R+'clean-sweep.html').read()
 def r8(a,b,n=1):
@@ -22,8 +24,6 @@ r8("const LISTS = TDKO_DATA.LISTS;","const LISTS = [XMASW];")
 r8("const L = window.TDKO_TEST ? TDKO_T : LISTS[(dayNo-1) % LISTS.length];","const L = XMASW;")
 r8("KEY = 'cleansweep:'+dayKey+'#'+dayNo + (REPLAY?':replay':'');","KEY = 'xmas12:d8' + (REPLAY?':replay':'');")
 r8("document.getElementById('meta').textContent = `No. ${dayNo} · ${dateLabel}`;","document.getElementById('meta').textContent = '12 Days of Christmas · Day 8';")
-# clubs, not players: no "last word" key, or "city"/"united" would tick off three clubs at once
-r8("return [...new Set([f, w[w.length-1], ...(x.a||[]).map(norm)])].filter(Boolean); });","return [...new Set([f, ...(x.a||[]).map(norm)])].filter(Boolean); });")
 t,k=re.subn(r"function report\(\)\{[^\n]*\n","function report(){ if(S.over){ try{localStorage.setItem('xmas12:done:d8',JSON.stringify({score:score()}))}catch(e){} tdkoXmasSend(8,score(),!!S.gaveUp); } }   // never touches the daily status, streaks or stats\n",t); assert k==1
 r8("<h1>Clean <i>Sweep</i></h1>","<span class=\"eyebrow\" style=\"color:var(--gold)\">12 Days of Christmas · Day 8</span>\n    <h1>Clean <i>Sweep</i></h1>")
 r8("One list of footballers. Name them all before the clock runs out.","One list of clubs. Name them all before the clock runs out.")

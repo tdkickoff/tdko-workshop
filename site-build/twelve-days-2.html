@@ -489,9 +489,10 @@ const slack = s => s.length>=9 ? 2 : s.length>=5 ? 1 : 0;
 function isMatch(guess){
   const g = norm(guess); if(g.length<3) return false;
   const names = [P.name, ...(P.aliases||[])].map(norm);
-  const surname = norm(P.name).split(' ').slice(-1)[0];
-  if(names.includes(g) || g===surname) return true;
-  return names.some(n => lev(g,n) <= slack(n)) || (surname.length>=6 && lev(g,surname) <= slack(surname));
+  const w = norm(P.name).split(' '), surnames = w.slice(1).map((_,i)=>w.slice(i+1).join(' ')); /* surname with its prefix too: Van Dijk, De Bruyne */
+  const gs = g.replace(/ /g,'');
+  if(names.includes(g) || names.some(n=>n.replace(/ /g,'')===gs) || surnames.some(s=>s===g || s.replace(/ /g,'')===gs)) return true;
+  return names.some(n => lev(g,n) <= slack(n)) || surnames.some(s => s.length>=6 && lev(g,s) <= slack(s));
 }
 
 /* ---------- press helper (fires on press, keyboard-safe) ---------- */

@@ -246,7 +246,8 @@ const N = L.names.length, SECS = L.secs;
    by two names on the list gets both. Small typos: 1 wrong letter for 5–8 letters, 2 for 9 or more; shorter must be exact. */
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đð]/gi,'d').replace(/þ/gi,'th').replace(/ø/gi,'o').replace(/æ/gi,'ae').replace(/œ/gi,'oe').replace(/ß/g,'ss').replace(/ł/gi,'l').replace(/ı/g,'i').replace(/ø/gi,'o').replace(/ß/g,'ss').replace(/[đð]/gi,'d').replace(/ł/gi,'l')
   .toLowerCase().replace(/['’.\-]/g,' ').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
-const KEYS = L.names.map(x=>{ const f=norm(x.n), w=f.split(' '); return [...new Set([f, w[w.length-1], ...(x.a||[]).map(norm)])].filter(Boolean); });
+const KEYS = L.names.map(x=>{ const f=norm(x.n), w=f.split(' '), tails=L.clubs ? [] : w.slice(1).map((_,i)=>w.slice(i+1)); /* surname with its prefix too: Van Dijk, De Bruyne; club lists (clubs:true) take the full name and nicknames only */
+  return [...new Set([f, f.replace(/ /g,''), ...tails.map(t=>t.join(' ')), ...tails.map(t=>t.join('')), ...(x.a||[]).map(norm)])].filter(Boolean); });
 function lev(a,b){ if(Math.abs(a.length-b.length)>2) return 9; let p=[...Array(b.length+1).keys()];
   for(let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[b.length]; }
 const allow = k => k.length>=9 ? 2 : k.length>=5 ? 1 : 0;
