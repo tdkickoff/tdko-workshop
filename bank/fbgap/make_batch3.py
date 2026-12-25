@@ -1,4 +1,4 @@
-"""Batch 3: 'Which country has X played for?' from the sourced Tiki-Taka-Toe player list, plus missing Ballon d'Or years.
+"""Batch 3: 'Which country did X play for?' ("does" for current players, bank/queue/player_status.json; owner, 25 Dec 2026) from the sourced Tiki-Taka-Toe player list, plus missing Ballon d'Or years.
 Fame filter (only well-known names): appears in 2+ of our puzzles, or Ballon d'Or / Premier League Golden Boot winner, or World Cup winner who also appears in our puzzles.
 Era: a player whose honours are all before 1990 is never Easy (owner's rule)."""
 import json, re, random, sqlite3, collections, unicodedata
@@ -52,7 +52,7 @@ for name,p in P.items():
     same=[x for x in REG[reg[nat]] if x!=nat]; random.shuffle(same)
     if len(same)<3: same+= [x for x in REG['Europe-W'] if x!=nat and x not in same]
     s=sorted(src[k])[0] if src[k] else 'ucl'
-    out.append(dict(comp='Nationality',kind='other',year=None,q=f"Which country has {name} played for?",a=nat,wrong=same[:3],d=d,src=SRC[s],
+    out.append(dict(comp='Nationality',kind='other',year=None,q=f"Which country did {name} play for?",a=nat,wrong=same[:3],d=d,src=SRC[s],
                     note=f"Honours {min(y)}–{max(y)}" if y else ''))
 # Ballon d'Or years missing from the bank (1990 onwards)
 have={(r['comp'],r['kind'],r['year']) for r in json.load(open('/home/claude/bank/fbgap/classified.json')) if r['comp'] and r['year']}

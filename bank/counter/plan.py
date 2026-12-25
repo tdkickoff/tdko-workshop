@@ -29,7 +29,7 @@ PAT = [  # (name, regex, tf template with {O} for the option)
  ('ballon', r"^Who won the (.+ Ballon d'Or)\?$",             "{O} won the {1}."),
  ('wonfinal', r"^Who won the (.+)\?$",                       "{O} won the {1}."),
  ('sold',   r"^Which club sold (.+)\?$",                     "{O} sold {1}."),
- ('played', r"^Which country has (.+) played for\?$",        "{1} played for {O}."),
+ ('played', r"^Which country (?:did|does) (.+) play for\?$",        "{1} played for {O}."),
  ('managed', r"^Who managed (.+)\?$",                        "{O} managed {1}."),
  ('venue',  r"^Where was the (.+) played\?$",                "The {1} was played at {O}."),
  ('yearwon', r"^In which year since 2000 did (.+)\?$",       None),

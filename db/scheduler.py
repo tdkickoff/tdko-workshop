@@ -25,7 +25,7 @@ FB_MIX_FROM = 36
 SMALL_POOL = {'whos-that-baller', 'in-the-mixer', 'shirt-swap', 'offside', 'top-four'}
 SLOTS = {'shirt-swap': [5, 6, 7]}
 FB_SAME_SHAPE = 2   # Fast Break variety: at most 2 questions of the same shape a day (e.g. 'who won the FA Cup final')
-FB_SAME_FAMILY = 3  # ...and at most 3 of the same type of question a day (e.g. 'which country has X played for') (owner, 15 Dec 2026)
+FB_SAME_FAMILY = 3  # ...and at most 3 of the same type of question a day (e.g. 'which country did X play for'; that type is capped at 1 a day by FB_FAMILY_CAP) (owner, 15 Dec 2026)
 FB_FAMILY_CAP = {'nationality': 1}   # 'which country does X play for': one a day at most (owner, 25 Dec 2026)
 def fam_cap(f): return FB_FAMILY_CAP.get(f, FB_SAME_FAMILY)
 FB_SAME_COMP = 3    # ...and at most 3 on one competition a day
@@ -35,7 +35,7 @@ _COMP=[('Champions League',r"champions league|european cup"),('Europa League',r"
  ('League Cup',r"league cup|carabao|carling"),("Women's World Cup",r"women's world cup"),("Women's Euros",r"women's euro"),('World Cup',r"world cup"),('Euros',r"\beuros?\b|european championship"),
  ('Copa América',r"copa am"),('Conference League',r"conference league"),('Bundesliga',r"bundesliga"),('La Liga',r"la liga"),('Ligue 1',r"ligue 1"),('MLS',r"\bmls\b"),('AFCON',r"afcon|africa cup of nations"),('Premier League',r"premier league|title"),("Ballon d'Or",r"ballon"),('Golden Boot',r"golden boot"),('PFA',r"pfa")]
 def _family(t):
-    """The type of question, ignoring names and years, so a day can't be all 'which country has X played for'."""
+    """The type of question, ignoring names and years, so a day can't be all 'which country did X play for'."""
     tl = t.lower()
     x = re.sub(r"\b(19|20)\d\d(–\d\d)?\b", "Y", t)
     x = re.sub(r"(?<!^)\b[A-ZÀ-Ž][\w'’.-]*(?:[ -](?:de|da|van|der|von|di|of|the|and|&|[A-ZÀ-Ž][\w'’.-]*))*", "X", x)
