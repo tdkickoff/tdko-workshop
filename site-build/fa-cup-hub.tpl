@@ -33,7 +33,7 @@ h1 b{display:block;color:var(--gold)}
 .rules summary{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .rules ul{margin:12px 0 0;padding-left:18px;color:var(--muted);line-height:1.5;font-size:15px}
 .reset{all:unset;box-sizing:border-box;text-align:center;padding:14px;border:2px dashed #C98A00;color:#F2C14E;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.fin[hidden]{display:none!important}
+.fin[hidden],.reset[hidden]{display:none!important}
 .fin{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);padding:20px 18px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .fin h2{margin:0;font-weight:900;font-stretch:68%;text-transform:uppercase;line-height:.9;font-size:clamp(40px,12vw,64px)}
 .fin h2 b{color:var(--gold)}
