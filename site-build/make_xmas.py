@@ -67,6 +67,7 @@ rep("return `⚡ Fast Break No. ${dayNo}:","return `🎄 12 Days of Christmas ·
 rep("Think you're quicker? 20 football questions,","Think you're quicker? 30 football questions,")
 rep("${typeof tdkoStreakCard==='function'?tdkoStreakCard('fast-break'):''}","")
 rep("`20 QUESTIONS · ${LIMIT} SECONDS EACH · ONE GO A DAY`","'12 DAYS OF CHRISTMAS · DAY 1 · 30 QUESTIONS'")
+rep("`NO. ${dayNo} · ${dateLabel.toUpperCase()}`","'12 DAYS · DAY 1'")   # same header as Days 2-12
 rep("grid-template-columns:repeat(20,1fr)","grid-template-columns:repeat(30,1fr)")
 rep("'See all 20 answers'","'See all 30 answers'")
 rep("function report(){}   // 12 Days never touches the daily status, streaks or stats","function report(){ if(state.done){ try{localStorage.setItem('xmas12:done:d1',JSON.stringify({score:total()}))}catch(e){} tdkoXmasSend(1,total(),!!state.gaveUp); } }   // 12 Days never touches the daily status, streaks or stats; it only records completion for the 12 Days page")
@@ -87,7 +88,23 @@ exec(open(R+'make_xmas_d10.py').read())
 exec(open(R+'make_xmas_d11.py').read())
 exec(open(R+'make_xmas_d12.py').read())
 exec(open(R+'xmas_cracker.py').read())
+# Share cards in the 12 Days colours (owner, 25 Dec 2026): every day's drawCard keeps its own layout but swaps the
+# daily palette for the festive one (deep green, cream, holly green = right, gold = close, red = wrong) and gets a
+# red-and-gold ribbon along the top and bottom edges.
+XCARD_PAL={'#0B110E':'#0C3420','#EAF0EC':'#FFF8E7','#8A988F':'#B9CFC2','#24302A':'#1F5A39','#3A443E':'#2C6B47',
+           '#34D27F':'#4CC873','#06120B':'#06200F','#F2B53A':'#E9C25A','#FF6B5A':'#E5384F','#2A9E62':'#3A9E5C','#1E5B3D':'#2A6E44'}
+def XCARD(t, f):
+    a=t.find('async function drawCard(){'); assert a>=0, f
+    b=t.find('\n}\n', a); assert b>a, f
+    body=t[a:b]
+    for k,v in XCARD_PAL.items(): body=re.sub(re.escape(k), v, body, flags=re.I)
+    m=re.search(r"\n(\s*)return new Promise\((\w+)=>c\.toBlob", body); assert m, f
+    rib=("\n%s{ const _x=c.getContext('2d'), _w=c.width, _h=c.height; _x.fillStyle='#C8102E'; _x.fillRect(0,0,_w,14); _x.fillRect(0,_h-14,_w,14);"
+         " _x.fillStyle='#E9C25A'; _x.fillRect(0,14,_w,4); _x.fillRect(0,_h-18,_w,4); }   // 12 Days ribbon") % m.group(1)
+    body=body[:m.start()]+rib+body[m.start():]
+    return t[:a]+body+t[b:]
 for _n in BUILT:   # a Christmas cracker before every day's game
+    _t0=open(R+BUILT[_n]).read(); open(R+BUILT[_n],'w').write(XCARD(_t0, BUILT[_n]))
     _f=R+BUILT[_n]; _t=open(_f).read(); assert _t.count('</body>')==1; _t=_t.replace('</body>',CRACKER(_n)+'</body>')
     # open to players from Christmas Day (owner, 8 Dec 2026); Training Ground any time. GUARD(n) still holds each day back until its own date.
     assert _t.count('if(!window.TDKO_TEST)location.replace("./");')==1, _f; _t=_t.replace('if(!window.TDKO_TEST)location.replace("./");','if(!window.TDKO_TEST&&Date.now()<new Date(2026,11,25).getTime())location.replace("./");')
