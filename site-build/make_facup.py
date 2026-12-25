@@ -100,6 +100,7 @@ rep("return `⚡ Fast Break No. ${dayNo}:","return `🏆 FA Cup Third Round · F
 rep("Think you're quicker? 20 football questions,","Think you're quicker? 20 FA Cup questions,")
 rep("${typeof tdkoStreakCard==='function'?tdkoStreakCard('fast-break'):''}","")
 rep("`20 QUESTIONS · ${LIMIT} SECONDS EACH · ONE GO A DAY`","'FA CUP THIRD ROUND · 20 QUESTIONS'")
+rep("`NO. ${dayNo} · ${dateLabel.toUpperCase()}`","'FA CUP · THIRD ROUND'")   # same header as the other five cards
 rep('<a class="back" href="./">← The Daily Kick Off</a>','<a class="back" href="fa-cup.html">← FA Cup Third Round</a>')
 rep('<div class="strip" id="strip" aria-hidden="true"></div>', TROPHIES(1)+'\n  <div class="strip" id="strip" aria-hidden="true"></div>')
 s=s.replace('</body>',FACUP+FLOOD+'</body>',1)
@@ -144,6 +145,11 @@ src=re.sub(r'(?s)PZ=\{.*?\]\}\n', 'PZ='+repr(FA.MIX)+'\n', src, count=1)
 src=adapt(src,10,6).replace("print('built fa-cup-6.html (Giroud)')","print('built fa-cup-6.html (Aaron Ramsey)')")
 run(src)
 
+exec(open(R+'cardtheme.py').read())   # share cards in the FA Cup colours (owner, 25 Dec 2026)
+FA_PAL=['#0A1F44','#FFFFFF','#B8C7E0','#2A4A86','#3A5A96','#7CC4F2','#04203A','#F2C14E','#E8475F','#4E9BD0','#24519C']
+for n in GAMES:
+    _p=R+PAGE[n]
+    _t0=open(_p).read(); open(_p,'w').write(card_theme(_t0, _p, FA_PAL, '#D7192D', '#D5DCE6', 'BLUE'))
 for n in GAMES:   # theme colours in the head as well, so the plain page never flashes up first
     f=R+PAGE[n]; t=open(f).read(); assert t.count('</head>')==1 and 'xmas12' not in t and 'twelve-days' not in t, (f, 'xmas12' in t)
     assert t.count('if(!window.TDKO_TEST)location.replace("./");')==1, f; t=t.replace('if(!window.TDKO_TEST)location.replace("./");','')   # FGUARD decides who can open it

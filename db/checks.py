@@ -56,7 +56,7 @@ def fast_break_rules():
     type, 2 of one shape and 3 on one competition, and no answer twice in a day."""
     import datetime, collections, scheduler as M
     c2 = M.connect(M.DB); b = M.Bank(c2); today = datetime.date.today(); probs = []
-    start = (today - datetime.date(2026, 11, 16)).days + 1
+    start = (today - datetime.date(2026, 11, 16)).days + 2   # from tomorrow: today's puzzle is already out at midnight and can't change
     for no, picks in sorted(b.days['fast-break'].items()):
         if no < start: continue
         qs = [b.q[q] for _, q in sorted(picks)]
@@ -67,7 +67,8 @@ def fast_break_rules():
         if len(qs) != 20: why.append(f'{len(qs)} questions')
         if (lv['e'], lv['m'], lv['h']) not in M.FB_MIXES: why.append(f"mix {lv['e']}/{lv['m']}/{lv['h']} (aim 10/9/1; allowed fallbacks: scheduler.FB_MIXES)")
         if order != ''.join(sorted(order, key='emh'.index)): why.append('not easy -> medium -> hard')
-        if fam and fam.most_common(1)[0][1] > M.FB_SAME_FAMILY: why.append(f'{fam.most_common(1)[0][1]} x {fam.most_common(1)[0][0]}')
+        for f_, n_ in fam.items():
+            if n_ > M.fam_cap(f_): why.append(f'{n_} x {f_}')
         if shp and shp.most_common(1)[0][1] > M.FB_SAME_SHAPE: why.append(f'{shp.most_common(1)[0][1]} of one shape')
         if comp and comp.most_common(1)[0][1] > M.FB_SAME_COMP: why.append(f'{comp.most_common(1)[0][1]} on {comp.most_common(1)[0][0]}')
         if ans and ans.most_common(1)[0][1] > 1: why.append(f'answer twice: {ans.most_common(1)[0][0]}')

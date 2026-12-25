@@ -682,7 +682,7 @@ async function drawCard(){
   const by=W-Pd-20;
   cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink; x.fillText('CAN YOU SPOT HIM QUICKER?',Pd,by-46);
   cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('12 DAYS OF CHRISTMAS · DAY 7 · ONE ODD ONE OUT',Pd,by);
-  { const _x=c.getContext('2d'), _w=c.width, _h=c.height; _x.fillStyle='#C8102E'; _x.fillRect(0,0,_w,14); _x.fillRect(0,_h-14,_w,14); _x.fillStyle='#E9C25A'; _x.fillRect(0,14,_w,4); _x.fillRect(0,_h-18,_w,4); }   // 12 Days ribbon
+  { const _x=c.getContext('2d'), _w=c.width, _h=c.height; _x.fillStyle='#C8102E'; _x.fillRect(0,0,_w,14); _x.fillRect(0,_h-14,_w,14); _x.fillStyle='#E9C25A'; _x.fillRect(0,14,_w,4); _x.fillRect(0,_h-18,_w,4); }   // event ribbon
   return new Promise(r=>c.toBlob(b=>r(b),'image/png'));
 }
 

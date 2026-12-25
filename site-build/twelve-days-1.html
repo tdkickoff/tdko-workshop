@@ -841,7 +841,7 @@ async function drawCard(){
   x.fillText('THINK YOU’RE QUICKER? BEAT MY SCORE.',P,by-46);
   cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted;
   x.fillText('12 DAYS OF CHRISTMAS · DAY 1 · 30 QUESTIONS',P,by);
-  { const _x=c.getContext('2d'), _w=c.width, _h=c.height; _x.fillStyle='#C8102E'; _x.fillRect(0,0,_w,14); _x.fillRect(0,_h-14,_w,14); _x.fillStyle='#E9C25A'; _x.fillRect(0,14,_w,4); _x.fillRect(0,_h-18,_w,4); }   // 12 Days ribbon
+  { const _x=c.getContext('2d'), _w=c.width, _h=c.height; _x.fillStyle='#C8102E'; _x.fillRect(0,0,_w,14); _x.fillRect(0,_h-14,_w,14); _x.fillStyle='#E9C25A'; _x.fillRect(0,14,_w,4); _x.fillRect(0,_h-18,_w,4); }   // event ribbon
   return new Promise(res=>c.toBlob(b=>res(b),'image/png'));
 }
 

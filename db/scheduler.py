@@ -26,6 +26,8 @@ SMALL_POOL = {'whos-that-baller', 'in-the-mixer', 'shirt-swap', 'offside', 'top-
 SLOTS = {'shirt-swap': [5, 6, 7]}
 FB_SAME_SHAPE = 2   # Fast Break variety: at most 2 questions of the same shape a day (e.g. 'who won the FA Cup final')
 FB_SAME_FAMILY = 3  # ...and at most 3 of the same type of question a day (e.g. 'which country has X played for') (owner, 15 Dec 2026)
+FB_FAMILY_CAP = {'nationality': 1}   # 'which country does X play for': one a day at most (owner, 25 Dec 2026)
+def fam_cap(f): return FB_FAMILY_CAP.get(f, FB_SAME_FAMILY)
 FB_SAME_COMP = 3    # ...and at most 3 on one competition a day
 FB_SHAPE_DAYS = 3   # ...and one shape (e.g. 'in which city are X based') on at most 3 days in any 7 (owner, 21 Dec 2026: the practical form of 'each format once a week')
 import re
@@ -38,7 +40,7 @@ def _family(t):
     x = re.sub(r"\b(19|20)\d\d(–\d\d)?\b", "Y", t)
     x = re.sub(r"(?<!^)\b[A-ZÀ-Ž][\w'’.-]*(?:[ -](?:de|da|van|der|von|di|of|the|and|&|[A-ZÀ-Ž][\w'’.-]*))*", "X", x)
     x = re.sub(r"\d+", "N", x).lower()
-    if re.search(r"^which (country|national team) (has|did|does) x play", x): return 'nationality'
+    if re.search(r"^which (country|national team) (has|did|does) .*\bplay", tl): return 'nationality'   # on the raw text, so 'van der Sar' can't slip past
     for fam, rx in (('shirt-number', r"shirt number|wore no\.|wear no\."), ('manager', r"in charge of|managed|manager|\bcoach"),
                     ('nickname', r"nicknamed"), ('badge', r"badge|crest"), ('ground', r"home games|plays at|played at|play at|ground|stadium|based\?|which country do"),
                     ('transfer', r"\bjoin|\bsold\b|\bsign(ed|ing)?\b|transfer|record fee|most expensive|paid"),
@@ -146,7 +148,7 @@ class Bank:
                     if q['answer'].lower() in answers: continue
                     if q['shape'][0] != 'other' and shapes[q['shape']] >= FB_SAME_SHAPE: continue
                     if q['shape'] in busy and q['shape'] not in shapes: continue   # format already on 3 days this week
-                    if fams[q['family']] >= FB_SAME_FAMILY: continue
+                    if fams[q['family']] >= fam_cap(q['family']): continue
                     if q['shape'][0] != 'other' and comps[q['shape'][0]] >= FB_SAME_COMP: continue
                     take(q); got += 1
                 if got < mix[lvl]: return None, f'not enough {lvl.upper()} questions free (needs {mix[lvl]}, found {got})'

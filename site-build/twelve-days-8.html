@@ -789,7 +789,7 @@ async function drawCard(){
     if(S.found.includes(i)){ x.fillStyle=C.acc; x.fillRect(fx,fy,sq,sq); } else { x.strokeStyle=C.muted; x.lineWidth=3; x.setLineDash([8,6]); x.strokeRect(fx+1.5,fy+1.5,sq-3,sq-3); x.setLineDash([]); } }
   const by=W-Pd-10;
   cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('ONE LIST · ONE CLOCK · NAME THEM ALL · TDKO.APP',Pd,by);
-  { const _x=c.getContext('2d'), _w=c.width, _h=c.height; _x.fillStyle='#C8102E'; _x.fillRect(0,0,_w,14); _x.fillRect(0,_h-14,_w,14); _x.fillStyle='#E9C25A'; _x.fillRect(0,14,_w,4); _x.fillRect(0,_h-18,_w,4); }   // 12 Days ribbon
+  { const _x=c.getContext('2d'), _w=c.width, _h=c.height; _x.fillStyle='#C8102E'; _x.fillRect(0,0,_w,14); _x.fillRect(0,_h-14,_w,14); _x.fillStyle='#E9C25A'; _x.fillRect(0,14,_w,4); _x.fillRect(0,_h-18,_w,4); }   // event ribbon
   return new Promise(r=>c.toBlob(b=>r(b),'image/png'));
 }
 

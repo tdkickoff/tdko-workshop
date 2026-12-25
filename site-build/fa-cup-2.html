@@ -690,7 +690,7 @@ async function drawCard(){
   try{ await Promise.all([document.fonts.load('900 100px Archivo'),document.fonts.load('800 40px Archivo'),document.fonts.load('600 30px "IBM Plex Mono"')]); }catch(e){}
   const W=1080, c=document.createElement('canvas'); c.width=c.height=W;
   const x=c.getContext('2d'); if(!x) return null;
-  const C={bg:'#0B110E',ink:'#EAF0EC',muted:'#8A988F',line:'#24302A',acc:'#34D27F',accInk:'#06120B',warn:'#F2B53A',bad:'#FF6B5A'};
+  const C={bg:'#0A1F44',ink:'#FFFFFF',muted:'#B8C7E0',line:'#2A4A86',acc:'#7CC4F2',accInk:'#04203A',warn:'#F2C14E',bad:'#E8475F'};
   const cond=v=>{ if('fontStretch' in x) x.fontStretch=v; };
   const Pd=80, s=score();
   x.fillStyle=C.bg; x.fillRect(0,0,W,W);
@@ -709,10 +709,11 @@ async function drawCard(){
   const gap=10, cell=(W-2*Pd-9*gap)/10, gy=Pd+600, fill={g:C.acc,o:C.warn,x:C.bad};
   for(let i=0;i<N;i++){ const cx=Pd+i*(cell+gap); x.fillStyle=fill[cellCls(i)]; x.fillRect(cx,gy,cell,cell);
     x.font='600 28px "IBM Plex Mono",monospace'; x.textAlign='center'; x.fillStyle=C.bg; x.fillText(String(i+1).padStart(2,'0'),cx+cell/2,gy+cell/2+10); x.textAlign='left'; }
-  x.font='500 22px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('GREEN = CLUES NOT NEEDED',Pd,gy+cell+40);
+  x.font='500 22px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('BLUE = CLUES NOT NEEDED',Pd,gy+cell+40);
   const by=W-Pd-20;
   cond('condensed'); x.font='800 46px Archivo,"Arial Narrow",sans-serif'; x.fillStyle=C.ink; x.fillText('CAN YOU NAME HIM WITH FEWER CLUES?',Pd,by-46);
   cond('normal'); x.font='500 24px "IBM Plex Mono",monospace'; x.fillStyle=C.muted; x.fillText('ONE MYSTERY FOOTBALLER · 10 CLUES · ONE GO A DAY',Pd,by);
+  { const _x=c.getContext('2d'), _w=c.width, _h=c.height; _x.fillStyle='#D7192D'; _x.fillRect(0,0,_w,14); _x.fillRect(0,_h-14,_w,14); _x.fillStyle='#D5DCE6'; _x.fillRect(0,14,_w,4); _x.fillRect(0,_h-18,_w,4); }   // event ribbon
   return new Promise(r=>c.toBlob(b=>r(b),'image/png'));
 }
 
