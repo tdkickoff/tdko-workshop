@@ -1,0 +1,45 @@
+"""Nightly build 25 Dec 2026: Who's That Baller No. 61-67 (Fri 15 - Thu 21 Jan 2027), draft for sign-off.
+First 7 of the owner's WTB list (bank/queue/wtb_mixer_queue.py), placed on days that don't clash with Fast Break / Counter Attack.
+Figures from each player's Wikipedia infobox (stored copies 14 and 21 Dec 2026): league apps (goals), B/reserve teams left out,
+loans kept and marked, career apps/goals = sum of the senior club rows. Youth = first youth club listed. live = figures still changing."""
+W='https://en.wikipedia.org/wiki/'
+WTB=[
+ dict(no=61,d=1,name='Neymar',aliases=['neymar','neymar jr'],position='Forward',nationality='Brazil',youth='Portuguesa Santista',
+  clubs=[['Santos',179,107],['Barcelona',123,68],['Paris Saint-Germain',112,82],['Al-Hilal',3,0],['Santos',47,21]],caps=130,capGoals=80,
+  honour=['UEFA Champions League winner (Barcelona)','2014–15'],award=['South American Footballer of the Year','2011, 2012'],
+  blurb='One of the few players to score over 100 goals for three different clubs; Olympic gold with Brazil in 2016.',
+  src=W+'Neymar',live='Active (Santos): league apps/goals for Santos, caps and goals'),
+ dict(no=62,d=2,name='Karim Benzema',aliases=['benzema'],position='Striker',nationality='France',youth='AS des Buers Villeurbanne',
+  clubs=[['Lyon',112,43],['Real Madrid',439,238],['Al-Ittihad',64,38],['Al-Hilal',12,10]],caps=97,capGoals=37,
+  honour=['UEFA Champions League winner (×5, Real Madrid)','2014, 2016, 2017, 2018, 2022'],award=["Ballon d'Or",'2022'],
+  blurb="Won five Champions Leagues with Real Madrid; one of the few players with over 1,000 official appearances.",
+  src=W+'Karim_Benzema',live='Free agent since 31 Aug 2026 (left Al-Hilal): check he has not signed for a new club'),
+ dict(no=63,d=2,name='Gianluigi Buffon',aliases=['buffon','gigi buffon'],position='Goalkeeper',nationality='Italy',youth='Parma',
+  clubs=[['Parma',168,0],['Juventus',509,0],['Paris Saint-Germain',17,0],['Juventus',17,0],['Parma',43,0]],caps=176,capGoals=0,
+  honour=['FIFA World Cup winner','2006'],award=['UEFA Club Footballer of the Year','2002–03'],
+  blurb='Holds the record for most Serie A appearances, and was Serie A Goalkeeper of the Year a record 12 times.',
+  src=W+'Gianluigi_Buffon'),
+ dict(no=64,d=1,name='Cristiano Ronaldo',aliases=['ronaldo','cristiano','cristiano ronaldo','cr7'],position='Forward',nationality='Portugal',youth='Andorinha',
+  clubs=[['Sporting CP',25,3],['Manchester United',196,84],['Real Madrid',292,311],['Juventus',98,81],['Manchester United',40,19],['Al-Nassr',113,105]],caps=234,capGoals=146,
+  honour=['UEFA European Championship winner','2016'],award=["Ballon d'Or",'5 times'],
+  blurb='In 2026 became the first player to score at six World Cups; won five Champions Leagues.',
+  src=W+'Cristiano_Ronaldo',live='Active (Al-Nassr): Al-Nassr league apps/goals, caps and goals'),
+ dict(no=65,d=1,name='Lionel Messi',aliases=['messi','leo messi'],position='Forward',nationality='Argentina',youth='Abanderado Grandoli',
+  clubs=[['Barcelona',520,474],['Paris Saint-Germain',58,22],['Inter Miami',78,73]],caps=208,capGoals=126,
+  honour=['UEFA Champions League winner (×4, Barcelona)','2006, 2009, 2011, 2015'],award=["Ballon d'Or",'8 times (2009–2023)'],
+  blurb='Called the most decorated player in the history of professional football; won the World Cup Golden Ball in 2014 and 2022.',
+  src=W+'Lionel_Messi',live='Active (Inter Miami): league apps/goals, caps and goals'),
+ dict(no=66,d=2,name='Zlatan Ibrahimović',aliases=['ibrahimovic','zlatan'],position='Striker',nationality='Sweden',youth='Malmö BI',
+  clubs=[['Malmö FF',40,16],['Ajax',74,35],['Juventus',70,23],['Inter Milan',88,57],['Barcelona',29,16],['AC Milan (loan)',29,14],['AC Milan',32,28],
+         ['Paris Saint-Germain',122,113],['Manchester United',33,17],['LA Galaxy',56,52],['AC Milan',64,34]],caps=122,capGoals=62,
+  honour=['UEFA Europa League winner (Manchester United)','2016–17'],award=['FIFA Puskás Award','2013'],
+  blurb="Scored in four decades, the 1990s to the 2020s, and won Sweden's Guldbollen a record 12 times.",
+  src=W+'Zlatan_Ibrahimovi%C4%87'),
+ dict(no=67,d=1,name='Kylian Mbappé',aliases=['mbappe'],position='Forward',nationality='France',youth='Bondy',
+  clubs=[['Monaco',41,16],['Paris Saint-Germain (loan)',27,13],['Paris Saint-Germain',178,162],['Real Madrid',76,68]],caps=107,capGoals=67,
+  honour=['FIFA World Cup winner','2018'],award=['European Golden Shoe','2024–25'],
+  blurb='Won the Pichichi in his first season at Real Madrid; has scored over 450 senior goals.',
+  src=W+'Kylian_Mbapp%C3%A9',live='Active (Real Madrid): Real Madrid league apps/goals, caps and goals'),
+]
+for p in WTB:
+    p['apps']=sum(c[1] for c in p['clubs']); p['goals']=sum(c[2] for c in p['clubs'])
