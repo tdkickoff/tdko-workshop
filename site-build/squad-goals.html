@@ -18,7 +18,7 @@ function tdkoTestBox(){return '<section class="card replaybox"><div class="inner
   max=(a==='right'||a==='end')?x-e:a==='center'?2*Math.min(x,W-x)-2*e:W-e-x; if(max>0&&w>max) return f.call(this,t,x,y,max);}
   return f.apply(this,arguments);};}catch(e){}})();</script>
 <!--/tdko-gate-->
-</head><body><script src="data/squad-goals.js?v=dea15461"></script>
+</head><body><script src="data/squad-goals.js?v=b68da0f6"></script>
 <title>Squad Goals</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -533,6 +533,11 @@ const FLAG_SVG = (()=>{
   return {
     BUL:h3('#fff','#00966E','#D62612'),
     /* added 7 Dec 2026 for the January XIs (simplified designs) */
+    /* added 26 Dec 2026 for No. 61–67 (simplified designs) */
+    KOR:'<rect width="30" height="20" fill="#fff"/><path d="M11 10a4 4 0 0 1 8 0z" fill="#CD2E3A"/><path d="M11 10a4 4 0 0 0 8 0z" fill="#0047A0"/><path d="M5 4l3 3M22 13l3 3M5 16l3-3M22 7l3-3" stroke="#000" stroke-width="1.2"/>',
+    ALG:'<rect width="30" height="20" fill="#fff"/><rect width="15" height="20" fill="#006233"/><circle cx="15" cy="10" r="4.5" fill="#D21034"/><circle cx="16.3" cy="10" r="3.7" fill="#fff"/>'+star(17.6,10,1.9,'#D21034'),
+    JAM:'<rect width="30" height="20" fill="#009B3A"/><polygon points="0,0 13,10 0,20" fill="#000"/><polygon points="30,0 17,10 30,20" fill="#000"/><path d="M0 0L30 20M30 0L0 20" stroke="#FED100" stroke-width="3"/>',
+    GUI:v3('#CE1126','#FCD116','#009460'),
     ALB:'<rect width="30" height="20" fill="#E41E20"/><polygon points="15,4 19,10 15,16 11,10" fill="#000"/>',
     BRB:v3('#00267F','#FFC726','#00267F')+'<path d="M15 6v8M12.5 7.5v3h5v-3" stroke="#000" stroke-width="1" fill="none"/>',
     CAN:v3('#D80621','#fff','#D80621')+'<polygon points="15,5 16.5,8.5 19,8 17.5,11 19,12.5 15,12.5 15,15 15,12.5 11,12.5 12.5,11 11,8 13.5,8.5" fill="#D80621"/>',
@@ -598,6 +603,7 @@ const flagHTML = code => FLAG_SVG[code] ? `<svg class="flg" viewBox="0 0 30 20" 
    [body, sleeves, ink, pattern ('' | 'stripes' | 'band'), second colour]. */
 const KITS = {
   'AC Milan':['#C8102E','#111','#fff','stripes','#111'], 'Ajax':['#fff','#fff','#111','band','#D2122E'], 'Argentina':['#75AADB','#fff','#111','stripes','#fff'],
+  'Netherlands':['#F36C21','#F36C21','#111'], 'Denmark':['#C8102E','#C8102E','#fff'], 'Swansea City':['#fff','#fff','#111'], 'West Ham United':['#7A263A','#1BB1E7','#fff'],
   'Arsenal':['#DB0007','#fff','#fff'], 'Atalanta':['#1E71B8','#111','#fff','stripes','#111'], 'Barcelona':['#A50044','#004D98','#EDBB00','stripes','#004D98'],
   'Bayern Munich':['#DC052D','#DC052D','#fff'], 'Birmingham City':['#1D3D8F','#1D3D8F','#fff'], 'Borussia Dortmund':['#FDE100','#FDE100','#111'],
   'Brazil':['#FEDF00','#FEDF00','#009C3B'], 'Chelsea':['#034694','#034694','#fff'], 'France':['#002654','#002654','#fff'], 'Germany':['#fff','#fff','#111'],
