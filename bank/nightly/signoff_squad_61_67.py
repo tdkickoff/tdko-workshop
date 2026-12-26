@@ -1,0 +1,20 @@
+import sys,datetime,html; sys.path.insert(0,'/home/claude/bank/nightly')
+from squad_61_67 import SQ
+s=open('/home/claude/bank/jan/squad-signoff.html').read()
+head=s[:s.index('<h1>')].replace('<title>Squad Goals Sign-off Jan</title>','<title>Squad Goals sign-off 15–21 Jan</title><meta name="claude:search" content="A sign-off sheet for seven football final starting XIs, each drawn as lines of player boxes with position and nationality or club, plus the source links used to check them. Reviewed and approved before the line-ups go into a daily football quiz.">')
+d0=datetime.date(2026,11,16); e=html.escape
+LV={'H':'Hard','M':'Medium'}
+out=[head,'''<h1>Squad Goals <i>sign-off</i></h1><p>7 final XIs for No. 61–67, Fri 15 to Thu 21 Jan 2027 (nightly build, Sat 26 Dec). All from the owner's rule that every Cup Run winner gets its final XI (gap list in bank/queue/squad_goals_queue.py). Fri–Sun Hard, Mon–Thu Medium, as in No. 47–60.</p>
+<p class="note"><b>The week:</b> Fri 15 Netherlands (Euro 1988) · Sat 16 Argentina (World Cup 1986) · Sun 17 Denmark (Euro 1992) · Mon 18 Arsenal (FA Cup 2014) · Tue 19 Swansea City (League Cup 2013) · Wed 20 West Ham (Conference League 2023) · Thu 21 Liverpool (FA Cup 2022). Three underdog cup wins (Denmark, Swansea, West Ham) and two FA Cup finals, as the owner prefers. Greece 2004 left out (never).</p>
+<p class="note"><b>Spacing:</b> no XI falls on the day of its own Cup Run (that week's Cup Runs: Club World Cup 2025, UEFA Cup 2000, World Cup 1978, Champions League 2005 Liverpool, Conference League 2022, Euro 1980, League Cup 2004), so Liverpool sits on Thu 21, not Mon 18, and West Ham not on Tue 19. Last Squad Goals before this: League Cup 2011 Birmingham on Thu 14 Jan.</p>
+<p class="note"><b>How they were checked:</b> starting XIs, positions and captains from the pages under each one. Clubs on the three national XIs come from Wikipedia's tournament squad pages. Stats Hub doesn't hold a line-up for the 2022 FA Cup final, so Liverpool's XI comes from Wikipedia and 11v11, which agree. <b>Flagged:</b> nationality tags on the four club XIs are from my own knowledge, as in earlier batches. I checked the three that could trip people up: de Guzmán (Netherlands), Antonio (Jamaica) and Emerson (Italy). Argentina 1986: the line-up shape is from Lance! and Brown as sweeper from Wikipedia's line-up code. Which side of a line each player stands on is my choice.</p>
+<p class="note"><b>On approval:</b> the loader (bank/nightly/load_squad_61_67.py, tested on a copy: checks.py OK) puts them in the bank and calendar. The game also needs home kits for Netherlands, Denmark, Swansea City and West Ham, plus flags for South Korea (Ki), Algeria (Benrahma), Jamaica (Antonio) and Guinea (Keïta), added to the Squad Goals page.</p>
+<p class="note"><b>Player-country wording check (30 players):</b> 20 "does" questions confirmed current (Stats Hub shows a current club; Messi, Ronaldo, Lewandowski, Mané, Modrić, Neymar and Son also have matches in Nov–Dec 2026). 9 "did" confirmed retired (Zidane, Cruyff, Maradona, Henry, Buffon, Drogba, Shevchenko, Ronaldinho, Best). <b>One to decide:</b> Luis Suárez still plays for Inter Miami, but he retired from Uruguay in Sep 2024, so I left "Which country did Luis Suárez play for?" as it is. 0 questions changed. Recorded in bank/queue/player_status.json (60 players checked so far).</p>
+''']
+for x in SQ:
+    day=(d0+datetime.timedelta(days=x['no']-1)).strftime('%a %-d %b')
+    rows=''.join('<div class="ln">'+''.join(f'<span class="p"><b>{e(p[0])}</b>{" (c)" if p[0]==x["cap"] else ""}<i>{p[1]} · {e(p[2])}</i></span>' for p in r)+'</div>' for r in x['rows'])
+    src='<br>'.join(f'<a href="{e(u)}">{e(t)}</a>' for t,u in x['src'])
+    out.append(f'<section><h2>No. {x["no"]} · {day}<span class="t">{LV[x["d"]]}</span></h2><h3>{e(x["team"])} · {e(x["comp"])} {x["year"]}</h3><div class="pitch">{rows}</div>\n<p class="src">{e(x["note"])}<br>Sources: {src}</p></section>')
+out.append('</div></body></html>')
+open(sys.argv[1],'w').write(''.join(out))
