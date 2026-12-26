@@ -20,4 +20,10 @@ GAPS = [
     "FA Cup 2014 Arsenal", "FA Cup 2022 Liverpool", "FA Cup 2025 Crystal Palace",
     "League Cup 2013 Swansea City",
     "World Cup 1982 Italy", "World Cup 1986 Argentina", "World Cup 1990 West Germany", "World Cup 1994 Brazil",
+    # added 26 Dec 2026 from the Cup Run No. 61-67 runs:
+    "Euros 1980 West Germany", "World Cup 1978 Argentina", "Conference League 2022 Roma", "League Cup 2004 Middlesbrough", "UEFA Cup 2000 Galatasaray",
 ]
+# 26 Dec 2026: drafted for No. 61-67 (bank/nightly/squad_61_67.py, waiting for approval): Euros 1988 Netherlands, World Cup 1986 Argentina,
+# Euros 1992 Denmark, FA Cup 2014 Arsenal, League Cup 2013 Swansea City, Conference League 2023 West Ham United, FA Cup 2022 Liverpool.
+# Crystal Palace FA Cup 2025 is retired on Cup Run (promo), so it is low priority. Greece Euro 2004: never.
+
