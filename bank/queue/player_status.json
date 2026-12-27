@@ -300,5 +300,155 @@
   "source": "https://www.thescore.com/news/3066933/suarez-retiring-from-uruguay-duty-on-my-terms",
   "club_source": "https://www.statshub.com/player/luis-suarez/212",
   "checked": "2026-12-26"
+ },
+ "Michael Laudrup": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Jay-Jay Okocha": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Hristo Stoichkov": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Jürgen Klinsmann": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Gheorghe Hagi": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Peter Schmeichel": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Gianfranco Zola": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Dennis Bergkamp": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Patrick Vieira": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Roy Keane": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Kenny Dalglish": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Emmanuel Petit": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Sol Campbell": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Gilberto Silva": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-27"
+ },
+ "Kaká": {
+  "status": "retired",
+  "source": "https://www.mlssoccer.com/news/kaka-announces-retirement-calls-time-sparkling-career",
+  "checked": "2026-12-27"
+ },
+ "Gareth Bale": {
+  "status": "retired",
+  "source": "https://www.premierleague.com/news/3014385",
+  "checked": "2026-12-27"
+ },
+ "Diego Forlán": {
+  "status": "retired",
+  "source": "https://www.skysports.com/football/news/11095/11779205/diego-forlan-retires-former-man-utd-atletico-madrid-striker-announces-retirement",
+  "checked": "2026-12-27"
+ },
+ "Andrea Pirlo": {
+  "status": "retired",
+  "source": "https://newyorkcityfc.com/news/graziemaestro-pirlo-retires-soccer",
+  "checked": "2026-12-27"
+ },
+ "Xavi": {
+  "status": "retired",
+  "source": "https://www.uefa.com/uefachampionsleague/news/0253-0d7f8b860241-675b50769fce-1000--xavi-retires-how-will-he-be-remembered",
+  "checked": "2026-12-27"
+ },
+ "Arjen Robben": {
+  "status": "retired",
+  "source": "https://www.skysports.com/football/news/11906/12356442/arjen-robben-former-chelsea-real-madrid-and-bayern-munich-winger-retires-for-second-time-aged-37",
+  "checked": "2026-12-27"
+ },
+ "Cesc Fàbregas": {
+  "status": "retired",
+  "source": "https://www.chelseafc.com/en/news/article/cesc-fabregas-announces-retirement",
+  "checked": "2026-12-27"
+ },
+ "Robin van Persie": {
+  "status": "retired",
+  "source": "https://www.eurosport.co.uk/football/football-news-robin-van-persie-announces-he-will-retire-at-end-of-season_sto6985175/story.shtml",
+  "checked": "2026-12-27"
+ },
+ "Mesut Özil": {
+  "status": "retired",
+  "source": "https://www.premierleague.com/news/3118777",
+  "checked": "2026-12-27"
+ },
+ "Lukas Podolski": {
+  "status": "retired",
+  "source": "https://www.bundesliga.com/en/bundesliga/news/lukas-podolski-announces-retirement-from-football-bayern-munich-cologne-37524",
+  "checked": "2026-12-27"
+ },
+ "Ashley Cole": {
+  "status": "retired",
+  "source": "https://dcfc.co.uk/news/2019/08/ashley-cole-announces-retirement",
+  "checked": "2026-12-27"
+ },
+ "Emiliano Martínez": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/emiliano-martinez/5149",
+  "checked": "2026-12-27"
+ },
+ "Declan Rice": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/declan-rice/18100",
+  "checked": "2026-12-27"
+ },
+ "Kai Havertz": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/kai-havertz/16116",
+  "checked": "2026-12-27"
+ },
+ "Jorginho": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/jorginho/3818",
+  "checked": "2026-12-27"
+ },
+ "Olivier Giroud": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/olivier-giroud/866",
+  "checked": "2026-12-27"
  }
 }

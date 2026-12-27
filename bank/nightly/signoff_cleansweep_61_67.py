@@ -1,0 +1,25 @@
+import sys,datetime,html; sys.path.insert(0,'/home/claude/bank/nightly')
+from cleansweep_61_67 import CS
+s=open('/home/claude/bank/jan/cs-off-signoff.html').read()
+head=s[:s.index('<h1>')].replace('<title>Clean Sweep and Offside Sign-off</title>','<title>Clean Sweep sign-off 15–21 Jan</title><meta name="claude:search" content="A sign-off sheet for seven football club lists for a daily naming quiz, each with every accepted club, its short names and nicknames, and the source links used to check them. Reviewed and approved before the lists go into the quiz.">')
+d0=datetime.date(2026,11,16); e=html.escape; LV={'H':'Hard','M':'Medium','E':'Easy'}; MIN={180:'3 min',240:'4 min',300:'5 min'}
+CS=sorted(CS)
+def dd(no): d=d0+datetime.timedelta(days=no-1); return d.strftime('%a ')+str(d.day)+d.strftime(' %b')
+out=[head,'''<h1>Clean Sweep <i>sign-off</i></h1><p>7 lists for No. 61–67, Fri 15 to Thu 21 Jan 2027 (nightly build, Sun 27 Dec). Clean Sweep was the game stocked shortest (to Thu 14 Jan, tied with seven others; Clean Sweep comes first in the owner's order). Tap a day to see the full list.</p>
+<p class="note"><b>The week:</b> '''+' · '.join(f'{dd(x[0])} {e(x[2])} ({LV[x[3]]})' for x in CS)+'''</p>
+<p class="note"><b>New: the first club lists.</b> All seven come from the owner's queue (bank/queue/clean_sweep_queue.py). Each has the <b>clubs</b> flag: no surname rule (so "United" or "City" ticks nothing), the full name or a listed short name or nickname. Every short name and nickname is shown under each list; a nickname two clubs on the same list share is left out of both (Bees, Blues, Latics). Small typos still count. Tested on the daily game's matcher and Multiplayer's: every accepted name hits only its own club.</p>
+<p class="note"><b>Fix needed with it (on preview):</b> Multiplayer's matcher dropped a nickname that is the start of the full name ("Tottenham" for Tottenham Hotspur, "West Ham", "Swansea"...). That rule exists to stop a first name alone counting for a player; club lists now keep them (functions/api/mp/_engine.js). Nothing live uses club lists yet, so no player was affected.</p>
+<p class="note"><b>Sizes and cuts:</b> Champions League cut to "since it began in 1992–93" (15; "since 1990" would be 16, "since 2000" 11). S clubs cut to the EFL (10; with Sunderland it's 11). <b>Flagged:</b> C clubs is 11, not 10/15/20, with no clean cut (EFL only is 8): approve as it is or ask for a swap. Not used this week: Premier League winners (only 7 clubs), FA Cup lists (must be 2 weeks from the League Cup one: from Sun 31 Jan), the other London lists (2 weeks from Sat 16 Jan), most league titles in seven countries (8 clubs: Liverpool and Man Utd tie on 20).</p>
+<p class="note"><b>Levels:</b> anything covering 2000 or earlier is Hard, so London, League Cup, Champions League and Lancashire are Hard (Wimbledon, Oldham and the 1990s winners). Hard and Medium alternate, except Sat 16–Sun 17 (two Hard; with four Hard lists after Hard on Thu 14 one pair can't be avoided). No Easy list this week, so Mon 18 is Medium.</p>
+<p class="note"><b>Spacing:</b> the three letter lists are 3 and 2 days apart (B Fri, S Mon, C Wed). Club lists share big names day to day (Man Utd, Liverpool, Chelsea), which is fine for a large-pool game. Clubs can't clash with the day's small-pool player answers.</p>
+<p class="note"><b>Player-country wording check:</b> 30 more players checked (none were scheduled; all from unscheduled bank questions). 5 changed from "did" to "does", all still playing per Stats Hub: Emiliano Martínez (Chelsea), Declan Rice and Kai Havertz (Arsenal), Jorginho (Flamengo), Olivier Giroud (Lille). The other 25 are retired (retirement reports for the 11 who stopped since 2015; 14 long retired). On preview; they go live with this week.</p>
+<p class="note"><b>On approval:</b> bank/nightly/load_cleansweep_61_67.py loads and schedules them (dry run on a copy: checks.py OK, Clean Sweep No. 8–67 complete). Clean Sweep then reaches Thu 21 Jan 2027.</p>
+<div class="grp">Clean Sweep</div>''']
+for no,id_,q,d,note,secs,names,srcs,live,ln,why in CS:
+    nm=''.join(f'<span>{e(x["n"])}<i>{e(x["l"])}</i></span>' for x in names)
+    al=''.join(f'<div class="r"><span>{e(x["n"])}</span><span>{e(", ".join(x.get("a",[])) or "full name only")}</span></div>' for x in names)
+    src=' · '.join(f'<a href="{e(u)}">{e(t)}</a>' for t,u in srcs)
+    out.append(f'<section><details><summary><h2>No. {no} · {dd(no)} · {LV[d]}</h2><h3>{e(q)}</h3></summary><p style="margin:6px 0 0">{e(note)} · {MIN[secs]} · {len(names)} clubs</p>'
+               f'<div class="nm">{nm}</div><p class="src"><b>Why / notes:</b> {e(why)}</p><p class="src"><b>Also accepted:</b></p>{al}<p class="src"><b>Sources:</b> {src}</p></details></section>')
+out.append('<p class="src">Player-country sources: bank/queue/player_status.json (Stats Hub player pages for the 5 current players; Premier League, MLS, Sky Sports, UEFA, Chelsea, NYCFC, Eurosport, Bundesliga and Derby County retirement reports for the rest).</p></div></body></html>')
+open('/home/claude/bank/nightly/cleansweep-signoff-61-67.html','w').write('\n'.join(out)); print('ok')
