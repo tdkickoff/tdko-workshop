@@ -450,5 +450,155 @@
   "status": "active",
   "source": "https://www.statshub.com/player/olivier-giroud/866",
   "checked": "2026-12-27"
+ },
+ "Claude Makélélé": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Marcel Desailly": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Ruud Gullit": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Hernán Crespo": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Michael Ballack": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Jamie Carragher": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Michael Owen": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Ian Rush": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Robbie Fowler": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "John Barnes": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Kevin Keegan": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Ryan Giggs": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Paul Scholes": {
+  "status": "retired",
+  "source": "long retired (career ended before 2015; managers/pundits since)",
+  "checked": "2026-12-28"
+ },
+ "Petr Čech": {
+  "status": "retired",
+  "source": "https://www.skysports.com/football/news/11661/11607958/petr-cech-to-retire-at-the-end-of-the-season",
+  "checked": "2026-12-28"
+ },
+ "Frank Lampard": {
+  "status": "retired",
+  "source": "https://www.mlssoccer.com/post/2017/02/02/former-new-york-city-fc-midfielder-frank-lampard-announces-retirement",
+  "checked": "2026-12-28"
+ },
+ "John Terry": {
+  "status": "retired",
+  "source": "https://www.skysports.com/football/news/12040/11520920/john-terry-announces-retirement",
+  "checked": "2026-12-28"
+ },
+ "Eden Hazard": {
+  "status": "retired",
+  "source": "https://www.eurosport.com/football/premier-league/2023-2024/eden-hazard-former-chelsea-and-real-madrid-forward-announces-retirement-from-professional-football_sto9831407/story.shtml",
+  "checked": "2026-12-28"
+ },
+ "Fernando Torres": {
+  "status": "retired",
+  "source": "https://www.itv.com/news/2019-06-21/fernando-torres-retires-from-professional-football",
+  "checked": "2026-12-28"
+ },
+ "Steven Gerrard": {
+  "status": "retired",
+  "source": "https://www.thefa.com/news/2016/nov/24/gerrard-retires-241116",
+  "checked": "2026-12-28"
+ },
+ "Xabi Alonso": {
+  "status": "retired",
+  "source": "https://www.liverpoolfc.com/news/announcements/263969-xabi-alonso-plays-final-game-of-his-glittering-career",
+  "checked": "2026-12-28"
+ },
+ "Javier Mascherano": {
+  "status": "retired",
+  "source": "https://www.fcbarcelona.com/en/news/1897856/javier-mascherano-retires",
+  "checked": "2026-12-28"
+ },
+ "Alexis Sánchez": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/alexis-sanchez/659",
+  "checked": "2026-12-28"
+ },
+ "N'Golo Kanté": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/n-golo-kante/6555",
+  "checked": "2026-12-28"
+ },
+ "Mason Mount": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/mason-mount/16109",
+  "checked": "2026-12-28"
+ },
+ "Romelu Lukaku": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/romelu-lukaku/2142",
+  "checked": "2026-12-28"
+ },
+ "Thiago Silva": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/thiago-silva/629",
+  "checked": "2026-12-28"
+ },
+ "Álvaro Morata": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/alvaro-morata/3579",
+  "checked": "2026-12-28"
+ },
+ "Philippe Coutinho": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/philippe-coutinho/3351",
+  "checked": "2026-12-28"
+ },
+ "Trent Alexander-Arnold": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/trent-alexander-arnold/12440",
+  "checked": "2026-12-28"
+ },
+ "Roberto Firmino": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/roberto-firmino/4413",
+  "checked": "2026-12-28"
  }
 }
