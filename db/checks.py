@@ -81,4 +81,23 @@ def fast_break_rules():
     for p_ in probs: print('  ', p_)
     return not probs
 if not fast_break_rules(): bad += 1
+
+# Ranked Highly gap rule (owner, Nov 2026; enforced 29 Dec 2026 for chains added from that day, older ones left as they are):
+# calls 1-3 differ from the previous player by 20-30%, calls 4-5 by 5-10%, measured as |next - previous| / previous, higher or lower
+# (each call can go either way; a chain must not go the same way all five calls). Never a tie.
+RH_BANDS = [(20, 30)] * 3 + [(5, 10)] * 2
+def rh_gaps(chain): return [abs(b[1] - a[1]) / a[1] * 100 for a, b in zip(chain, chain[1:])]
+def rh_gap_rule():
+    import json as _j, sqlite3 as _s
+    c_ = _s.connect('tdko.db'); probs = []
+    gid_ = c_.execute("select game_id from dim_game where slug='ranked-highly'").fetchone()[0]
+    for ext, pl in c_.execute("select ext_id, payload from fact_question where game_id=? and status!='retired' and (status='draft' or created_at>='2026-12-29')", (gid_,)):
+        ch = _j.loads(pl)['chain']; g = rh_gaps(ch)
+        ups = sum(b[1] > a[1] for a, b in zip(ch, ch[1:]))
+        if len(g) != 5 or any(not (lo <= x <= hi) for x, (lo, hi) in zip(g, RH_BANDS)) or ups in (0, 5):
+            probs.append(f"{ext}: {', '.join(f'{x:.0f}%' for x in g)}")
+    print('New Ranked Highly chains outside the 20-30% / 5-10% gaps (or all one way):', 'none' if not probs else len(probs))
+    for p_ in probs: print('  ', p_)
+    return not probs
+if not rh_gap_rule(): bad += 1
 print('OK' if not bad else f'{bad} problem(s)'); sys.exit(1 if bad else 0)
