@@ -1,0 +1,71 @@
+"""31 Dec 2026 (owner: Man Utd x Serie A missing Ashley Young, Chris Smalling and others; Inter x Juventus thin).
+Adds full senior careers (loans included, B/reserve teams left out) from each player's Wikipedia infobox to added.json,
+for Man Utd x Serie A, Juventus x Inter and the thin squares of Fri 1 Jan's grid. Club names in the game's spelling."""
+import json, datetime
+W='https://en.wikipedia.org/wiki/'
+NEW={
+# Man Utd x Serie A
+'Ashley Young':(['England'],['Watford','Aston Villa','Manchester United','Inter','Everton','Ipswich Town'],'Ashley_Young'),
+'Chris Smalling':(['England'],['Maidstone United','Fulham','Manchester United','Roma','Al-Fayha','Porto'],'Chris_Smalling'),
+'Nemanja Matić':(['Serbia'],['Kolubara','Košice','Chelsea','Vitesse','Benfica','Manchester United','Roma','Rennes','Lyon','Sassuolo'],'Nemanja_Matić'),
+'Matteo Darmian':(['Italy'],['AC Milan','Padova','Palermo','Torino','Manchester United','Parma','Inter','Bologna'],'Matteo_Darmian'),
+'Henrikh Mkhitaryan':(['Armenia'],['Pyunik','Metalurh Donetsk','Shakhtar Donetsk','Borussia Dortmund','Manchester United','Arsenal','Roma','Inter'],'Henrikh_Mkhitaryan'),
+'Diogo Dalot':(['Portugal'],['Porto','Manchester United','AC Milan'],'Diogo_Dalot'),
+'Scott McTominay':(['Scotland'],['Manchester United','Napoli'],'Scott_McTominay'),
+'Rasmus Højlund':(['Denmark'],['Copenhagen','Sturm Graz','Atalanta','Manchester United','Napoli'],'Rasmus_Højlund'),
+'Edinson Cavani':(['Uruguay'],['Danubio','Palermo','Napoli','Paris Saint-Germain','Manchester United','Valencia','Boca Juniors'],'Edinson_Cavani'),
+'Andreas Pereira':(['Brazil'],['Manchester United','Granada','Valencia','Lazio','Flamengo','Fulham','Palmeiras'],'Andreas_Pereira'),
+'Sofyan Amrabat':(['Morocco'],['Utrecht','Feyenoord','Club Brugge','Verona','Fiorentina','Manchester United','Fenerbahçe','Real Betis','Ajax'],'Sofyan_Amrabat'),
+'Diego Forlán':(['Uruguay'],['Independiente','Manchester United','Villarreal','Atlético Madrid','Inter','Internacional','Cerezo Osaka','Peñarol','Mumbai City'],'Diego_Forlán'),
+'Giuseppe Rossi':(['Italy'],['Manchester United','Newcastle','Parma','Villarreal','Fiorentina','Levante','Celta Vigo','Genoa','Real Salt Lake'],'Giuseppe_Rossi'),
+'Federico Macheda':(['Italy'],['Manchester United','Sampdoria','QPR','VfB Stuttgart'],'Federico_Macheda'),
+'Christian Eriksen':(['Denmark'],['Ajax','Tottenham','Inter','Brentford','Manchester United','VfL Wolfsburg'],'Christian_Eriksen'),
+'Sergio Romero':(['Argentina'],['Racing Club','AZ','Sampdoria','Monaco','Manchester United','Venezia','Boca Juniors','Argentinos Juniors'],'Sergio_Romero'),
+'Amad Diallo':(['Ivory Coast'],['Atalanta','Manchester United','Rangers','Sunderland'],'Amad_Diallo'),
+'Joshua Zirkzee':(['Netherlands'],['Bayern Munich','Parma','Anderlecht','Bologna','Manchester United'],'Joshua_Zirkzee'),
+'Laurent Blanc':(['France'],['Montpellier','Napoli','Nîmes','Saint-Étienne','Auxerre','Barcelona','Marseille','Inter','Manchester United'],'Laurent_Blanc'),
+# Juventus x Inter
+'Juan Cuadrado':(['Colombia'],['Independiente Medellín','Udinese','Lecce','Fiorentina','Chelsea','Juventus','Inter','Atalanta','Pisa'],'Juan_Cuadrado'),
+'Arturo Vidal':(['Chile'],['Colo-Colo','Bayer Leverkusen','Juventus','Bayern Munich','Barcelona','Inter','Flamengo','Athletico Paranaense'],'Arturo_Vidal'),
+'Leonardo Bonucci':(['Italy'],['Viterbese','Inter','Treviso','Pisa','Genoa','Bari','Juventus','AC Milan','Union Berlin','Fenerbahçe'],'Leonardo_Bonucci'),
+'Kwadwo Asamoah':(['Ghana'],['Udinese','Juventus','Inter','Cagliari'],'Kwadwo_Asamoah'),
+'Hernanes':(['Brazil'],['São Paulo','Santo André','Lazio','Inter','Juventus','Hebei China Fortune','Sport Recife'],'Hernanes'),
+'Christian Vieri':(['Italy'],['Torino','Pisa','Ravenna','Venezia','Atalanta','Juventus','Atlético Madrid','Lazio','Inter','AC Milan','Monaco','Sampdoria','Fiorentina'],'Christian_Vieri'),
+'Angelo Peruzzi':(['Italy'],['Roma','Verona','Juventus','Inter','Lazio'],'Angelo_Peruzzi'),
+'Fabio Grosso':(['Italy'],['Renato Curi','Chieti','Perugia','Palermo','Inter','Lyon','Juventus'],'Fabio_Grosso'),
+'Lúcio':(['Brazil'],['Guará','Internacional','Bayer Leverkusen','Bayern Munich','Inter','Juventus','São Paulo','Palmeiras','FC Goa','Gama','Brasiliense'],'Lúcio'),
+'Paulo Sousa':(['Portugal'],['Benfica','Sporting CP','Juventus','Borussia Dortmund','Inter','Parma','Panathinaikos','Espanyol'],'Paulo_Sousa'),
+# Fri 1 Jan grid: Man Utd / AC Milan / Chelsea x Argentina, Netherlands, MLS
+'Gabriel Heinze':(['Argentina'],["Newell's Old Boys",'Real Valladolid','Sporting CP','Paris Saint-Germain','Manchester United','Real Madrid','Marseille','Roma'],'Gabriel_Heinze'),
+'Marcos Rojo':(['Argentina'],['Estudiantes','Spartak Moscow','Sporting CP','Manchester United','Boca Juniors','Racing Club'],'Marcos_Rojo'),
+'Alejandro Garnacho':(['Argentina'],['Manchester United','Chelsea','Aston Villa'],'Alejandro_Garnacho'),
+'Lisandro Martínez':(['Argentina'],["Newell's Old Boys",'Defensa y Justicia','Ajax','Manchester United'],'Lisandro_Martínez'),
+'Lucas Biglia':(['Argentina'],['Argentinos Juniors','Independiente','Anderlecht','Lazio','AC Milan','Fatih Karagümrük','İstanbul Başakşehir'],'Lucas_Biglia'),
+'Mateo Musacchio':(['Argentina'],['River Plate','Villarreal','AC Milan','Lazio'],'Mateo_Musacchio'),
+'Fernando Redondo':(['Argentina'],['Argentinos Juniors','Tenerife','Real Madrid','AC Milan'],'Fernando_Redondo'),
+'Enzo Fernández':(['Argentina'],['River Plate','Defensa y Justicia','Benfica','Chelsea','Manchester City'],'Enzo_Fernández'),
+'Willy Caballero':(['Argentina'],['Boca Juniors','Elche','Arsenal de Sarandí','Málaga','Manchester City','Chelsea','Southampton'],'Willy_Caballero'),
+'Khalid Boulahrouz':(['Netherlands'],['RKC Waalwijk','Hamburg','Chelsea','Sevilla','VfB Stuttgart','Sporting CP','Brøndby','Feyenoord'],'Khalid_Boulahrouz'),
+'Mario Melchiot':(['Netherlands'],['Ajax','Chelsea','Birmingham City','Rennes','Wigan Athletic','Umm Salal'],'Mario_Melchiot'),
+'Ed de Goey':(['Netherlands'],['Sparta Rotterdam','Feyenoord','Chelsea','Stoke City'],'Ed_de_Goey'),
+'Marco van Ginkel':(['Netherlands'],['Vitesse','Chelsea','AC Milan','Stoke City','PSV Eindhoven','Boavista'],'Marco_van_Ginkel'),
+'Jimmy Floyd Hasselbaink':(['Netherlands'],['Telstar','AZ','Campomaiorense','Boavista','Leeds United','Atlético Madrid','Chelsea','Middlesbrough','Charlton Athletic','Cardiff City'],'Jimmy_Floyd_Hasselbaink'),
+'Boudewijn Zenden':(['Netherlands'],['PSV Eindhoven','Barcelona','Chelsea','Middlesbrough','Liverpool','Marseille','Sunderland'],'Boudewijn_Zenden'),
+'Nathan Aké':(['Netherlands'],['Chelsea','Reading','Watford','Bournemouth','Manchester City','Fenerbahçe'],'Nathan_Aké'),
+'Winston Bogarde':(['Netherlands'],['SVV','Excelsior','Sparta Rotterdam','Ajax','AC Milan','Barcelona','Chelsea'],'Winston_Bogarde'),
+'Memphis Depay':(['Netherlands'],['PSV Eindhoven','Manchester United','Lyon','Barcelona','Atlético Madrid','Corinthians'],'Memphis_Depay'),
+'Matthijs de Ligt':(['Netherlands'],['Ajax','Juventus','Bayern Munich','Manchester United'],'Matthijs_de_Ligt'),
+'Tyrell Malacia':(['Netherlands'],['Feyenoord','Manchester United','PSV Eindhoven','FC Cincinnati'],'Tyrell_Malacia'),
+'Wout Weghorst':(['Netherlands'],['Emmen','Heracles','AZ','VfL Wolfsburg','Burnley','Beşiktaş','Manchester United','Hoffenheim','Ajax'],'Wout_Weghorst'),
+'Daley Blind':(['Netherlands'],['Ajax','Groningen','Manchester United','Bayern Munich','Girona'],'Daley_Blind'),
+'Jordi Cruyff':(['Netherlands'],['Barcelona','Manchester United','Celta Vigo','Alavés','Espanyol','Metalurh Donetsk','Valletta'],'Jordi_Cruyff'),
+'Raimond van der Gouw':(['Netherlands'],['Go Ahead Eagles','Vitesse','Manchester United','West Ham','RKC Waalwijk','AGOVV'],'Raimond_van_der_Gouw'),
+'Javier Hernández':(['Mexico'],['Guadalajara','Manchester United','Real Madrid','Bayer Leverkusen','West Ham','Sevilla','LA Galaxy','Atlético Dallas'],'Javier_Hernández'),
+'Tim Howard':(['United States'],['North Jersey Imperials','New York MetroStars','Manchester United','Everton','Colorado Rapids','Memphis 901'],'Tim_Howard'),
+'Nani':(['Portugal'],['Sporting CP','Manchester United','Fenerbahçe','Valencia','Lazio','Orlando City','Venezia'],'Nani_(footballer)'),
+'Shaun Wright-Phillips':(['England'],['Manchester City','Chelsea','QPR','New York Red Bulls','Phoenix Rising'],'Shaun_Wright-Phillips'),
+}
+A=json.load(open('added.json')); today=datetime.date.today().isoformat()
+for n,(nat,clubs,page) in NEW.items():
+    A[n]={'nat':nat,'clubs':clubs,'src':W+page,'checked':today}
+json.dump(A,open('added.json','w'),ensure_ascii=False,indent=1); print(len(NEW),'players written; added.json now',len(A)-1)

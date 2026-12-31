@@ -155,5 +155,894 @@
   "src": "https://en.wikipedia.org/wiki/Oleksandr_Zinchenko_(footballer)",
   "live": true,
   "checked": "2026-12-14"
+ },
+ "Ashley Young": {
+  "nat": [
+   "England"
+  ],
+  "clubs": [
+   "Watford",
+   "Aston Villa",
+   "Manchester United",
+   "Inter",
+   "Everton",
+   "Ipswich Town"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Ashley_Young",
+  "checked": "2026-12-31"
+ },
+ "Chris Smalling": {
+  "nat": [
+   "England"
+  ],
+  "clubs": [
+   "Maidstone United",
+   "Fulham",
+   "Manchester United",
+   "Roma",
+   "Al-Fayha",
+   "Porto"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Chris_Smalling",
+  "checked": "2026-12-31"
+ },
+ "Nemanja Matić": {
+  "nat": [
+   "Serbia"
+  ],
+  "clubs": [
+   "Kolubara",
+   "Košice",
+   "Chelsea",
+   "Vitesse",
+   "Benfica",
+   "Manchester United",
+   "Roma",
+   "Rennes",
+   "Lyon",
+   "Sassuolo"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Nemanja_Matić",
+  "checked": "2026-12-31"
+ },
+ "Matteo Darmian": {
+  "nat": [
+   "Italy"
+  ],
+  "clubs": [
+   "AC Milan",
+   "Padova",
+   "Palermo",
+   "Torino",
+   "Manchester United",
+   "Parma",
+   "Inter",
+   "Bologna"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Matteo_Darmian",
+  "checked": "2026-12-31"
+ },
+ "Henrikh Mkhitaryan": {
+  "nat": [
+   "Armenia"
+  ],
+  "clubs": [
+   "Pyunik",
+   "Metalurh Donetsk",
+   "Shakhtar Donetsk",
+   "Borussia Dortmund",
+   "Manchester United",
+   "Arsenal",
+   "Roma",
+   "Inter"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Henrikh_Mkhitaryan",
+  "checked": "2026-12-31"
+ },
+ "Diogo Dalot": {
+  "nat": [
+   "Portugal"
+  ],
+  "clubs": [
+   "Porto",
+   "Manchester United",
+   "AC Milan"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Diogo_Dalot",
+  "checked": "2026-12-31"
+ },
+ "Scott McTominay": {
+  "nat": [
+   "Scotland"
+  ],
+  "clubs": [
+   "Manchester United",
+   "Napoli"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Scott_McTominay",
+  "checked": "2026-12-31"
+ },
+ "Rasmus Højlund": {
+  "nat": [
+   "Denmark"
+  ],
+  "clubs": [
+   "Copenhagen",
+   "Sturm Graz",
+   "Atalanta",
+   "Manchester United",
+   "Napoli"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Rasmus_Højlund",
+  "checked": "2026-12-31"
+ },
+ "Edinson Cavani": {
+  "nat": [
+   "Uruguay"
+  ],
+  "clubs": [
+   "Danubio",
+   "Palermo",
+   "Napoli",
+   "Paris Saint-Germain",
+   "Manchester United",
+   "Valencia",
+   "Boca Juniors"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Edinson_Cavani",
+  "checked": "2026-12-31"
+ },
+ "Andreas Pereira": {
+  "nat": [
+   "Brazil"
+  ],
+  "clubs": [
+   "Manchester United",
+   "Granada",
+   "Valencia",
+   "Lazio",
+   "Flamengo",
+   "Fulham",
+   "Palmeiras"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Andreas_Pereira",
+  "checked": "2026-12-31"
+ },
+ "Sofyan Amrabat": {
+  "nat": [
+   "Morocco"
+  ],
+  "clubs": [
+   "Utrecht",
+   "Feyenoord",
+   "Club Brugge",
+   "Verona",
+   "Fiorentina",
+   "Manchester United",
+   "Fenerbahçe",
+   "Real Betis",
+   "Ajax"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Sofyan_Amrabat",
+  "checked": "2026-12-31"
+ },
+ "Diego Forlán": {
+  "nat": [
+   "Uruguay"
+  ],
+  "clubs": [
+   "Independiente",
+   "Manchester United",
+   "Villarreal",
+   "Atlético Madrid",
+   "Inter",
+   "Internacional",
+   "Cerezo Osaka",
+   "Peñarol",
+   "Mumbai City"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Diego_Forlán",
+  "checked": "2026-12-31"
+ },
+ "Giuseppe Rossi": {
+  "nat": [
+   "Italy"
+  ],
+  "clubs": [
+   "Manchester United",
+   "Newcastle",
+   "Parma",
+   "Villarreal",
+   "Fiorentina",
+   "Levante",
+   "Celta Vigo",
+   "Genoa",
+   "Real Salt Lake"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Giuseppe_Rossi",
+  "checked": "2026-12-31"
+ },
+ "Federico Macheda": {
+  "nat": [
+   "Italy"
+  ],
+  "clubs": [
+   "Manchester United",
+   "Sampdoria",
+   "QPR",
+   "VfB Stuttgart"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Federico_Macheda",
+  "checked": "2026-12-31"
+ },
+ "Christian Eriksen": {
+  "nat": [
+   "Denmark"
+  ],
+  "clubs": [
+   "Ajax",
+   "Tottenham",
+   "Inter",
+   "Brentford",
+   "Manchester United",
+   "VfL Wolfsburg"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Christian_Eriksen",
+  "checked": "2026-12-31"
+ },
+ "Sergio Romero": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "Racing Club",
+   "AZ",
+   "Sampdoria",
+   "Monaco",
+   "Manchester United",
+   "Venezia",
+   "Boca Juniors",
+   "Argentinos Juniors"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Sergio_Romero",
+  "checked": "2026-12-31"
+ },
+ "Amad Diallo": {
+  "nat": [
+   "Ivory Coast"
+  ],
+  "clubs": [
+   "Atalanta",
+   "Manchester United",
+   "Rangers",
+   "Sunderland"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Amad_Diallo",
+  "checked": "2026-12-31"
+ },
+ "Joshua Zirkzee": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Bayern Munich",
+   "Parma",
+   "Anderlecht",
+   "Bologna",
+   "Manchester United"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Joshua_Zirkzee",
+  "checked": "2026-12-31"
+ },
+ "Laurent Blanc": {
+  "nat": [
+   "France"
+  ],
+  "clubs": [
+   "Montpellier",
+   "Napoli",
+   "Nîmes",
+   "Saint-Étienne",
+   "Auxerre",
+   "Barcelona",
+   "Marseille",
+   "Inter",
+   "Manchester United"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Laurent_Blanc",
+  "checked": "2026-12-31"
+ },
+ "Juan Cuadrado": {
+  "nat": [
+   "Colombia"
+  ],
+  "clubs": [
+   "Independiente Medellín",
+   "Udinese",
+   "Lecce",
+   "Fiorentina",
+   "Chelsea",
+   "Juventus",
+   "Inter",
+   "Atalanta",
+   "Pisa"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Juan_Cuadrado",
+  "checked": "2026-12-31"
+ },
+ "Arturo Vidal": {
+  "nat": [
+   "Chile"
+  ],
+  "clubs": [
+   "Colo-Colo",
+   "Bayer Leverkusen",
+   "Juventus",
+   "Bayern Munich",
+   "Barcelona",
+   "Inter",
+   "Flamengo",
+   "Athletico Paranaense"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Arturo_Vidal",
+  "checked": "2026-12-31"
+ },
+ "Leonardo Bonucci": {
+  "nat": [
+   "Italy"
+  ],
+  "clubs": [
+   "Viterbese",
+   "Inter",
+   "Treviso",
+   "Pisa",
+   "Genoa",
+   "Bari",
+   "Juventus",
+   "AC Milan",
+   "Union Berlin",
+   "Fenerbahçe"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Leonardo_Bonucci",
+  "checked": "2026-12-31"
+ },
+ "Kwadwo Asamoah": {
+  "nat": [
+   "Ghana"
+  ],
+  "clubs": [
+   "Udinese",
+   "Juventus",
+   "Inter",
+   "Cagliari"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Kwadwo_Asamoah",
+  "checked": "2026-12-31"
+ },
+ "Hernanes": {
+  "nat": [
+   "Brazil"
+  ],
+  "clubs": [
+   "São Paulo",
+   "Santo André",
+   "Lazio",
+   "Inter",
+   "Juventus",
+   "Hebei China Fortune",
+   "Sport Recife"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Hernanes",
+  "checked": "2026-12-31"
+ },
+ "Christian Vieri": {
+  "nat": [
+   "Italy"
+  ],
+  "clubs": [
+   "Torino",
+   "Pisa",
+   "Ravenna",
+   "Venezia",
+   "Atalanta",
+   "Juventus",
+   "Atlético Madrid",
+   "Lazio",
+   "Inter",
+   "AC Milan",
+   "Monaco",
+   "Sampdoria",
+   "Fiorentina"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Christian_Vieri",
+  "checked": "2026-12-31"
+ },
+ "Angelo Peruzzi": {
+  "nat": [
+   "Italy"
+  ],
+  "clubs": [
+   "Roma",
+   "Verona",
+   "Juventus",
+   "Inter",
+   "Lazio"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Angelo_Peruzzi",
+  "checked": "2026-12-31"
+ },
+ "Fabio Grosso": {
+  "nat": [
+   "Italy"
+  ],
+  "clubs": [
+   "Renato Curi",
+   "Chieti",
+   "Perugia",
+   "Palermo",
+   "Inter",
+   "Lyon",
+   "Juventus"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Fabio_Grosso",
+  "checked": "2026-12-31"
+ },
+ "Lúcio": {
+  "nat": [
+   "Brazil"
+  ],
+  "clubs": [
+   "Guará",
+   "Internacional",
+   "Bayer Leverkusen",
+   "Bayern Munich",
+   "Inter",
+   "Juventus",
+   "São Paulo",
+   "Palmeiras",
+   "FC Goa",
+   "Gama",
+   "Brasiliense"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Lúcio",
+  "checked": "2026-12-31"
+ },
+ "Paulo Sousa": {
+  "nat": [
+   "Portugal"
+  ],
+  "clubs": [
+   "Benfica",
+   "Sporting CP",
+   "Juventus",
+   "Borussia Dortmund",
+   "Inter",
+   "Parma",
+   "Panathinaikos",
+   "Espanyol"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Paulo_Sousa",
+  "checked": "2026-12-31"
+ },
+ "Gabriel Heinze": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "Newell's Old Boys",
+   "Real Valladolid",
+   "Sporting CP",
+   "Paris Saint-Germain",
+   "Manchester United",
+   "Real Madrid",
+   "Marseille",
+   "Roma"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Gabriel_Heinze",
+  "checked": "2026-12-31"
+ },
+ "Marcos Rojo": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "Estudiantes",
+   "Spartak Moscow",
+   "Sporting CP",
+   "Manchester United",
+   "Boca Juniors",
+   "Racing Club"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Marcos_Rojo",
+  "checked": "2026-12-31"
+ },
+ "Alejandro Garnacho": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "Manchester United",
+   "Chelsea",
+   "Aston Villa"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Alejandro_Garnacho",
+  "checked": "2026-12-31"
+ },
+ "Lisandro Martínez": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "Newell's Old Boys",
+   "Defensa y Justicia",
+   "Ajax",
+   "Manchester United"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Lisandro_Martínez",
+  "checked": "2026-12-31"
+ },
+ "Lucas Biglia": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "Argentinos Juniors",
+   "Independiente",
+   "Anderlecht",
+   "Lazio",
+   "AC Milan",
+   "Fatih Karagümrük",
+   "İstanbul Başakşehir"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Lucas_Biglia",
+  "checked": "2026-12-31"
+ },
+ "Mateo Musacchio": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "River Plate",
+   "Villarreal",
+   "AC Milan",
+   "Lazio"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Mateo_Musacchio",
+  "checked": "2026-12-31"
+ },
+ "Fernando Redondo": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "Argentinos Juniors",
+   "Tenerife",
+   "Real Madrid",
+   "AC Milan"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Fernando_Redondo",
+  "checked": "2026-12-31"
+ },
+ "Enzo Fernández": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "River Plate",
+   "Defensa y Justicia",
+   "Benfica",
+   "Chelsea",
+   "Manchester City"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Enzo_Fernández",
+  "checked": "2026-12-31"
+ },
+ "Willy Caballero": {
+  "nat": [
+   "Argentina"
+  ],
+  "clubs": [
+   "Boca Juniors",
+   "Elche",
+   "Arsenal de Sarandí",
+   "Málaga",
+   "Manchester City",
+   "Chelsea",
+   "Southampton"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Willy_Caballero",
+  "checked": "2026-12-31"
+ },
+ "Khalid Boulahrouz": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "RKC Waalwijk",
+   "Hamburg",
+   "Chelsea",
+   "Sevilla",
+   "VfB Stuttgart",
+   "Sporting CP",
+   "Brøndby",
+   "Feyenoord"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Khalid_Boulahrouz",
+  "checked": "2026-12-31"
+ },
+ "Mario Melchiot": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Ajax",
+   "Chelsea",
+   "Birmingham City",
+   "Rennes",
+   "Wigan Athletic",
+   "Umm Salal"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Mario_Melchiot",
+  "checked": "2026-12-31"
+ },
+ "Ed de Goey": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Sparta Rotterdam",
+   "Feyenoord",
+   "Chelsea",
+   "Stoke City"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Ed_de_Goey",
+  "checked": "2026-12-31"
+ },
+ "Marco van Ginkel": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Vitesse",
+   "Chelsea",
+   "AC Milan",
+   "Stoke City",
+   "PSV Eindhoven",
+   "Boavista"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Marco_van_Ginkel",
+  "checked": "2026-12-31"
+ },
+ "Jimmy Floyd Hasselbaink": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Telstar",
+   "AZ",
+   "Campomaiorense",
+   "Boavista",
+   "Leeds United",
+   "Atlético Madrid",
+   "Chelsea",
+   "Middlesbrough",
+   "Charlton Athletic",
+   "Cardiff City"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Jimmy_Floyd_Hasselbaink",
+  "checked": "2026-12-31"
+ },
+ "Boudewijn Zenden": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "PSV Eindhoven",
+   "Barcelona",
+   "Chelsea",
+   "Middlesbrough",
+   "Liverpool",
+   "Marseille",
+   "Sunderland"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Boudewijn_Zenden",
+  "checked": "2026-12-31"
+ },
+ "Nathan Aké": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Chelsea",
+   "Reading",
+   "Watford",
+   "Bournemouth",
+   "Manchester City",
+   "Fenerbahçe"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Nathan_Aké",
+  "checked": "2026-12-31"
+ },
+ "Winston Bogarde": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "SVV",
+   "Excelsior",
+   "Sparta Rotterdam",
+   "Ajax",
+   "AC Milan",
+   "Barcelona",
+   "Chelsea"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Winston_Bogarde",
+  "checked": "2026-12-31"
+ },
+ "Memphis Depay": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "PSV Eindhoven",
+   "Manchester United",
+   "Lyon",
+   "Barcelona",
+   "Atlético Madrid",
+   "Corinthians"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Memphis_Depay",
+  "checked": "2026-12-31"
+ },
+ "Matthijs de Ligt": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Ajax",
+   "Juventus",
+   "Bayern Munich",
+   "Manchester United"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Matthijs_de_Ligt",
+  "checked": "2026-12-31"
+ },
+ "Tyrell Malacia": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Feyenoord",
+   "Manchester United",
+   "PSV Eindhoven",
+   "FC Cincinnati"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Tyrell_Malacia",
+  "checked": "2026-12-31"
+ },
+ "Wout Weghorst": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Emmen",
+   "Heracles",
+   "AZ",
+   "VfL Wolfsburg",
+   "Burnley",
+   "Beşiktaş",
+   "Manchester United",
+   "Hoffenheim",
+   "Ajax"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Wout_Weghorst",
+  "checked": "2026-12-31"
+ },
+ "Daley Blind": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Ajax",
+   "Groningen",
+   "Manchester United",
+   "Bayern Munich",
+   "Girona"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Daley_Blind",
+  "checked": "2026-12-31"
+ },
+ "Jordi Cruyff": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Barcelona",
+   "Manchester United",
+   "Celta Vigo",
+   "Alavés",
+   "Espanyol",
+   "Metalurh Donetsk",
+   "Valletta"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Jordi_Cruyff",
+  "checked": "2026-12-31"
+ },
+ "Raimond van der Gouw": {
+  "nat": [
+   "Netherlands"
+  ],
+  "clubs": [
+   "Go Ahead Eagles",
+   "Vitesse",
+   "Manchester United",
+   "West Ham",
+   "RKC Waalwijk",
+   "AGOVV"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Raimond_van_der_Gouw",
+  "checked": "2026-12-31"
+ },
+ "Javier Hernández": {
+  "nat": [
+   "Mexico"
+  ],
+  "clubs": [
+   "Guadalajara",
+   "Manchester United",
+   "Real Madrid",
+   "Bayer Leverkusen",
+   "West Ham",
+   "Sevilla",
+   "LA Galaxy",
+   "Atlético Dallas"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Javier_Hernández",
+  "checked": "2026-12-31"
+ },
+ "Tim Howard": {
+  "nat": [
+   "United States"
+  ],
+  "clubs": [
+   "North Jersey Imperials",
+   "New York MetroStars",
+   "Manchester United",
+   "Everton",
+   "Colorado Rapids",
+   "Memphis 901"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Tim_Howard",
+  "checked": "2026-12-31"
+ },
+ "Nani": {
+  "nat": [
+   "Portugal"
+  ],
+  "clubs": [
+   "Sporting CP",
+   "Manchester United",
+   "Fenerbahçe",
+   "Valencia",
+   "Lazio",
+   "Orlando City",
+   "Venezia"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Nani_(footballer)",
+  "checked": "2026-12-31"
+ },
+ "Shaun Wright-Phillips": {
+  "nat": [
+   "England"
+  ],
+  "clubs": [
+   "Manchester City",
+   "Chelsea",
+   "QPR",
+   "New York Red Bulls",
+   "Phoenix Rising"
+  ],
+  "src": "https://en.wikipedia.org/wiki/Shaun_Wright-Phillips",
+  "checked": "2026-12-31"
  }
 }
