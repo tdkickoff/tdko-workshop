@@ -376,7 +376,7 @@ body{margin-top:0}
 })();
 </script>
 <script>
-const G=[['fast-break','Fast Break'],['whos-that-baller',"Who's That Baller"],['squad-goals','Squad Goals'],['link-up-play','Link Up Play'],['in-the-mixer','In The Mixer'],['offside','Offside'],['top-four','Top Four'],['tiki-taka-toe','Tiki-Taka-Toe'],['shirt-swap','Shirt Swap'],['ranked-highly','Ranked Highly'],['clean-sweep','Clean Sweep'],['cup-run','Cup Run']];
+const G=[['fast-break','Fast Break'],['counter-attack','Counter Attack'],['whos-that-baller',"Who's That Baller"],['squad-goals','Squad Goals'],['link-up-play','Link Up Play'],['in-the-mixer','In The Mixer'],['offside','Offside'],['top-four','Top Four'],['tiki-taka-toe','Tiki-Taka-Toe'],['shirt-swap','Shirt Swap'],['ranked-highly','Ranked Highly'],['clean-sweep','Clean Sweep'],['cup-run','Cup Run']];
 const FIRST='2026-11-16', MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const $=id=>document.getElementById(id), fmt=n=>n===null||n===undefined?'–':Number(n).toLocaleString('en-GB');
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -659,7 +659,7 @@ addEventListener('tdko-stats-shown',function(){ try{ if(S.data) draw(); }catch(e
         const e=ev[+c.dataset.e], no=+c.dataset.n, d=date(no), x=e.days[iso(no)]||[0,0], s=est(e,no);
         const nd=num(e.end)-num(e.start)+1, span=e.release==='all'?`${e.n} puzzles, all out on ${dm(date(num(e.start)))}${nd>1?`, open ${nd} days`:''}`:`${e.n} puzzles across ${nd} days`;
         const NM={'fast-break':'Fast Break','whos-that-baller':"Who's That Baller",'squad-goals':'Squad Goals','ranked-highly':'Ranked Highly','shirt-swap':'Shirt Swap','in-the-mixer':'In The Mixer'};
-        const games=e.games?e.games.map(g=>NM[g]+(g==='shirt-swap'&&e.shirtLetters?` (${e.shirtLetters} letters)`:'')).join(', '):'all 12 games';
+        const games=e.games?e.games.map(g=>NM[g]+(g==='shirt-swap'&&e.shirtLetters?` (${e.shirtLetters} letters)`:'')).join(', '):'all 13 games';
         $('einfo').textContent=`${e.name} · ${WD[d.getUTCDay()]} ${dm(d)} · ${LABEL[s]} · ${x[0]} of ${e.per_day} set${x[1]?` (${x[1]} awaiting approval)`:''} · ${span} · ${games}${e.colours?` · Colours: ${e.colours}`:''}`;
       });
     } else $('eb').innerHTML='<tr><td class="g">No Cup Specials on the calendar.</td></tr>';
