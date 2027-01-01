@@ -1,12 +1,17 @@
 """Cup Special: FA Cup Third Round, Fri 8 – Mon 11 Jan 2027 (moved from 9–10 Jan, owner 11 Dec 2026). 6 puzzles, all released on 8 Jan (owner's 2027 schedule). Approved by the owner 8 Dec 2026.
 Games: Fast Break, Who's That Baller, Squad Goals, Ranked Highly, Shirt Swap (7 letters), In The Mixer. Colours: Dark Blue, Red, Silver, White, Light Blue."""
 SHOCKS=('The FA: classic FA Cup third round upsets (Jan 2023)','https://www.thefa.com/news/2023/jan/04/fa-cup-third-round-classic-upsets-20230401')
+STEVENAGE=('Sky Sports: Toon sent tumbling out (9 Jan 2011)','https://www.skysports.com/football/news/11678/6641957/toon-sent-tumbling-out')
+# Held out of the daily (Fast Break and Counter Attack re-asks) and Squad Goals until the event ends: db/scheduler.py reads HOLD_UNTIL, db/checks.py tests it.
+# 1 Jan 2027: 11 bank questions swapped out because the daily had since used them (or re-asked them in Counter Attack), one on 11 Jan itself; Man City no longer the answer twice.
+HOLD_UNTIL='2027-01-11'
 # Fast Break: 20 questions. bank = approved question already in the bank (never used in the daily); new = written for this event
-FB={'e':[('bank',766),('bank',792),('bank',813),('bank',2125),('bank',704),('bank',719),
+FB={'e':[('bank',707),('bank',737),('bank',755),('bank',765),('bank',2234),('bank',2238),
          ('new','Which reigning league champions lost 2–1 at Wrexham in the 1992 FA Cup third round?',['Arsenal','Liverpool','Leeds United','Manchester United'],SHOCKS)],
-    'm':[('bank',764),('bank',778),('bank',779),('bank',788),('bank',811),('bank',750),
+    'm':[('bank',778),('bank',779),('bank',784),('bank',812),('bank',2244),
+         ('new','Which League Two club beat Newcastle 3–1 in the FA Cup third round in January 2011?',['Stevenage','Burton Albion','Accrington Stanley','Morecambe'],STEVENAGE),
          ('new','Which League One club won 1–0 at Old Trafford in the 2010 FA Cup third round?',['Leeds United','Norwich City','Southampton','Charlton Athletic'],SHOCKS)],
-    'h':[('bank',740),('bank',711),('bank',736),
+    'h':[('bank',720),('bank',742),('bank',2246),
          ('new',"Which non-league club knocked Newcastle out of the 1972 FA Cup, helped by Ronnie Radford's long-range goal?",['Hereford United','Yeovil Town','Altrincham','Telford United'],SHOCKS),
          ('new','Which non-league club beat 1987 FA Cup winners Coventry City in the 1989 third round?',['Sutton United','Woking','Kidderminster Harriers','Enfield'],SHOCKS),
          ('new',"Which Isthmian League club won 4–2 at West Brom in the 1991 third round, with a Tim Buzaglo hat-trick?",['Woking','Sutton United','Enfield','Barnet'],SHOCKS)]}
