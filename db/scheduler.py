@@ -59,6 +59,27 @@ def _shape(t):
           else 'manager' if re.search(r"manag|coach",tl) else 'scorer' if re.search(r"scor|golden boot|goals",tl) else 'winner' if re.search(r"\bwon\b|\bwin\b|winners?|champions",tl) else 'other')
     return (comp,kind) if comp else ('other',kind), (comp,yr) if comp and yr else None   # Shirt Swap: one name of each length a day (slot = letters)
 
+EVENTS_DIR = '/home/claude/bank/events'
+def event_holds(c):
+    """Questions a Cup Special uses, held out of the daily until the event ends (owner: event work never touches the daily).
+    Each bank/events/*.py with HOLD_UNTIL ('YYYY-MM-DD') holds its Fast Break bank questions (FB), any Counter Attack
+    re-ask of them, and its Squad Goals XI (SQUAD). Returns {question_id: (last day No. held, event file)}."""
+    import glob, importlib.util
+    out = {}
+    for f in sorted(glob.glob(EVENTS_DIR + '/*.py')):
+        sp = importlib.util.spec_from_file_location('ev', f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        if not getattr(m, 'HOLD_UNTIL', None): continue
+        no = (datetime.date.fromisoformat(m.HOLD_UNTIL) - LAUNCH).days + 1
+        ext = ['fast-break:%d' % t[1] for tier in getattr(m, 'FB', {}).values() for t in tier if t[0] == 'bank']
+        if getattr(m, 'SQUAD', None): ext.append(m.SQUAD)
+        for e in ext:
+            r = c.execute('SELECT question_id FROM fact_question WHERE ext_id=?', (e,)).fetchone()
+            if r: out[r[0]] = (no, os.path.basename(f))
+        fb = {q for q, v in out.items() if v[1] == os.path.basename(f)}
+        for qid, pl in c.execute("SELECT q.question_id, q.payload FROM fact_question q JOIN dim_game g USING(game_id) WHERE g.slug='counter-attack'"):
+            if json.loads(pl).get('from_qid') in fb: out[qid] = (no, os.path.basename(f))
+    return out
+
 def connect(db=DB):
     c = sqlite3.connect(db); c.row_factory = sqlite3.Row; return c
 
@@ -89,6 +110,7 @@ class Bank:
         for (pl,) in c.execute("SELECT q.payload FROM fact_question q JOIN dim_game g USING(game_id) WHERE g.slug='counter-attack'"):
             f = json.loads(pl).get('from_qid')
             if f in self.q and self.q[f]['game'] == 'fast-break': del self.q[f]
+        self.hold = event_holds(c)
         self.players = collections.defaultdict(set)   # answer players, for the same-day clash rule
         for r in c.execute("SELECT question_id, p.name FROM bridge_question_player b JOIN dim_player p USING(player_id) WHERE b.role IN ('answer','in_list')"):
             self.players[r['question_id']].add(r['name'])
@@ -98,6 +120,7 @@ class Bank:
             self.used[r['question_id']].append(r['day_no']); self.days[r['slug']].setdefault(r['day_no'], []).append((r['slot'], r['question_id']))
 
     def free(self, qid, no):
+        if qid in self.hold and no <= self.hold[qid][0]: return False   # held for a Cup Special
         return all(abs(no - u) >= GAP[self.q[qid]['game']] for u in self.used[qid])
 
     def last_used(self, qid):

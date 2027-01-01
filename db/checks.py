@@ -100,4 +100,15 @@ def rh_gap_rule():
     for p_ in probs: print('  ', p_)
     return not probs
 if not rh_gap_rule(): bad += 1
+# Cup Specials: questions an event uses must not be on the daily calendar (Fast Break, Counter Attack re-asks, Squad Goals) until it ends
+def event_holds_clear():
+    import scheduler as M
+    c2 = M.connect(M.DB); h = M.event_holds(c2); probs = []
+    for qid, (no, f) in h.items():
+        for d, dno, g in c2.execute('SELECT d.date, d.day_no, g.name FROM fact_schedule s JOIN dim_date d USING(date_key) JOIN dim_game g USING(game_id) WHERE s.question_id=? AND d.date>=?', (qid, '2026-11-16')):
+            if dno <= no and d >= str(__import__('datetime').date.today()): probs.append(f'{f}: {g} {d} (question {qid})')
+    print('Cup Special questions also on the daily calendar:', 'none' if not probs else len(probs))
+    for p_ in probs: print('  ', p_)
+    return not probs
+if not event_holds_clear(): bad += 1
 print('OK' if not bad else f'{bad} problem(s)'); sys.exit(1 if bad else 0)
