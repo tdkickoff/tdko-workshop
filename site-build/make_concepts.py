@@ -13,8 +13,8 @@ def page(name, data):
     js = '<script>' + ''.join(f'window.{k}={j(v)};' for k, v in data.items()) + '</script>\n'
     js = open('/home/claude/site-build/streak.html').read() + open('/home/claude/site-build/pro-soon.html').read() + js   # streaks, percentile and the Pro card, the same as every daily game
     foot = open('/home/claude/site-build/footer.html').read()
-    snow = foot[foot.index('<!--tdko-snow-->'):foot.index('<!--/tdko-snow-->')+17]   # holiday snow, one source in footer.html
-    open(f'{SITE}/{name}.html', 'w').write(head + js + body + snow + '</body></html>')
+    frost = foot[foot.index('<!--tdko-frost-->'):foot.index('<!--/tdko-frost-->')+18]   # winter frost, one source in footer.html
+    open(f'{SITE}/{name}.html', 'w').write(head + js + body + frost + '</body></html>')
     print(f'{name}.html')
 
 import sys; sys.path.insert(0,'/home/claude/db'); from export import export
