@@ -1,6 +1,7 @@
-"""Builds performance.html: the Stats and Scheduler pages as two tabs of one page (same stats code).
-Sources stay as stats.html and scheduler.html here; package.py ships performance.html and turns
-stats.html / scheduler.html on the site into redirects to the right tab.
+"""Builds the Stats and Scheduler pages as two separate pages (owner, 1 Jan 2027; were two tabs of performance.html).
+Sources stay as stats.html and scheduler.html here; this writes stats.built.html and scheduler.built.html, which
+package.py ships as stats.html and scheduler.html, and turns performance.html into a redirect to the right one.
+Both sit behind the same stats code (localStorage 'tdko-stats-key', set by stats-login.html).
 Light/dark follows the site's own setting (localStorage 'tdko-theme', light unless set to dark)."""
 import re
 R = '/home/claude/site-build/'
@@ -47,10 +48,16 @@ assert '<h1>' not in sched_body
 SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'
 MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>'
 
-page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>TDKO performance</title>
+def build(kind):
+  stats = kind == 'stats'
+  TITLE = 'TDKO stats' if stats else 'TDKO scheduler'
+  H1 = 'TDKO <i>stats</i>' if stats else 'TDKO <i>scheduler</i>'
+  BODY = stats_body if stats else '<div id="sched">\n' + sched_body + '\n</div>'
+  SCRIPT = (script(st) + '\n/* the charts measure their width, so redraw when a folded section opens */\naddEventListener(\'tdko-stats-shown\',function(){ try{ if(S.data) draw(); }catch(e){} });') if stats else script(sc)
+  return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>{TITLE}</title>
 <script>try{{var t=localStorage.getItem('tdko-theme');document.documentElement.setAttribute('data-tdko',t==='dark'?'dark':'light')}}catch(e){{document.documentElement.setAttribute('data-tdko','light')}}
-try{{if(!localStorage.getItem('tdko-stats-key'))location.replace('stats-login.html'+(location.hash==='#scheduler'?'?next=scheduler':''));}}catch(e){{location.replace('stats-login.html');}}</script>
+try{{if(!localStorage.getItem('tdko-stats-key'))location.replace('stats-login.html?next={kind}');}}catch(e){{location.replace('stats-login.html?next={kind}');}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 :root{{{LIGHT};--f-display:"Archivo","Arial Narrow",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}}
@@ -63,11 +70,7 @@ try{{if(!localStorage.getItem('tdko-stats-key'))location.replace('stats-login.ht
 .phead h1{{font-size:clamp(34px,10vw,44px);min-width:0}}
 .themebtn{{width:36px;height:36px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;flex:none}}
 .themebtn svg{{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
-.tabs{{display:flex;border-bottom:2px solid var(--ink)}}
-.tabs button{{font-family:var(--f-mono);font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:10px 18px;border:0;background:transparent;color:var(--muted);cursor:pointer;margin-bottom:-2px;border-bottom:4px solid transparent}}
-.tabs button[aria-selected="true"]{{color:var(--ink);border-bottom-color:var(--accent)}}
-.panel{{display:flex;flex-direction:column;gap:14px}}.panel[hidden]{{display:none}}
-{sched_css}
+{'' if stats else sched_css}
 /* collapsible sections (owner, 7 Dec 2026): tap a heading to fold it; the page remembers which are folded */
 details.sec>summary{{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}}
 details.sec>summary::-webkit-details-marker{{display:none}}
@@ -108,14 +111,8 @@ body{{margin-top:0}}
 </span><button type="button" class="themebtn" id="themebtn"></button></div>
 <div class="wrap">
 <a class="back" href="./">← The Daily Kick Off</a>
-<div class="phead"><h1>TDKO <i>performance</i></h1></div>
-<div class="tabs" role="tablist"><button role="tab" id="t-stats" aria-controls="stats" aria-selected="true">Stats</button><button role="tab" id="t-sched" aria-controls="sched" aria-selected="false">Scheduler</button></div>
-<div class="panel" id="stats" role="tabpanel">
-{stats_body}
-</div>
-<div class="panel" id="sched" role="tabpanel" hidden>
-{sched_body}
-</div>
+<div class="phead"><h1>{H1}</h1></div>
+{BODY}
 </div>
 <script>
 (function(){{
@@ -136,27 +133,12 @@ body{{margin-top:0}}
       if(f.indexOf(d.id)>=0) d.open=false;
       d.addEventListener('toggle',function(){{ var i=f.indexOf(d.id); if(d.open&&i>=0) f.splice(i,1); if(!d.open&&i<0) f.push(d.id);
         try{{ localStorage.setItem(K,JSON.stringify(f)); }}catch(e){{}}
-        if(d.open) dispatchEvent(new Event(d.closest('#sched')?'tdko-sched-shown':'tdko-stats-shown')); }});
+        if(d.open) dispatchEvent(new Event('tdko-'+(d.closest('#sched')?'sched':'stats')+'-shown')); }});
     }});
   }})();
-  /* tabs: #scheduler opens the Scheduler tab; the choice is kept in the address so refresh and bookmarks land on it */
-  window.tdkoTab=function(which,push){{
-    var s=which==='sched';
-    document.getElementById('stats').hidden=s; document.getElementById('sched').hidden=!s;
-    document.getElementById('t-stats').setAttribute('aria-selected',String(!s)); document.getElementById('t-sched').setAttribute('aria-selected',String(s));
-    if(push!==false) history.replaceState(null,'',s?'#scheduler':location.pathname+location.search);
-    dispatchEvent(new Event(s?'tdko-sched-shown':'tdko-stats-shown'));
-  }};
-  document.getElementById('t-stats').onclick=function(){{ tdkoTab('stats'); }};
-  document.getElementById('t-sched').onclick=function(){{ tdkoTab('sched'); }};
-  if(location.hash==='#scheduler') tdkoTab('sched',false);
 }})();
 </script>
-<script>{script(st)}
-/* the charts measure their width, so redraw when the Stats tab is shown */
-addEventListener('tdko-stats-shown',function(){{ try{{ if(S.data) draw(); }}catch(e){{}} }});
-</script>
-<script>{script(sc)}</script>
+<script>{SCRIPT}</script>
 <script>{MENU_JS}
 /* Performance page: the menu replaces the light/dark button in the black bar (owner, 20 Dec 2026) */
 (function(){{
@@ -166,5 +148,7 @@ addEventListener('tdko-stats-shown',function(){{ try{{ if(S.data) draw(); }}catc
   tdkoMenu(hm,{{signed:signed, dark:function(){{ return root.getAttribute('data-tdko')==='dark'; }}, toggleTheme:function(){{ tb.click(); }}}}); }})();
 </script>
 </body></html>'''
-open(R + 'performance.html', 'w').write(page)
-print('built performance.html', len(page) // 1024, 'KB')
+for kind in ('stats', 'scheduler'):
+    page = build(kind)
+    open(R + kind + '.built.html', 'w').write(page)
+    print('built', kind + '.built.html', len(page) // 1024, 'KB')

@@ -882,7 +882,7 @@ header.top{margin-bottom:-6px}
 <div id="tdko-listed"><a href="https://digivated.com/projects/listing/811525e5-3fa6-41f7-ae50-d21bb97b9366" data-digivated-project="811525e5-3fa6-41f7-ae50-d21bb97b9366" style="color:#195a46;background:#def4e9;display:inline-block;padding:5px 10px;border-radius:7px;font:500 13px/1.5 ui-monospace,monospace;text-decoration:none">[ listed on Digivated ]</a><div class="pn"><a href="https://programmerneeds.com/tools/the-daily-kick-off?utm_source=maker-site&amp;utm_medium=badge&amp;utm_campaign=the-daily-kick-off" target="_blank" rel="nofollow noopener"><img src="https://programmerneeds.com/api/badge/the-daily-kick-off?v=10" alt="Find The Daily Kick Off on ProgrammerNeeds" width="220" height="54" /></a></div><div class="pn"><a href="https://www.producthunt.com/products/the-daily-kick-off?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-the-daily-kick-off" target="_blank" rel="noopener noreferrer"><img alt="The Daily Kick Off - Free football puzzles every day, new at midnight | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1366143&amp;theme=light&amp;t=1797463787379"></a></div></div>
 <script>
 /*MENU-JS*/
-/* The menu panel (owner, 18-20 Dec 2026), shared by every page and the Performance page (make_perf.py copies this block).
+/* The menu panel (owner, 18-20 Dec 2026), shared by every page and the Stats and Scheduler pages (make_perf.py copies this block).
    tdkoMenu(button, {signed, dark(), toggleTheme(), motOn(), toggleMot()}): the animations switch shows only when toggleMot is given. */
 window.tdkoMenu=function(hm,o){
     var pf=location.pathname.replace(/^.*\//,''), pg=(document.title||'The Daily Kick Off')+(pf&&pf!=='index.html'?' ('+pf+')':'');
@@ -893,7 +893,7 @@ window.tdkoMenu=function(hm,o){
     lb:'<path d="M9 8h6v13H9zM2 13h6v8H2zM16 11h6v10h-6z"/>', faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.3"/>',
     priv:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>', terms:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
     rep:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>',
-    tg:'<path d="M9 4h6l4 16H5z"/><path d="M7.5 10h9M6.5 15h11M3 20h18"/>', perf:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+    tg:'<path d="M9 4h6l4 16H5z"/><path d="M7.5 10h9M6.5 15h11M3 20h18"/>', perf:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', cal:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
   var ico=function(k){ return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+MI[k]+'</svg>'; };
   var lnk=function(h,tx,x,k){ return '<a class="mi" href="'+h+'"'+(x?' target="_blank" rel="noopener"':'')+'><span class="ml">'+(k?ico(k):'')+tx+'</span></a>'; };
   var draw=function(){ var on=o.toggleMot?o.motOn():false, dk=o.dark();
@@ -901,7 +901,7 @@ window.tdkoMenu=function(hm,o){
       +(o.toggleMot?'<button type="button" class="mi tg" data-k="mot" aria-pressed="'+on+'"><span class="ml">'+ico('mot')+'Animations</span><i class="sw'+(on?' on':'')+'"></i></button>':'')
       +'<button type="button" class="mi tg" data-k="theme" aria-pressed="'+dk+'"><span class="ml">'+ico('moon')+'Dark mode</span><i class="sw'+(dk?' on':'')+'"></i></button>'
       +'<div class="sep"></div>'+lnk('leaderboards.html','Leaderboards',0,'lb')+lnk('faq.html','FAQ',0,'faq')+lnk('privacy.html','Privacy',0,'priv')+lnk('terms.html','Terms',0,'terms')
-      +lnk(rep,'Report a problem',1,'rep')+lnk('contact.html','Contact us',0,'mail')+'<div class="sep"></div>'+lnk('training-ground.html','Training Ground',0,'tg')+lnk('performance.html','Performance',0,'perf')
+      +lnk(rep,'Report a problem',1,'rep')+lnk('contact.html','Contact us',0,'mail')+'<div class="sep"></div>'+lnk('training-ground.html','Training Ground',0,'tg')+lnk('stats.html','Stats',0,'perf')+lnk('scheduler.html','Scheduler',0,'cal')
       +'<div class="sep"></div><div class="socials"><a class="soc soc-fb" href="https://www.facebook.com/tdkoapp" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"></a><a class="soc soc-ig" href="https://www.instagram.com/tdko.app/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"></a><a class="soc soc-x" href="https://x.com/tdkoapp" target="_blank" rel="noopener" aria-label="X" title="X"></a><a class="soc soc-tt" href="https://www.tiktok.com/@tdko.app" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"></a></div>';
     /* switches keep the menu open (redrawing swaps the button out, so stop the click reaching the close-on-outside handler); links close it (owner, 20 Dec 2026) */
     [].forEach.call(sm.querySelectorAll('a.mi'),function(a){ a.addEventListener('click',function(){ close(); }); });

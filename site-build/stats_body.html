@@ -9,7 +9,7 @@
 <script>
 (function(){
   /* stats has its own code (not the tester / Training Ground code). The server checks it; this device keeps it so the page can load. */
-  var KEY='tdko-stats-key', NEXT='performance.html'+(/[?&]next=scheduler\b/.test(location.search)?'#scheduler':'');
+  var KEY='tdko-stats-key', NEXT=/[?&]next=scheduler\b/.test(location.search)?'scheduler.html':'stats.html';
   try{ localStorage.removeItem('tdko-stats'); if(localStorage.getItem(KEY)){ location.replace(NEXT); return; } }catch(e){}
   var d=new Date(), day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   document.getElementById('sform').addEventListener('submit',function(e){ e.preventDefault();
