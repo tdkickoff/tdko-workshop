@@ -111,40 +111,27 @@ def event_holds_clear():
     for p_ in probs: print('  ', p_)
     return not probs
 if not event_holds_clear(): bad += 1
-# Fast Break variety rules that the scheduler doesn't pick by (owner, 17 Nov 2026; checks added 1 Jan 2027). WARNINGS only for now:
-# they found existing days that break them, so they don't block a go-live until the owner decides. Club and player names are
-# found in the question text and answer; the previous-day rule compares each answer with every game's answers the day before.
-def fast_break_variety_warnings():
-    import datetime, collections, re, json, unicodedata, scheduler as M
-    def nm(x): return unicodedata.normalize('NFD', x or '').encode('ascii', 'ignore').decode().lower()
-    c2 = M.connect(M.DB)
-    clubs = sorted({nm(r[0]) for r in c2.execute('SELECT name FROM dim_club') if len(r[0]) > 3}, key=len, reverse=True)
-    nations = {nm(r[0]) for r in c2.execute('SELECT name FROM dim_nation')}
-    people = sorted({nm(r[0]) for r in c2.execute('SELECT name FROM dim_player') if ' ' in r[0]} - set(clubs) - nations, key=len, reverse=True)
-    def found(names, t):
-        out = []
-        for n in names:                                      # longest first, so 'tottenham hotspur' isn't also counted as 'tottenham'
-            if re.search(r'\b' + re.escape(n) + r'\b', t): out.append(n); t = re.sub(r'\b' + re.escape(n) + r'\b', ' ', t)
-        return out
+# Fast Break variety (owner, 17 Nov 2026): at most 2 questions on one club, no player twice (subject or answer), and no answer that
+# is a player who was an answer or a listed player in any game the day before (narrowed to players, 1 Jan 2027). The scheduler picks
+# by these from 1 Jan 2027 (same code: scheduler.name_lists / day_answers); a day that breaks one blocks a go-live.
+def fast_break_variety():
+    import datetime, collections, scheduler as M
+    b = M.Bank(M.connect(M.DB)); probs = []
     start = (datetime.date.today() - datetime.date(2026, 11, 16)).days + 2
-    listed = collections.defaultdict(set)
-    for q, n in c2.execute("SELECT question_id, p.name FROM bridge_question_player b JOIN dim_player p USING(player_id) WHERE b.role IN ('answer','in_list')"): listed[q].add(nm(n))
-    answers = collections.defaultdict(set); fb = collections.defaultdict(list)
-    for no, g, q, a, pl in c2.execute("SELECT d.day_no, g.slug, q.question_id, q.answer, q.payload FROM fact_schedule s JOIN dim_date d USING(date_key) JOIN dim_game g USING(game_id) JOIN fact_question q USING(question_id) WHERE d.day_no >= ?", (start - 1,)):
-        answers[no] |= {nm(a)} | listed[q]
-        if g == 'fast-break': fb[no].append((nm(json.loads(pl).get('q', '')) + ' | ' + nm(a), nm(a)))
-    warn = []
-    for no in sorted(n for n in fb if n >= start):
-        cc, pc, prev = collections.Counter(), collections.Counter(), []
-        for t, a in fb[no]:
-            cc.update(set(found(clubs, t))); pc.update(set(found(people, t)))
-            if len(a) > 2 and a in answers[no - 1]: prev.append(a)
-        why = [f'{k} in {v} questions' for k, v in cc.items() if v > 2] + [f'{k} twice' for k, v in pc.items() if v > 1]
-        if prev: why.append('answered in a game the day before: ' + ', '.join(sorted(set(prev))))
-        if why: warn.append(f'No. {no}: ' + '; '.join(why))
-    print('Fast Break variety WARNINGS (club cap, player twice, previous-day answers; not blocking):', 'none' if not warn else len(warn))
-    for w in warn: print('  ', w)
-fast_break_variety_warnings()
+    for no, picks in sorted(b.days['fast-break'].items()):
+        if no < start: continue
+        qs = [b.q[q] for _, q in picks]; cc = collections.Counter(k for q in qs for k in q['clubs'])
+        pc = collections.Counter(k for q in qs for k in q['people']); before = b.day_answers(no - 1)
+        why = [f'{k} in {v} questions' for k, v in cc.items() if v > M.FB_SAME_CLUB] + [f'{k} twice' for k, v in pc.items() if v > 1]
+        why += [f"{q['person_answer']} was in a game the day before" for q in qs if q['person_answer'] and q['person_answer'] in before]
+        if why: probs.append(f'No. {no}: ' + '; '.join(why))
+    print('Fast Break days breaking the club / player / day-before rules:', 'none' if not probs else len(probs))
+    for p_ in probs: print('  ', p_)
+    return not probs
+# Blocking once the 1 Jan 2027 swap (db/fb_fix_0101.py, sign-off https://claude.ai/artifact/B891kYrUVEYGowRyRDFkQV) is loaded:
+# until the owner approves it, the old days are still in the bank, so this warns instead of stopping other go-lives.
+FB_VARIETY_BLOCKING = False
+if not fast_break_variety() and FB_VARIETY_BLOCKING: bad += 1
 # Tiki-Taka-Toe thin squares (owner's to-do, 31 Dec 2026): a WARNING for any classic square with fewer than 8 answers in the game's player list,
 # usually a sign of players missing from bank/tiki/players.json rather than a truly small square (e.g. Arsenal x Brazil showed 3)
 def tiki_thin_warnings():

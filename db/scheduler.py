@@ -29,8 +29,12 @@ FB_SAME_FAMILY = 3  # ...and at most 3 of the same type of question a day (e.g. 
 FB_FAMILY_CAP = {'nationality': 1}   # 'which country does X play for': one a day at most (owner, 25 Dec 2026)
 def fam_cap(f): return FB_FAMILY_CAP.get(f, FB_SAME_FAMILY)
 FB_SAME_COMP = 3    # ...and at most 3 on one competition a day
+FB_SAME_CLUB = 2    # ...at most 2 questions on one club a day (owner, 17 Nov 2026; picked by from 1 Jan 2027)
+FB_PERSON_ONCE = True   # ...no player twice in a day, as subject or answer (owner, 17 Nov 2026; picked by from 1 Jan 2027)
+# ...and no Fast Break answer that is a PLAYER who was an answer (or a listed player) in any game the day before
+# (owner, 17 Nov 2026; narrowed to players on 1 Jan 2027, as clubs and countries recur in some game almost every day)
 FB_SHAPE_DAYS = 3   # ...and one shape (e.g. 'in which city are X based') on at most 3 days in any 7 (owner, 21 Dec 2026: the practical form of 'each format once a week')
-import re
+import re, unicodedata
 _COMP=[('Champions League',r"champions league|european cup"),('Europa League',r"europa league|uefa cup"),("Cup Winners' Cup",r"cup winners"),('FA Cup',r"fa cup"),
  ('League Cup',r"league cup|carabao|carling"),("Women's World Cup",r"women's world cup"),("Women's Euros",r"women's euro"),('World Cup',r"world cup"),('Euros',r"\beuros?\b|european championship"),
  ('Copa América',r"copa am"),('Conference League',r"conference league"),('Bundesliga',r"bundesliga"),('La Liga',r"la liga"),('Ligue 1',r"ligue 1"),('MLS',r"\bmls\b"),('AFCON',r"afcon|africa cup of nations"),('Premier League',r"premier league|title"),("Ballon d'Or",r"ballon"),('Golden Boot',r"golden boot"),('PFA',r"pfa")]
@@ -51,6 +55,20 @@ def _family(t):
                     ('winner', r"\bwon\b|\bwin\b|champions|title")):
         if re.search(rx, tl): return fam
     return x
+
+def _nm(x): return unicodedata.normalize('NFD', x or '').encode('ascii', 'ignore').decode().lower()
+_RX = {}
+def _found(names, t):
+    """Names found as whole words in t, longest first, each span counted once ('tottenham hotspur' isn't also 'tottenham')."""
+    k = id(names)
+    if k not in _RX: _RX[k] = re.compile(r'\b(?:' + '|'.join(map(re.escape, names)) + r')\b')
+    return _RX[k].findall(t)
+def name_lists(c):
+    """Club names and player names (full names only, never a club or a country) from the bank, longest first."""
+    clubs = sorted({_nm(r[0]) for r in c.execute('SELECT name FROM dim_club') if len(r[0]) > 3}, key=len, reverse=True)
+    nations = {_nm(r[0]) for r in c.execute('SELECT name FROM dim_nation')}
+    people = sorted({_nm(r[0]) for r in c.execute('SELECT name FROM dim_player') if ' ' in r[0]} - set(clubs) - nations, key=len, reverse=True)
+    return clubs, people
 
 def _shape(t):
     tl=t.lower(); comp=next((n for n,rx in _COMP if re.search(rx,tl)),None)
@@ -105,12 +123,19 @@ class Bank:
                                             length=p.get('len'))
             if r['slug'] == 'fast-break':
                 sh, topic = _shape(p.get('q', ''))
-                self.q[r['question_id']].update(shape=sh, topic=topic or self.q[r['question_id']]['final'], family=_family(p.get('q', '')))
+                self.q[r['question_id']].update(shape=sh, topic=topic or self.q[r['question_id']]['final'], family=_family(p.get('q', '')), text=p.get('q', ''))
         # Fast Break questions re-asked in Counter Attack (owner, 11 Dec 2026) never go back into a Fast Break day
         for (pl,) in c.execute("SELECT q.payload FROM fact_question q JOIN dim_game g USING(game_id) WHERE g.slug='counter-attack'"):
             f = json.loads(pl).get('from_qid')
             if f in self.q and self.q[f]['game'] == 'fast-break': del self.q[f]
         self.hold = event_holds(c)
+        clubs, people = name_lists(c); self.people = set(people)
+        for q in self.q.values():                    # Fast Break: clubs and players each question names (question text and answer)
+            if q['game'] != 'fast-break': continue
+            t = _nm(q.pop('text')) + ' | ' + _nm(q['answer'])
+            q['clubs'] = set(_found(clubs, t)); q['people'] = set(_found(people, t))
+            q['person_answer'] = _nm(q['answer']) if _nm(q['answer']) in self.people else None
+        self.ans = {r[0]: _nm(r[1]) for r in c.execute('SELECT question_id, answer FROM fact_question')}   # every question's answer, for the day-before rule
         self.players = collections.defaultdict(set)   # answer players, for the same-day clash rule
         for r in c.execute("SELECT question_id, p.name FROM bridge_question_player b JOIN dim_player p USING(player_id) WHERE b.role IN ('answer','in_list')"):
             self.players[r['question_id']].add(r['name'])
@@ -118,6 +143,13 @@ class Bank:
         self.days = collections.defaultdict(dict)     # game -> {day_no: [(slot, qid)]}
         for r in c.execute('SELECT g.slug, d.day_no, s.slot, s.question_id FROM fact_schedule s JOIN dim_date d USING(date_key) JOIN dim_game g USING(game_id)'):
             self.used[r['question_id']].append(r['day_no']); self.days[r['slug']].setdefault(r['day_no'], []).append((r['slot'], r['question_id']))
+
+    def day_answers(self, no):
+        """Every answer and listed player in any game on day no (normalised), for the Fast Break day-before rule."""
+        out = set()
+        for g, days in self.days.items():
+            for _, q in days.get(no, []): out.add(self.ans.get(q, '')); out |= {_nm(n) for n in self.players[q]}
+        return out
 
     def free(self, qid, no):
         if qid in self.hold and no <= self.hold[qid][0]: return False   # held for a Cup Special
@@ -141,7 +173,7 @@ class Bank:
             if no < FB_MIX_FROM: return None, 'before No. %d the Fast Break mix was set by hand' % FB_MIX_FROM
             why = None
             for e, m, h in FB_MIXES:
-                got, why = self._fb_day(pool, {'e': e, 'm': m, 'h': h}, keep, self._busy_shapes(no))
+                got, why = self._fb_day(pool, {'e': e, 'm': m, 'h': h}, keep, self._busy_shapes(no), self.day_answers(no - 1))
                 if got: return got, None
             return None, why
         return self._other_day(game, pool, taken)
@@ -155,10 +187,12 @@ class Bank:
             busy |= {s for s, n in cnt.items() if n >= FB_SHAPE_DAYS}
         return busy
 
-    def _fb_day(self, pool, mix, keep, busy=frozenset()):
+    def _fb_day(self, pool, mix, keep, busy=frozenset(), before=frozenset()):
             chosen, finals, answers, shapes, fams, comps = [], set(), set(), collections.Counter(), collections.Counter(), collections.Counter()
+            clubs, people = collections.Counter(), set()
             def take(q):
                 chosen.append(q); answers.add(q['answer'].lower()); shapes[q['shape']] += 1; fams[q['family']] += 1
+                clubs.update(q['clubs']); people.update(q['people'])
                 if q['shape'][0] != 'other': comps[q['shape'][0]] += 1
                 if q['topic']: finals.add(q['topic'])
             for qid in keep: take(self.q[qid])          # pinned questions (e.g. shirt numbers) stay on their day
@@ -173,6 +207,9 @@ class Bank:
                     if q['shape'] in busy and q['shape'] not in shapes: continue   # format already on 3 days this week
                     if fams[q['family']] >= fam_cap(q['family']): continue
                     if q['shape'][0] != 'other' and comps[q['shape'][0]] >= FB_SAME_COMP: continue
+                    if any(clubs[k] >= FB_SAME_CLUB for k in q['clubs']): continue          # 2 questions on one club a day
+                    if FB_PERSON_ONCE and q['people'] & people: continue                   # no player twice in a day
+                    if q['person_answer'] and q['person_answer'] in before: continue       # player answered in a game the day before
                     take(q); got += 1
                 if got < mix[lvl]: return None, f'not enough {lvl.upper()} questions free (needs {mix[lvl]}, found {got})'
             order = {'e': 0, 'm': 1, 'h': 2}
