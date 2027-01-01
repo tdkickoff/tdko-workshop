@@ -1,5 +1,5 @@
-"""Bank checks, run before every go-live. All SQL against tdko.db.
-1. Reuse: no question scheduled twice within 56 days (8 weeks) in the same game.
+"""Bank checks, run before every go-live. All SQL against tdko.db (or TDKO_DB, e.g. a copy for a dry run).
+1. Reuse: no question scheduled again too soon in the same game (Fast Break 42 days / 6 weeks, other games 182 days / 6 months: scheduler.GAP).
 2. Clash: small-pool games must not share an answer on the same day (Who's That Baller, In The Mixer, Shirt Swap, Offside odd one out, Top Four).
 3. Gaps: every game has a puzzle for every day up to its last scheduled day."""
 import sqlite3, sys
@@ -89,7 +89,7 @@ RH_BANDS = [(20, 30)] * 3 + [(5, 10)] * 2
 def rh_gaps(chain): return [abs(b[1] - a[1]) / a[1] * 100 for a, b in zip(chain, chain[1:])]
 def rh_gap_rule():
     import json as _j, sqlite3 as _s
-    c_ = _s.connect('tdko.db'); probs = []
+    c_ = _s.connect(os.environ.get('TDKO_DB', '/home/claude/db/tdko.db')); probs = []   # same bank as every other check (was 'tdko.db' in the current folder, 1 Jan 2027)
     gid_ = c_.execute("select game_id from dim_game where slug='ranked-highly'").fetchone()[0]
     for ext, pl in c_.execute("select ext_id, payload from fact_question where game_id=? and status!='retired' and (status='draft' or created_at>='2026-12-29')", (gid_,)):
         ch = _j.loads(pl)['chain']; g = rh_gaps(ch)
@@ -111,4 +111,52 @@ def event_holds_clear():
     for p_ in probs: print('  ', p_)
     return not probs
 if not event_holds_clear(): bad += 1
+# Fast Break variety rules that the scheduler doesn't pick by (owner, 17 Nov 2026; checks added 1 Jan 2027). WARNINGS only for now:
+# they found existing days that break them, so they don't block a go-live until the owner decides. Club and player names are
+# found in the question text and answer; the previous-day rule compares each answer with every game's answers the day before.
+def fast_break_variety_warnings():
+    import datetime, collections, re, json, unicodedata, scheduler as M
+    def nm(x): return unicodedata.normalize('NFD', x or '').encode('ascii', 'ignore').decode().lower()
+    c2 = M.connect(M.DB)
+    clubs = sorted({nm(r[0]) for r in c2.execute('SELECT name FROM dim_club') if len(r[0]) > 3}, key=len, reverse=True)
+    nations = {nm(r[0]) for r in c2.execute('SELECT name FROM dim_nation')}
+    people = sorted({nm(r[0]) for r in c2.execute('SELECT name FROM dim_player') if ' ' in r[0]} - set(clubs) - nations, key=len, reverse=True)
+    def found(names, t):
+        out = []
+        for n in names:                                      # longest first, so 'tottenham hotspur' isn't also counted as 'tottenham'
+            if re.search(r'\b' + re.escape(n) + r'\b', t): out.append(n); t = re.sub(r'\b' + re.escape(n) + r'\b', ' ', t)
+        return out
+    start = (datetime.date.today() - datetime.date(2026, 11, 16)).days + 2
+    listed = collections.defaultdict(set)
+    for q, n in c2.execute("SELECT question_id, p.name FROM bridge_question_player b JOIN dim_player p USING(player_id) WHERE b.role IN ('answer','in_list')"): listed[q].add(nm(n))
+    answers = collections.defaultdict(set); fb = collections.defaultdict(list)
+    for no, g, q, a, pl in c2.execute("SELECT d.day_no, g.slug, q.question_id, q.answer, q.payload FROM fact_schedule s JOIN dim_date d USING(date_key) JOIN dim_game g USING(game_id) JOIN fact_question q USING(question_id) WHERE d.day_no >= ?", (start - 1,)):
+        answers[no] |= {nm(a)} | listed[q]
+        if g == 'fast-break': fb[no].append((nm(json.loads(pl).get('q', '')) + ' | ' + nm(a), nm(a)))
+    warn = []
+    for no in sorted(n for n in fb if n >= start):
+        cc, pc, prev = collections.Counter(), collections.Counter(), []
+        for t, a in fb[no]:
+            cc.update(set(found(clubs, t))); pc.update(set(found(people, t)))
+            if len(a) > 2 and a in answers[no - 1]: prev.append(a)
+        why = [f'{k} in {v} questions' for k, v in cc.items() if v > 2] + [f'{k} twice' for k, v in pc.items() if v > 1]
+        if prev: why.append('answered in a game the day before: ' + ', '.join(sorted(set(prev))))
+        if why: warn.append(f'No. {no}: ' + '; '.join(why))
+    print('Fast Break variety WARNINGS (club cap, player twice, previous-day answers; not blocking):', 'none' if not warn else len(warn))
+    for w in warn: print('  ', w)
+fast_break_variety_warnings()
+# Tiki-Taka-Toe thin squares (owner's to-do, 31 Dec 2026): a WARNING for any classic square with fewer than 8 answers in the game's player list,
+# usually a sign of players missing from bank/tiki/players.json rather than a truly small square (e.g. Arsenal x Brazil showed 3)
+def tiki_thin_warnings():
+    import sys as _sy, datetime
+    _sy.path.insert(0, '/home/claude/bank/tiki'); import check_complete as T
+    today = (datetime.date.today() - datetime.date(2026, 11, 16)).days + 1; warn = []
+    for no in range(today + 1, len(T.GRIDS) + 1):
+        g = T.GRIDS[no - 1]
+        if g.get('kind') == 'stat': continue
+        cs = T.cells(g)
+        warn += [f"No. {no}: {g['rl'][i // 3]} x {g['cl'][i % 3]} has {len(cs[i])}" for i in range(9) if len(cs[i]) < 8]
+    print('Tiki-Taka-Toe squares under 8 answers (WARNING, not blocking):', 'none' if not warn else len(warn))
+    for w in warn: print('  ', w)
+tiki_thin_warnings()
 print('OK' if not bad else f'{bad} problem(s)'); sys.exit(1 if bad else 0)

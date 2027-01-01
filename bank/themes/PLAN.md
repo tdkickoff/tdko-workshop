@@ -1,9 +1,9 @@
 > **How to read this file (21 Dec 2026):** sections that record progress on a date (e.g. "Week No. 29–35 content: progress", "22 Nov: …", "23 Nov evening …", "awaiting go live", "paused on usage limit") are HISTORY, kept for the record, not current rules or open work. Where anything here differs from CLAUDE.md, CLAUDE.md wins.
 
 # 2027 themes: agreed 11 Nov 2026
-Scope: the 2026/27 season only (Jan–Jun 2027). August onwards to be planned next year. No women's puzzles for now. Gold Cup removed.
+Scope: the 2026/27 season only (Jan–Jun 2027). August onwards to be planned next year. No women's puzzles for now. Gold Cup removed. [SUPERSEDED 7 Dec 2026: the owner's 2027 Football Schedule puts the Gold Cup final, Women's FA Cup final and Women's World Cup final back in; see '2027 Cup Specials' below and EVENTS in cup-special.html.]
 
-Themed days (all 10 games): FA Cup rounds (9–10 Jan, 30–31 Jan, 20–21 Feb, 20–21 Mar, 24–25 Apr, 15 May final),
+[SUPERSEDED 7 Dec 2026 by the '2027 Cup Specials' section below: themed days run as Cup Specials, not the daily.] Themed days (all 10 games): FA Cup rounds (9–10 Jan, 30–31 Jan, 20–21 Feb, 20–21 Mar, 24–25 Apr, 15 May final),
 League Cup (11 Jan, 25 Jan, 28 Feb final), Champions League (20–21 Jan, 27 Jan, 16–17 & 23–24 Feb, 9–10 & 16–17 Mar,
 6–7 & 13–14 Apr, 27–28 Apr, 4–5 May, 5 Jun final), AFCON final (17 Jul).
 International windows (22–30 Mar, 7–15 Jun): ONLY the days England play. Fixtures not confirmed yet
@@ -33,7 +33,7 @@ Paid tier features:
 - Make your own quiz from our catalogue of puzzles
 - Early access to new features and games before release
 Depends on: the database (D1) + accounts/sign-in; ads must exist first for "no ads" to be a benefit; payments provider (e.g. Stripe); location for regional leaderboards (ask the player for country/county rather than tracking).
-Free tier stays: all 10 daily puzzles, streaks on one device, share cards.
+Free tier stays: all 10 daily puzzles, streaks on one device, share cards. [SUPERSEDED: free is now all 13 daily puzzles, share cards, and free Google sign-in with streaks across devices and leaderboards (live 14 Dec 2026). Current plan tiers: CLAUDE.md and the Compare plans table in tabs.html.]
 
 # Tester codes: TDKO-VW8UP until Sun 15 Nov 2026 (soft-launch testers). From Mon 16 Nov all devices leave test mode once; new code TDKO-YFK9B (use tdko.app/?tester=TDKO-YFK9B) for testing future features. Done in gate.html — no manual change needed on the day.
 
@@ -96,7 +96,7 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 - The weekly check script flags anything that breaks these rules before the sign-off sheet goes out.
 
 # Reminders
-- After 30 Nov 2026: remove the one-time launch-day progress wipe (reset.html "Launch clear" block and its copy in the menu).
+- After 30 Nov 2026: remove the one-time launch-day progress wipe (reset.html "Launch clear" block and its copy in the menu). [DONE 1 Jan 2027, on preview.]
 
 # Clash rule (user, 18 Nov 2026)
 - No player may appear in two games on the same day WHERE one of them has a small answer pool (1-4 players):
@@ -128,11 +128,11 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 - Gold Cup, Women's FA Cup final and Women's World Cup final stay OUT (user, 19 Nov: old copy of the sheet).
 
 # Question bank / database (agreed 19 Nov 2026)
-- Development starts December 2026, ready before the first 2027 theme days (FA Cup 3rd round, 9-10 Jan).
+- Development starts December 2026, ready before the first 2027 theme days (FA Cup 3rd round, now Fri 8 – Mon 11 Jan).
 - Scope: puzzle bank with tags (competition, clubs, players, theme) + last-used dates for reuse and clash checks; site loads only today's puzzle per game.
 - Accounts/leaderboards/subscriptions come later with the 2027 subscription plan.
 
-# Live lobbies: "Play live with friends" (agreed 19 Nov 2026, target: live before end of 2026)
+# Live lobbies: "Play live with friends" (agreed 19 Nov 2026, target: live before end of 2026) [HISTORY: built as Multiplayer, open to everyone 30 Nov 2026. Today's rules (room sizes 6 / 10 / 20, games, teams, accounts) are in CLAUDE.md, Multiplayer.]
 - Host creates a lobby, friends join by link + nickname (strict word filter: nothing offensive at all). No accounts.
 - All 11 games. Fast Break first (same question, same clock, speed scores). Clean Sweep = race to name most.
   WTB / Mixer / Shirt Swap: everyone guesses each clue round together; ties broken by time. Tiki-Taka-Toe / Squad Goals: fastest with fewest hints wins.
@@ -240,7 +240,7 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 5. Results recap post after each window (finishers, fastest set, hardest puzzle) from the stats page.
 6. Pub night: hosts can run the same Cup Special in Multiplayer over that weekend.
 7. One reusable social template (12 Days reel builder): swap name, colours, dates.
-Suggested first: 1 and 3, for the FA Cup Third Round (9-10 Jan 2027).
+Suggested first: 1 and 3, for the FA Cup Third Round (now Fri 8 – Mon 11 Jan 2027).
 
 # Cup Special ideas: owner decisions (3 Dec 2026)
 1. YES, mixed games: not all 12. Pick games per event by type (FA Cup round, final, major derby) and by window length; certain games suit certain events.
@@ -294,7 +294,7 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 - 6-puzzle sets: Fast Break, Who's That Baller, Squad Goals, Ranked Highly, Shirt Swap (7-letter words), In The Mixer.
 - All 12 games: FA Cup Final (15 May), Champions League Final (5 Jun), June Internationals (7–15 Jun), Gold Cup Final (11 Jul), AFCON Final (17 Jul), Women's World Cup Final (25 Jul).
 - Now IN (reverses 19 Nov): Gold Cup final, Women's FA Cup final (16 May), Women's World Cup final.
-- FA Cup Third Round is now Sat 9 – Sun 10 Jan, 6 puzzles (was 8–11 Jan, all 12). League Cup Final 28 Feb: 6 puzzles. No League Cup semi-final events.
+- FA Cup Third Round is now Sat 9 – Sun 10 Jan, 6 puzzles (was 8–11 Jan, all 12). [SUPERSEDED 11 Dec 2026: the owner moved it to Fri 8 – Mon 11 Jan 2027, still 6 puzzles; EVENTS in cup-special.html.] League Cup Final 28 Feb: 6 puzzles. No League Cup semi-final events.
 - Theme colours per event are in EVENTS (colours).
 - Clash: Sat 20 Mar has the Manchester Derby (one day) AND the FA Cup Quarter-finals (20–21 Mar). The site's Cup Special bar shows one event at a time.
 
@@ -304,7 +304,7 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 # FA Cup Third Round Cup Special (8 Dec 2026)
 - Puzzles approved 8 Dec (bank/events/facup_r3_27.py). Built by site-build/make_facup.py (reuses the 12 Days builders) + fa-cup-hub.tpl → fa-cup.html, fa-cup-1..6.html. Training Ground only.
 - Main page: FA Cup button sits under 12 Days of Christmas (cup-special.html), dark blue / red / silver / light blue, trophy icon; prompt lists the six games.
-- Still to do before 9 Jan: open it to players (like 12 Days, this needs the live button to link to fa-cup.html for everyone).
+- Still to do before 9 Jan: open it to players (like 12 Days, this needs the live button to link to fa-cup.html for everyone). [DONE: it opens to players on its own dates, Fri 8 – Mon 11 Jan 2027, via `page` in EVENTS.]
 
 # Tiki-Taka-Toe stats grids: built 8 Dec 2026
 - Code: bank/stats/make_grid.py (sets: attacking = Highest xG / Most G/A / Most on target; allround = Scored / Most tackles / Played 90), grab.py, publish.sh. Base game supports kind 'stat' grids; Day 12 refactored to reuse it.
@@ -314,7 +314,7 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 
 # Idea queue: shirt numbers (owner, 9 Dec 2026)
 - Offside: 8 well-known players who wore one club's (or country's) No. 7 / 8 / 9 / 10 / 11 + 1 who played there in another number. Famous names only. English clubs: fixed squad numbers from 1993-94 (before that 1-11 changed match to match), so lists use that era; foreign clubs and national teams need a stated cut-off too. 2000 or earlier players in the list => Hard. Spread them out (never two number Offsides in a week). The odd one out must be checked to have NEVER worn that number at the club.
-- Fast Break: "Which number did X wear at Y?" / "Who wore No. N at Y?" Counts as one format: max once a week. Options = plausible numbers or same-era players.
+- Fast Break: "Which number did X wear at Y?" / "Who wore No. N at Y?" Counts as one format: max once a week (kept 1 Jan 2027 as a cap just for shirt numbers, on top of the general 3-days-in-7 format rule). Options = plausible numbers or same-era players.
 - Sources: club official squad histories, Wikipedia club player/season squad lists, Stats Hub line-ups (shirt numbers) for recent seasons.
 
 

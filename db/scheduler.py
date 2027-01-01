@@ -2,7 +2,7 @@
 
 Rules (agreed with the owner, 23 Nov 2026):
   * Reuse gap: Fast Break 6 weeks (42 days; was 8 until 15 Dec 2026); every other game 6 months (182 days). Checked both ways around the day.
-  * Fast Break mix from No. 36: 15 Easy, 4 Medium, 1 Hard, played in that order (easy first).
+  * Fast Break mix from No. 36: 10 Easy, 9 Medium, 1 Hard, played in that order (easy first); small fallbacks in FB_MIXES (owner, 21 Dec 2026; was 15/4/1).
   * No same-day answer clash across the small-pool games (Who's That Baller, In The Mixer, Shirt Swap, Offside odd one out, Top Four).
   * Fast Break: one question per final/tournament a day, no answer repeated in a day, and at most 2 of the same shape a day
     (e.g. 'who won the FA Cup final'), so a day stays varied.
