@@ -130,7 +130,7 @@ def fast_break_variety():
     return not probs
 # Blocking once the 1 Jan 2027 swap (db/fb_fix_0101.py, sign-off https://claude.ai/artifact/B891kYrUVEYGowRyRDFkQV) is loaded:
 # until the owner approves it, the old days are still in the bank, so this warns instead of stopping other go-lives.
-FB_VARIETY_BLOCKING = False
+FB_VARIETY_BLOCKING = True
 if not fast_break_variety() and FB_VARIETY_BLOCKING: bad += 1
 # Tiki-Taka-Toe thin squares (owner's to-do, 31 Dec 2026): a WARNING for any classic square with fewer than 8 answers in the game's player list,
 # usually a sign of players missing from bank/tiki/players.json rather than a truly small square (e.g. Arsenal x Brazil showed 3)

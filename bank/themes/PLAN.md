@@ -96,7 +96,7 @@ Source data: bank/trivia/medals_to_2016.txt + Wikipedia list of PL winners (to 2
 - The weekly check script flags anything that breaks these rules before the sign-off sheet goes out.
 
 # Reminders
-- After 30 Nov 2026: remove the one-time launch-day progress wipe (reset.html "Launch clear" block and its copy in the menu). [DONE 1 Jan 2027, on preview.]
+- After 30 Nov 2026: remove the one-time launch-day progress wipe (reset.html "Launch clear" block and its copy in the menu). [DONE, live 1 Jan 2027.]
 
 # Clash rule (user, 18 Nov 2026)
 - No player may appear in two games on the same day WHERE one of them has a small answer pool (1-4 players):
