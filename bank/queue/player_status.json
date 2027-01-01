@@ -1350,5 +1350,160 @@
   "status": "active",
   "source": "https://www.statshub.com/player/jordan-ayew/2864",
   "checked": "2026-12-31"
+ },
+ "Jordan Henderson": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/jordan-henderson/1043",
+  "checked": "2027-01-01"
+ },
+ "Jordan Pickford": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/jordan-pickford/4129",
+  "checked": "2027-01-01"
+ },
+ "Josef Masopust": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Josef_Masopust",
+  "checked": "2027-01-01"
+ },
+ "Joshua Kimmich": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/joshua-kimmich/7255",
+  "checked": "2027-01-01"
+ },
+ "Josip Iličić": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/josip-ilicic/976",
+  "checked": "2027-01-01"
+ },
+ "José María Giménez": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/jose-maria-gimenez/8335",
+  "checked": "2027-01-01"
+ },
+ "João Cancelo": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/joao-cancelo/4169",
+  "checked": "2027-01-01"
+ },
+ "João Félix": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/joao-felix/17848",
+  "checked": "2027-01-01"
+ },
+ "Joško Gvardiol": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/josko-gvardiol/28660",
+  "checked": "2027-01-01"
+ },
+ "Jules Koundé": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/jules-kounde/15279",
+  "checked": "2027-01-01"
+ },
+ "Julián Alvarez": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/julian-alvarez/27297",
+  "checked": "2027-01-01"
+ },
+ "Julián Álvarez": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/julian-alvarez/27297",
+  "checked": "2027-01-01"
+ },
+ "Juninho Paulista": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Juninho_Paulista",
+  "checked": "2027-01-01"
+ },
+ "Jérémy Doku": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/jeremy-doku/26194",
+  "checked": "2027-01-01"
+ },
+ "Kalidou Koulibaly": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/kalidou-koulibaly/3609",
+  "checked": "2027-01-01"
+ },
+ "Kerem Aktürkoğlu": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/kerem-akturkoglu/22946",
+  "checked": "2027-01-01"
+ },
+ "Kevin Phillips": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Kevin_Phillips_(footballer)",
+  "checked": "2027-01-01"
+ },
+ "Kieran Tierney": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/kieran-tierney/9727",
+  "checked": "2027-01-01"
+ },
+ "Kléberson": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Kl%C3%A9berson",
+  "checked": "2027-01-01"
+ },
+ "Konrad Laimer": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/konrad-laimer/9324",
+  "checked": "2027-01-01"
+ },
+ "Laurent Blanc": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Laurent_Blanc",
+  "checked": "2027-01-01"
+ },
+ "Lautaro Martínez": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/lautaro-martinez/14884",
+  "checked": "2027-01-01"
+ },
+ "Leandro Paredes": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/leandro-paredes/7169",
+  "checked": "2027-01-01"
+ },
+ "Leandro Trossard": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/leandro-trossard/3931",
+  "checked": "2027-01-01"
+ },
+ "Lee Kang-in": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/kang-in-lee/24047",
+  "checked": "2027-01-01"
+ },
+ "Leon Goretzka": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/leon-goretzka/5700",
+  "checked": "2027-01-01"
+ },
+ "Leroy Sané": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/leroy-sane/7803",
+  "checked": "2027-01-01"
+ },
+ "Lev Yashin": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Lev_Yashin",
+  "checked": "2027-01-01"
+ },
+ "Lilian Thuram": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Lilian_Thuram",
+  "checked": "2027-01-01"
+ },
+ "Lothar Matthäus": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Lothar_Matth%C3%A4us",
+  "checked": "2027-01-01"
+ },
+ "Luca Toni": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Luca_Toni",
+  "checked": "2027-01-01"
  }
 }
