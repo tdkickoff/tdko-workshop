@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FA Cup Third Round</title>
-<script>/* Cup Special: FA Cup Third Round hub (built by make_facup.py). Players from Fri 8 Jan 2027, closes after Mon 11 Jan; Training Ground any time. All six puzzles open together on Sat 9 Jan 2027, any order, one go each. */
-var TEST=false;try{TEST=localStorage.getItem('tdko-tester')==='4'}catch(e){} if(!TEST&&Date.now()<new Date(2027,0,8).getTime())location.replace('./');   /* players from Fri 8 Jan 2027 (owner, 11 Dec 2026) */</script>
+<title>/*NAME*/</title>
+<script>/* Cup Special hub (built by make_cupsp.py from cup-hub.tpl): players on the event's dates only, Training Ground any time. All six puzzles open together, any order, one go each. */
+var TEST=false;try{TEST=localStorage.getItem('tdko-tester')==='4'}catch(e){} if(!TEST&&Date.now()</*OPEN*/.getTime())location.replace('./');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
@@ -50,59 +50,59 @@ h1 b{display:block;color:var(--gold)}
 <div class="wrap">
   <a class="back" href="./">← The Daily Kick Off</a>
   <span class="tg" id="tg" hidden>Training Ground preview</span><script>if(TEST)document.getElementById("tg").hidden=false;</script>
-  <div><span class="k">A Cup Special</span><h1>FA Cup<b>Third Round</b></h1></div>
-  <p class="lede">Six FA Cup puzzles for third-round weekend. All six are out on Friday 8 January and stay open until Monday 11 January. Play them in any order. One go at each.</p>
+  <div><span class="k">A Cup Special</span><h1>/*H1A*/<b>/*H1B*/</b></h1></div>
+  <p class="lede">/*LEDE*/</p>
   <section class="fin" id="fin" hidden>
     <span class="k">Full time · all six played</span>
-    <h2>Into the<br><b>hat!</b></h2>
+    <h2>/*FIN*/</h2>
     <div class="fs"><b id="finTot">0</b><span>/ 600</span></div>
     <p class="fsub" id="finSub"></p>
-    <button type="button" class="fshare" id="finShare">Share your FA Cup score</button>
+    <button type="button" class="fshare" id="finShare">/*SHARE*/</button>
     <span class="fmsg" id="finMsg" role="status"></span>
   </section>
   <div class="prog" id="prog"></div>
   <div class="grid" id="grid"></div>
   <details class="rules"><summary>How it works</summary><ul>
-    <li>Six FA Cup puzzles, all out on Friday 8 January.</li>
-    <li>Play them in any order. They stay open until Monday 11 January.</li>
+    <li>/*R1*/</li>
+    <li>/*R2*/</li>
     <li>One go at each. Each puzzle is scored out of 100, so the best total is 600.</li>
     <li>It's separate from the daily puzzles, so it doesn't touch your daily scores, streaks or stats.</li>
   </ul></details>
-  <button type="button" class="reset" id="reset" hidden>Training Ground: reset the FA Cup puzzles</button>
+  <button type="button" class="reset" id="reset" hidden>/*RESET*/</button>
 </div>
 /*FLOOD*/
 <script>
 (function(){
-  var GAMES=/*GAMES*/, PAGE=/*PAGE*/, TROPHY=/*TROPHY*/, OPEN=new Date(2027,0,8), CLOSE=new Date(2027,0,12);
+  var GAMES=/*GAMES*/, PAGE=/*PAGE*/, TROPHY=/*TROPHY*/, OPEN=/*OPEN*/, CLOSE=/*CLOSE*/;
   var m=TEST&&/[?&]csdate=(\d{4})-(\d\d)-(\d\d)/.exec(location.search), now=m?new Date(+m[1],m[2]-1,+m[3],12):new Date(), opened=TEST||now>=OPEN, closed=!TEST&&now>=CLOSE;
-  function score(n){ try{ var v=JSON.parse(localStorage.getItem('fa27r3:done:g'+n)); if(v&&typeof v.score==='number') return v.score; }catch(e){} return null; }
+  function score(n){ try{ var v=JSON.parse(localStorage.getItem('/*KEY*/:done:g'+n)); if(v&&typeof v.score==='number') return v.score; }catch(e){} return null; }
   var html='', sc=[];
   for(var n=1;n<=6;n++){ var s=score(n), cls='', w, link=false;
     if(s!==null){ sc.push(s); cls='done'; w=s+' / 100'; link=true; }
-    else if(!opened) w='Opens Fri 8 Jan';
+    else if(!opened) w='/*OPENS*/';
     else if(closed) w='Closed';
     else { cls='open'; w='Play now'; link=true; }
     html+=(link?'<a href="'+PAGE[n]+'"':'<div')+' class="pz '+cls+'"><span class="tr">'+TROPHY+'</span><span class="g">'+GAMES[n]+'</span><span class="w">'+w+'</span>'+(link?'</a>':'</div>'); }
   document.getElementById('grid').innerHTML=html;
   document.getElementById('prog').textContent=sc.length+' of 6 played';
-  var rb=document.getElementById('reset'); if(TEST){ rb.hidden=false; rb.onclick=function(){ var ks=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('fa27r3:')===0) ks.push(k); } ks.forEach(function(k){ localStorage.removeItem(k); }); location.reload(); }; }
+  var rb=document.getElementById('reset'); if(TEST){ rb.hidden=false; rb.onclick=function(){ var ks=[]; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('/*KEY*/:')===0) ks.push(k); } ks.forEach(function(k){ localStorage.removeItem(k); }); location.reload(); }; }
   if(sc.length<6) return;
   var tot=sc.reduce(function(a,b){return a+b},0), best=Math.max.apply(null,sc), bg=GAMES[sc.indexOf(best)+1];
   document.getElementById('fin').hidden=false; document.getElementById('finTot').textContent=tot;
   document.getElementById('finSub').textContent='Best: '+bg.replace('’',"'")+' ('+best+')';
-  var TXT='🏆 FA Cup Third Round on The Daily Kick Off: all six played, '+tot+'/600.\nCan you beat it? '+location.origin+'/';
+  var TXT='/*EMOJI*/ /*NAME*/ on The Daily Kick Off: all six played, '+tot+'/600.\nCan you beat it? '+location.origin+'/';
   function card(cb){ var W=1080,H=1350,c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); try{ x.fontStretch='condensed'; }catch(e){}
-    var g=x.createRadialGradient(W/2,-100,50,W/2,0,H*1.1); g.addColorStop(0,'#24519C'); g.addColorStop(.45,'#12306A'); g.addColorStop(1,'#071736'); x.fillStyle=g; x.fillRect(0,0,W,H);
+    var g=x.createRadialGradient(W/2,-100,50,W/2,0,H*1.1); g.addColorStop(0,'/*CG0*/'); g.addColorStop(.45,'/*CG1*/'); g.addColorStop(1,'/*CG2*/'); x.fillStyle=g; x.fillRect(0,0,W,H);
     [[80,1],[W-80,-1]].forEach(function(p){ var lg=x.createLinearGradient(p[0],60,W/2,H); lg.addColorStop(0,'rgba(220,236,255,.22)'); lg.addColorStop(1,'rgba(150,200,255,0)'); x.fillStyle=lg; x.beginPath(); x.moveTo(p[0],60); x.lineTo(W/2-p[1]*260,H); x.lineTo(W/2+p[1]*120,H); x.closePath(); x.fill(); x.fillStyle='#F4F9FF'; x.fillRect(p[0]-30,40,60,26); });
-    x.fillStyle='#D7192D'; x.fillRect(0,0,W,16); x.textAlign='center';
-    x.fillStyle='#7CC4F2'; x.font='600 34px "IBM Plex Mono",monospace'; x.fillText('THE DAILY KICK OFF · CUP SPECIAL',W/2,150);
-    x.fillStyle='#fff'; x.font='900 170px Archivo, "Arial Narrow", sans-serif'; x.fillText('FA CUP',W/2,330); x.fillStyle='#D5DCE6'; x.font='900 120px Archivo, "Arial Narrow", sans-serif'; x.fillText('THIRD ROUND',W/2,460);
-    x.fillStyle='#fff'; x.font='900 240px Archivo, "Arial Narrow", sans-serif'; x.fillText(String(tot),W/2,740); x.fillStyle='#B8C7E0'; x.font='500 44px "IBM Plex Mono",monospace'; x.fillText('/ 600 · ALL SIX PLAYED',W/2,820);
+    x.fillStyle='/*CTOP*/'; x.fillRect(0,0,W,16); x.textAlign='center';
+    x.fillStyle='/*CK*/'; x.font='600 34px "IBM Plex Mono",monospace'; x.fillText('THE DAILY KICK OFF · CUP SPECIAL',W/2,150);
+    x.fillStyle='#fff'; x.font='900 170px Archivo, "Arial Narrow", sans-serif'; x.fillText('/*C1*/',W/2,330); x.fillStyle='/*CT2*/'; x.font='900 120px Archivo, "Arial Narrow", sans-serif'; x.fillText('/*C2*/',W/2,460);
+    x.fillStyle='#fff'; x.font='900 240px Archivo, "Arial Narrow", sans-serif'; x.fillText(String(tot),W/2,740); x.fillStyle='/*CSUB*/'; x.font='500 44px "IBM Plex Mono",monospace'; x.fillText('/ 600 · ALL SIX PLAYED',W/2,820);
     var im=new Image(); im.onload=function(){ for(var k=0;k<6;k++){ var cx=165+k*150; x.drawImage(im,cx-50,890,100,125); x.fillStyle='#fff'; x.font='900 40px Archivo, "Arial Narrow", sans-serif'; x.fillText(String(sc[k]),cx,1070); }
       x.fillStyle='#fff'; x.font='600 44px "IBM Plex Mono",monospace'; x.fillText('tdko.app',W/2,H-70); c.toBlob(cb,'image/png'); };
-    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(TROPHY.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" style="color:#D5DCE6" width="100" height="125" ').replace(/currentColor/g,'#D5DCE6')); }
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(TROPHY.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" style="color:/*CICON*/" width="100" height="125" ').replace(/currentColor/g,'/*CICON*/')); }
   var msg=document.getElementById('finMsg');
-  document.getElementById('finShare').onclick=function(){ var go=function(){ card(function(b){ var file=null; try{ file=new File([b],'tdko-fa-cup.png',{type:'image/png'}); }catch(e){}
+  document.getElementById('finShare').onclick=function(){ var go=function(){ card(function(b){ var file=null; try{ file=new File([b],'/*FILE*/',{type:'image/png'}); }catch(e){}
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})) navigator.share({files:[file],text:TXT}).catch(function(){});
       else if(navigator.share) navigator.share({text:TXT}).catch(function(){});
       else { try{ navigator.clipboard.writeText(TXT); msg.textContent='Copied. Paste it anywhere.'; }catch(e){ msg.textContent=TXT; } } }); };

@@ -1,6 +1,6 @@
 # Cup Special share cards (owner, 25 Dec 2026): one place that re-colours every game's drawCard to an event's theme.
 # Each game keeps its own card layout; the daily palette is swapped for the event's and a ribbon runs along the
-# top and bottom edges. make_xmas.py and make_facup.py pass their own palette and ribbon colours.
+# top and bottom edges. make_xmas.py and make_cupsp.py pass their own palette and ribbon colours.
 import re
 DAILY=['#0B110E','#EAF0EC','#8A988F','#24302A','#3A443E','#34D27F','#06120B','#F2B53A','#FF6B5A','#2A9E62','#1E5B3D']
 #       bg        ink       muted     line      line2     right     right-ink close     wrong     fb-good   fb-ok
