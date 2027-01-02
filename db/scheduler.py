@@ -85,6 +85,7 @@ def event_holds(c):
     import glob, importlib.util
     out = {}
     for f in sorted(glob.glob(EVENTS_DIR + '/*.py')):
+        if not re.search(r'^HOLD_UNTIL\s*=', open(f, encoding='utf-8').read(), re.M): continue   # helper scripts (signoff.py) are not events
         sp = importlib.util.spec_from_file_location('ev', f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
         if not getattr(m, 'HOLD_UNTIL', None): continue
         no = (datetime.date.fromisoformat(m.HOLD_UNTIL) - LAUNCH).days + 1
