@@ -65,7 +65,7 @@ q{{display:block;color:var(--m);font-size:13px;margin-top:4px}}.scroll{{overflow
 <header><div><h1>Sign-off: {name}</h1><p>Cup Special · {dates} · six puzzles · drafted Sat 2 Jan 2027</p><p class=m>On preview only (Training Ground). Nothing here is in the daily puzzles.</p></div></header>
 <main>
 <div class=grid><div>
-<div class=ask><b>To approve:</b> reply “approved” (or list changes) by <b>{by}</b>. Approval loads the {nnew} new Fast Break questions and the Squad Goals XI into the bank (held out of the daily until the event ends), then goes live with the next “go live”. The page opens to players on {open}; Training Ground can play it now.</div>
+<div class=ask><b>To approve:</b> reply “approved” (or list changes) by <b>{by}</b>. Approval loads the new Squad Goals XI into the bank (held out of the daily until the event ends); the set goes live when you say “go live”. The {nnew} new Fast Break questions stay with the event and can join the bank once it has finished. The page opens to players on {open}; Training Ground can play it now.</div>
 <p>Built by <code>site-build/make_cupsp.py</code> (one builder for every six-puzzle Cup Special; the FA Cup Third Round pages rebuild byte-for-byte the same). Puzzles: <code>bank/events/{file}.py</code>. {nbank} Fast Break questions come from the approved bank and have never been used in the daily or re-asked in Counter Attack.</p>
 </div>{shot}</div>
 <h2>1 · Fast Break (20)</h2><p class=m>Correct answer in its own column; wrong options under the question. Badged Medium 1–{ne}, Hard {ne1}–{nm}, Super hard {nm1}–20, classic 12-second clock.</p>
