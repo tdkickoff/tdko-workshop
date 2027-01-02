@@ -1,0 +1,536 @@
+{
+"kind": "season",
+"stageId": "premier-league.1ni8uu8",
+"label": "Premier League season so far (to round 18)",
+"teams": {
+"Leeds United": {
+"teamId": "leeds-united.13zyav8",
+"url": null,
+"kp": {
+"rows": [
+[
+"Harry Wilson",
+18,
+17
+],
+[
+"Ethan Ampadu",
+18,
+18
+],
+[
+"Jayden Bogle",
+16,
+18
+],
+[
+"Anton Stach",
+15,
+16
+]
+],
+"cut": false
+},
+"pc": {
+"rows": [
+[
+"Tarik Muharemović",
+1092,
+19
+],
+[
+"Ethan Ampadu",
+930,
+18
+],
+[
+"Nico Elvedi",
+829,
+17
+],
+[
+"Ao Tanaka",
+633,
+18
+],
+[
+"James Justin",
+508,
+19
+]
+],
+"cut": false
+},
+"xa": {
+"rows": [
+[
+"James Justin",
+2.22,
+19
+],
+[
+"Jayden Bogle",
+1.53,
+18
+],
+[
+"Harry Wilson",
+1.44,
+17
+],
+[
+"Ethan Ampadu",
+1.35,
+18
+],
+[
+"Sean Longstaff",
+1.27,
+15
+]
+],
+"cut": false
+}
+},
+"Brighton & Hove Albion": {
+"teamId": "brighton-hove-albion.0r8fyje",
+"url": null,
+"pc": {
+"rows": [
+[
+"Luka Vušković",
+1016,
+18
+],
+[
+"Pascal Groß",
+971,
+18
+],
+[
+"Lewis Dunk",
+702,
+10
+],
+[
+"Olivier Boscagli",
+602,
+15
+],
+[
+"Bart Verbruggen",
+578,
+18
+]
+],
+"cut": false
+},
+"xa": {
+"rows": [
+[
+"Pascal Groß",
+4.75,
+18
+],
+[
+"Maxim De Cuyper",
+3.8,
+18
+],
+[
+"Diego Gómez",
+2.71,
+18
+],
+[
+"Olivier Boscagli",
+1.7,
+15
+],
+[
+"Georginio Rutter",
+1.04,
+14
+]
+],
+"cut": false
+},
+"kp": {
+"rows": [
+[
+"Pascal Groß",
+52,
+18
+],
+[
+"Maxim De Cuyper",
+45,
+18
+],
+[
+"Diego Gómez",
+31,
+18
+],
+[
+"Ferdi Kadıoğlu",
+19,
+15
+],
+[
+"Olivier Boscagli",
+19,
+15
+]
+],
+"cut": false
+}
+},
+"Everton": {
+"teamId": "everton.0i0eylp",
+"url": null,
+"xa": {
+"rows": [
+[
+"Kiernan Dewsbury-Hall",
+2.73,
+19
+],
+[
+"James Garner",
+2.03,
+18
+],
+[
+"Jack Grealish",
+1.98,
+13
+],
+[
+"Tyrique George",
+1.59,
+19
+],
+[
+"Vitaliy Mykolenko",
+1.2,
+18
+]
+],
+"cut": false
+},
+"kp": {
+"rows": [
+[
+"Kiernan Dewsbury-Hall",
+34,
+19
+],
+[
+"Jack Grealish",
+24,
+13
+],
+[
+"Tyrique George",
+19,
+19
+],
+[
+"James Garner",
+19,
+18
+],
+[
+"Vitaliy Mykolenko",
+12,
+18
+]
+],
+"cut": false
+},
+"pc": {
+"rows": [
+[
+"James Garner",
+811,
+18
+],
+[
+"Jarrad Branthwaite",
+720,
+18
+],
+[
+"Kiernan Dewsbury-Hall",
+653,
+19
+],
+[
+"Vitaliy Mykolenko",
+633,
+18
+],
+[
+"James Tarkowski",
+603,
+16
+]
+],
+"cut": false
+}
+},
+"Crystal Palace": {
+"teamId": "crystal-palace.1xa8iez",
+"url": null,
+"pc": {
+"rows": [
+[
+"Chris Richards",
+680,
+18
+],
+[
+"Daichi Kamada",
+558,
+18
+],
+[
+"Adam Wharton",
+544,
+18
+],
+[
+"Jaydee Canvot",
+535,
+14
+],
+[
+"Axel Disasi",
+415,
+13
+]
+],
+"cut": false
+},
+"xa": {
+"rows": [
+[
+"Yéremy Pino",
+2.73,
+17
+],
+[
+"Adam Wharton",
+1.67,
+18
+],
+[
+"Darío Osorio",
+1.42,
+11
+],
+[
+"Daichi Kamada",
+1.39,
+18
+],
+[
+"Tyrick Mitchell",
+1.08,
+15
+]
+],
+"cut": false
+},
+"kp": {
+"rows": [
+[
+"Yéremy Pino",
+22,
+17
+],
+[
+"Daichi Kamada",
+21,
+18
+],
+[
+"Adam Wharton",
+18,
+18
+],
+[
+"Darío Osorio",
+11,
+11
+],
+[
+"Tyrick Mitchell",
+11,
+15
+]
+],
+"cut": false
+}
+},
+"Fulham": {
+"teamId": "fulham.0cz2ubo",
+"url": null,
+"kp": {
+"rows": [
+[
+"Alex Iwobi",
+31,
+18
+],
+[
+"Oscar Bobb",
+18,
+11
+],
+[
+"Shea Charles",
+16,
+17
+],
+[
+"Antonee Robinson",
+15,
+16
+],
+[
+"Sander Berge",
+15,
+18
+]
+],
+"cut": false
+},
+"pc": {
+"rows": [
+[
+"Calvin Bassey",
+968,
+17
+],
+[
+"Sander Berge",
+944,
+18
+],
+[
+"David Affengruber",
+840,
+15
+],
+[
+"Alex Iwobi",
+717,
+18
+],
+[
+"Shea Charles",
+703,
+17
+]
+],
+"cut": false
+},
+"xa": {
+"rows": [
+[
+"Alex Iwobi",
+3.31,
+18
+],
+[
+"Shea Charles",
+1.83,
+17
+],
+[
+"Oscar Bobb",
+1.76,
+11
+],
+[
+"Josh King",
+1.39,
+14
+],
+[
+"Timothy Castagne",
+1.08,
+15
+]
+],
+"cut": false
+}
+},
+"Newcastle United": {
+"teamId": "newcastle-united.0f84z8d",
+"url": null,
+"kp": {
+"rows": [
+[
+"Harvey Barnes",
+30,
+18
+],
+[
+"Jacob Murphy",
+22,
+17
+],
+[
+"Lewis Hall",
+18,
+18
+],
+[
+"Joe Willock",
+13,
+17
+],
+[
+"Lewis Miley",
+12,
+16
+]
+],
+"cut": false
+},
+"xa": {
+"rows": [
+[
+"Harvey Barnes",
+2.73,
+18
+],
+[
+"Jacob Murphy",
+2.11,
+17
+],
+[
+"Lewis Hall",
+1.63,
+18
+],
+[
+"Malick Thiaw",
+1.31,
+17
+],
+[
+"Nico González",
+0.93,
+14
+]
+],
+"cut": false
+}
+}
+}
+}

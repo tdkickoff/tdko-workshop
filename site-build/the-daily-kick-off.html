@@ -967,9 +967,9 @@ const stk = id => { const s=tdkoStreak(id); if(!s.best) return '';
   return `<span class="stk${s.cur?' on':''}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 1C6 4 2 5.5 2 9a4 4 0 0 0 8 0c0-2-1-3-2-4 0 1.5-.8 2.5-1.6 2.5C7 5.5 7 3 6 1Z"/></svg>Streak ${s.cur} · Best ${s.best}</span>`; };
 /* leaderboard link on each daily panel: straight to that game's board when signed in, otherwise to sign in first */
 /* today's difficulty, bottom left of each panel (owner, 21 Dec 2026): from live/difficulty.js (build.py, from the schedule).
-   Tiki-Taka-Toe stats-grid days have no label: that grid isn't in the schedule. */
+   Tiki-Taka-Toe stats-grid days: the grid's own level (TIKI_STAT_LVL, from 15 Jan), else no label. */
 const lvl = id => { const d=new Date(), k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  if(id==='tiki-taka-toe' && (window.TIKI_STAT_DAYS||[]).includes(k)) return '';
+  if(id==='tiki-taka-toe' && (window.TIKI_STAT_DAYS||[]).includes(k)){ const t=(window.TIKI_STAT_LVL||{})[k]; return t ? `<span class="lvl">${esc(t)}</span>` : ''; }   // stats grids from 15 Jan carry their own level
   const v=((window.TDKO_DIFF||{})[k]||{})[id]; return v ? `<span class="lvl">${esc(v)}</span>` : ''; };
 const lbl = id => { if(!window.TDKO_ACC) return `<a class="lbl" href="leaderboards.html" data-soon="lb">Leaderboard ▸</a>`;   // before Mon 14 Dec: a coming-soon note
   let s=false; try{ s=!!localStorage.getItem('tdko-signed'); }catch(e){}

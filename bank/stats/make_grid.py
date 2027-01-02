@@ -62,6 +62,8 @@ SETS = {'attacking': ['top_xg', 'top_tk', 'top_sv'], 'allround': ['sot1', 'booke
         # from Fri 15 Jan: Tue/Fri attacking, Wed/Sat midfield, Thu/Sun defending, Mon one of them over the season so far
         'att2': ['t2_xg', 't2_ga', 't2_sot'], 'mid2': ['t2_kp', 't2_xa', 't2_pc'], 'def2': ['t2_tk', 't2_dw', 't2_int']}
 
+LEAGUE_PAGES = {'premier-league': 'england/premier-league'}
+
 def players(raw):
     out, seen = [], set()
     for m in raw['matches']:
@@ -77,7 +79,8 @@ def players(raw):
                           sot1=1 if r.get('shotsOnTarget', 0) else 0, booked=1 if r.get('yellowCards', 0) else 0)
                 assert r['name'] not in seen, ('two players with one name', r['name'])   # the game matches guesses by name
                 seen.add(r['name'])
-                out.append(dict(name=r['name'], clubs=[club], nat=[], C=[], W=[], B=[], G=[], st=st))
+                out.append(dict(name=r['name'], clubs=[club], nat=[], C=[], W=[], B=[], G=[], st=st, lg=m['data']['competition']['name'],
+                                have={k for k in ('keyPasses', 'passesCompleted', 'duelsWon', 'interceptions') if k in r}))   # added by grab_players.py
     for club in {p['clubs'][0] for p in out}:
         mine = [p for p in out if p['clubs'][0] == club]
         for k in ('ga', 'xg', 'sot', 'sh', 'xa', 'tk', 'sv'):
@@ -87,6 +90,22 @@ def players(raw):
             two = sorted({p['st'][k] for p in mine if p['st'][k] > 0}, reverse=True)[:2]
             for p in mine: p['st']['t2_' + k] = 1 if p['st'][k] in two else 0
     return out
+
+def players_season(raw, cols):
+    """Monday grids: season-so-far leaders per club (grab_season.py). A square = one of the club's top two for that stat this season (ties count).
+    Only clubs with every stat of the set, and no list cut inside a tie, can be rows. Guess list = every player in those lists."""
+    need = [c[3:] for c in cols]; out = {}
+    for club, t in raw['teams'].items():
+        if not all(k in t and not t[k]['cut'] for k in need): continue
+        for k in need:
+            two = sorted({v for _, v, _ in t[k]['rows'] if v > 0}, reverse=True)[:2]
+            for name, v, _ in t[k]['rows']:
+                p = out.setdefault(name, dict(name=name, clubs=[club], nat=[], C=[], W=[], B=[], G=[], st={}))
+                assert p['clubs'] == [club], ('two players with one name', name)
+                p['st']['t2_' + k] = max(p['st'].get('t2_' + k, 0), 1 if v in two else 0)
+    for p in out.values():
+        for c in cols: p['st'].setdefault(c, 0)
+    return list(out.values())
 
 def cells(P, rows, cols):
     return [[p['name'] for p in P if p['clubs'][0] == r and p['st'][c] >= 1] for r in rows for c in cols]
@@ -117,12 +136,19 @@ def finishable(cs, n, s):
     return all(aug(i, set()) for i in range(9) if i != s)
 
 def build(raw, no, setname, rows=None):
-    P = players(raw); cols = SETS[setname]
-    clubs = sorted({p['clubs'][0] for p in P})
+    cols = SETS[setname]; season = raw.get('kind') == 'season'
+    P = players_season(raw, cols) if season else players(raw)
+    # per-player stats (grab_players.py): a club can only be a row once every one of its players has them, or a top two could be wrong
+    NEEDS = {'t2_kp': 'keyPasses', 't2_pc': 'passesCompleted', 't2_dw': 'duelsWon', 't2_int': 'interceptions'}
+    need = {NEEDS[c] for c in cols if c in NEEDS}
+    clubs = sorted({p['clubs'][0] for p in P if season or all(need <= q['have'] for q in P if q['clubs'][0] == p['clubs'][0])})
+    if rows: assert all(c in clubs for c in rows), ('no per-player figures yet for', [c for c in rows if c not in clubs])
     rnd = random.Random(f'tiki-stats-{no}')
     if rows: options = [tuple(rows)]
     else:
         options = list(itertools.combinations(clubs, 3)); rnd.shuffle(options)
+        lg = {p['clubs'][0]: p.get('lg') for p in P}
+        if len(set(lg.values())) > 1: options = [o for o in options if len({lg[c] for c in o}) > 1]   # weekends: clubs from at least two leagues (owner, 13 Dec 2026)
         # prefer grids with more answers per square (easier to fill), never a square with none
         options = sorted(options, key=lambda o: -min(len(c) for c in cells(P, o, cols)))
     # A right answer must never leave the grid impossible (owner, 10 Dec 2026): for every square and every player who fits it,
@@ -133,20 +159,29 @@ def build(raw, no, setname, rows=None):
         cs = cells(P, o, cols)
         if clean(cs) and (ex := examples(cs)): break
     else: raise SystemExit('no grid from those clubs can always be finished')
-    G = dict(kind='stat', no=no, set=setname, comp=raw['competition'], label=f"{raw['competition']} gameweek {raw['round']}", dates=raw['dates'],
+    if season: label, comp, src = raw['label'], raw['label'].split(' season')[0], [dict(title=f"{c}: Stats Hub season leaders", url=f"https://www.statshub.com/leagues/{LEAGUE_PAGES.get(raw['stageId'].split('.')[0], '')}") for c in o]
+    else:
+        comps = sorted({m['data']['competition']['name'] for m in raw['matches']})
+        comp = comps[0] if len(comps) == 1 else 'Six leagues'
+        label = f"{comp} gameweek {raw['round']}" if len(comps) == 1 else 'Last round in ' + ', '.join(comps)
+        src = [dict(title=f"{m['data']['homeTeam']['name']} {m['score']['final']} {m['data']['awayTeam']['name']} ({m['data']['competition']['name']})", url=m.get('url')) for m in raw['matches']]
+    G = dict(kind='stat', no=no, set=setname, comp=comp, label=label, dates=raw.get('dates', ''), season=season,
              r=[['club', c] for c in o], c=[['stat', k, 1] for k in cols], rl=list(o), cl=[COLS[k][0] for k in cols],
-             sw={k: COLS[k][1] for k in cols}, cd={k: DEFS[k] for k in cols}, ex=ex, P=P,
-             src=[dict(title=f"{m['data']['homeTeam']['name']} {m['score']['final']} {m['data']['awayTeam']['name']}", url=m.get('url')) for m in raw['matches']],
+             sw={k: COLS[k][1] for k in cols}, cd={k: DEFS[k] for k in cols}, ex=ex, P=[{k: v for k, v in p.items() if k not in ('have', 'lg')} for p in P],
+             src=src,
              squares=[len(c) for c in cs], answers=cs)
     return G
 
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); no = int(sys.argv[2]); setname = sys.argv[3]
     rows = sys.argv[4].split(',') if len(sys.argv) > 4 else None
-    assert len(raw['matches']) >= 3 and all(m['data']['matches']['status'] == 'finished' for m in raw['matches']), 'round not complete'
+    if raw.get('kind') != 'season': assert len(raw['matches']) >= 2 and all(m['data']['matches']['status'] == 'finished' for m in raw['matches']), 'a match not finished'
     G = build(raw, no, setname, rows)
     G['status'] = 'approved' if os.path.exists(f'{HERE}/APPROVED') else 'draft'
     G['built'] = datetime.date.today().isoformat()
+    # level by day (owner, 13 Dec 2026): Mon and Tue Medium, Wed and Thu Hard, Fri-Sun Super hard (any six-league grid is Super hard)
+    wd = (datetime.date(2026, 11, 16) + datetime.timedelta(days=no - 1)).weekday()
+    G['level'] = 'Super hard' if G['comp'] == 'Six leagues' or wd >= 4 else 'Hard' if wd in (2, 3) else 'Medium'
     os.makedirs(f'{HERE}/grids', exist_ok=True)
     json.dump(G, open(f'{HERE}/grids/{no}.json', 'w'), ensure_ascii=False, indent=0)
     print(f"No. {no} {setname}: {G['rl']} x {G['cl']} squares {G['squares']} {G['status']}")

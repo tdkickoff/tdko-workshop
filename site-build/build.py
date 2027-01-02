@@ -35,9 +35,13 @@ def tiki_stat_grids(test=None):
         g = json.load(open(f))
         if (g['status'] == 'approved' and g['no'] >= no_today - 1) or g['no'] == test: out[g['no']] = trim_stat_grid(g)
     # dates that played (or will play) an approved stats grid: the Performance page's stats v classic table reads these
-    days = sorted((_dt.date(2026, 11, 16) + _dt.timedelta(days=json.load(open(f))['no'] - 1)).isoformat()
-                  for f in glob.glob('/home/claude/bank/stats/grids/*.json') if json.load(open(f))['status'] == 'approved')
-    os.makedirs(f'{ROOT}/live', exist_ok=True); open(f'{ROOT}/live/tiki-stat-days.js', 'w').write('window.TIKI_STAT_DAYS = ' + json.dumps(days) + ';\n')
+    lv = {}
+    for f in glob.glob('/home/claude/bank/stats/grids/*.json'):
+        g = json.load(open(f))
+        if g['status'] == 'approved': lv[(_dt.date(2026, 11, 16) + _dt.timedelta(days=g['no'] - 1)).isoformat()] = g.get('level', '')
+    days = sorted(lv)
+    os.makedirs(f'{ROOT}/live', exist_ok=True)
+    open(f'{ROOT}/live/tiki-stat-days.js', 'w').write('window.TIKI_STAT_DAYS = ' + json.dumps(days) + ';\nwindow.TIKI_STAT_LVL = ' + json.dumps({k: v for k, v in lv.items() if v}) + ';\n')   # level by day from 15 Jan (make_grid.py)
 
     return '/* Tiki-Taka-Toe stats grids: bank/stats/make_grid.py */\nwindow.TDKO_STATGRIDS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
 def trim_stat_grid(g):

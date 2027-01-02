@@ -1,0 +1,809 @@
+{
+"kind": "stat",
+"no": 64,
+"set": "mid2",
+"comp": "Premier League",
+"label": "Premier League season so far (to round 18)",
+"dates": "",
+"season": true,
+"r": [
+[
+"club",
+"Crystal Palace"
+],
+[
+"club",
+"Everton"
+],
+[
+"club",
+"Fulham"
+]
+],
+"c": [
+[
+"stat",
+"t2_kp",
+1
+],
+[
+"stat",
+"t2_xa",
+1
+],
+[
+"stat",
+"t2_pc",
+1
+]
+],
+"rl": [
+"Crystal Palace",
+"Everton",
+"Fulham"
+],
+"cl": [
+"Top 2 key passes",
+"Top 2 xA",
+"Top 2 passes"
+],
+"sw": {
+"t2_kp": "rank in {club}'s top two for key passes",
+"t2_xa": "rank in {club}'s top two for xA",
+"t2_pc": "rank in {club}'s top two for passes completed"
+},
+"cd": {
+"t2_kp": "Passes that set up a shot. One of his club's top two in that game",
+"t2_xa": "Expected assists. One of his club's top two in that game",
+"t2_pc": "Passes completed. One of his club's top two in that game"
+},
+"ex": [
+"Yéremy Pino",
+"Adam Wharton",
+"Daichi Kamada",
+"Kiernan Dewsbury-Hall",
+"James Garner",
+"Jarrad Branthwaite",
+"Alex Iwobi",
+"Shea Charles",
+"Sander Berge"
+],
+"P": [
+{
+"name": "Harry Wilson",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Ethan Ampadu",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 0,
+"t2_pc": 1
+}
+},
+{
+"name": "Jayden Bogle",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 1,
+"t2_pc": 0
+}
+},
+{
+"name": "Anton Stach",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "James Justin",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_xa": 1,
+"t2_pc": 0,
+"t2_kp": 0
+}
+},
+{
+"name": "Sean Longstaff",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_xa": 0,
+"t2_kp": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Tarik Muharemović",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 1,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Nico Elvedi",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 0,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Ao Tanaka",
+"clubs": [
+"Leeds United"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 0,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Pascal Groß",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 1,
+"t2_pc": 1
+}
+},
+{
+"name": "Maxim De Cuyper",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 1,
+"t2_pc": 0
+}
+},
+{
+"name": "Diego Gómez",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Ferdi Kadıoğlu",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Olivier Boscagli",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Georginio Rutter",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_xa": 0,
+"t2_kp": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Luka Vušković",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 1,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Lewis Dunk",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 0,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Bart Verbruggen",
+"clubs": [
+"Brighton & Hove Albion"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 0,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Kiernan Dewsbury-Hall",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 1,
+"t2_pc": 0
+}
+},
+{
+"name": "Jack Grealish",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Tyrique George",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "James Garner",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 1,
+"t2_pc": 1
+}
+},
+{
+"name": "Vitaliy Mykolenko",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Jarrad Branthwaite",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 1,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "James Tarkowski",
+"clubs": [
+"Everton"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 0,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Yéremy Pino",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 1,
+"t2_pc": 0
+}
+},
+{
+"name": "Daichi Kamada",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 0,
+"t2_pc": 1
+}
+},
+{
+"name": "Adam Wharton",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 1,
+"t2_pc": 0
+}
+},
+{
+"name": "Darío Osorio",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Tyrick Mitchell",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Chris Richards",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 1,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Jaydee Canvot",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 0,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Axel Disasi",
+"clubs": [
+"Crystal Palace"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 0,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "Alex Iwobi",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 1,
+"t2_pc": 0
+}
+},
+{
+"name": "Oscar Bobb",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 1,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Shea Charles",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 1,
+"t2_pc": 0
+}
+},
+{
+"name": "Antonee Robinson",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_xa": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Sander Berge",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_kp": 0,
+"t2_pc": 1,
+"t2_xa": 0
+}
+},
+{
+"name": "Josh King",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_xa": 0,
+"t2_kp": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Timothy Castagne",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_xa": 0,
+"t2_kp": 0,
+"t2_pc": 0
+}
+},
+{
+"name": "Calvin Bassey",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 1,
+"t2_kp": 0,
+"t2_xa": 0
+}
+},
+{
+"name": "David Affengruber",
+"clubs": [
+"Fulham"
+],
+"nat": [],
+"C": [],
+"W": [],
+"B": [],
+"G": [],
+"st": {
+"t2_pc": 0,
+"t2_kp": 0,
+"t2_xa": 0
+}
+}
+],
+"src": [
+{
+"title": "Crystal Palace: Stats Hub season leaders",
+"url": "https://www.statshub.com/leagues/england/premier-league"
+},
+{
+"title": "Everton: Stats Hub season leaders",
+"url": "https://www.statshub.com/leagues/england/premier-league"
+},
+{
+"title": "Fulham: Stats Hub season leaders",
+"url": "https://www.statshub.com/leagues/england/premier-league"
+}
+],
+"squares": [
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2,
+2
+],
+"answers": [
+[
+"Yéremy Pino",
+"Daichi Kamada"
+],
+[
+"Yéremy Pino",
+"Adam Wharton"
+],
+[
+"Daichi Kamada",
+"Chris Richards"
+],
+[
+"Kiernan Dewsbury-Hall",
+"Jack Grealish"
+],
+[
+"Kiernan Dewsbury-Hall",
+"James Garner"
+],
+[
+"James Garner",
+"Jarrad Branthwaite"
+],
+[
+"Alex Iwobi",
+"Oscar Bobb"
+],
+[
+"Alex Iwobi",
+"Shea Charles"
+],
+[
+"Sander Berge",
+"Calvin Bassey"
+]
+],
+"status": "example"
+}
