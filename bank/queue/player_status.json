@@ -1655,5 +1655,155 @@
   "status": "active",
   "source": "https://www.statshub.com/player/miguel-almiron/8575",
   "checked": "2027-01-01"
+ },
+ "Mike Maignan": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/mike-maignan/5937",
+  "checked": "2027-01-02"
+ },
+ "Mikel Oyarzabal": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/mikel-oyarzabal/14839",
+  "checked": "2027-01-02"
+ },
+ "Milan Škriniar": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/milan-skriniar/5759",
+  "checked": "2027-01-02"
+ },
+ "Miroslav Klose": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Miroslav_Klose",
+  "checked": "2027-01-02"
+ },
+ "Moisés Caicedo": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/moises-caicedo/31545",
+  "checked": "2027-01-02"
+ },
+ "Nahuel Molina": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/nahuel-molina/15755",
+  "checked": "2027-01-02"
+ },
+ "Nathan Aké": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/nathan-ake/4669",
+  "checked": "2027-01-02"
+ },
+ "Nemanja Vidić": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Nemanja_Vidi%C4%87",
+  "checked": "2027-01-02"
+ },
+ "Nicolas Anelka": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Nicolas_Anelka",
+  "checked": "2027-01-02"
+ },
+ "Nicolás Otamendi": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/nicolas-otamendi/2046",
+  "checked": "2027-01-02"
+ },
+ "Nicolás Tagliafico": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/nicolas-tagliafico/5144",
+  "checked": "2027-01-02"
+ },
+ "Nicolò Barella": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/nicolo-barella/9674",
+  "checked": "2027-01-02"
+ },
+ "Nikola Milenković": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/nikola-milenkovic/16073",
+  "checked": "2027-01-02"
+ },
+ "Noussair Mazraoui": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/noussair-mazraoui/17441",
+  "checked": "2027-01-02"
+ },
+ "Nuno Mendes": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/nuno-mendes/31924",
+  "checked": "2027-01-02"
+ },
+ "Oleg Blokhin": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Oleg_Blokhin",
+  "checked": "2027-01-02"
+ },
+ "Omar Marmoush": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/omar-marmoush/19854",
+  "checked": "2027-01-02"
+ },
+ "Ousmane Dembélé": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/ousmane-dembele/14378",
+  "checked": "2027-01-02"
+ },
+ "Paco Gento": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Francisco_Gento",
+  "checked": "2027-01-02"
+ },
+ "Paolo Rossi": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Paolo_Rossi",
+  "checked": "2027-01-02"
+ },
+ "Patrice Evra": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Patrice_Evra",
+  "checked": "2027-01-02"
+ },
+ "Patrik Schick": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/patrik-schick/7470",
+  "checked": "2027-01-02"
+ },
+ "Pavel Nedvěd": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Pavel_Nedv%C4%9Bd",
+  "checked": "2027-01-02"
+ },
+ "Pedri": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/pedri/32492",
+  "checked": "2027-01-02"
+ },
+ "Pedro Mendes": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Pedro_Mendes",
+  "checked": "2027-01-02"
+ },
+ "Pedro Porro": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/pedro-porro/23718",
+  "checked": "2027-01-02"
+ },
+ "Pep Guardiola": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Pep_Guardiola",
+  "checked": "2027-01-02"
+ },
+ "Pervis Estupiñán": {
+  "status": "active",
+  "source": "https://www.statshub.com/player/pervis-estupinan/13693",
+  "checked": "2027-01-02"
+ },
+ "Peter Shilton": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Peter_Shilton",
+  "checked": "2027-01-02"
+ },
+ "Phil Neville": {
+  "status": "retired",
+  "source": "https://en.wikipedia.org/wiki/Phil_Neville",
+  "checked": "2027-01-02"
  }
 }
