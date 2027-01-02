@@ -231,4 +231,5 @@ def build(E):
     _f=open(R+'footer.html').read(); HUB=HUB.replace('</body>', _f[_f.index('<!--tdko-frost-->'):_f.index('<!--/tdko-frost-->')+18]+'</body>',1)   # winter frost, one source in footer.html
     open(R+HUBF,'w').write(HUB); print('built',HUBF,'(hub)')
 
-for E in EVENTS: build(E)
+if __name__=='__main__':
+    for E in EVENTS: build(E)
