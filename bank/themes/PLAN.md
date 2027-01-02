@@ -310,7 +310,7 @@ Source of truth in code: site-build/cup-special.html EVENTS (the Scheduler's Cup
 - Code: bank/stats/make_grid.py (sets: attacking = Highest xG / Most G/A / Most on target; allround = Scored / Most tackles / Played 90), grab.py, publish.sh. Base game supports kind 'stat' grids; Day 12 refactored to reuse it.
 - First grid: No. 26 Fri 11 Dec, PL round 14, Aston Villa / Fulham / Hull City x attacking. Sign-off artifact H6MxS4kaJrzjYSKEexQsM8. On approval: touch bank/stats/APPROVED, set grids/26.json status approved, build, publish.sh (game code must be live first: needs a go-live).
 - Scheduled task trig_016NVuCnX3Kuds6mSETWiNJY, Mon/Thu 22:41.
-- Still to do for full-time from 15 Jan: midfield/defending sets (getPlayerStats per player), six-league weekends, season-so-far Mondays.
+- Still to do for full-time from 15 Jan: midfield/defending sets (getPlayerStats per player), six-league weekends, season-so-far Mondays. [BUILT 2 Jan 2027 (January build): grab.py (several leagues), grab_players.py, grab_season.py, make_grid.py season/mixed/per-player + level by day; example grids and the call-cost decision on sign-off https://claude.ai/artifact/Vtt2cQ7oZYwdULFLRk8Ko3; nightly task prompt drafted in bank/stats/NIGHTLY_PROMPT.md, not applied.]
 
 # Idea queue: shirt numbers (owner, 9 Dec 2026)
 - Offside: 8 well-known players who wore one club's (or country's) No. 7 / 8 / 9 / 10 / 11 + 1 who played there in another number. Famous names only. English clubs: fixed squad numbers from 1993-94 (before that 1-11 changed match to match), so lists use that era; foreign clubs and national teams need a stated cut-off too. 2000 or earlier players in the list => Hard. Spread them out (never two number Offsides in a week). The odd one out must be checked to have NEVER worn that number at the club.
@@ -324,3 +324,7 @@ Each free-account player in a room adds 6 places, capped at 18 (2 free accounts 
 # 12 Days daily stories (owner, 23 Dec 2026)
 - One story a day for 12 Days (Days 1-11 made 23 Dec, in the Social Kit's 12 Days section); Day 12 made by the Mon 4 Jan Day 12 build. Tools: toughie/xmas12-stories (README). Fonts kept in workshop/fonts (owner sent Archivo, 23 Dec).
 - Toughies skip Sun 27 Dec (the 12 Days week); back to normal Sun 3 Jan.
+
+# Cup Specials January (2 Jan 2027, January build)
+- One builder for all six-puzzle Cup Specials: site-build/make_cupsp.py (EVENTS) + cup-hub.tpl. Champions League look: navy/midnight blue, silver, white; a ring of six stars marks each puzzle.
+- Drafted, waiting for sign-off (bank/events/SIGNOFF.md): Champions League MD7 (20–21 Jan), MD8 (27 Jan), FA Cup R4 (30–31 Jan).
